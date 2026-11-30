@@ -5602,11 +5602,11 @@ try{ { const _stF5=step; step=function(){ try{ if(G&&G.phase==='furto'&&!G.pause
 try{
   { const _stR=step; step=function(){ const f0=G&&G.f2, on0=!!(f0&&f0.mbAuraOn); const r=_stR.apply(this,arguments);
       try{ const f=G&&G.f2; if(G&&G.arc&&ARC.v2&&G.phase==='fight'&&!G.paused&&f&&f===f0&&f.mb){
-        if(!on0&&f.mbAuraOn){ f._mbD0=Object.getPrototypeOf(f.def); f._mbCad=0; f._mbDn=false; f._mbCbP=(G.f1&&G.f1.combo)||0; f._mbHp=f.hp; f._mbSup=0; }
-        else if(on0&&f.mbAuraOn){ const dn=f.state==='down'; if(dn&&!f._mbDn) f._mbCad=(f._mbCad||0)+1; f._mbDn=dn;
+        if(!on0&&f.mbAuraOn){ f._grT=G.frame; f._mbD0=Object.getPrototypeOf(f.def); f._mbCad=0; f._mbDn=false; f._mbCbP=(G.f1&&G.f1.combo)||0; f._mbHp=f.hp; f._mbSup=0; }
+        else if(on0&&f.mbAuraOn){ const gr=G.frame-(f._grT==null?-99999:f._grT)<360; const dn=f.state==='down'; if(dn&&!f._mbDn&&!gr) f._mbCad=(f._mbCad||0)+1; f._mbDn=dn;
           const o=G.f1; if(o&&o.atk&&o.atk.type==='sup') f._mbSup=G.frame+120;
           const cb=(o&&o.combo)||0, colpito=f._mbHp!=null&&f.hp<f._mbHp;
-          const perdi=(f._mbCad||0)>=3||(colpito&&f.hp>0&&((cb>=3&&cb>(f._mbCbP||0))||(f._mbSup&&G.frame<=f._mbSup)));
+          const perdi=!gr&&((f._mbCad||0)>=3||(colpito&&f.hp>0&&((cb>=3&&cb>(f._mbCbP||0))||(f._mbSup&&G.frame<=f._mbSup))));
           f._mbCbP=cb; f._mbHp=f.hp;
           if(perdi){ f.mbAuraOn=0; f._evoT2=null; if(f._mbD0) f.def=f._mbD0; f._mbD0=null; f._mbCad=0; try{ formeSuono(0); }catch(_){} G.shake=Math.max(G.shake||0,8); } } } }catch(e){}
       return r; }; }
@@ -5614,6 +5614,21 @@ try{
   if(typeof formeDown==='function'){ const _fdR=formeDown; formeDown=function(f){ if(dsArc(f)){ f.mbOst=0; let r; try{ r=_fdR.apply(this,arguments); } finally{ f.mbOst=1; } f._ds8=0; return r; } return _fdR.apply(this,arguments); }; }
   if(typeof formePerdi==='function'){ const _fpR=formePerdi; formePerdi=function(f){ if(dsArc(f)){ f.mbOst=0; let r; try{ r=_fpR.apply(this,arguments); } finally{ f.mbOst=1; } f._ds8=0; return r; } return _fpR.apply(this,arguments); }; }
 }catch(e){ console.error('ARCREG1',e); }
+/*ARCGRAZIA1 (30.11.2026) - ordine dell'Avvocato: "ne' Evil SDB ne' gli altri miniboss salgono di livello". Con ARCREG1 l'aura o la forma si perdevano
+   alla prima combo da 3 colpi, spesso in meno di un secondo: non si vedevano. Ora, dopo l'evoluzione, 6 secondi di gloria in cui non si perdono; poi valgono le regole di ARCREG1.
+   In piu': a Normale, battuto un miniboss non ancora sbloccato, il risultato lo dice (lo sblocco resta solo a Difficile). */
+try{
+  const ARCGR=360;
+  const grOn=f=>!!(f&&G&&G.arc&&ARC.v2&&f===G.f2&&f.mbOst&&G.frame-(f._grT==null?-99999:f._grT)<ARCGR);
+  if(typeof formeUp==='function'){ const _fuG=formeUp; formeUp=function(f){ const r=_fuG.apply(this,arguments); try{ if(r&&f&&G&&G.arc&&ARC.v2&&f===G.f2&&f.mbOst) f._grT=G.frame; }catch(e){} return r; }; }
+  if(typeof formeDown==='function'){ const _fdG=formeDown; formeDown=function(f){ if(grOn(f)) return; return _fdG.apply(this,arguments); }; }
+  if(typeof formePerdi==='function'){ const _fpG=formePerdi; formePerdi=function(f){ if(grOn(f)) return; return _fpG.apply(this,arguments); }; }
+  { const _rrG=resetRound; resetRound=function(){ const r=_rrG.apply(this,arguments); try{ if(G&&G.f2) G.f2._grT=null; }catch(e){} return r; }; }
+  const SBKEY={marouges:'lds-marougesost',biscio:'lds-dracula',marico:'lds-frankenstein',faja:'lds-uomopesce',zeta:'lds-zetascheletro',fantasma:'lds-fantasma',mummia:'lds-mummia',drste:'lds-drste',mecha:'lds-mecha'};
+  { const _arG=arcResult; arcResult=function(w,wf,lf){ const r=_arG.apply(this,arguments); try{ if(ARC.v2&&G&&G.arc&&!G.arc.boss&&w===0&&ARC.diff!=='hard'){
+        const b=(G.d2&&(G.d2.mbBase||(G.d2.subKey==='mecha'?'mecha':'')))||'', k=SBKEY[b];
+        if(k&&localStorage.getItem(k)!=='1'){ const rl=$('#resLine'); if(rl) rl.textContent+=' A Normale non si sblocca: per averlo come lottatore battilo a Difficile.'; } } }catch(e){ console.error('ARCGRAZIA1 risultato',e); } return r; }; }
+}catch(e){ console.error('ARCGRAZIA1',e); }
 /*VIGN1 (30.11.2026) - ordine dell'Avvocato: una sola vignetta per ogni passaggio fra un incontro e l'altro, a rotazione casuale senza ripetizioni.
    Prima dei miniboss resta la vignetta del furto incastrato (porta il testo della storia); altrove una a sorte fra gag, fughe e le 10 nuove dell'inseguimento (ins1-ins10). */
 try{
@@ -5713,7 +5728,7 @@ body.coarse.sc-fight #pad .mpause{bottom:max(6px,calc(env(safe-area-inset-bottom
       try{ ga.globalAlpha=first?1:0.3; ga.drawImage(src,0,0,32,18); first=false; g.globalAlpha=1; g.drawImage(acc,0,0,256,144); g.fillStyle='rgba(10,8,22,.45)'; g.fillRect(0,0,256,144); }catch(_){} })();
   }
 }catch(_){} })();</script>
-<script>/*SBLOCCA2*/ (function(){ var KEYS=['lds-marougesost','lds-maxbiondo','lds-mecha','lds-evil','lds-poseidone','lds-criceto'];
+<script>/*SBLOCCA2*/ (function(){ var KEYS=['lds-marougesost','lds-maxbiondo','lds-mecha','lds-evil','lds-poseidone','lds-criceto','lds-dracula','lds-frankenstein','lds-uomopesce','lds-zetascheletro','lds-fantasma','lds-mummia','lds-drste'];/*SBLOCCA3*/
  function done(){ try{ var all=KEYS.every(function(k){ return localStorage.getItem(k)==='1'; }); }catch(e){ return; }
    try{ KEYS.forEach(function(k){ localStorage.setItem(k,'1'); }); }catch(e){ return; }
    var d=document.createElement('div'); d.textContent=all?'Già tutto sbloccato!':'SBLOCCATI!';
