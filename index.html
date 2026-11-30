@@ -5582,6 +5582,37 @@ try{ { const _stF5=step; step=function(){ try{ if(G&&G.phase==='furto'&&!G.pause
       if(sk&&G.phaseT<lim){ if(!(G._f5cd>0)){ const nx=FURTO_N.find(n=>n>G.phaseT+5); if(nx!=null) G.phaseT=Math.min(nx,lim)-1; G._f5cd=24; }
         BTN.forEach(b=>{ if(press[0]) press[0][b]=false; if(press[1]) press[1][b]=false; }); }
       if(G._f5cd>0) G._f5cd--; } }catch(e){} return _stF5.apply(this,arguments); }; } }catch(e){ console.error('FURTO5',e); }
+/*ARCREG1 (30.11.2026) - ordine dell'Avvocato: nell'Arcade i miniboss e Evil SDB, quando regrediscono (terza caduta dopo l'aura, combo da 3 colpi o super a segno), perdono l'aura e la spinta;
+   la riprendono solo ricaricando la barra. Dr. Ste regredisce da Mr. Andre a Dr. Ste come gli altri lottatori. Ogni round ricomincia come prima. */
+try{
+  { const _stR=step; step=function(){ const f0=G&&G.f2, on0=!!(f0&&f0.mbAuraOn); const r=_stR.apply(this,arguments);
+      try{ const f=G&&G.f2; if(G&&G.arc&&ARC.v2&&G.phase==='fight'&&!G.paused&&f&&f===f0&&f.mb){
+        if(!on0&&f.mbAuraOn){ f._mbD0=Object.getPrototypeOf(f.def); f._mbCad=0; f._mbDn=false; f._mbCbP=(G.f1&&G.f1.combo)||0; f._mbHp=f.hp; f._mbSup=0; }
+        else if(on0&&f.mbAuraOn){ const dn=f.state==='down'; if(dn&&!f._mbDn) f._mbCad=(f._mbCad||0)+1; f._mbDn=dn;
+          const o=G.f1; if(o&&o.atk&&o.atk.type==='sup') f._mbSup=G.frame+120;
+          const cb=(o&&o.combo)||0, colpito=f._mbHp!=null&&f.hp<f._mbHp;
+          const perdi=(f._mbCad||0)>=3||(colpito&&f.hp>0&&((cb>=3&&cb>(f._mbCbP||0))||(f._mbSup&&G.frame<=f._mbSup)));
+          f._mbCbP=cb; f._mbHp=f.hp;
+          if(perdi){ f.mbAuraOn=0; f._evoT2=null; if(f._mbD0) f.def=f._mbD0; f._mbD0=null; f._mbCad=0; try{ formeSuono(0); }catch(_){} G.shake=Math.max(G.shake||0,8); } } } }catch(e){}
+      return r; }; }
+  const dsArc=f=>!!(f&&f.mbOst&&G&&G.arc&&ARC.v2&&G.d2&&G.d2.mbBase==='drste'&&f===G.f2);
+  if(typeof formeDown==='function'){ const _fdR=formeDown; formeDown=function(f){ if(dsArc(f)){ f.mbOst=0; let r; try{ r=_fdR.apply(this,arguments); } finally{ f.mbOst=1; } f._ds8=0; return r; } return _fdR.apply(this,arguments); }; }
+  if(typeof formePerdi==='function'){ const _fpR=formePerdi; formePerdi=function(f){ if(dsArc(f)){ f.mbOst=0; let r; try{ r=_fpR.apply(this,arguments); } finally{ f.mbOst=1; } f._ds8=0; return r; } return _fpR.apply(this,arguments); }; }
+}catch(e){ console.error('ARCREG1',e); }
+/*VIGN1 (30.11.2026) - ordine dell'Avvocato: una sola vignetta per ogni passaggio fra un incontro e l'altro, a rotazione casuale senza ripetizioni.
+   Prima dei miniboss resta la vignetta del furto incastrato (porta il testo della storia); altrove una a sorte fra gag, fughe e le 10 nuove dell'inseguimento (ins1-ins10). */
+try{
+  const VNUOVE=['ins1','ins2','ins3','ins4','ins5','ins6','ins7','ins8','ins9','ins10'];
+  VNUOVE.forEach(k=>{ if(ARC14V2[k]) return; const im=new Image(); im.src='img/vignette/'+k+'.jpg'; ARC14V2[k]=im; });
+  const VPOOL=['gag1','gag2','gag3','gag4','gag5','gag6','gag7','gag8','gag9','gag11','gag12','gag13','gag14','gag15','gag16','gag17','spritz1','spritz2','spritz3','spritz4'].concat(VNUOVE);
+  { const _tpV=torPages; torPages=function(){ const P=_tpV.apply(this,arguments); try{ if(!ARC.v2||!G||!G.arc||!Array.isArray(P)) return P;
+      const im=P.filter(p=>p&&p.img); if(!im.length) return P;
+      let keep=im.find(p=>/^inc_/.test(p.img));
+      if(!keep){ const pool=VPOOL.filter(k=>ARC14V2[k]); ARC._gag=(ARC._gag||[]).filter(k=>pool.includes(k)); let lib=pool.filter(k=>!ARC._gag.includes(k)); if(!lib.length){ const u=ARC._gag[ARC._gag.length-1]; ARC._gag=[]; lib=pool.filter(k=>k!==u); }
+        const k=lib[(Math.random()*lib.length)|0]; ARC._gag.push(k); keep={img:k,t:''}; }
+      const at=P.indexOf(keep); const out=[]; let put=false; P.forEach((p,j)=>{ if(p&&p.img){ if(!put&&(at<0||j===at)){ out.push(keep); put=true; } } else out.push(p); }); if(!put) out.push(keep); return out;
+    }catch(e){ console.error('VIGN1',e); } return P; }; }
+}catch(e){ console.error('VIGN1',e); }
 try{ if(location.hash==='#debug') window.__arc2={ARC,ARC2,arc2Go,mon:{after:()=>monAfter,start:()=>(typeof monStart==='function'?monStart:null),end:()=>monEnd},tw:()=>torWin,sr:()=>showResult,get G(){ return G; },get ROSTER(){ return ROSTER; }}; }catch(e){}
 }catch(e){ console.error('ARCADE2',e); }
 /*FACILE10 (24.11.2026) - ordine dell'Avvocato: difficolta' -10% contro il computer, in tutte le modalita' (libero, Torneo, Mondiale, Arcade). Il 2 giocatori non cambia.
