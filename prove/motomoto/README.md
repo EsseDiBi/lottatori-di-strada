@@ -44,5 +44,7 @@ Il campione di riferimento usa 49 avversari e 12 semi, con una prova per lato pe
 | Difficoltà | Base | Evoluta |
 | --- | ---: | ---: |
 | Facile | 48,04% | 50,00% |
-| Normale | 50,26% | 51,62% |
-| Difficile | 48,89% | 49,19% |
+| Normale | 50,17% | 51,62% |
+| Difficile | 49,06% | 49,02% |
+
+La ripetizione sul codice finale, con il coefficiente nel gioco, ha prodotto un punteggio complessivo del 49,65% su 7.056 round: 3.503 vinti, 3.552 persi, 1 pareggiato. [Riepilogo della simulazione](risultati-cpu.json).
