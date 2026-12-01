@@ -1,0 +1,230 @@
+{
+  "target": {
+    "index": 21,
+    "name": "MOTO MOTO",
+    "key": "motomoto",
+    "spriteKey": "motomoto"
+  },
+  "opponents": [
+    "marouges",
+    "stefano",
+    "max",
+    "frisbee",
+    "marico",
+    "yoghi",
+    "biscio",
+    "zeta",
+    "albi",
+    "monica",
+    "separatrice",
+    "livio",
+    "giovin",
+    "ciarli",
+    "gale",
+    "maurino",
+    "hispanico",
+    "geme",
+    "tonio",
+    "ugo",
+    "pazza",
+    "ilpro",
+    "andre",
+    "marghera",
+    "drste",
+    "allibrator",
+    "ciuppa",
+    "divino",
+    "bdb",
+    "nicozago",
+    "orio",
+    "ruben",
+    "carolluz",
+    "morex",
+    "faja",
+    "chooby",
+    "socciaman",
+    "cugi",
+    "laura",
+    "jj",
+    "dracula",
+    "frankenstein",
+    "uomopesce",
+    "zetascheletro",
+    "mummia",
+    "fantasma",
+    "evilsdb",
+    "mecha",
+    "marlav"
+  ],
+  "repeats": 12,
+  "seedOffset": 32,
+  "seeds": [
+    2994079016,
+    1353547489,
+    4007983258,
+    2367451731,
+    726920204,
+    3381355973,
+    1740824446,
+    100292919,
+    2754728688,
+    1114197161,
+    3768632930,
+    2128101403
+  ],
+  "formMode": "same",
+  "multMode": "tara",
+  "unlock": true,
+  "fingerprint": {
+    "index.html": "d0c32cca853c75c88e9d16ec7fc3b1aaf994a2a11a415d22551ca95acb4ea21f",
+    "img/motomoto-combat.js": "69518d07df6fd93fc1ef7e2e1e04ba528a1812797726382fe0207be2c802e252",
+    "img/motomoto.js": "1e89020b8b8f2af61ca167ee985dc88c7004f734324aba57c34b857adfcde98e"
+  },
+  "factors": {
+    "tara": 1,
+    "RIQ": {
+      "easy:base": 1,
+      "easy:evolved": 1,
+      "normal:base": 1,
+      "normal:evolved": 1,
+      "hard:base": 1,
+      "hard:evolved": 1.075
+    }
+  },
+  "factorByGroup": {},
+  "overall": {
+    "n": 7056,
+    "wins": 3503,
+    "losses": 3552,
+    "draws": 1,
+    "rate": 0.4965277777777778
+  },
+  "groups": {
+    "easy:base": {
+      "n": 1176,
+      "wins": 565,
+      "draws": 0,
+      "losses": 611,
+      "timeouts": 0,
+      "score": 565,
+      "sides": [
+        {
+          "n": 588,
+          "score": 321,
+          "rate": 0.5459183673469388
+        },
+        {
+          "n": 588,
+          "score": 244,
+          "rate": 0.41496598639455784
+        }
+      ],
+      "rate": 0.4804421768707483
+    },
+    "easy:evolved": {
+      "n": 1176,
+      "wins": 588,
+      "draws": 0,
+      "losses": 588,
+      "timeouts": 0,
+      "score": 588,
+      "sides": [
+        {
+          "n": 588,
+          "score": 315,
+          "rate": 0.5357142857142857
+        },
+        {
+          "n": 588,
+          "score": 273,
+          "rate": 0.4642857142857143
+        }
+      ],
+      "rate": 0.5
+    },
+    "normal:base": {
+      "n": 1176,
+      "wins": 590,
+      "draws": 0,
+      "losses": 586,
+      "timeouts": 0,
+      "score": 590,
+      "sides": [
+        {
+          "n": 588,
+          "score": 319,
+          "rate": 0.5425170068027211
+        },
+        {
+          "n": 588,
+          "score": 271,
+          "rate": 0.4608843537414966
+        }
+      ],
+      "rate": 0.5017006802721088
+    },
+    "normal:evolved": {
+      "n": 1176,
+      "wins": 607,
+      "draws": 0,
+      "losses": 569,
+      "timeouts": 0,
+      "score": 607,
+      "sides": [
+        {
+          "n": 588,
+          "score": 319,
+          "rate": 0.5425170068027211
+        },
+        {
+          "n": 588,
+          "score": 288,
+          "rate": 0.4897959183673469
+        }
+      ],
+      "rate": 0.516156462585034
+    },
+    "hard:base": {
+      "n": 1176,
+      "wins": 577,
+      "draws": 0,
+      "losses": 599,
+      "timeouts": 0,
+      "score": 577,
+      "sides": [
+        {
+          "n": 588,
+          "score": 314,
+          "rate": 0.5340136054421769
+        },
+        {
+          "n": 588,
+          "score": 263,
+          "rate": 0.44727891156462585
+        }
+      ],
+      "rate": 0.4906462585034014
+    },
+    "hard:evolved": {
+      "n": 1176,
+      "wins": 576,
+      "draws": 1,
+      "losses": 599,
+      "timeouts": 0,
+      "score": 576.5,
+      "sides": [
+        {
+          "n": 588,
+          "score": 304,
+          "rate": 0.5170068027210885
+        },
+        {
+          "n": 588,
+          "score": 272.5,
+          "rate": 0.46343537414965985
+        }
+      ],
+      "rate": 0.49022108843537415
+    }
+  }
+}
