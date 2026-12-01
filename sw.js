@@ -1,6 +1,6 @@
 // Lottatori di Strada - funziona anche senza rete e si aggiorna da solo.
-const VERSIONE='lds-228';
-const FILE=['./','./index.html','./manifest.webmanifest','./icona-192.png','./icona-512.png'];
+const VERSIONE='lds-229';
+const FILE=['./','./index.html','./manifest.webmanifest','./icona-192.png','./icona-512.png','./img/motomoto.js','./img/motomoto-combat.js','./img/arene/varese.png','./img/finali/motomoto.png'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(VERSIONE).then(c=>c.addAll(FILE))); self.skipWaiting(); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VERSIONE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())); });
 self.addEventListener('fetch',e=>{
