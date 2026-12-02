@@ -3,7 +3,7 @@
    Meta piu' corta e mirata, Mischia piu' decisa, Bocca gigante rifatta (grido, risucchio, guance, sputo). */
 window.createMotoCombat = function ({getGame, W, H, GROUND, FX, rnd, tone, blocking, floatText, metaBoom, hit, spark, playFlash, drawFighter, sprites}) {
   const BOCCA = {grido:12, bocca:20, guance:40, sputo:20, raggio:390, danno:27};
-  const MW = {vel:8, durata:20, raggio:430, stordito:40};
+  const MW = {vel:9, durata:26, portata:92, danno:10, stordito:26};
 
   function motoAgent(def) {
     return def.spriteKey === 'motomoto' && def.lv >= 2;
@@ -24,23 +24,32 @@ window.createMotoCombat = function ({getGame, W, H, GROUND, FX, rnd, tone, block
     const active = frame > move.s && frame <= move.s + move.a;
     const agent = motoAgent(f.def);
     if (type === 'sfonda' && agent) {
-      /* Moonwalk: scivola all'indietro guardando l'avversario; mentre scivola non lo colpisce niente */
-      const slide = frame > move.s && frame <= move.s + MW.durata;
-      f.vx = slide ? -f.facing * MW.vel : f.vx * 0.55;
-      f.motoGhost = slide;
-      if (slide && frame % 3 === 0) FX.push({x:f.x+f.facing*18,y:GROUND-4,vx:f.facing*2,vy:-0.6,life:14,c:'#d9f1ff'});
+      /* Moonwalk (MOONWALK3): si gira di spalle, scivola all'indietro verso l'avversario e lo colpisce di schiena */
+      const o = f === G.f1 ? G.f2 : G.f1;
+      f.motoFlip = true;
+      if (attack.mwHit === undefined) attack.mwHit = 0;
+      const slide = frame > move.s && frame <= move.s + MW.durata && !attack.mwHit;
+      f.vx = slide ? f.facing * MW.vel : f.vx * 0.5;
+      f.motoGhost = slide && frame <= move.s + 4;
+      if (slide && frame % 3 === 0) FX.push({x:f.x-f.facing*18,y:GROUND-4,vx:-f.facing*2,vy:-0.6,life:14,c:'#d9f1ff'});
       if (frame === move.s + 1) sfx('triangle', 520, 880, 0.22, 0.05);
-      if (frame === move.s + MW.durata) {
-        const o = f === G.f1 ? G.f2 : G.f1;
-        const dist = Math.abs(o.x - f.x);
-        if (o && dist < MW.raggio && o.onGround && !['ko','down','block','cblock'].includes(o.state) && !o.motoSwallowed && !blocking(o, {})) {
-          o.atk = null; o.state = 'hit'; o.stun = Math.max(o.stun || 0, MW.stordito); o.vx = 0;
-          floatText('IPNOTIZZATO!', o.x, o.y-230, '#9fe7ff', 30, 60);
-          for (let i = 0; i < 6; i++) FX.push({x:o.x+(rnd()-0.5)*40,y:o.y-200,vx:(rnd()-0.5)*2,vy:-1-rnd(),life:24,c:'#ffffff'});
-          sfx('sine', 900, 1400, 0.25, 0.05);
+      if (slide && o && !attack.mwHit && !o.motoSwallowed && o.state !== 'ko' && o.state !== 'down' && Math.abs(o.y - f.y) < 90) {
+        const fwd = (o.x - f.x) * f.facing;
+        if (fwd > -10 && fwd < MW.portata) {
+          attack.mwHit = frame;
+          const parata = blocking(o, {heavy:true});
+          hit(f, o, MW.danno, 8, MW.stordito, {heavy:true, y:o.y-110, dirx:f.facing});
+          f.vx = -f.facing * 2;
+          if (!parata && o.state === 'hit') {
+            o.stun = Math.max(o.stun || 0, MW.stordito);
+            floatText('IPNOTIZZATO!', o.x, o.y-230, '#9fe7ff', 30, 60);
+            for (let i = 0; i < 6; i++) FX.push({x:o.x+(rnd()-0.5)*40,y:o.y-200,vx:(rnd()-0.5)*2,vy:-1-rnd(),life:24,c:'#ffffff'});
+            sfx('sine', 900, 1400, 0.25, 0.05);
+          }
         }
       }
-      if (frame >= move.s + move.a + move.r) { f.atk = null; f.state = 'idle'; f.motoGhost = false; }
+      const fine = attack.mwHit ? attack.mwHit + 16 : move.s + MW.durata + 14;
+      if (frame >= fine) { f.atk = null; f.state = 'idle'; f.motoGhost = false; f.motoFlip = false; }
       return true;
     }
     if (type === 'rise' && !agent) {
