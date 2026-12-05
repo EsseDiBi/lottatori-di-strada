@@ -1,0 +1,41 @@
+{
+  "stages": [
+    {
+      "frame": 46,
+      "t": 1,
+      "pose": null,
+      "opponentX": 525,
+      "wrap": 0
+    },
+    {
+      "frame": 59,
+      "t": 14,
+      "pose": null,
+      "opponentX": 517.2222222222222,
+      "wrap": 0
+    },
+    {
+      "frame": 69,
+      "t": 24,
+      "pose": null,
+      "opponentX": 420,
+      "wrap": 0
+    },
+    {
+      "frame": 77,
+      "t": 32,
+      "pose": null,
+      "opponentX": 420,
+      "wrap": 0
+    },
+    {
+      "frame": 133,
+      "t": 80,
+      "pose": null,
+      "opponentX": 492,
+      "wrap": 0
+    }
+  ],
+  "released": true,
+  "damage": 23.899946400000005
+}

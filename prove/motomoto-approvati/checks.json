@@ -1,0 +1,120 @@
+{
+  "scenes": [
+    {
+      "s": "scelta",
+      "index": 21
+    },
+    {
+      "s": "scheda",
+      "index": 21
+    },
+    {
+      "s": "guardia",
+      "state": "idle",
+      "lv": 0,
+      "frame": 1
+    },
+    {
+      "s": "calcio",
+      "state": "kick",
+      "lv": 0,
+      "frame": 10
+    },
+    {
+      "s": "speciale",
+      "state": "sfonda",
+      "lv": 0,
+      "frame": 13
+    },
+    {
+      "s": "super",
+      "state": "idle",
+      "pose": null,
+      "lv": 2,
+      "frame": 66
+    }
+  ],
+  "checks": {
+    "actions": [
+      {
+        "type": "special",
+        "form": 0,
+        "damage": 10.454399999999993,
+        "caught": false,
+        "released": true,
+        "lv": 0,
+        "projectile": null
+      },
+      {
+        "type": "special",
+        "form": 1,
+        "damage": 8.851832000000002,
+        "caught": false,
+        "released": true,
+        "lv": 2,
+        "projectile": null
+      },
+      {
+        "type": "ranged",
+        "form": 0,
+        "damage": 8.553600000000003,
+        "caught": false,
+        "released": true,
+        "lv": 0,
+        "projectile": "sushiMoto"
+      },
+      {
+        "type": "ranged",
+        "form": 1,
+        "damage": 7.9666488000000015,
+        "caught": false,
+        "released": true,
+        "lv": 2,
+        "projectile": "flashMoto"
+      },
+      {
+        "type": "super",
+        "form": 0,
+        "damage": 23.760000000000005,
+        "caught": false,
+        "released": true,
+        "lv": 0,
+        "projectile": null
+      },
+      {
+        "type": "super",
+        "form": 1,
+        "damage": 23.899946400000005,
+        "caught": true,
+        "released": true,
+        "lv": 2,
+        "projectile": null
+      },
+      {
+        "type": "evolution",
+        "form": 0,
+        "damage": 0,
+        "caught": false,
+        "released": true,
+        "lv": 2,
+        "projectile": null
+      }
+    ],
+    "story": {
+      "arena": "varese",
+      "rivale": "stefano",
+      "motivo": "Il Rugby Varese ha finito la birra prima del terzo tempo. MOTO MOTO si iscrive per pagare il prossimo giro.",
+      "rivaleq": [
+        "Avvocato, il placcaggio è regolare. Ho guardato il regolamento.",
+        "Bene. Adesso guardi anche dove mette i piedi."
+      ],
+      "finale": [
+        "MOTO MOTO porta la coppa a Varese e la piazza sulla linea di meta. Stavolta la toccano tutti.",
+        "Al terzo tempo versa la birra nella coppa. Il sushi lo tiene da parte per SDB.",
+        "Si spengono i riflettori. Un agente in nero attraversa il campo in moonwalk. Il custode trova solo un bottone nero."
+      ]
+    },
+    "mondiale": "MOTO MOTO",
+    "mibLoaded": true
+  }
+}

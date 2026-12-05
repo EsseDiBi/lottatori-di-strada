@@ -204,14 +204,22 @@ window.createMotoCombat = function ({getGame, W, H, GROUND, FX, rnd, tone, block
     return f.state === 'win' || (f.state === 'idle' && !f.atk && f.motoIdle >= 150);
   }
 
+  // Solo resa grafica: transizioni morbide fra le pose approvate, senza cambiare tempi o danni.
+  const mouthBlendCache = new WeakMap();
+  function mouthBlend(S, a, b, t) {
+    const A=S[a], B=S[b]; if(!A||!B||!A.complete||!B.complete||!A.width||!B.width) return B||A;
+    const n=Math.max(0,Math.min(7,t|0)); if(n===7)return B; let C=mouthBlendCache.get(S);if(!C){C={};mouthBlendCache.set(S,C);}const key=a+':'+b+':'+n;if(C[key])return C[key];
+    const u=n/7,k=u*u*(3-2*u),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(A.width+(B.width-A.width)*k));cv.height=Math.max(1,Math.round(A.height+(B.height-A.height)*k));cv.ax=(A.ax||.5)+((B.ax||.5)-(A.ax||.5))*k;cv.complete=true;const g=cv.getContext('2d');g.imageSmoothingEnabled=false;g.globalAlpha=1-k;g.drawImage(A,0,0,cv.width,cv.height);g.globalAlpha=k;g.drawImage(B,0,0,cv.width,cv.height);return C[key]=cv;
+  }
+
   function motoPose(f, sprites) {
     const agent = motoAgent(f.def);
     if (f.mbocca) {
       const t = f.mbocca.t, T1 = BOCCA.grido, T2 = T1 + BOCCA.bocca, T3 = T2 + BOCCA.guance;
       if (t <= T1) return sprites.bocca_grido || sprites.bocca;
-      if (t <= T2) return sprites.bocca_aperta || sprites.bocca;
-      if (t <= T3) return sprites.bocca_guance || sprites.bocca;
-      return sprites.bocca_sputo || sprites.bocca;
+      if (t <= T2) return mouthBlend(sprites,'bocca_grido','bocca_aperta',t-T1);
+      if (t <= T3) return mouthBlend(sprites,'bocca_aperta','bocca_guance',t-T2);
+      return mouthBlend(sprites,'bocca_guance','bocca_sputo',t-T3);
     }
     const attack = f.atk;
     if (!attack) return motoBeer(f) ? sprites.birra : null;

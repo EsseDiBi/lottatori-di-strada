@@ -1,0 +1,46 @@
+[
+  {
+    "opponent": "stefano",
+    "form": 0,
+    "seed": 701,
+    "frames": 2837,
+    "wins": [
+      2,
+      0
+    ],
+    "complete": true
+  },
+  {
+    "opponent": "stefano",
+    "form": 1,
+    "seed": 702,
+    "frames": 6445,
+    "wins": [
+      2,
+      1
+    ],
+    "complete": true
+  },
+  {
+    "opponent": "ciarli",
+    "form": 0,
+    "seed": 703,
+    "frames": 5249,
+    "wins": [
+      1,
+      2
+    ],
+    "complete": true
+  },
+  {
+    "opponent": "ciarli",
+    "form": 1,
+    "seed": 704,
+    "frames": 2961,
+    "wins": [
+      0,
+      2
+    ],
+    "complete": true
+  }
+]

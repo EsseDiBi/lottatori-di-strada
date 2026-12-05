@@ -1,0 +1,7 @@
+{
+  "name": "motomoto-approved-checks",
+  "private": true,
+  "dependencies": {
+    "playwright": "1.62.1"
+  }
+}
