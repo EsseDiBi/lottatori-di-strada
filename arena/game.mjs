@@ -1,7 +1,7 @@
 import {newGame,tick,toggle} from './engine.mjs';
 import {createTouch} from './touch.mjs';
 import {drawArena} from './render.mjs';
-const c=document.querySelector('canvas'),g=c.getContext('2d'),status=document.querySelector('#status');let s=newGame(),keys=new Set(),aim=null,mouseId=null,fire=false,attackUntil=0;
+const c=document.querySelector('canvas'),g=c.getContext('2d'),status=document.querySelector('#status');let s=newGame({terrain:true}),keys=new Set(),aim=null,mouseId=null,fire=false,attackUntil=0;
 const touch=createTouch();
 
 // Hook di collaudo (arena/tools/smoke_browser.py): stato in lettura e input sintetico opzionale.
@@ -32,6 +32,6 @@ window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 // onclick only serves keyboard/programmatic activation (detail 0), so a real click acts once.
 function button(id,act){const b=document.querySelector(id);b.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();act()};b.onclick=e=>{if(e.detail===0)act()}}
 button('#attack',()=>{attackUntil=performance.now()+120});
-button('#burrow',()=>toggle(s.p,-38));button('#fly',()=>toggle(s.p,65));button('#reset',()=>{s=newGame();clearInput()});
+button('#burrow',()=>toggle(s.p,-38));button('#fly',()=>toggle(s.p,65));button('#reset',()=>{s=newGame({terrain:true});clearInput()});
 function draw(now){drawArena(g,s,now);status.textContent=s.winner?'Vince '+s.winner:'Moto Moto '+s.p.hp+' PV — Il Pro '+s.b.hp+' PV';}
 let last=performance.now(),acc=0;function frame(now){acc+=Math.min(.1,(now-last)/1000);last=now;let dx=Number(keys.has('d')||keys.has('arrowright'))-Number(keys.has('a')||keys.has('arrowleft')),dy=Number(keys.has('s')||keys.has('arrowdown'))-Number(keys.has('w')||keys.has('arrowup'));while(acc>=1/60){const t=touch.input(s.p),moving=touch.state('move').id!==null;tick(s,T.input||{dx:moving?t.dx:dx,dy:moving?t.dy:dy,aim:t.aim||aim,attack:t.attack||fire||now<attackUntil||keys.has(' ')},1/60);acc-=1/60}draw(now);requestAnimationFrame(frame)}requestAnimationFrame(frame);
