@@ -14,7 +14,33 @@ GitHub: EsseDiBi/lottatori-di-strada, branch arena-due-turbo-plus, cartella aren
 6. Il titolare decide su pubblicazione, spese e scelte creative sostanziali; le correzioni reversibili e lo sviluppo ordinario sono delegati. Niente pubblicazione o modifica main senza autorizzazione.
 
 ## Collaudo della supplenza
-A: ChatGPT scrive checkpoint e test. B: Vera deve leggerli, riprodurre almeno un test e depositare un checkpoint con SHA e prova. C: ChatGPT deve leggere il checkpoint di Vera e riprendere senza istruzioni aggiuntive. Solo dopo A/B/C PASS dichiarare supplenza verificata. Oggi: protocollo definito, Vera non ancora verificata.
+A: ChatGPT scrive checkpoint e test. B: Vera deve leggerli, riprodurre almeno un test e depositare un checkpoint con SHA e prova. C: ChatGPT deve leggere il checkpoint di Vera e riprendere senza istruzioni aggiuntive. Solo dopo A/B/C PASS dichiarare supplenza verificata. Stato 06.12.2026 13:05: A PASS (ChatGPT, 7ceeb82); B PASS (Vera, vedi checkpoint sotto); C in attesa di ChatGPT.
 
 ## Stato iniziale
 Base del prototipo prima del presente file: 408f1ec959c992cb5d6381890e51297c38c1b4e4. 1v1 offline, movimento XY, mira direzionale, scavo, volo e blocchi distruttibili con forme temporanee; test browser e verifica automazione autonoma ancora da completare. Prossimo: eseguire test motore, verificare input e resa desktop/mobile, documentare benchmark Poke2D Arena e altri giochi con fonti; poi migliorare la grafica. Il pianificatore orario ChatGPT risulta attivo. La sua prima esecuzione manuale non equivale a collaudo della schedulazione.
+
+## Pacchetti in corso (blocco anti-duplicazione)
+Prima di modificare codice, scrivere qui una riga e fare commit+push subito: `pacchetto | owner | base SHA | inizio | stato`. Un pacchetto "in corso" da meno di 3 ore appartiene al suo owner: l'altro sceglie un pacchetto diverso o fa solo revisione. Oltre 3 ore senza commit si considera abbandonato e può essere ripreso, citandolo nel checkpoint.
+
+| pacchetto | owner | base | inizio | stato |
+| --- | --- | --- | --- | --- |
+| P0 collaudo supplenza e collaudo browser | Vera | 7ceeb82 | 2026-12-06 13:00 | chiuso |
+
+Coda proposta (prendere dall'alto, uno per sessione):
+- P1 Bot: smette di copiare all'istante lo strato del giocatore (oggi `b.targetZ=p.targetZ` rende inutili scavo e volo contro la CPU); reazione con ritardo e ricarica sugli strati; test unitario che dimostri la schivata.
+- P2 Ricerca: scheda di riferimento su Poke2D Arena / arene Pokémon 2D e 2-3 giochi analoghi (movimento, mira, strati, distruzione), solo fonti aperte e lette, in arena/docs/benchmark.md.
+- P3 Grafica: prime sprite dall'alto a tre quarti per Moto Moto e Il Pro partendo dagli asset originali del repo (solo lettura da img/), ombre e cumuli di terra.
+- P4 Mobile: joystick virtuale a sinistra e mira/attacco a destra; collaudo con smoke_browser.py.
+- P5 Terreno: distruzione estesa a celle del terreno (griglia), non solo ai due blocchi.
+
+## Collaudo riproducibile
+- Motore: `node --test arena/engine.test.mjs`
+- Browser desktop+mobile (Playwright Python, Chromium): `python3 arena/tools/smoke_browser.py [cartella_screenshot]`. Usa l'hook `window.__arena` (stato in lettura, `input` sintetico opzionale) aggiunto in game.mjs; il touch è simulato con eventi touch reali via CDP. Esce con 1 se un controllo fallisce.
+
+## Checkpoint Vera - 2026-12-06 13:05 (Europe/Rome)
+- Base letta: 7ceeb82f6bafd8312ec2cf263886829294fd587c (AGENTS, README, HANDOFF, engine, game, index, test letti).
+- Test eseguiti: `node --test arena/engine.test.mjs` su Node 22.23.5: 4 pass, 0 fail. `smoke_browser.py` su Chromium headless: 13 pass, 0 fail (tastiera, mira mouse, scavo Q, volo E, duello fino a KO, testo vincitore, Ricomincia, viewport 390 px senza scorrimento orizzontale, trascinamento touch, pulsante Scava, zero errori console desktop e mobile).
+- Modifiche: game.mjs (hook di collaudo, 3 righe, nessun effetto sul gioco se `input` resta null); nuovo arena/tools/smoke_browser.py; arena/.gitignore per gli screenshot.
+- Criticità trovate: (1) il bot copia subito lo strato del giocatore, quindi scavo e volo non servono a schivare: va P1. (2) La CPU attacca fin dal primo secondo: nel collaudo il giocatore arriva al duello con 52 PV su 100. (3) Un `pointerdown` senza puntatore attivo faceva fallire `setPointerCapture` e bloccava il touch: corretto con try/catch in questo commit. (4) Su mobile manca un comando di mira separato dal movimento.
+- Non eseguito: prova su telefono fisico; prova di più giocatori; ricerca P2.
+- Prossima azione per chi subentra: rieseguire i due collaudi sopra, poi prendere P1 dichiarandolo nella tabella.
