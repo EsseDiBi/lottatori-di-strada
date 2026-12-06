@@ -132,3 +132,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 - Non eseguito: telefono o tablet veri, Safari/iOS, orientationchange di sistema (rotazione simulata col viewport), touchCancel durante la rotazione.
 - Criticità aperte: (a) un dito tenuto durante reset, blur o rotazione resta ignorato finché non si alza (voluto); un secondo dito sullo stesso pad non subentra. (b) pointercancel non isolato da un test (lo copre lostpointercapture); confine della dead zone non provato. (c) Tablet orizzontale basso (960x600) ha l'arena piccola (circa 417 px), compromesso da rivedere con la grafica. (d) Pulsante premuto e trascinato via agisce comunque (pointerdown). (e) Su 320x568 resta lo scroll verticale come prima. (f) Criticità P1 ancora aperte: danza intorno al pilastro, CPU che vince sempre contro lo script.
 - Prossima azione: P3 Grafica (prime sprite dall'alto originali per Moto Moto e Il Pro, ombre e cumuli), oppure P5 Terreno a griglia. Proposta: P3, perché il layout ora è stabile e misurabile in 13 viewport.
+
+
+## Prenotazione ChatGPT — P3-GFX, 2026-12-06 18:54 Europe/Rome
+- P3-GFX | ChatGPT | base 845079de498456d7ab70e18753760e1a9b7ddbc6 | branch arena-p3-gfx-chatgpt | in corso: arena/render.mjs, render.test.mjs, game.mjs. Ripetere gate P1/P4 e realizzare sprite originali pixel art, ombre, cumuli; review e browser prima di integrazione. P4-INT Vera chiuso. Autocontrollo.
