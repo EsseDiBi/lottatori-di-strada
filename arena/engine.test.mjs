@@ -3,3 +3,9 @@ test('diagonal normalized',()=>assert.ok(Math.abs(Math.hypot(...unit(1,1))-1)<1e
 test('attack direction and destructible object',()=>{const s=newGame();s.p.x=350;s.p.y=160;for(let i=0;i<3;i++){s.p.cd=0;attack(s,s.p,s.b)}assert.equal(s.objects[0].hp,0)});
 test('different layers prevent melee damage',()=>{const s=newGame();s.b.x=210;s.b.y=240;s.b.z=60;attack(s,s.p,s.b);assert.equal(s.b.hp,100)});
 test('burrow transitions',()=>{const s=newGame();toggle(s.p,-38);for(let i=0;i<30;i++)tick(s,{dx:0,dy:0},1/60);assert.equal(layer(s.p),-1)});
+const step=(s,n)=>{for(let i=0;i<n;i++)tick(s,{dx:0,dy:0},1/60)};
+test('burrow creates an actual dodge window against close bot',()=>{const s=newGame();s.b.x=s.p.x+55;s.b.cd=.2;toggle(s.p,-38);step(s,30);assert.equal(layer(s.p),-1);assert.equal(layer(s.b),0);assert.equal(s.b.targetZ,0);assert.equal(s.p.hp,100);step(s,40);assert.equal(layer(s.b),-1);assert.ok(s.p.hp<100)});
+test('air transition is observed rather than copied instantly',()=>{const s=newGame();toggle(s.p,65);step(s,30);assert.equal(layer(s.p),1);assert.equal(layer(s.b),0);step(s,50);assert.equal(layer(s.b),1)});
+test('brief layer feint does not trigger bot transition',()=>{const s=newGame();toggle(s.p,-38);step(s,15);toggle(s.p,-38);step(s,45);assert.equal(s.b.targetZ,0);assert.equal(layer(s.b),0)});
+test('bot cannot reverse layer during cooldown and eventually returns',()=>{const s=newGame();toggle(s.p,-38);step(s,60);assert.equal(layer(s.b),-1);toggle(s.p,-38);step(s,50);assert.equal(layer(s.p),0);assert.equal(s.b.targetZ,-38);step(s,70);assert.equal(layer(s.b),0)});
+test('KO and reset remain possible',()=>{const s=newGame();for(let i=0;i<1800&&!s.winner;i++)tick(s,{dx:s.b.x-s.p.x,dy:s.b.y-s.p.y,aim:{x:s.b.x,y:s.b.y},attack:true},1/60);assert.ok(s.winner);assert.equal(newGame().p.hp,100);assert.equal(newGame().b.observeTime,0)});
