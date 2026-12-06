@@ -1,0 +1,99 @@
+// Original provisional pixel sprites; drawing only, never modifies simulation state.
+// Local sprite coordinates: 16x22 logical pixels, 2 canvas pixels per logical pixel.
+export const PALETTES = {
+  moto: {shirt:'#bd3c44',light:'#e65c61',dark:'#852b39',pants:'#eee5ce',sock:'#bd3c44',hair:'#392d29',skin:'#e4b38b',skinDark:'#aa7455'},
+  pro: {shirt:'#43465f',light:'#68748e',dark:'#292c43',pants:'#353646',sock:'#292c43',hair:'#352a28',skin:'#e4b38b',skinDark:'#aa7455'}
+};
+const outline='#26242c';
+const rect=(g,x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h)};
+function ellipse(g,x,y,rx,ry,color){g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill()}
+export function direction(ax,ay){return (Math.round(Math.atan2(ay,ax)/(Math.PI/4))+8)%8}
+export function drawFighter(g,f,kind,now=0,deferOverlay=false){
+  const p=PALETTES[kind],x=Math.round(f.x),ground=Math.round(f.y),z=Math.max(0,f.z);
+  ellipse(g,x,ground,Math.max(0,18-z*.06),Math.max(0,7-z*.035),'#26392b88');
+  if(f.z< -12){
+    // Scava: no body silhouette, only ground disturbance, plus HP and aim indicator.
+    rect(g,x-18,ground-3,36,9,'#533d2e');rect(g,x-14,ground-8,28,12,'#805232');
+    rect(g,x-8,ground-12,16,8,'#b38a57');rect(g,x-4,ground-14,8,4,'#c9a477');
+    // A small original team-colored pennant identifies the burrow without revealing the body.
+    rect(g,x-4,ground-14,8,2,p.light);
+    if(kind==='moto')rect(g,x-4,ground-18,4,4,p.light);
+    else rect(g,x,ground-18,4,4,p.light);
+    for(let i=0;i<3;i++){const dx=((Math.floor(now/110)+i*5)%13-6)*3;rect(g,x+dx,ground+3+(i%2)*4,4,3,'#9b7952')}
+  }else{
+    const y=Math.round(ground-z),d=direction(f.ax,f.ay),back=d>=5&&d<=7,side=d===0||d===4;
+    const hx=d===0||d===1||d===7?2:d===3||d===4||d===5?-2:0;
+    const r=(a,b,w,h,c)=>rect(g,x-16+a*2,y-36+b*2,w*2,h*2,c);
+    // Sturdy rugby player vs narrow-waisted formal fighter. All pixel edges integral.
+    const wide=kind==='moto';
+    r(3,14,5,7,outline);r(9,14,4,7,outline);
+    r(4,14,3,4,p.pants);r(10,14,2,4,p.pants);r(4,18,3,2,p.sock);r(10,18,2,2,p.sock);
+    r(wide?1:2,7,wide?14:12,9,outline);r(wide?2:3,8,wide?12:10,7,p.shirt);
+    r(wide?2:3,9,2,5,p.light);r(11,10,2,5,p.dark);
+    if(wide){r(4,8,8,1,'#eee5ce');r(6,9,2,2,'#eee5ce');r(11,9,2,2,'#eee5ce')}
+    else{r(2,8,2,6,'#eee5ce');r(12,8,2,6,'#eee5ce');r(4,8,8,7,p.shirt);if(!back){r(7,8,2,3,'#eee5ce');r(6,9,4,1,outline)}}
+    // Hands shift toward the attack direction during the first part of the cooldown.
+    const reach=f.cd>.29?2:0;
+    r(0+(hx>0?reach:0),10,3,5,outline);r(1+(hx>0?reach:0),11,2,3,p.skinDark);
+    r(13-(hx<0?reach:0),10,3,5,outline);r(13-(hx<0?reach:0),11,2,3,p.skin);
+    r(4+hx,0,8,9,outline);r(5+hx,1,6,7,p.skin);r(5+hx,1,6,2,p.hair);
+    if(back){r(5+hx,3,6,4,p.hair)}else{
+      r(5+hx,4,1,1,outline);r(10+hx,4,1,1,outline);
+      if(side){r(7+hx,4,2,2,p.skinDark)}
+      if(wide){r(5+hx,6,6,2,p.hair);r(7+hx,6,2,1,p.skinDark)}
+      else{r(6+hx,6,4,1,p.hair)}
+    }
+  }
+  if(!deferOverlay)drawOverlay(g,f,kind,overlayPosition(f));
+}
+const bound=(v,a,b)=>Math.max(a,Math.min(b,v));
+function overlayPosition(f){
+  const x=Math.round(f.x),ground=Math.round(f.y),y=Math.round(ground-Math.max(0,f.z));
+  return {x,y,ground,aimY:f.z< -12?ground:y-13,barX:bound(x-22,0,756),barY:bound(f.z< -12?ground-25:y-44,2,473),
+    locator:f.z>12&&y<36,locatorX:bound(x,8,792)};
+}
+function drawOverlay(g,f,kind,o){
+  const p=PALETTES[kind];
+  // Translate the anchor, never the heading. At edges, all of the 9px ray remains visible.
+  // Burrowed: anchored on the mound. Otherwise: torso centre (y-13) of the sprite, lifted in flight.
+  const ax=bound(o.x,30,770),ay=bound(o.aimY,30,450);
+  g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();
+  g.moveTo(ax+f.ax*19,ay+f.ay*19);g.lineTo(ax+f.ax*28,ay+f.ay*28);g.stroke();
+  if(o.locator){
+    const x=o.locatorX;
+    rect(g,x-2,10,4,4,'#fff');rect(g,x-5,14,10,4,'#fff');rect(g,x-8,18,16,5,outline);rect(g,x-6,19,12,3,p.shirt);
+  }
+  rect(g,o.barX,o.barY,44,5,'#222');rect(g,o.barX,o.barY,44*Math.min(100,Math.max(0,f.hp))/100,5,'#9ad56e');
+  // Identity survives low health and overlap; the colored notch is outside the health fill.
+  rect(g,o.barX,o.barY+5,4,2,p.light);
+}
+function separateOverlays(a,b){
+  // Same or near XY is legal in flight/underground. Keep separate HP readouts.
+  if(Math.abs(a.barX-b.barX)<44&&Math.abs(a.barY-b.barY)<7){
+    const below=a.barY<26&&(a.locator||b.locator)?26:a.barY+7;
+    b.barY=below<=473?below:a.barY-7;
+  }
+  if(a.locator&&b.locator&&Math.abs(a.locatorX-b.locatorX)<18){
+    b.locatorX=a.locatorX+18<=792?a.locatorX+18:a.locatorX-18;
+  }
+}
+function drawObject(g,o){
+  const x=Math.round(o.x),y=Math.round(o.y);
+  ellipse(g,x,y,26,15,'#344c31');
+  if(o.hp<=0){for(let i=0;i<5;i++){rect(g,x+(i-2)*9-3,y+(i%2)*8-2,7,5,'#625749');rect(g,x+(i-2)*9-2,y+(i%2)*8-2,4,2,'#a7a096')}return}
+  rect(g,x-22,y-24,44,30,'#504f48');rect(g,x-20,y-22,40,18,o.hp<30?'#997e63':'#a7a096');
+  rect(g,x-20,y-4,40,8,'#716c5f');rect(g,x-18,y-20,36,3,'#d0c8b7');
+  if(o.hp<45){rect(g,x-3,y-20,3,9,'#55483f');rect(g,x-3,y-13,9,3,'#55483f')}
+  if(o.hp<30){rect(g,x+3,y-13,3,12,'#55483f');rect(g,x-10,y-2,16,3,'#55483f')}
+}
+export function drawArena(g,s,now=0){
+  g.fillStyle='#527d46';g.fillRect(0,0,800,480);g.strokeStyle='#d6dec1';g.lineWidth=2;g.strokeRect(25,25,750,430);g.beginPath();g.moveTo(400,25);g.lineTo(400,455);g.stroke();
+  // Depth-sort scenery and fighters by ground contact, not sprite height.
+  const items=s.objects.map(o=>({y:o.y,draw:()=>drawObject(g,o)}));
+  items.push({y:s.p.y,draw:()=>drawFighter(g,s.p,'moto',now,true)},{y:s.b.y,draw:()=>drawFighter(g,s.b,'pro',now,true)});
+  items.sort((a,b)=>a.y-b.y).forEach(item=>item.draw());
+  for(const e of s.effects)ellipse(g,e.x,e.y-Math.max(0,e.z||0),e.kind==='attack'?22:12,9,e.kind==='attack'?'#ffe98c99':'#c5a277');
+  // HUD after scenery/effects, so later depth-sorted objects cannot erase earlier HP.
+  const a=overlayPosition(s.p),b=overlayPosition(s.b);separateOverlays(a,b);
+  drawOverlay(g,s.p,'moto',a);drawOverlay(g,s.b,'pro',b);
+}
