@@ -8,13 +8,17 @@ const outline='#26242c';
 const rect=(g,x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h)};
 function ellipse(g,x,y,rx,ry,color){g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill()}
 export function direction(ax,ay){return (Math.round(Math.atan2(ay,ax)/(Math.PI/4))+8)%8}
-export function drawFighter(g,f,kind,now=0){
+export function drawFighter(g,f,kind,now=0,deferOverlay=false){
   const p=PALETTES[kind],x=Math.round(f.x),ground=Math.round(f.y),z=Math.max(0,f.z);
   ellipse(g,x,ground,18-z*.06,7-z*.035,'#26392b88');
   if(f.z< -12){
     // Scava: no body silhouette, only ground disturbance, plus HP and aim indicator.
     rect(g,x-18,ground-3,36,9,'#533d2e');rect(g,x-14,ground-8,28,12,'#805232');
     rect(g,x-8,ground-12,16,8,'#b38a57');rect(g,x-4,ground-14,8,4,'#c9a477');
+    // A small original team-colored pennant identifies the burrow without revealing the body.
+    rect(g,x-4,ground-14,8,2,p.light);
+    if(kind==='moto')rect(g,x-4,ground-18,4,4,p.light);
+    else rect(g,x,ground-18,4,4,p.light);
     for(let i=0;i<3;i++){const dx=((Math.floor(now/110)+i*5)%13-6)*3;rect(g,x+dx,ground+3+(i%2)*4,4,3,'#9b7952')}
   }else{
     const y=Math.round(ground-z),d=direction(f.ax,f.ay),back=d>=5&&d<=7,side=d===0||d===4;
@@ -40,14 +44,38 @@ export function drawFighter(g,f,kind,now=0){
       else{r(6+hx,6,4,1,p.hair)}
     }
   }
-  // Preserve continuous aim independently of the eight visual facing sectors.
-  const y=Math.round(ground-z);g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(x+f.ax*19,y+f.ay*19);g.lineTo(x+f.ax*28,y+f.ay*28);g.stroke();
-  // A flying fighter can leave the top of the canvas; keep a colored locator on screen.
-  if(f.z>12&&y<36){
+  if(!deferOverlay)drawOverlay(g,f,kind,overlayPosition(f));
+}
+const bound=(v,a,b)=>Math.max(a,Math.min(b,v));
+function overlayPosition(f){
+  const x=Math.round(f.x),ground=Math.round(f.y),y=Math.round(ground-Math.max(0,f.z));
+  return {x,y,ground,barX:bound(x-22,0,756),barY:bound(f.z< -12?ground-25:y-44,2,473),
+    locator:f.z>12&&y<36,locatorX:bound(x,8,792)};
+}
+function drawOverlay(g,f,kind,o){
+  const p=PALETTES[kind];
+  // Translate the anchor, never the heading. At edges, all of the 9px ray remains visible.
+  // For a burrow the aim remains at the mound; for flight it follows the lifted sprite.
+  const ax=bound(o.x,30,770),ay=bound(o.y,30,450);
+  g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();
+  g.moveTo(ax+f.ax*19,ay+f.ay*19);g.lineTo(ax+f.ax*28,ay+f.ay*28);g.stroke();
+  if(o.locator){
+    const x=o.locatorX;
     rect(g,x-2,10,4,4,'#fff');rect(g,x-5,14,10,4,'#fff');rect(g,x-8,18,16,5,outline);rect(g,x-6,19,12,3,p.shirt);
   }
-  const barY=Math.max(2,f.z< -12?ground-25:y-44),barX=Math.min(756,Math.max(0,x-22));
-  rect(g,barX,barY,44,5,'#222');rect(g,barX,barY,44*Math.min(100,Math.max(0,f.hp))/100,5,'#9ad56e');
+  rect(g,o.barX,o.barY,44,5,'#222');rect(g,o.barX,o.barY,44*Math.min(100,Math.max(0,f.hp))/100,5,'#9ad56e');
+  // Identity survives low health and overlap; the colored notch is outside the health fill.
+  rect(g,o.barX,o.barY+5,4,2,p.light);
+}
+function separateOverlays(a,b){
+  // Same or near XY is legal in flight/underground. Keep separate HP readouts.
+  if(Math.abs(a.barX-b.barX)<44&&Math.abs(a.barY-b.barY)<7){
+    const below=a.barY<26&&(a.locator||b.locator)?26:a.barY+7;
+    b.barY=below<=473?below:a.barY-7;
+  }
+  if(a.locator&&b.locator&&Math.abs(a.locatorX-b.locatorX)<18){
+    b.locatorX=a.locatorX+18<=792?a.locatorX+18:a.locatorX-18;
+  }
 }
 function drawObject(g,o){
   const x=Math.round(o.x),y=Math.round(o.y);
@@ -62,7 +90,10 @@ export function drawArena(g,s,now=0){
   g.fillStyle='#527d46';g.fillRect(0,0,800,480);g.strokeStyle='#d6dec1';g.lineWidth=2;g.strokeRect(25,25,750,430);g.beginPath();g.moveTo(400,25);g.lineTo(400,455);g.stroke();
   // Depth-sort scenery and fighters by ground contact, not sprite height.
   const items=s.objects.map(o=>({y:o.y,draw:()=>drawObject(g,o)}));
-  items.push({y:s.p.y,draw:()=>drawFighter(g,s.p,'moto',now)},{y:s.b.y,draw:()=>drawFighter(g,s.b,'pro',now)});
+  items.push({y:s.p.y,draw:()=>drawFighter(g,s.p,'moto',now,true)},{y:s.b.y,draw:()=>drawFighter(g,s.b,'pro',now,true)});
   items.sort((a,b)=>a.y-b.y).forEach(item=>item.draw());
   for(const e of s.effects)ellipse(g,e.x,e.y-Math.max(0,e.z||0),e.kind==='attack'?22:12,9,e.kind==='attack'?'#ffe98c99':'#c5a277');
+  // HUD after scenery/effects, so later depth-sorted objects cannot erase earlier HP.
+  const a=overlayPosition(s.p),b=overlayPosition(s.b);separateOverlays(a,b);
+  drawOverlay(g,s.p,'moto',a);drawOverlay(g,s.b,'pro',b);
 }
