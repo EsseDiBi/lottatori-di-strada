@@ -42,6 +42,10 @@ export function drawFighter(g,f,kind,now=0){
   }
   // Preserve continuous aim independently of the eight visual facing sectors.
   const y=Math.round(ground-z);g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(x+f.ax*19,y+f.ay*19);g.lineTo(x+f.ax*28,y+f.ay*28);g.stroke();
+  // A flying fighter can leave the top of the canvas; keep a colored locator on screen.
+  if(f.z>12&&y<36){
+    rect(g,x-2,10,4,4,'#fff');rect(g,x-5,14,10,4,'#fff');rect(g,x-8,18,16,5,outline);rect(g,x-6,19,12,3,p.shirt);
+  }
   const barY=Math.max(2,f.z< -12?ground-25:y-44),barX=Math.min(756,Math.max(0,x-22));
   rect(g,barX,barY,44,5,'#222');rect(g,barX,barY,44*Math.min(100,Math.max(0,f.hp))/100,5,'#9ad56e');
 }
