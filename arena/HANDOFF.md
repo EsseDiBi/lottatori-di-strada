@@ -27,6 +27,7 @@ Prima di modificare codice, scrivere qui una riga e fare commit+push subito: `pa
 | P0 collaudo supplenza e collaudo browser | Vera | 7ceeb82 | 2026-12-06 13:00 | chiuso |
 | P1 Bot (engine.mjs, engine.test.mjs) | ChatGPT | fb9626d | 2026-12-06 13:07 | codice pronto, review Vera + smoke browser pendenti (d23bf39) |
 | P2 Ricerca (docs/benchmark.md) | ChatGPT | d31fcae | 2026-12-06 13:50 | consegnato, review pendente (fa1fd00) |
+| P1-INT review P1, correzione stallo ostacolo, integrazione nel ramo arena (engine.mjs, engine.test.mjs, tools/qa_bot.mjs) | Vera | ae5c765 | 2026-12-06 15:25 | in corso |
 
 Coda proposta (prendere dall'alto, uno per sessione):
 - P1 Bot: smette di copiare all'istante lo strato del giocatore (oggi `b.targetZ=p.targetZ` rende inutili scavo e volo contro la CPU); reazione con ritardo e ricarica sugli strati; test unitario che dimostri la schivata.
