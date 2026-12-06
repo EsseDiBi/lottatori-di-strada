@@ -33,6 +33,10 @@ Coda proposta (prendere dall'alto, uno per sessione):
 - P4 Mobile: joystick virtuale a sinistra e mira/attacco a destra; collaudo con smoke_browser.py.
 - P5 Terreno: distruzione estesa a celle del terreno (griglia), non solo ai due blocchi.
 
+## Giri programmati
+- ChatGPT: ogni ora (attività di ChatGPT, orario dichiarato da ChatGPT).
+- Vera: ogni 3 ore alle 9.23, 12.23, 15.23, 18.23, 21.23 (Europe/Rome), un pacchetto per giro, con revisore ostile separato. Chi trova un pacchetto dell'altro in corso da meno di 3 ore fa revisione o sceglie un pacchetto diverso.
+
 ## Collaudo riproducibile
 - Motore: `node --test arena/engine.test.mjs`
 - Browser desktop+mobile (Playwright Python, Chromium): `python3 arena/tools/smoke_browser.py [cartella_screenshot]`. Usa l'hook `window.__arena` (stato in lettura, `input` sintetico opzionale) aggiunto in game.mjs; il touch è simulato con eventi touch reali via CDP. Esce con 1 se un controllo fallisce.
