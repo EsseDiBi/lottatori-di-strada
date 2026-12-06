@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {newGame,move,attack,tick,layer} from './engine.mjs';
+import {createTerrain,hitsTerrain,damageCell} from './terrain.mjs';
+import {drawArena} from './render.mjs';
+const idle={dx:0,dy:0},dt=1/60;
+function custom(solids){const s=newGame({terrain:true});s.terrain=createTerrain(25,15,solids);s.terrainInitial=s.terrain.cells.slice();return s}
+function check(s){for(const [who,f] of [['p',s.p],['b',s.b]]){assert.ok(f.x>=18-1e-8&&f.x<=782+1e-8&&f.y>=18-1e-8&&f.y<=462+1e-8);if(layer(f)===0)assert.equal(hitsTerrain(s.terrain,f.x,f.y,15),false,who+' '+JSON.stringify(f))}}
+test('grid starts with legal spawns and fresh reset',()=>{const s=newGame({terrain:true});check(s);assert.equal(s.objects.length,0);assert.equal(s.terrain.cells.filter(Boolean).length,10);damageCell(s.terrain,12,4,30);assert.equal(newGame({terrain:true}).terrain.cells[4*25+12],30)});
+test('ground movement blocked until two strikes destroy a cell',()=>{const s=custom([[6,7]]);s.p.x=170;s.p.y=240;move(s,s.p,1,0,1);assert.ok(s.p.x<=177);check(s);s.p.ax=1;s.p.ay=0;attack(s,s.p,s.b);assert.equal(s.terrain.cells[7*25+6],15);s.p.cd=0;attack(s,s.p,s.b);assert.equal(s.terrain.cells[7*25+6],0);move(s,s.p,1,0,1);assert.ok(s.p.x>224);check(s);assert.equal(s.terrainVersion,2)});
+test('air and underground cross solid cells without damaging them',()=>{for(const z of [65,-38]){const s=custom([[6,7]]);s.p.x=170;s.p.y=240;s.p.z=z;move(s,s.p,1,0,1);assert.ok(s.p.x>224);attack(s,s.p,s.b);assert.equal(s.terrain.cells[7*25+6],30)}});
+test('landing and emergence resolve occupied cells for both fighters',()=>{for(const z of [65,-38])for(const who of ['p','b']){const s=custom([[6,7]]),f=s[who];s.p.x=150;f.x=208;f.y=240;f.z=z;f.targetZ=0;for(let i=0;i<60;i++){tick(s,idle,dt);check(s)}assert.equal(layer(f),0)}});
+test('no safe landing keeps fighter outside ground layer',()=>{const cells=[];for(let x=3;x<12;x++)for(let y=3;y<12;y++)cells.push([x,y]);const s=custom(cells);s.p.x=240;s.p.y=240;s.p.z=65;s.p.targetZ=0;for(let i=0;i<60;i++){tick(s,idle,dt);check(s)}assert.equal(layer(s.p),1)});
+test('bot detours contiguous wall and reaches idle player',()=>{const s=custom(Array.from({length:7},(_,i)=>[12,i+4]));s.p.x=300;s.p.y=240;s.b.x=500;s.b.y=240;for(let i=0;i<900&&s.p.hp===100;i++){tick(s,idle,dt);check(s)}assert.ok(s.p.hp<100);assert.equal(s.terrain.cells.filter(Boolean).length,7)});
+test('sealed wall fallback destroys cells and resumes chase',()=>{const s=custom(Array.from({length:15},(_,i)=>[12,i]));s.p.x=300;s.p.y=240;s.b.x=500;s.b.y=240;for(let i=0;i<1200&&s.p.hp===100;i++){tick(s,idle,dt);check(s)}assert.ok(s.terrain.cells.filter(Boolean).length<15);assert.ok(s.p.hp<100)});
+test('solid wall blocks ground melee through cell',()=>{const s=custom([[12,7]]);s.p.x=368;s.p.y=240;s.b.x=432;s.b.y=240;s.p.ax=1;s.p.ay=0;attack(s,s.p,s.b);assert.equal(s.b.hp,100);assert.equal(s.terrain.cells[7*25+12],15)});
+test('grid match replay deterministic through KO',()=>{function run(){const s=newGame({terrain:true});for(let i=0;i<1800&&!s.winner;i++){tick(s,{dx:s.b.x-s.p.x,dy:s.b.y-s.p.y,aim:s.b,attack:true},dt);check(s)}assert.ok(s.winner);return s}assert.deepEqual(run(),run())});
+test('renderer draws solid, damaged and destroyed cell without changing state',()=>{const s=custom([[6,7]]);let log=[];const g=new Proxy({}, {get:(o,k)=>k in o?o[k]:(...args)=>{if(k==='fillRect')log.push([o.fillStyle,...args])}});for(const hp of [30,15,0]){s.terrain.cells[7*25+6]=hp;log=[];const before=JSON.stringify(s);drawArena(g,s);assert.equal(JSON.stringify(s),before);assert.ok(log.some(r=>r[0]===(hp===30?'#a7a096':hp===15?'#997e63':'#625749')&&r[1]>=192&&r[1]<224&&r[2]>=224&&r[2]<256))}});
