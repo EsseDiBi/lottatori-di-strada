@@ -16,3 +16,16 @@ test('sealed wall fallback destroys cells and resumes chase',()=>{const s=custom
 test('solid wall blocks ground melee through cell',()=>{const s=custom([[12,7]]);s.p.x=368;s.p.y=240;s.b.x=432;s.b.y=240;s.p.ax=1;s.p.ay=0;attack(s,s.p,s.b);assert.equal(s.b.hp,100);assert.equal(s.terrain.cells[7*25+12],15)});
 test('grid match replay deterministic through KO',()=>{function run(){const s=newGame({terrain:true});for(let i=0;i<1800&&!s.winner;i++){tick(s,{dx:s.b.x-s.p.x,dy:s.b.y-s.p.y,aim:s.b,attack:true},dt);check(s)}assert.ok(s.winner);return s}assert.deepEqual(run(),run())});
 test('renderer draws solid, damaged and destroyed cell without changing state',()=>{const s=custom([[6,7]]);let log=[];const g=new Proxy({}, {get:(o,k)=>k in o?o[k]:(...args)=>{if(k==='fillRect')log.push([o.fillStyle,...args])}});for(const hp of [30,15,0]){s.terrain.cells[7*25+6]=hp;log=[];const before=JSON.stringify(s);drawArena(g,s);assert.equal(JSON.stringify(s),before);assert.ok(log.some(r=>r[0]===(hp===30?'#a7a096':hp===15?'#997e63':'#625749')&&r[1]>=192&&r[1]<224&&r[2]>=224&&r[2]<256))}});
+
+test('64 seeded grid duels finish without invalid ground positions',()=>{
+  let rng=602612;const rnd=()=>((rng=Math.imul(rng,1664525)+1013904223>>>0)/4294967296);
+  for(let seed=0;seed<64;seed++){
+    const solids=[];for(let x=8;x<=16;x++)for(let y=2;y<=12;y++)if(rnd()<.18)solids.push([x,y]);
+    const s=custom(solids);
+    for(let i=0;i<1800&&!s.winner;i++){
+      tick(s,{dx:s.b.x-s.p.x,dy:s.b.y-s.p.y,aim:{x:s.b.x,y:s.b.y},attack:true},dt);
+      check(s);for(const q of [s.p,s.b])assert.ok([q.x,q.y,q.z,q.hp].every(Number.isFinite));
+    }
+    assert.ok(s.winner,'timeout seed '+seed);
+  }
+});
