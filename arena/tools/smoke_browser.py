@@ -58,13 +58,20 @@ with sync_playwright() as pw:
     m.on('pageerror', lambda e: merrs.append(str(e))); m.goto(URL); m.wait_for_timeout(500)
     sw = m.evaluate('document.documentElement.scrollWidth')
     check('mobile senza scorrimento orizzontale', sw <= 390, f'scrollWidth={sw}')
-    t0 = st(m); cb = m.locator('canvas').bounding_box()
-    cdp = ctx.new_cdp_session(m); tx, ty = cb['x'] + cb['width'] * 0.1, cb['y'] + cb['height'] * 0.1
-    cdp.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': tx, 'y': ty}]})
-    for k in range(10):
-        m.wait_for_timeout(50); cdp.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': tx, 'y': ty + k * 0.1}]})
-    cdp.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []}); t1 = st(m)
-    check('touch trascina il lottatore verso il dito', t1['p']['y'] < t0['p']['y'] - 10, f"y {t0['p']['y']:.0f}->{t1['p']['y']:.0f}")
+    m.click('#reset'); m.wait_for_timeout(100)
+    t0 = st(m); left = m.locator('#pad-move').bounding_box(); right = m.locator('#pad-aim').bounding_box()
+    cdp = ctx.new_cdp_session(m)
+    def pt(box, dx, dy, id):
+        return {'x': box['x'] + box['width']/2 + dx, 'y': box['y'] + box['height']/2 + dy, 'id': id}
+    a, q = pt(left, -30, 0, 1), pt(right, 0, 30, 2)
+    cdp.send('Input.dispatchTouchEvent', {'type':'touchStart','touchPoints':[a]})
+    cdp.send('Input.dispatchTouchEvent', {'type':'touchStart','touchPoints':[a,q]})
+    m.wait_for_timeout(450); t1 = st(m)
+    check('doppio touch: movimento a sinistra e mira in basso', t1['p']['x'] < t0['p']['x']-20 and t1['p']['ay'] > .95)
+    check('doppio touch: attacco attivo', t1['p']['cd'] > 0)
+    cdp.send('Input.dispatchTouchEvent', {'type':'touchCancel','touchPoints':[]})
+    m.wait_for_timeout(120); t2 = st(m); m.wait_for_timeout(500); t3 = st(m)
+    check('annullamento touch arresta movimento e attacco', abs(t3['p']['x']-t2['p']['x']) < 1 and t3['p']['cd'] == 0)
     m.tap('#burrow'); m.wait_for_timeout(700); check('pulsante Scava su mobile', st(m)['p']['z'] < -12)
     m.screenshot(path=os.path.join(OUT, 'mobile.png'), full_page=True)
     check('nessun errore console mobile', not merrs, merrs[:3])

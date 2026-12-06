@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createTouch,stickVector} from './touch.mjs';
+import {newGame,tick} from './engine.mjs';
+const p={x:180,y:240};
+test('dead zone and radius guard',()=>{assert.deepEqual(stickVector(2,2,40),{x:0,y:0});assert.deepEqual(stickVector(20,0,0),{x:0,y:0})});
+test('all eight movement directions normalized',()=>{for(let i=0;i<8;i++){const a=i*Math.PI/4,v=stickVector(100*Math.cos(a),100*Math.sin(a),40);assert.ok(Math.abs(Math.hypot(v.x,v.y)-1)<1e-10)}});
+test('two pointers move and aim independently',()=>{const t=createTouch();assert.ok(t.start('move',1,-30,0,40));assert.ok(t.start('aim',2,0,30,40));assert.deepEqual(t.input(p),{dx:-1,dy:0,aim:{x:180,y:10240},attack:true});t.move(1,0,-30,40);assert.equal(t.input(p).dy,-1);assert.equal(t.input(p).aim.y,10240)});
+test('extra fingers cannot steal pads or occupy both',()=>{const t=createTouch();assert.ok(t.start('move',1,20,0,40));assert.equal(t.start('move',3,-20,0,40),false);assert.equal(t.start('aim',1,20,0,40),false);assert.equal(t.move(3,0,20,40),false);assert.equal(t.input(p).dx,1)});
+test('releasing aim stops attack without stopping movement',()=>{const t=createTouch();t.start('move',1,20,0,40);t.start('aim',2,20,0,40);assert.ok(t.end(2));assert.equal(t.input(p).attack,false);assert.equal(t.input(p).dx,1)});
+test('releasing movement leaves aim active',()=>{const t=createTouch();t.start('move',1,20,0,40);t.start('aim',2,20,0,40);t.end(1);assert.equal(t.input(p).dx,0);assert.equal(t.input(p).attack,true)});
+test('returning aim to center stops attack',()=>{const t=createTouch();t.start('aim',2,20,0,40);t.move(2,0,0,40);assert.equal(t.input(p).attack,false);assert.equal(t.input(p).aim,null)});
+test('clear is idempotent and old pointer updates are ignored',()=>{const t=createTouch();t.start('move',1,20,0,40);t.start('aim',2,20,0,40);t.clear();t.clear();assert.equal(t.move(1,20,0,40),false);assert.equal(t.end(2),false);assert.deepEqual(t.input(p),{dx:0,dy:0,aim:null,attack:false});assert.ok(t.start('move',3,20,0,40))});
+test('real engine can move west while aiming and attacking east',()=>{const s=newGame(),t=createTouch();s.b.x=230;s.b.cd=1;t.start('move',1,-30,0,40);t.start('aim',2,30,0,40);const x=s.p.x;tick(s,t.input(s.p),1/60);assert.ok(s.p.x<x);assert.ok(s.p.ax>.999);assert.equal(s.b.hp,88);t.end(2);for(let i=0;i<40;i++)tick(s,t.input(s.p),1/60);assert.equal(s.b.hp,88)});
