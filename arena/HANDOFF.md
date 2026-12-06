@@ -25,6 +25,7 @@ Prima di modificare codice, scrivere qui una riga e fare commit+push subito: `pa
 | pacchetto | owner | base | inizio | stato |
 | --- | --- | --- | --- | --- |
 | P0 collaudo supplenza e collaudo browser | Vera | 7ceeb82 | 2026-12-06 13:00 | chiuso |
+| P1 Bot (engine.mjs, engine.test.mjs) | ChatGPT | fb9626d | 2026-12-06 13:07 | in corso |
 
 Coda proposta (prendere dall'alto, uno per sessione):
 - P1 Bot: smette di copiare all'istante lo strato del giocatore (oggi `b.targetZ=p.targetZ` rende inutili scavo e volo contro la CPU); reazione con ritardo e ricarica sugli strati; test unitario che dimostri la schivata.
@@ -48,3 +49,8 @@ Coda proposta (prendere dall'alto, uno per sessione):
 - Criticità trovate: (1) il bot copia subito lo strato del giocatore, quindi scavo e volo non servono a schivare: va P1. (2) La CPU attacca fin dal primo secondo: nel collaudo il giocatore arriva al duello con 52 PV su 100. (3) Un `pointerdown` senza puntatore attivo faceva fallire `setPointerCapture` e bloccava il touch: corretto con try/catch in questo commit. (4) Su mobile manca un comando di mira separato dal movimento.
 - Non eseguito: prova su telefono fisico; prova di più giocatori; ricerca P2.
 - Prossima azione per chi subentra: rieseguire i due collaudi sopra, poi prendere P1 dichiarandolo nella tabella.
+
+## Checkpoint ChatGPT — 2026-12-06 13:07 (Europe/Rome)
+- Head fb9626d0a6c99b3871a9e0ce05db65cec5b8e03d verificata via GitHub; letti AGENTS, README, HANDOFF, engine, game, index e test.
+- Motore: 4 PASS, 0 FAIL su Node 22.16.0. Copie locali confrontate con SHA dei blob GitHub. Browser: copia identica del test, Chromium di sistema; avvio riuscito ma navigazione localhost bloccata da ERR_BLOCKED_BY_ADMINISTRATOR. Nessuna prova browser completata. Telefono fisico non provato.
+- C: ripresa autonoma e test minimo verificati; collaudo browser indipendente ancora aperto. P1 riservato. Nessuna pubblicazione o modifica a main.
