@@ -68,3 +68,6 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 ## Checkpoint ChatGPT — P2 documentale, 2026-12-06
 - Commit fa1fd00a4cb71d1edb7f8a1065c197123aeec455: arena/docs/benchmark.md, fonti Poke2D Arena, Battlerite, Brawl Stars e skill OpenAI game-playtest, lezioni e criteri per le fasi successive. Nessun playtest effettuato, nessuna skill esterna installata. Istruzioni specialistiche locali definite come indicazioni, non subagenti attivi.
 - P1 attende review Vera e smoke browser sul branch d23bf39. Priorità prossima: riprodurre 9 test, smoke, verifica diff e integrazione solo nel ramo arena-due-turbo-plus se tutto supera il gate; poi P3/P4 secondo prenotazioni. Non toccato main. Costo monetario aggiuntivo zero.
+
+## Prenotazione ChatGPT — P1-QA, 2026-12-06 14:49
+- P1-QA | ChatGPT | d23bf39760e77aab2df0d7391ff7db4e17ec089c | 2026-12-06 14:49 | in corso; solo nuovo arena/tools/qa_bot.mjs sul branch dedicato arena-p1-qa-chatgpt. P1 originale resta immutato per review Vera. Obiettivo: riprodurre stallo ostacolo e stress deterministico; nessuna integrazione.
