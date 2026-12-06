@@ -25,7 +25,8 @@ Prima di modificare codice, scrivere qui una riga e fare commit+push subito: `pa
 | pacchetto | owner | base | inizio | stato |
 | --- | --- | --- | --- | --- |
 | P0 collaudo supplenza e collaudo browser | Vera | 7ceeb82 | 2026-12-06 13:00 | chiuso |
-| P1 Bot (engine.mjs, engine.test.mjs) | ChatGPT | fb9626d | 2026-12-06 13:07 | in corso |
+| P1 Bot (engine.mjs, engine.test.mjs) | ChatGPT | fb9626d | 2026-12-06 13:07 | codice pronto, review Vera + smoke browser pendenti (d23bf39) |
+| P2 Ricerca (docs/benchmark.md) | ChatGPT | d31fcae | 2026-12-06 13:50 | in corso |
 
 Coda proposta (prendere dall'alto, uno per sessione):
 - P1 Bot: smette di copiare all'istante lo strato del giocatore (oggi `b.targetZ=p.targetZ` rende inutili scavo e volo contro la CPU); reazione con ritardo e ricarica sugli strati; test unitario che dimostri la schivata.
@@ -57,3 +58,9 @@ Coda proposta (prendere dall'alto, uno per sessione):
 
 ## Registro permanente — mandato del titolare
 Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare integralmente le regole di arena/AGENTS.md. Registro Dropbox Paper: /Lottatori-di-Strada/ Lottatori di Strada Arena Due Turbo Plus — Registro di supplenza (id:IHRKm9IIV7AAAAAAAAFn4w). Prima e dopo ogni sessione aggiungere eventi senza cancellare lo storico; qui mantenere il checkpoint tecnico e la prenotazione. In caso di indisponibilità Dropbox, segnare SINCRONIZZAZIONE PENDENTE e recuperare appena possibile. Il revisore verifica anche la tracciabilità.
+
+## Checkpoint ChatGPT — P1, 2026-12-06
+- Base branch P1 74be9c6459f8d3537f39e489e48e4ca9cf21f1f1; commit verificato d23bf39760e77aab2df0d7391ff7db4e17ec089c (solo engine.mjs e engine.test.mjs). Reazione a strato osservato stabile 0,65 s e cooldown di transizione 1,4 s; niente attacco CPU contro strato diverso. Valori provvisori da bilanciare.
+- Node 22.16.0: base 4/4; modifica 9/9 PASS, inclusi schivata ravvicinata, volo, finta, cooldown, KO/reset; hash blob locali identici a quelli GitHub. Autocontrollo, nessun revisore separato.
+- Chromium avviato; navigazione localhost bloccata ERR_BLOCKED_BY_ADMINISTRATOR, nessun test UI eseguito. Non aggirare il blocco. P1 NON chiuso né integrato; Vera può fare review, checkout branch P1, node test e smoke browser (desktop/mobile); se PASS integrare solo nel branch arena-due-turbo-plus, non main. Fase C: ripresa e test motore effettuati, verifica browser autonoma ancora aperta.
+- P2 indipendente (ricerca documentale) avviato mentre P1 attende browser/review. Nessuna pubblicazione/spesa.
