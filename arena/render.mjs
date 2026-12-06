@@ -86,10 +86,21 @@ function drawObject(g,o){
   if(o.hp<45){rect(g,x-3,y-20,3,9,'#55483f');rect(g,x-3,y-13,9,3,'#55483f')}
   if(o.hp<30){rect(g,x+3,y-13,3,12,'#55483f');rect(g,x-10,y-2,16,3,'#55483f')}
 }
+// Cell footprint matches the collision grid; rubble remains after destruction.
+function drawCell(g,x,y,hp){
+  if(hp<=0){rect(g,x+3,y+21,9,5,'#625749');rect(g,x+18,y+12,10,6,'#a7a096');return}
+  rect(g,x,y,32,32,'#504f48');rect(g,x+2,y+2,28,21,hp<30?'#997e63':'#a7a096');rect(g,x+2,y+24,28,6,'#716c5f');rect(g,x+3,y+3,26,2,'#d0c8b7');
+  if(hp<30){rect(g,x+13,y+4,3,13,'#55483f');rect(g,x+7,y+15,12,3,'#55483f')}
+}
 export function drawArena(g,s,now=0){
   g.fillStyle='#527d46';g.fillRect(0,0,800,480);g.strokeStyle='#d6dec1';g.lineWidth=2;g.strokeRect(25,25,750,430);g.beginPath();g.moveTo(400,25);g.lineTo(400,455);g.stroke();
   // Depth-sort scenery and fighters by ground contact, not sprite height.
   const items=s.objects.map(o=>({y:o.y,draw:()=>drawObject(g,o)}));
+  if(s.terrain)for(let i=0;i<s.terrain.cells.length;i++){
+    const hp=s.terrain.cells[i],x=(i%s.terrain.cols)*32,y=Math.floor(i/s.terrain.cols)*32;
+    if(hp>0)items.push({y:y+32,draw:()=>drawCell(g,x,y,hp)});
+    else if(s.terrainInitial[i]>0)drawCell(g,x,y,0);
+  }
   items.push({y:s.p.y,draw:()=>drawFighter(g,s.p,'moto',now,true)},{y:s.b.y,draw:()=>drawFighter(g,s.b,'pro',now,true)});
   items.sort((a,b)=>a.y-b.y).forEach(item=>item.draw());
   for(const e of s.effects)ellipse(g,e.x,e.y-Math.max(0,e.z||0),e.kind==='attack'?22:12,9,e.kind==='attack'?'#ffe98c99':'#c5a277');
