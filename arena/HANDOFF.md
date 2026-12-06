@@ -29,6 +29,7 @@ Prima di modificare codice, scrivere qui una riga e fare commit+push subito: `pa
 | P2 Ricerca (docs/benchmark.md) | ChatGPT | d31fcae | 2026-12-06 13:50 | consegnato, review pendente (fa1fd00) |
 | P1-INT review P1, correzione stallo ostacolo, integrazione nel ramo arena (engine.mjs, engine.test.mjs, tools/qa_bot.mjs) | Vera | ae5c765 | 2026-12-06 15:25 | chiuso (vedi checkpoint Vera 15:36) |
 | P4-INT review P4 + P4-QA + P4-LAYOUT di ChatGPT, gate browser, integrazione nel ramo arena (game.mjs, index.html, touch.mjs, touch.test.mjs, tools/smoke_browser.py, tools/smoke_layout.py, tools/qa_touch.mjs, docs/p4-qa.md) | Vera | 4bbdd31 | 2026-12-06 18:25 | chiuso (vedi checkpoint Vera 18:50) |
+| P3-INT review P3-GFX (83dc3f1) + P3-QA (4f6c64c) + P3-VISUAL-FIX (be77109) di ChatGPT, gate browser, integrazione nel ramo arena (render.mjs, render.test.mjs, game.mjs, tools/qa_render.mjs, docs/p3-qa.md) | Vera | 11c6e7f | 2026-12-06 21:25 | in corso |
 
 Coda proposta (prendere dall'alto, uno per sessione):
 - P1 Bot: smette di copiare all'istante lo strato del giocatore (oggi `b.targetZ=p.targetZ` rende inutili scavo e volo contro la CPU); reazione con ritardo e ricarica sugli strati; test unitario che dimostri la schivata.
