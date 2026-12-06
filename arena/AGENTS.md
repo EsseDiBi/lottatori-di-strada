@@ -16,3 +16,10 @@ XY is ground position; z is signed height relative to ground. Ground, air and un
 2. Validate feel and movement; add original character animations and individual moves, earth/air effects and richer destructible maps.
 3. Validate networking over two devices before teams/progression.
 Never claim tests performed unless executed. Do not publish or merge main without approval.
+
+## Registro permanente obbligatorio — mandato del 6 dicembre 2026
+Si applica a ogni collaboratore umano o IA (Vera, ChatGPT, Codex, agenti e subagenti), anche per sola ricerca, revisione, test, attività programmata o tentativo bloccato. Il registro permanente è il documento Dropbox Paper esistente in /Lottatori-di-Strada/ «Lottatori di Strada Arena Due Turbo Plus — Registro di supplenza» (ID id:IHRKm9IIV7AAAAAAAAFn4w); il checkpoint tecnico rimane in arena/HANDOFF.md su GitHub. Non creare registri concorrenti.
+- Prima di operare: leggere registro e HANDOFF, verificare HEAD e prenotare pacchetto, autore effettivo, data/ora Europe/Rome, branch, SHA di base, file e obiettivo; annotare l'avvio anche nel registro.
+- Dopo ogni intervento significativo e alla fine di ogni sessione: aggiungere evento univoco con autore, eventuale agente/revisore reale, orario, pacchetto, branch, SHA iniziale/finale, file modificati, decisioni e motivazioni, test realmente eseguiti con esiti, test omessi, blocchi, stato e prossimo passo. Linkare commit e prove. Anche esito negativo o nessuna modifica vanno registrati.
+- Registro append-only: non cancellare o riscrivere lo storico; rettificare con nuovo evento che richiami quello precedente. Se Dropbox non è accessibile, salvare il checkpoint su GitHub marcato SINCRONIZZAZIONE PENDENTE e recuperare al primo accesso utile. Non dichiarare completata una sessione senza checkpoint. Non inventare test o revisori.
+- Il revisore controlla codice, prove e completezza del registro prima di integrazione; nessun merge/pubblicazione su main senza autorizzazione. L'obbligo è procedurale, non un blocco tecnico GitHub.
