@@ -58,3 +58,28 @@ export function damageCone(t,x,y,ax,ay,range,damage,layer=0){
   }
   return changes;
 }
+
+// Conservative, bounded landing search. Preserve a legal position; otherwise
+// choose the closest legal candidate (row-major tie break). Return null if
+// none is found: caller must remain in the previous air/underground layer.
+// This is not a continuous nearest-point solver and never damages terrain.
+export function resolveLanding(t,x,y,r,{margin=r,maxShift=2*CELL}={}){
+  const w=t.cols*CELL,h=t.rows*CELL;
+  if(![x,y,r,margin,maxShift].every(Number.isFinite)||r<=0||margin<r||maxShift<0||2*margin>Math.min(w,h))throw new RangeError('invalid landing');
+  const valid=(a,b)=>a>=margin&&a<=w-margin&&b>=margin&&b<=h-margin&&!hitsTerrain(t,a,b,r);
+  if(valid(x,y))return {x,y};
+  let best=null,bestD=Infinity;
+  function consider(a,b){
+    const d=Math.hypot(a-x,b-y);
+    if(d<=maxShift&&d<bestD&&valid(a,b)){best={x:a,y:b};bestD=d;}
+  }
+  consider(clamp(x,margin,w-margin),clamp(y,margin,h-margin));
+  for(let j=0;j<t.rows;j++)for(let i=0;i<t.cols;i++){
+    if(solidAt(t,i,j))continue;
+    const loX=Math.max(margin,i*CELL+r),hiX=Math.min(w-margin,(i+1)*CELL-r);
+    const loY=Math.max(margin,j*CELL+r),hiY=Math.min(h-margin,(j+1)*CELL-r);
+    if(loX<=hiX&&loY<=hiY)consider(clamp(x,loX,hiX),clamp(y,loY,hiY));
+    consider(clamp((i+.5)*CELL,margin,w-margin),clamp((j+.5)*CELL,margin,h-margin));
+  }
+  return best;
+}
