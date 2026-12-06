@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createTerrain,solidAt,damageCell,hitsTerrain,sweepTerrain,damageCone,CELL_HP} from './terrain.mjs';
+const wall=()=>createTerrain(8,6,[[3,1],[3,2],[3,3],[3,4]]);
+test('stable grid ids and independent instances',()=>{const a=wall(),b=wall();assert.equal(a.cells[11],CELL_HP);damageCell(a,3,1,15);assert.equal(b.cells[11],CELL_HP);assert.equal(a.cells[11],15)});
+test('damage clamps and destruction is permanent',()=>{const t=wall();assert.deepEqual(damageCell(t,3,2,15),{id:19,x:3,y:2,hp:15,destroyed:false});assert.equal(damageCell(t,3,2,99).destroyed,true);assert.equal(damageCell(t,3,2,5),null);assert.equal(solidAt(t,3,2),false)});
+test('invalid damage leaves grid intact',()=>{const t=wall(),before=JSON.stringify(t);for(const d of [0,-5,Infinity,NaN])assert.equal(damageCell(t,3,2,d),null);assert.equal(damageCell(t,3.2,2,15),null);assert.equal(JSON.stringify(t),before)});
+test('circle collision handles face and corner',()=>{const t=wall();assert.equal(hitsTerrain(t,85,80,12),true);assert.equal(hitsTerrain(t,84,80,12),false);assert.equal(hitsTerrain(t,88,24,10),false);assert.equal(hitsTerrain(t,90,26,10),true)});
+test('large ground movement cannot tunnel through contiguous wall',()=>{const t=wall(),p=sweepTerrain(t,50,80,180,0,12);assert.ok(p.x<=84);assert.equal(hitsTerrain(t,p.x,p.y,12),false)});
+test('diagonal collision slides without overlap',()=>{const t=wall(),p=sweepTerrain(t,70,70,60,55,12);assert.ok(p.x<=84);assert.ok(p.y>110);assert.equal(hitsTerrain(t,p.x,p.y,12),false)});
+test('destroying one tile opens a passage for a radius 12 fighter',()=>{const t=wall();damageCell(t,3,2,30);const p=sweepTerrain(t,50,80,180,0,12);assert.ok(p.x>128);assert.equal(hitsTerrain(t,p.x,p.y,12),false);assert.equal(solidAt(t,3,1),true)});
+test('air and underground ignore terrain but respect bounds',()=>{for(const l of [-1,1])assert.deepEqual(sweepTerrain(wall(),50,80,999,-999,12,l),{x:244,y:12})});
+test('overlapping ground start is explicitly left for landing resolution',()=>{assert.deepEqual(sweepTerrain(wall(),112,80,100,0,12),{x:112,y:80})});
+test('cone damage is directional, normalized and stable',()=>{const t=createTerrain(8,6,[[1,2],[3,2],[4,2],[2,4]]);const changed=damageCone(t,80,80,9,0,85,15);assert.deepEqual(changed.map(c=>c.id),[19,20]);assert.equal(t.cells[17],30);assert.equal(t.cells[34],30);assert.equal(t.cells[19],15)});
+test('off-layer attacks do not damage tiles',()=>{const t=wall();for(const l of [-1,1])assert.deepEqual(damageCone(t,50,80,1,0,85,15,l),[]);assert.equal(t.cells[19],30)});
+test('same movement and attacks reproduce same serialized state',()=>{const run=()=>{const t=wall();let p={x:50,y:80};for(let k=0;k<200;k++){if(k%30===0)damageCone(t,p.x,p.y,1,0,85,15);p=sweepTerrain(t,p.x,p.y,2,Math.sin(k),12);assert.equal(hitsTerrain(t,p.x,p.y,12),false)}return {t,p}};assert.deepEqual(run(),run())});
