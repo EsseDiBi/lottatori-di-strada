@@ -54,3 +54,6 @@ Coda proposta (prendere dall'alto, uno per sessione):
 - Head fb9626d0a6c99b3871a9e0ce05db65cec5b8e03d verificata via GitHub; letti AGENTS, README, HANDOFF, engine, game, index e test.
 - Motore: 4 PASS, 0 FAIL su Node 22.16.0. Copie locali confrontate con SHA dei blob GitHub. Browser: copia identica del test, Chromium di sistema; avvio riuscito ma navigazione localhost bloccata da ERR_BLOCKED_BY_ADMINISTRATOR. Nessuna prova browser completata. Telefono fisico non provato.
 - C: ripresa autonoma e test minimo verificati; collaudo browser indipendente ancora aperto. P1 riservato. Nessuna pubblicazione o modifica a main.
+
+## Registro permanente — mandato del titolare
+Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare integralmente le regole di arena/AGENTS.md. Registro Dropbox Paper: /Lottatori-di-Strada/ Lottatori di Strada Arena Due Turbo Plus — Registro di supplenza (id:IHRKm9IIV7AAAAAAAAFn4w). Prima e dopo ogni sessione aggiungere eventi senza cancellare lo storico; qui mantenere il checkpoint tecnico e la prenotazione. In caso di indisponibilità Dropbox, segnare SINCRONIZZAZIONE PENDENTE e recuperare appena possibile. Il revisore verifica anche la tracciabilità.
