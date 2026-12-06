@@ -13,3 +13,33 @@ test('zero HP and edge HP bar are finite and bounded',()=>{const g=context();dra
 test('world rendering is deterministic, depth sorted and state immutable',()=>{const s={p:fighter({y:300}),b:fighter({y:100}),objects:[{x:400,y:200,hp:45}],effects:[]};const before=JSON.stringify(s),a=context(),b=context();drawArena(a,s,0);drawArena(b,s,0);assert.deepEqual(a.log,b.log);assert.equal(JSON.stringify(s),before);const idx=c=>a.log.findIndex(row=>row[1]===c);assert.ok(idx(PALETTES.pro.shirt)<idx('#a7a096'));assert.ok(idx('#a7a096')<idx(PALETTES.moto.shirt))});
 test('damage and destruction have distinct draw states',()=>{const logs=[45,30,15,0].map(hp=>{const g=context();drawArena(g,{p:fighter(),b:fighter({x:620}),objects:[{x:400,y:200,hp}],effects:[]});return JSON.stringify(g.log)});assert.equal(new Set(logs).size,4)});
 test('flying above the upper edge keeps a colored locator visible',()=>{const a=context(),b=context();drawFighter(a,fighter({y:18,z:65}),'pro');drawFighter(b,fighter({y:100,z:65}),'pro');const locator=g=>g.log.some(v=>v[0]==='rect'&&v[1]===PALETTES.pro.shirt&&v[2]===174&&v[3]===19&&v[4]===12&&v[5]===3);assert.ok(locator(a));assert.ok(locator(b));const c=context();drawFighter(c,fighter({y:120,z:65}),'pro');assert.equal(locator(c),false)});
+
+test('aim stays fully in viewport at every edge and layer without rotating',()=>{
+  for(const x of [18,782])for(const y of [18,462])for(const z of [-38,0,65])for(let i=0;i<32;i++){
+    const a=i*Math.PI/16,ax=Math.cos(a),ay=Math.sin(a),g=context();
+    drawFighter(g,fighter({x,y,z,ax,ay}),'moto');
+    const m=g.log.find(v=>v[0]==='move'),l=g.log.find(v=>v[0]==='line');
+    for(const v of [m,l])assert.ok(v[1]>=1&&v[1]<=799&&v[2]>=1&&v[2]<=479);
+    assert.ok(Math.abs(l[1]-m[1]-9*ax)<1e-8);assert.ok(Math.abs(l[2]-m[2]-9*ay)<1e-8);
+  }
+});
+test('underground characters have distinct pennants without body colors',()=>{
+  const a=context(),b=context(),f=fighter({z:-38});drawFighter(a,f,'moto',220);drawFighter(b,f,'pro',220);
+  assert.notDeepEqual(a.log,b.log);assert.equal(area(a,PALETTES.moto.shirt),0);assert.equal(area(b,PALETTES.pro.shirt),0);
+  assert.ok(a.log.some(v=>v[0]==='rect'&&v[1]===PALETTES.moto.light&&v[3]===222));
+  assert.ok(b.log.some(v=>v[0]==='rect'&&v[1]===PALETTES.pro.light&&v[3]===222));
+});
+test('near-overlapping health bars and flying locators are separated at both edges',()=>{
+  for(const x of [18,400,782])for(const y of [18,462])for(const dx of [-5,0,5]){
+    const s={p:fighter({x,y,z:65}),b:fighter({x:Math.min(782,Math.max(18,x+dx)),y,z:65,hp:24}),objects:[],effects:[]};
+    const g=context();drawArena(g,s);const bars=g.log.filter(v=>v[0]==='rect'&&v[1]==='#222'&&v[4]===44&&v[5]===5);
+    assert.equal(bars.length,2);assert.ok(Math.abs(bars[0][2]-bars[1][2])>=44||Math.abs(bars[0][3]-bars[1][3])>=7);
+    for(const v of bars)assert.ok(v[2]>=0&&v[2]+44<=800&&v[3]>=0&&v[3]+7<=480);
+    if(y===18){const loc=g.log.filter(v=>v[0]==='rect'&&v[1]==='#26242c'&&v[3]===18&&v[4]===16&&v[5]===5);assert.equal(loc.length,2);assert.ok(Math.abs(loc[0][2]-loc[1][2])>=18);}
+  }
+});
+test('health overlay is drawn after scenery and attack effects',()=>{
+  const s={p:fighter({x:400,y:140}),b:fighter({x:400,y:300}),objects:[{x:400,y:200,hp:45}],effects:[{x:400,y:140,kind:'attack'}]};
+  const g=context();drawArena(g,s);const lastEffect=g.log.findLastIndex(v=>v[0]==='ellipse');const bars=g.log.map((v,i)=>v[0]==='rect'&&v[1]==='#222'?i:-1).filter(i=>i>=0);
+  assert.equal(bars.length,2);assert.ok(bars.every(i=>i>lastEffect));
+});
