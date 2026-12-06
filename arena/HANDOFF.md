@@ -177,3 +177,6 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 - Criticità aperte: sprite circa 16 px CSS su telefono 390, mira e pennoncino del cumulo minuscoli; pantaloni di Il Pro poco staccati dal contorno; canvas senza image-rendering pixelated (pixel art sfumata quando scalata, già prima); ordine di profondità imperfetto a z intermedio vicino a un ostacolo (decollo/atterraggio); sottoterra ora si vedono barra PV e mira dello scavato (scelta di ChatGPT, da confermare in playtest); restano le criticità P1 e P4. Nome Moto Moto: coincide con un personaggio di un film d'animazione; il disegno è originale, il nome era già nel prototipo; segnalato a Boss, nessun blocco.
 - Prossima azione: P5 Terreno (distruzione a celle su griglia, collisioni e grafica coerenti). In alternativa un P3-RIFINITURA piccolo: image-rendering pixelated, contrasto pantaloni Il Pro, sprite più leggibili su telefono. Main 74dfebd invariato, nulla pubblicato, nessuna spesa.
 
+
+## Prenotazione ChatGPT — P5-CORE, 2026-12-06 21:56 Europe/Rome
+- P5-CORE | ChatGPT | 533238a798e6a1b5ddd8d40b112779982818fb30 | 21:56 | in corso; branch arena-p5-core-chatgpt, nuovi terrain.mjs e terrain.test.mjs. Nucleo celle distruttibili, collisioni e test; nessuna integrazione prima del gate.
