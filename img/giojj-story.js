@@ -8,7 +8,7 @@ window.GioJJStory = {
     EPICA.giojj = history;
     SCHEDATXT.giojj = [history[0], "Sul quaderno del terzo tempo il rendimento si misura in pinte. Pazzaidea è ancora in debito di una."];
     QUOTES.giojj = {
-      intro: ["Un minuto. Salvo il foglio e sono tuo.", "Chi tiene il tempo? Ho il campo alle sette.", "La giacca la tiene LaLaura."],
+      intro: ["Un minuto. Salvo il foglio e sono tuo.", "Chi tiene il tempo? Ho il campo alle sette.", "Ci lavoriamo"],
       win: ["Segna tre punti sul quaderno.", "Il prossimo giro lo metto a bilancio.", "Questo ce lo riguardiamo al rallentatore."],
       lose: ["Sul foglio mi veniva diverso.", "Bella. Al ritorno scelgo io il lato.", "Ho ancora la ricevuta del paradenti?"]
     };
@@ -22,7 +22,7 @@ window.GioJJStory = {
       arena: TOR.home.laura, rivale: "pazza", motivo: history[1],
       rivaleq: ["Se vinci tu, dove lo tieni il pallone nuovo?", "Basso, Gio. Stavolta lo tengo basso."],
       finale: [
-        "In piazza Duomo GIO JJ posa la coppa accanto alla giacca e si infila il pallone sotto il braccio. LaLaura gli fa una foto prima che riprenda il tram.",
+        "In piazza Duomo GIO JJ posa la coppa accanto alla giacca e si infila il pallone sotto il braccio. Prima di riprendere il tram, guarda la coppa e commenta: «Ci lavoriamo».",
         "Al campo Pazzaidea ha portato una scala. Quando scende dal tetto con il vecchio ovale, per la prima volta la squadra ha anche un pallone di riserva.",
         "Gio apre il quaderno. Alla voce recupero crediti disegna due palloni. Poi passa la penna al capitano e va a spillare il primo giro."
       ]
