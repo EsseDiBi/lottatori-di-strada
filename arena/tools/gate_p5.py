@@ -21,6 +21,11 @@ def check_checkout(root, expected):
     actual = git(root, 'rev-parse', 'HEAD')
     if actual != expected:
         raise ValueError(f'HEAD mismatch: expected {expected}, got {actual}')
+    # Git status can hide tracked changes under these index flags. Reject
+    # sparse/skip-worktree and assume-unchanged entries before trusting status.
+    entries = git(root, 'ls-files', '-v', '-z').split('\0')
+    if any(entry and (entry[0] == 'S' or entry[0].islower()) for entry in entries):
+        raise ValueError('checkout has hidden index flags (skip-worktree or assume-unchanged)')
     if git(root, 'status', '--porcelain', '--untracked-files=normal'):
         raise ValueError('checkout is dirty')
     return actual
