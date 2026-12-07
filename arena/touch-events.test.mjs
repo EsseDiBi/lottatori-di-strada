@@ -70,3 +70,19 @@ test('mouse cancellation releases held attack and allows a new mouse pointer',()
   f.event('canvas','pointerdown',11,80,50,'mouse');assert.equal(f.step().attack,true);
   f.event('canvas','lostpointercapture',11,80,50,'mouse');assert.equal(f.step().attack,false);
 });
+
+test('stale mouse cancellation does not release the current mouse owner',()=>{
+  const f=fixture();f.event('canvas','pointerdown',10,80,50,'mouse');assert.equal(f.step().attack,true);
+  f.event('canvas','pointerup',10,80,50,'mouse');assert.equal(f.step().attack,false);
+  f.event('canvas','pointerdown',11,80,50,'mouse');assert.equal(f.step().attack,true);
+  f.event('canvas','pointercancel',10,80,50,'mouse');f.event('canvas','lostpointercapture',10,80,50,'mouse');
+  assert.equal(f.step().attack,true);
+  f.event('canvas','pointerup',11,80,50,'mouse');assert.equal(f.step().attack,false);
+});
+test('touch and pen on the canvas do not start a mouse attack or capture its owner',()=>{
+  const f=fixture();for(const pointerType of ['touch','pen']){
+    f.event('canvas','pointerdown',20,80,50,pointerType);const i=f.step();assert.equal(i.attack,false);assert.equal(i.aim,null);
+    f.event('canvas','pointerup',20,80,50,pointerType);
+  }
+  f.event('canvas','pointerdown',21,80,50,'mouse');assert.equal(f.step().attack,true);
+});
