@@ -43,20 +43,44 @@ export function sweepTerrain(t,x,y,dx,dy,r,layer=0){
   }
   return {x,y};
 }
-// Ground attacks damage cell centers in the forward cone, once per cell.
-// No occlusion yet; renderer and combat integration must agree on this rule.
+// Closed segment / closed cell intersection: even corner contact shields the
+// target, consistently with the ground melee line-of-sight rule.
+function crossesCell(x,y,dx,dy,i,j){
+  let lo=0,hi=1;
+  for(const [p,v,min] of [[x,dx,i*CELL],[y,dy,j*CELL]]){
+    const max=min+CELL;
+    if(v===0){if(p<min||p>max)return false;continue;}
+    const a=(min-p)/v,b=(max-p)/v;
+    lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));
+    if(lo>hi)return false;
+  }
+  return true;
+}
+function cellVisible(t,x,y,i,j){
+  const tx=(i+.5)*CELL,ty=(j+.5)*CELL,dx=tx-x,dy=ty-y;
+  // Include adjacent cells touching a grid boundary, not just its floor index.
+  for(let cy=Math.max(0,Math.ceil(Math.min(y,ty)/CELL)-1);cy<=Math.min(t.rows-1,Math.floor(Math.max(y,ty)/CELL));cy++){
+    for(let cx=Math.max(0,Math.ceil(Math.min(x,tx)/CELL)-1);cx<=Math.min(t.cols-1,Math.floor(Math.max(x,tx)/CELL));cx++){
+      if((cx!==i||cy!==j)&&solidAt(t,cx,cy)&&crossesCell(x,y,dx,dy,cx,cy))return false;
+    }
+  }
+  return true;
+}
+// Ground attacks damage visible cell centers in the forward cone, once per cell.
+// Collect all targets before applying damage: a cell destroyed by this strike
+// still shields the cells behind it until the next strike. Row-major output.
 export function damageCone(t,x,y,ax,ay,range,damage,layer=0){
   if(layer!==0||![x,y,ax,ay,range,damage].every(Number.isFinite)||range<=0||damage<=0)return [];
   const len=Math.hypot(ax,ay);if(!len)return [];
-  const changes=[];
+  const targets=[];
   for(let j=Math.max(0,Math.floor((y-range)/CELL));j<=Math.min(t.rows-1,Math.floor((y+range)/CELL));j++){
     for(let i=Math.max(0,Math.floor((x-range)/CELL));i<=Math.min(t.cols-1,Math.floor((x+range)/CELL));i++){
       if(!solidAt(t,i,j))continue;
       const dx=(i+.5)*CELL-x,dy=(j+.5)*CELL-y,d=Math.hypot(dx,dy);
-      if(d<range&&(d<22||(dx*ax+dy*ay)/(d*len)>.42))changes.push(damageCell(t,i,j,damage));
+      if(d<range&&(d<22||(dx*ax+dy*ay)/(d*len)>.42)&&cellVisible(t,x,y,i,j))targets.push([i,j]);
     }
   }
-  return changes;
+  return targets.map(([i,j])=>damageCell(t,i,j,damage));
 }
 
 // Conservative, bounded landing search. Preserve a legal position; otherwise
