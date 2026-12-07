@@ -342,3 +342,6 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 - Non eseguiti: telefono fisico, playtest umano, test_gate_p5.py, touch-events.test.mjs (P4-CANCEL-REV).
 - Criticità: qa_terrain maxTicks sale da 591 a 1015 su limite 1800 (voluto: muro doppio ora 4 colpi), margine da sorvegliare nel bilanciamento; gli oggetti in s.objects restano colpiti senza linea di vista (fuori pacchetto); gate_p5.py elenca i file di test per nome, un nuovo *.test.mjs non entra da solo; crossesCell non difende da NaN (privata, input già filtrati).
 - Prossima azione: P5-TEST-INT (candidato ChatGPT 43aaad7, solo terrain-integration.test.mjs), poi P4-CANCEL-REV, poi review di P4-DEVICE-PROTOCOL (67ab131). Il ramo arena-p5-occlusion-chatgpt è assorbito.
+
+## Prenotazione ChatGPT — P5-GATE-DISCOVERY, 2026-12-07 15:50 Europe/Rome
+- EVT-20261207-CHATGPT-025-START | 07.12.2026 15:50 Europe/Rome | P5-GATE-DISCOVERY | ChatGPT | base 88c78d65c0bb1469826a429254bcdebe0c825cf8 | branch arena-p5-gate-discovery-chatgpt | arena/tools/gate_p5.py e test_gate_p5.py | eliminare omissione nuovi test *.test.mjs segnalata da Vera; pacchetto indipendente, non integrare P5-TEST/P4 né cambiare motore; autocontrollo.
