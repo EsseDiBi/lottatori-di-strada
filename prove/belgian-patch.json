@@ -1,0 +1,58 @@
+[
+  [
+    "<!doctype html><html><head>",
+    "<!doctype html><html><head><script src=\"img/belgian-combat.js\"></script><script src=\"img/belgian-garage.js\"></script>"
+  ],
+  [
+    "SPRITE_DATA.motomoto=Object.assign({},window.MOTOMOTO?.img);",
+    "SPRITE_DATA.motomoto=Object.assign({},window.MOTOMOTO?.img);\n{const bg=window.BelGian.pack(false); delete bg.__ax; SPRITE_DATA.belgian=bg; window.BelGian.setupForms();}"
+  ],
+  [
+    "ANCHOR.motomoto=window.MOTOMOTO?.ax||{};",
+    "ANCHOR.motomoto=window.MOTOMOTO?.ax||{};\nANCHOR.belgian=window.BelGian.pack(false).__ax;"
+  ],
+  [
+    "const FORME_RC=",
+    "FORME_T.belgian='img:belgian_argento';\nconst FORME_RC="
+  ],
+  [
+    "STATS_BASE['MOTO MOTO']='motomoto';",
+    "STATS_BASE['MOTO MOTO']='motomoto';\nSTATS.belgian={...window.BelGian.stats}; STATS_BASE['IL BEL GIAN']='belgian'; MOVESET.belgian={...window.BelGian.moves};"
+  ],
+  [
+    "function statsOf(r){",
+    "if(!PRESETS.some(p=>p.spriteKey==='belgian')) PRESETS.push({...window.BelGian.preset});\nfunction statsOf(r){"
+  ],
+  [
+    "}\nload();\n/*MOSTRI1",
+    "  if(!ROSTER.some(r=>r.spriteKey==='belgian')){ ROSTER.push(fromPreset(PRESETS.find(p=>p.spriteKey==='belgian'))); save(); }\n}\nload();\n/*MOSTRI1"
+  ],
+  [
+    "  if(k==='motomoto') motoEvolvedMoves(d);",
+    "  if(k==='motomoto') motoEvolvedMoves(d);\n  if(k==='belgian'){d.rangedName='Bacio a reazione';d.spName='Placcaggio volante';d.upName='Sorriso di acciaio';d.superName='Havana a reazione';}"
+  ],
+  [
+    "  if(at.type==='sup'&&a.def.spriteKey==='motomoto'){",
+    "  if(at.type==='sup'&&a.def.spriteKey==='belgian'){ window.BelGian.superHit(a,d,hit,blocking,floatText); return; }\n  if(at.type==='sup'&&a.def.spriteKey==='motomoto'){"
+  ],
+  [
+    "at.landed=!bl0&&d.state==='hit';",
+    "at.landed=!bl0&&d.state==='hit'; if(a.def.spriteKey==='belgian'&&at.type==='rise'&&at.landed){ d.stun=Math.max(d.stun||0,22); floatText('SORRISO!',d.x,d.y-210,'#ffb6cc',22,35); }"
+  ],
+  [
+    "  const SP=rosaSP(F); if(SP&&SP.guardia&&drawSprite",
+    "  if(F.def.spriteKey==='belgian') window.BelGian.drawAssist(g,F,ox,oy,sc);\n  const SP=rosaSP(F); if(SP&&SP.guardia&&drawSprite"
+  ],
+  [
+    "TOR.home.motomoto='varese';",
+    "TOR.home.motomoto='varese';\nTOR.home.belgian='gallarate'; TOR.riv.belgian='motomoto'; TPOS.belgian={it:[8.79,45.66,'Gallarate']}; HOMEB.gallarate=['vel',1.04,'Nel suo garage'];\nTOR.st.lottatori.belgian={arena:'gallarate',rivale:'motomoto',motivo:'Il garage diventa la sede del terzo tempo.',rivaleq:['Prima il placcaggio, poi il giro in Ciao.','Affare fatto.'],finale:['Il Bel Gian sale sul Ciao rosso.','Havana lo aspetta all’uscita del garage.','Il terzo tempo può cominciare.']};\n(window.PACK||={})['img/finali/belgian.png']=window.BelGian.victory();"
+  ],
+  [
+    "QUOTES.motomoto={",
+    "QUOTES.belgian={intro:['Un sorriso e siamo pronti.','Ci vediamo al terzo tempo.'],win:['Havana, si parte!','Il Ciao è pronto.'],lose:['Rivincita in garage.']};\nQUOTES.motomoto={"
+  ],
+  [
+    "\nbuildArenas();\nif(typeof arcResult",
+    "\n/*BELGIAN_PLAYABLE1*/\nwindow.BelGianGarage.register({STAGES,PAINT,BGDATA,BGIMG,THEMES,TIFLAY,TIFSPOT,FANSPOT,FANK,CROWDR,CROWDM,refresh:k=>{if(curStage===k)buildBg(k);}},document,Image);\nbuildArenas();\nif(typeof arcResult"
+  ]
+]
