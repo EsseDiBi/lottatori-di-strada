@@ -1,0 +1,72 @@
+// P4 regression: execute actual game event handlers + touch module in Node.
+// Fake DOM, clock, renderer and engine tick spy: NOT a browser or device test.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import {createTouch} from './touch.mjs';
+
+const source=readFileSync(new URL('./game.mjs',import.meta.url),'utf8');
+const imports=[
+  "import {newGame,tick,toggle} from './engine.mjs';",
+  "import {createTouch} from './touch.mjs';",
+  "import {drawArena} from './render.mjs';"
+].join('\n')+'\n';
+assert.ok(source.startsWith(imports),'game imports changed: review harness dependencies');
+
+function fixture(){
+  const elements=new Map(), listeners=new Map(), inputs=[];
+  const select=id=>{
+    if(!elements.has(id))elements.set(id,{
+      style:{},width:100,height:100,getContext:()=>({}),setPointerCapture:()=>{},
+      getBoundingClientRect:()=>({left:0,top:0,width:100,height:100})
+    });
+    return elements.get(id);
+  };
+  let now=0, next;
+  const addEventListener=(name,fn)=>listeners.set(name,fn);
+  runInNewContext(source.slice(imports.length),{
+    document:{querySelector:select,addEventListener,hidden:false},
+    window:{addEventListener},matchMedia:()=>({addEventListener}),
+    performance:{now:()=>now},requestAnimationFrame:fn=>{next=fn},
+    createTouch,newGame:()=>({p:{x:180,y:240,hp:100},b:{hp:100}}),
+    tick:(_state,input)=>inputs.push(input),toggle:()=>{},drawArena:()=>{}
+  },{filename:'game.mjs (input harness)'});
+  return {
+    event(target,type,id,x=80,y=50,pointerType='touch'){
+      const el=select(target),fn=el['on'+type];
+      assert.equal(typeof fn,'function',`${target}: missing ${type} handler`);
+      fn.call(el,{pointerId:id,clientX:x,clientY:y,pointerType,button:0,preventDefault(){}});
+    },
+    knob(side){return select('#pad-'+side+' .knob').style.transform},
+    step(){const count=inputs.length;now+=20;next(now);assert.ok(inputs.length>count,'no simulation tick');return inputs.at(-1)}
+  };
+}
+const move='#pad-move',aim='#pad-aim';
+const neutral='translate(calc(-50% + 0px),calc(-50% + 0px))';
+function both(f){f.event(move,'pointerdown',1);f.event(aim,'pointerdown',2,50,80);const i=f.step();assert.equal(i.dx,1);assert.equal(i.attack,true);assert.ok(i.aim.y>240)}
+
+test('aim pointercancel stops attack, keeps movement and ignores stale moves',()=>{
+  const f=fixture();both(f);f.event(aim,'pointercancel',2);f.event(aim,'pointermove',2,80,50);
+  const i=f.step();assert.equal(i.attack,false);assert.equal(i.aim,null);assert.equal(i.dx,1);assert.equal(f.knob('aim'),neutral);
+});
+test('movement pointercancel stops movement while aim remains active',()=>{
+  const f=fixture();both(f);f.event(move,'pointercancel',1);const i=f.step();
+  assert.equal(i.dx,0);assert.equal(i.dy,0);assert.equal(i.attack,true);assert.equal(f.knob('move'),neutral);
+});
+test('lost capture and late duplicate cancel cannot release a new owner',()=>{
+  const f=fixture();both(f);f.event(aim,'lostpointercapture',2);assert.equal(f.step().attack,false);
+  f.event(aim,'pointerdown',3,20,50);f.event(aim,'pointercancel',2);f.event(aim,'lostpointercapture',2);
+  const i=f.step();assert.equal(i.attack,true);assert.ok(i.aim.x<180);assert.equal(i.dx,1);
+});
+test('dead zone exact boundary is neutral; just outside activates and re-entry cancels',()=>{
+  const f=fixture();f.event(aim,'pointerdown',2,57.5,50);assert.equal(f.step().attack,false);
+  f.event(aim,'pointermove',2,57.5001,50);assert.equal(f.step().attack,true);
+  f.event(aim,'pointermove',2,57.4999,50);const i=f.step();assert.equal(i.attack,false);assert.equal(i.aim,null);assert.equal(f.knob('aim'),neutral);
+});
+test('mouse cancellation releases held attack and allows a new mouse pointer',()=>{
+  const f=fixture();f.event('canvas','pointerdown',10,80,50,'mouse');assert.equal(f.step().attack,true);
+  f.event('canvas','pointercancel',10,80,50,'mouse');assert.equal(f.step().attack,false);
+  f.event('canvas','pointerdown',11,80,50,'mouse');assert.equal(f.step().attack,true);
+  f.event('canvas','lostpointercapture',11,80,50,'mouse');assert.equal(f.step().attack,false);
+});
