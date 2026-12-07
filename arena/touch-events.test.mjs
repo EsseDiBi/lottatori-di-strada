@@ -14,12 +14,12 @@ const imports=[
 ].join('\n')+'\n';
 assert.ok(source.startsWith(imports),'game imports changed: review harness dependencies');
 
-function fixture(){
+function fixture(cw=100,ch=100,rw=100,rh=100){
   const elements=new Map(), listeners=new Map(), inputs=[];
   const select=id=>{
     if(!elements.has(id))elements.set(id,{
-      style:{},width:100,height:100,getContext:()=>({}),setPointerCapture:()=>{},
-      getBoundingClientRect:()=>({left:0,top:0,width:100,height:100})
+      style:{},width:cw,height:ch,getContext:()=>({}),setPointerCapture:()=>{},
+      getBoundingClientRect:()=>(id==='canvas'?{left:0,top:0,width:rw,height:rh}:{left:0,top:0,width:100,height:100})
     });
     return elements.get(id);
   };
@@ -33,10 +33,11 @@ function fixture(){
     tick:(_state,input)=>inputs.push(input),toggle:()=>{},drawArena:()=>{}
   },{filename:'game.mjs (input harness)'});
   return {
-    event(target,type,id,x=80,y=50,pointerType='touch'){
+    fire(name){listeners.get(name)()},
+    event(target,type,id,x=80,y=50,pointerType='touch',button=0){
       const el=select(target),fn=el['on'+type];
       assert.equal(typeof fn,'function',`${target}: missing ${type} handler`);
-      fn.call(el,{pointerId:id,clientX:x,clientY:y,pointerType,button:0,preventDefault(){}});
+      fn.call(el,{pointerId:id,clientX:x,clientY:y,pointerType,button,preventDefault(){}});
     },
     knob(side){return select('#pad-'+side+' .knob').style.transform},
     step(){const count=inputs.length;now+=20;next(now);assert.ok(inputs.length>count,'no simulation tick');return inputs.at(-1)}
@@ -92,3 +93,13 @@ test('touch and pen moves on the canvas do not steer the mouse aim',()=>{
   }
   f.event('canvas','pointermove',21,10,90,'mouse');const i=f.step();assert.equal(i.aim.x,10);assert.equal(i.aim.y,90);assert.equal(i.attack,false);
 });
+
+test('touch held on the canvas neither blocks the mouse nor ends its attack',()=>{const f=fixture();
+  f.event('canvas','pointerdown',20,80,50,'touch');f.event('canvas','pointerdown',21,80,50,'mouse');assert.equal(f.step().attack,true);
+  f.event('canvas','pointerup',20,80,50,'touch');f.event('canvas','lostpointercapture',20,80,50,'touch');assert.equal(f.step().attack,true)});
+test('right mouse button on the canvas does not attack',()=>{const f=fixture();f.event('canvas','pointerdown',10,80,50,'mouse',2);assert.equal(f.step().attack,false)});
+test('pointerup on the aim pad releases the attack',()=>{const f=fixture();both(f);f.event(aim,'pointerup',2);assert.equal(f.step().attack,false)});
+test('aim knob leaves neutral while the finger is held',()=>{const f=fixture();both(f);assert.notEqual(f.knob('aim'),neutral)});
+test('mouse aim is scaled from CSS size to the 800x480 canvas',()=>{const f=fixture(800,480,400,240);f.event('canvas','pointermove',21,10,90,'mouse');const i=f.step();assert.equal(i.aim.x,20);assert.equal(i.aim.y,180)});
+test('window blur and orientation change release held pads',()=>{for(const ev of ['blur','change']){const f=fixture();both(f);f.fire(ev);const i=f.step();assert.equal(i.attack,false);assert.equal(i.dx,0)}});
+test('touch on a pad clears a stale mouse aim',()=>{const f=fixture();f.event('canvas','pointermove',21,10,90,'mouse');f.event(aim,'pointerdown',2,50,50);assert.equal(f.step().aim,null)});
