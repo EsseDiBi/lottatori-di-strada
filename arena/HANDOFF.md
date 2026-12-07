@@ -314,3 +314,6 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 - Non eseguiti: telefono fisico, playtest umano, bilanciamento, touch-events.test.mjs di ChatGPT (pacchetto separato P4-CANCEL-REV).
 - Criticità: incoerenza occlusione celle/lottatori (P5-FIX); copertura test (P5-TEST). Valori mappa e PV celle provvisori.
 - Prossima azione: P5-FIX, poi P5-TEST, poi P4-CANCEL-REV. I rami ChatGPT P5 sono ora assorbiti: nuovi lavori partano da arena-due-turbo-plus dopo dccbe73.
+
+## Prenotazione ChatGPT — P5-FIX, 2026-12-07 12:54 Europe/Rome
+- EVT-20261207-CHATGPT-022-START | P5-FIX | ChatGPT | base 11fb00c0ca65d45ba5a031841639111cb6273148 | branch arena-p5-occlusion-chatgpt | arena/terrain.mjs, arena/terrain.test.mjs | correggere occlusione per singolo attacco, test di controprova; P5-INT chiuso da Vera, nessun bilanciamento. Paper rev 65 riletta. Autocontrollo.
