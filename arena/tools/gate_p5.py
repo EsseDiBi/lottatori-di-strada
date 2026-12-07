@@ -5,6 +5,7 @@ passed, not a human playtest, physical phone test or integration approval.
 """
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -37,6 +38,10 @@ def plan(out):
 def execute(root, expected, out, commands, timeout):
     report = {'expected_sha': expected, 'steps': [], 'status': 'FAIL',
               'limits': 'Automated suite only; independent review and human/device playtest not established.'}
+    # Browser smoke scripts rely on Python assert statements. Never inherit
+    # PYTHONOPTIMIZE, which silently removes those acceptance checks.
+    child_env = os.environ.copy()
+    child_env.pop('PYTHONOPTIMIZE', None)
     try:
         report['head_before'] = check_checkout(root, expected)
         for name, argv in commands:
@@ -48,7 +53,7 @@ def execute(root, expected, out, commands, timeout):
             with log.open('wb') as stream:
                 try:
                     result = subprocess.run(argv, cwd=root, stdout=stream, stderr=subprocess.STDOUT,
-                                            timeout=timeout, check=False)
+                                            timeout=timeout, check=False, env=child_env)
                     step['exit_code'] = result.returncode
                     if result.returncode == 0:
                         step['status'] = 'PASS'
