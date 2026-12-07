@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createTerrain,solidAt,damageCell,hitsTerrain,sweepTerrain,damageCone,CELL_HP} from './terrain.mjs';
+import {createTerrain,solidAt,damageCell,hitsTerrain,sweepTerrain,damageCone,CELL_HP,CELL} from './terrain.mjs';
+import {clearGroundSegment} from './terrain-path.mjs';
 const wall=()=>createTerrain(8,6,[[3,1],[3,2],[3,3],[3,4]]);
 test('stable grid ids and independent instances',()=>{const a=wall(),b=wall();assert.equal(a.cells[11],CELL_HP);damageCell(a,3,1,15);assert.equal(b.cells[11],CELL_HP);assert.equal(a.cells[11],15)});
 test('damage clamps and destruction is permanent',()=>{const t=wall();assert.deepEqual(damageCell(t,3,2,15),{id:19,x:3,y:2,hp:15,destroyed:false});assert.equal(damageCell(t,3,2,99).destroyed,true);assert.equal(damageCell(t,3,2,5),null);assert.equal(solidAt(t,3,2),false)});
@@ -53,4 +54,26 @@ test('blocker outside the attack cone still occludes the target ray',()=>{
   // but its cell lies across the ray toward the farther center.
   assert.deepEqual(damageCone(t,60,65,1,1,85,15).map(c=>c.id),[]);
   assert.equal(t.cells[11],30);
+});
+// P5-FIX-INT (Vera): a fighter standing on a cell center is never shielded less
+// than the cell itself. If ground melee would reach it, a strike aimed at that
+// cell must damage it. Seeded random maps, legal attacker positions only.
+test('cell occlusion is never stricter than fighter line of sight',()=>{
+  let seed=777,checked=0;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  for(let m=0;m<80;m++){
+    const solid=[];for(let j=0;j<15;j++)for(let i=0;i<25;i++)if(rnd()<.5)solid.push([i,j]);
+    const t=createTerrain(25,15,solid);
+    for(let n=0;n<40;n++){
+      const x=18+rnd()*764,y=18+rnd()*444;if(hitsTerrain(t,x,y,15))continue;
+      for(let k=0;k<t.cells.length;k++){
+        if(!t.cells[k])continue;const i=k%25,j=Math.floor(k/25),cx=(i+.5)*CELL,cy=(j+.5)*CELL,d=Math.hypot(cx-x,cy-y);
+        if(d>=85)continue;
+        const open={...t,cells:t.cells.slice()};open.cells[k]=0;
+        if(!clearGroundSegment(open,{x,y},{x:cx,y:cy},.01,18))continue;
+        const hit={...t,cells:t.cells.slice()};checked++;
+        assert.ok(damageCone(hit,x,y,cx-x,cy-y,85,15).some(c=>c.id===k),`cell ${k} from ${x},${y}`);
+      }
+    }
+  }
+  assert.ok(checked>1000,`checked ${checked}`);
 });
