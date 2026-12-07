@@ -119,11 +119,12 @@ with sync_playwright() as pw:
     check('rilascio solo movimento: mira e attacco restano attivi', all(v['cd'] > 0 for v in [s1, s2] + w) and w[-1]['ax'] > .95 and knob('aim') > 10, [round(v['cd'], 2) for v in w])
     lift(); w = walk(600)
     check('poi alzata la mira: attacco fermo', w[-1]['cd'] == 0 and knob('aim') < 1, f"cd={w[-1]['cd']:.2f}")
-    fresh(); lm, ra = pads(); a, q = pt(lm, 30, 0, 13), pt(ra, 0, 30, 14)
+    # P5 adds a solid cell east of spawn: use the clear west corridor for this input test.
+    fresh(); lm, ra = pads(); a, q = pt(lm, -30, 0, 13), pt(ra, 0, 30, 14)
     touch('touchStart', [a]); touch('touchStart', [a, q]); m.wait_for_timeout(300); s1 = P()
     touch('touchEnd', [q]); m.wait_for_timeout(100); s2 = P(); w = walk(600)
     check('rilascio solo mira: attacco fermo', s1['cd'] > 0 and s1['ay'] > .95 and w[-1]['cd'] == 0 and knob('aim') < 1, f"cd={w[-1]['cd']:.2f}")
-    check('rilascio solo mira: il movimento continua', w[-1]['x'] > s2['x'] + 50 and knob('move') > 10, 'x ' + xs(s1, s2, w[-1]))
+    check('rilascio solo mira: il movimento continua', w[-1]['x'] < s2['x'] - 50 and knob('move') > 10, 'x ' + xs(s1, s2, w[-1]))
     lift(); m.wait_for_timeout(100); s3 = P(); w = walk(400)
     check('poi alzato il movimento: lottatore fermo', still(s3, w[-1]), 'x ' + xs(s3, w[-1]))
 
@@ -178,8 +179,8 @@ with sync_playwright() as pw:
         touch('touchMove', [dict(a, x=a['x'] + 6), dict(q, y=q['y'] + 6)])  # dita ancora giu': i vecchi puntatori vanno ignorati
         w = walk(600)
         check(f'{nome} durante il touch: movimento e attacco azzerati', s1['x'] > 195 and s1['cd'] > 0 and still(s2, w[-1]) and w[-1]['cd'] == 0 and knob('move') < 1 and knob('aim') < 1, 'x ' + xs(s1, s2, w[-1]))
-        lift(); x0 = P(); touch('touchStart', [pt(lm, 30, 0, 43)]); m.wait_for_timeout(300); x1 = P(); lift()
-        check(f'dopo {nome} un nuovo tocco riprende il controllo', x1['x'] > x0['x'] + 20, 'x ' + xs(x0, x1))
+        lift(); x0 = P(); touch('touchStart', [pt(lm, -30, 0, 43)]); m.wait_for_timeout(300); x1 = P(); lift()
+        check(f'dopo {nome} un nuovo tocco riprende il controllo', x1['x'] < x0['x'] - 20, 'x ' + xs(x0, x1))
     fresh(); lm, ra = pads(); a, q = pt(lm, 30, 0, 51), pt(ra, 30, 0, 52)
     m.evaluate("window.__pid={};document.addEventListener('pointerdown',e=>{const p=e.target.closest&&e.target.closest('.pad');if(p)__pid[p.id]=e.pointerId},true)")
     touch('touchStart', [a]); touch('touchStart', [a, q]); a, q = dict(a, x=a['x'] + 3), dict(q, x=q['x'] + 3)
@@ -199,14 +200,14 @@ with sync_playwright() as pw:
     for side in ('move', 'aim'):
         for sel, nome in (('#burrow', 'Scava'), ('#attack', 'Attacco')):
             fresh(); lm, ra = pads()
-            hold = pt(lm, 30, 0, 61) if side == 'move' else pt(ra, 0, 0, 61)  # mira al centro: pad occupato, nessun attacco
+            hold = pt(lm, -30, 0, 61) if side == 'move' else pt(ra, 0, 0, 61)  # mira al centro: pad occupato, nessun attacco
             touch('touchStart', [hold]); m.wait_for_timeout(150); s1 = P()
             b_ = btn(sel, 62); touch('touchStart', [hold, b_]); touch('touchEnd', [b_]); m.wait_for_timeout(60); s2 = P()
             if side == 'aim':  # il pad mira resta del dito tenuto: spostato in basso, mira in basso
                 hold = dict(hold, y=hold['y'] + 30); touch('touchMove', [hold])
             m.wait_for_timeout(500); s3 = P()
             done = (s1['targetZ'] == 0 and s3['targetZ'] == -38 and s3['z'] < -12) if sel == '#burrow' else (s1['cd'] == 0 and s2['cd'] > 0)
-            held = s3['x'] > s1['x'] + 30 if side == 'move' else s3['ay'] > .95
+            held = s3['x'] < s1['x'] - 30 if side == 'move' else s3['ay'] > .95
             check(f'dito tenuto sul pad {side} + tap su {nome}: azione eseguita e pad ancora attivo', done and held,
                   f"targetZ={s3['targetZ']} z={s3['z']:.0f} cd {s1['cd']:.2f}->{s2['cd']:.2f} x {xs(s1, s3)} ay={s3['ay']:.2f}")
             lift()
