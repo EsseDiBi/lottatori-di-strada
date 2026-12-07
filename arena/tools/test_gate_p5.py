@@ -78,6 +78,22 @@ class GateTests(unittest.TestCase):
                 # Preserve the caller's environment; only the child is sanitized.
                 self.assertEqual(os.environ['PYTHONOPTIMIZE'], level)
 
+    def test_hidden_index_entries_cannot_pass(self):
+        for flag, unset in (('--assume-unchanged', '--no-assume-unchanged'),
+                            ('--skip-worktree', '--no-skip-worktree')):
+            with self.subTest(flag=flag):
+                git(self.root, 'update-index', flag, 'file')
+                try:
+                    (self.root / 'file').write_text('different from HEAD')
+                    self.assertEqual(git(self.root, 'status', '--porcelain'), '')
+                    result = self.run_steps([('ok', [sys.executable, '-c', 'pass'])])
+                    self.assertEqual(result['status'], 'FAIL')
+                    self.assertFalse(result['steps'])
+                    self.assertIn('index flags', result['error'])
+                finally:
+                    git(self.root, 'update-index', unset, 'file')
+                    (self.root / 'file').write_text('base')
+
     def test_empty_plan_cannot_pass(self):
         self.assertEqual(self.run_steps([])['status'], 'FAIL')
 
