@@ -68,13 +68,19 @@ function drawOverlay(g,f,kind,o){
   rect(g,o.barX,o.barY+5,4,2,p.light);
 }
 function separateOverlays(a,b){
+  // Resolve the locator positions first. Their complete footprint is y=10..23.
+  if(a.locator&&b.locator&&Math.abs(a.locatorX-b.locatorX)<18){
+    b.locatorX=a.locatorX+18<=792?a.locatorX+18:a.locatorX-18;
+  }
+  // HP bars (including their identity notch) must not obscure either locator.
+  for(const bar of [a,b])for(const loc of [a,b]){
+    if(loc.locator&&bar.barX<loc.locatorX+8&&bar.barX+44>loc.locatorX-8&&
+       bar.barY<23&&bar.barY+7>10)bar.barY=26;
+  }
   // Same or near XY is legal in flight/underground. Keep separate HP readouts.
   if(Math.abs(a.barX-b.barX)<44&&Math.abs(a.barY-b.barY)<7){
     const below=a.barY<26&&(a.locator||b.locator)?26:a.barY+7;
     b.barY=below<=473?below:a.barY-7;
-  }
-  if(a.locator&&b.locator&&Math.abs(a.locatorX-b.locatorX)<18){
-    b.locatorX=a.locatorX+18<=792?a.locatorX+18:a.locatorX-18;
   }
 }
 function drawObject(g,o){
