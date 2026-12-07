@@ -52,3 +52,27 @@ test('aim anchors to torso of lifted sprite in flight and to the mound when burr
 test('destroyed obstacle still draws debris',()=>{const g=context();drawArena(g,{p:fighter(),b:fighter({x:620}),objects:[{x:400,y:200,hp:0}],effects:[]});assert.equal(g.log.filter(v=>v[0]==='rect'&&v[1]==='#625749').length,5)});
 test('attack effects in flight are lifted by z',()=>{const g=context();drawArena(g,{p:fighter(),b:fighter({x:620}),objects:[],effects:[{x:400,y:300,z:65,t:.1,kind:'attack'}]});assert.ok(g.log.some(v=>v[0]==='ellipse'&&v[1]==='#ffe98c99'&&v[2]===400&&v[3]===235))});
 test('drawArena forwards time to burrow dust',()=>{const s={p:fighter({z:-38}),b:fighter({x:620,z:-38}),objects:[],effects:[]};const a=context(),b=context();drawArena(a,s,0);drawArena(b,s,110);assert.notDeepEqual(a.log,b.log)});
+
+test('ground health bars never cover an airborne locator at the upper edge',()=>{
+  const overlap=(a,b)=>a[2]<b[2]+b[4]&&a[2]+a[4]>b[2]&&a[3]<b[3]+b[5]&&a[3]+a[5]>b[3];
+  for(const x of [18,180,400,782])for(const offset of [-20,0,20])for(const y of [48,54,60,63,66,70])for(const reverse of [false,true]){
+    const air=fighter({x,y:18,z:65}),ground=fighter({x:Math.min(782,Math.max(18,x+offset)),y,hp:24});
+    const g=context();drawArena(g,{p:reverse?ground:air,b:reverse?air:ground,objects:[],effects:[]});
+    const loc=g.log.filter(v=>v[0]==='rect'&&v[1]==='#26242c'&&v[3]===18&&v[4]===16&&v[5]===5);
+    const bars=g.log.filter(v=>v[0]==='rect'&&v[1]==='#222'&&v[4]===44&&v[5]===5);
+    assert.equal(loc.length,1);assert.equal(bars.length,2);
+    const footprint=['rect','locator',loc[0][2],10,16,13];
+    for(const bar of bars)assert.ok(!overlap(['rect','bar',bar[2],bar[3],44,7],footprint),'locator overlap x='+x+' offset='+offset+' y='+y+' reverse='+reverse);
+    assert.ok(!overlap(['rect','bar',bars[0][2],bars[0][3],44,7],['rect','bar',bars[1][2],bars[1][3],44,7]));
+    for(const bar of bars)assert.ok(bar[2]>=0&&bar[2]+44<=800&&bar[3]>=0&&bar[3]+7<=480);
+  }
+});
+test('both airborne locators and health bars remain distinct near the upper edge',()=>{
+  const g=context(),p=fighter({x:18,y:18,z:65}),b=fighter({x:18,y:18,z:65,hp:12});
+  drawArena(g,{p,b,objects:[],effects:[]});
+  const loc=g.log.filter(v=>v[0]==='rect'&&v[1]==='#26242c'&&v[3]===18&&v[4]===16&&v[5]===5);
+  const bars=g.log.filter(v=>v[0]==='rect'&&v[1]==='#222'&&v[4]===44&&v[5]===5);
+  assert.equal(loc.length,2);assert.equal(bars.length,2);
+  assert.ok(Math.abs(loc[0][2]-loc[1][2])>=18);
+  for(const l of loc)for(const bar of bars)assert.ok(bar[2]+44<=l[2]||bar[2]>=l[2]+16||bar[3]+7<=10||bar[3]>=23);
+});
