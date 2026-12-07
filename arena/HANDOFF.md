@@ -373,3 +373,5 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 
 ## Prenotazione ChatGPT — P4-CANCEL-REV, 2026-12-07 18:53 Europe/Rome
 - EVT-20261207-CHATGPT-028-START | 07.12.2026 18:53 Europe/Rome | P4-CANCEL-REV (review pre-gate, senza integrazione) | ChatGPT | base b005b32a9ae77978b4d2fb8f64fd650e71eb3a4c | candidato b7dee794b34e71f2ce8656d37743e2ea2abb02f4 | file in lettura arena/touch-events.test.mjs, game.mjs, touch.mjs | ripetere test nativo e controprove sul P5 corrente; nessuna modifica alle meccaniche o al candidato, nessun bilanciamento; autocontrollo (autore del candidato).
+
+- EVT-20261207-CHATGPT-028-ADD | P4-CANCEL-REV | ChatGPT | base candidato b7dee794b34e71f2ce8656d37743e2ea2abb02f4 | branch arena-p4-cancel-review-chatgpt | solo arena/touch-events.test.mjs | due controprove native hanno evidenziato lacune del candidato, 2 nuovi test; branch originale e codice gioco invariati, candidato esteso alternativo per Vera.
