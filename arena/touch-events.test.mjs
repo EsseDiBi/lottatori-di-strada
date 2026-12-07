@@ -86,3 +86,9 @@ test('touch and pen on the canvas do not start a mouse attack or capture its own
   }
   f.event('canvas','pointerdown',21,80,50,'mouse');assert.equal(f.step().attack,true);
 });
+test('touch and pen moves on the canvas do not steer the mouse aim',()=>{
+  const f=fixture();for(const pointerType of ['touch','pen']){
+    f.event('canvas','pointermove',20,10,90,pointerType);assert.equal(f.step().aim,null);
+  }
+  f.event('canvas','pointermove',21,10,90,'mouse');const i=f.step();assert.equal(i.aim.x,10);assert.equal(i.aim.y,90);assert.equal(i.attack,false);
+});
