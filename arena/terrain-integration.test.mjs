@@ -60,6 +60,21 @@ test('damage invalidates a still-live route even when the direct path stays bloc
   assert.ok(s.b.route!==previous,'do not wait for TTL');
   assert.equal(s.b.route.version,s.terrainVersion);
 });
+/* Vera P5-TEST-INT: negative controls, a route recomputed every tick or a version bumped on a miss must fail. */
+test('unchanged terrain and goal keep the cached route',()=>{
+  const s=routeFixture(),previous=s.b.route;
+  tick(s,idle,dt);check(s);
+  assert.equal(s.terrainVersion,0);
+  assert.equal(s.b.route,previous,'route must stay cached while nothing changes');
+});
+test('a ground attack that hits no cell leaves terrain version and route untouched',()=>{
+  const s=routeFixture(),previous=s.b.route,cells=s.terrain.cells.slice();
+  tick(s,{...idle,aim:{x:s.p.x-100,y:s.p.y},attack:true},dt);check(s);
+  assert.ok(s.p.cd>0,'the attack really fired');
+  assert.deepEqual(s.terrain.cells,cells);
+  assert.equal(s.terrainVersion,0);
+  assert.equal(s.b.route,previous);
+});
 test('goal movement invalidates a still-live route before TTL expiry',()=>{
   const s=routeFixture(),previous=s.b.route;
   s.p.y+=35;
@@ -98,6 +113,7 @@ test('new grid match resets damage, terrain version and state independently',()=
 });
 test('grid mode retains P1 burrow dodge and delayed bot reaction',()=>{
   const s=newGame({terrain:true});
+  // cd=.2 is load-bearing: without it the bot strikes before the burrow completes (player at 88 HP after 30 ticks).
   s.b.x=s.p.x+55;s.b.y=s.p.y;s.b.cd=.2;s.p.targetZ=-38;
   for(let i=0;i<30;i++){tick(s,idle,dt);check(s)}
   assert.equal(layer(s.p),-1);assert.equal(layer(s.b),0);
