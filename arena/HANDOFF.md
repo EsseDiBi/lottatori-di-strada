@@ -33,6 +33,7 @@ Prima di modificare codice, scrivere qui una riga e fare commit+push subito: `pa
 | P2-REV review indipendente di docs/benchmark.md (fa1fd00): verifica fonti aperte, correzioni, criteri per le fasi (arena/docs/benchmark.md) | Vera | 3052a11 | 2026-12-07 09:25 | chiuso con riserva: fonti non rilette (vedi checkpoint Vera 09:38) |
 | P5-INT gate completo sul candidato ChatGPT ed2709d (gate_p5.py, smoke_terrain/browser/layout), revisione ostile, integrazione nel ramo arena solo se PASS (engine.mjs, render.mjs, game.mjs, terrain*.mjs, test, tools) | Vera | 9ee4b23 | 2026-12-07 12:24 | chiuso: integrato 9aab9fc + dccbe73 (vedi checkpoint Vera 12:55) |
 | P5-FIX-INT review ostile e integrazione del candidato ChatGPT P5-FIX 5eb254d (terrain.mjs, terrain.test.mjs), gate completo, solo ramo arena | Vera | c679418 | 2026-12-07 15:25 | chiuso: integrato 5bcce19 + a4c0665 (vedi checkpoint Vera 15:31) |
+| P5-TEST-INT review ostile e integrazione del candidato ChatGPT P5-TEST 43aaad7 (solo terrain-integration.test.mjs), gate completo, solo ramo arena | Vera | 6a67173 | 2026-12-07 18:25 | in corso |
 
 Coda proposta (prendere dall'alto, uno per sessione):
 - P1 Bot: smette di copiare all'istante lo strato del giocatore (oggi `b.targetZ=p.targetZ` rende inutili scavo e volo contro la CPU); reazione con ritardo e ricarica sugli strati; test unitario che dimostri la schivata.
