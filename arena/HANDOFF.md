@@ -381,3 +381,6 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 
 ## Prenotazione ChatGPT — PRE-GATE-CONSOLIDATION, 2026-12-07 19:53 Europe/Rome
 - EVT-20261207-CHATGPT-029-START | 07.12.2026 19:53 Europe/Rome | PRE-GATE-CONSOLIDATION | ChatGPT | base 65d8efc850eb877fdbd8fa700b306575a3a60de3 | sola verifica locale dei candidati P4-CANCEL, P4-KO-INPUT, P3-HUD-LOCATOR e compatibilità sul P5 corrente; nessuna integrazione né modifica ai candidati, nessuna nuova funzionalità; autocontrollo. Main 09e0278c721869dac03aa4c98e4a3ca19e60d0d1.
+
+## Prenotazione ChatGPT — PRE-GATE-CONSOLIDATION-QA, 2026-12-07 20:52 Europe/Rome
+- EVT-20261207-CHATGPT-030-START | 07.12.2026 20:52 Europe/Rome | PRE-GATE-CONSOLIDATION-QA | ChatGPT | base 7455feebddfe8346aaf79fa2916fa2517318ebf6 | branch arena-due-turbo-plus, solo registro; in lettura candidati P4-CANCEL, P4-KO-INPUT, P3-HUD-LOCATOR, P5-GATE-DISCOVERY | recuperare checkpoint 029 rimasto aperto e verificare compatibilità del gate con nuove suite, senza integrare o alterare candidati, nessun bilanciamento. Autocontrollo. Main 09e0278c721869dac03aa4c98e4a3ca19e60d0d1.
