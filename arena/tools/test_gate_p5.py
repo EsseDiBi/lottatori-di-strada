@@ -1,10 +1,12 @@
 """Local orchestration tests; do not imply that the game suite ran."""
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from gate_p5 import execute, git, plan
 
 
@@ -65,6 +67,16 @@ class GateTests(unittest.TestCase):
                                  ('missing', ['nonexistent-arena-gate-executable'])], timeout=0.1)
         self.assertEqual(result['status'], 'FAIL')
         self.assertTrue(all('error' in s for s in result['steps']))
+
+    def test_python_optimization_cannot_disable_assertions(self):
+        for level in ('1', '2'):
+            with self.subTest(level=level), patch.dict(os.environ, {'PYTHONOPTIMIZE': level}):
+                result = self.run_steps([('assertion', [sys.executable, '-c', 'assert False, "proof"'])])
+                self.assertEqual(result['status'], 'FAIL')
+                self.assertEqual(result['steps'][0]['exit_code'], 1)
+                self.assertIn('AssertionError: proof', (self.out / 'assertion.log').read_text())
+                # Preserve the caller's environment; only the child is sanitized.
+                self.assertEqual(os.environ['PYTHONOPTIMIZE'], level)
 
     def test_empty_plan_cannot_pass(self):
         self.assertEqual(self.run_steps([])['status'], 'FAIL')
