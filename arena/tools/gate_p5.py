@@ -32,7 +32,7 @@ def check_checkout(root, expected):
 
 
 def plan(out):
-    tests = ['engine', 'touch', 'render', 'terrain', 'terrain-path', 'terrain-integration']
+    tests = ['engine', 'touch', 'render', 'docs', 'terrain', 'terrain-path', 'terrain-integration']
     yield 'node-tests', ['node', '--test', *[f'arena/{n}.test.mjs' for n in tests]]
     for name in ['bot', 'touch', 'render', 'terrain', 'replay', 'perf']:
         yield f'qa-{name}', ['node', f'arena/tools/qa_{name}.mjs']

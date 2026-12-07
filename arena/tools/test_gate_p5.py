@@ -33,7 +33,9 @@ class GateTests(unittest.TestCase):
     def test_complete_plan(self):
         commands = list(plan(self.out))
         self.assertEqual(len(commands), 10)
-        self.assertEqual(len(commands[0][1]), 8)
+        self.assertEqual(commands[0][1][:2], ['node', '--test'])
+        self.assertEqual(commands[0][1][2:], [f'arena/{n}.test.mjs' for n in [
+            'engine', 'touch', 'render', 'docs', 'terrain', 'terrain-path', 'terrain-integration']])
         self.assertEqual(len({name for name, _ in commands}), 10)
         self.assertEqual([name for name, _ in commands[-3:]], ['smoke-browser', 'smoke-layout', 'smoke-terrain'])
 
