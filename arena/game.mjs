@@ -26,12 +26,13 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput(
 // Rotating moves the pads away from a held finger: its old vector would stay stuck. Clear it;
 // the old pointer is then ignored until a new touch (see touch.test.mjs).
 matchMedia('(orientation: portrait)').addEventListener('change',clearInput);
-window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();keys.add(k);if(!e.repeat&&k==='q')toggle(s.p,-38);if(!e.repeat&&k==='e')toggle(s.p,65)});
+function togglePlayer(z){if(!s.winner)toggle(s.p,z)}
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();keys.add(k);if(!e.repeat&&k==='q')togglePlayer(-38);if(!e.repeat&&k==='e')togglePlayer(65)});
 window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 // Buttons act on pointerdown: with another finger held on a pad, Chromium sends no click.
 // onclick only serves keyboard/programmatic activation (detail 0), so a real click acts once.
 function button(id,act){const b=document.querySelector(id);b.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();act()};b.onclick=e=>{if(e.detail===0)act()}}
 button('#attack',()=>{attackUntil=performance.now()+120});
-button('#burrow',()=>toggle(s.p,-38));button('#fly',()=>toggle(s.p,65));button('#reset',()=>{s=newGame({terrain:true});clearInput()});
+button('#burrow',()=>togglePlayer(-38));button('#fly',()=>togglePlayer(65));button('#reset',()=>{s=newGame({terrain:true});clearInput()});
 function draw(now){drawArena(g,s,now);status.textContent=s.winner?'Vince '+s.winner:'Moto Moto '+s.p.hp+' PV — Il Pro '+s.b.hp+' PV';}
 let last=performance.now(),acc=0;function frame(now){acc+=Math.min(.1,(now-last)/1000);last=now;let dx=Number(keys.has('d')||keys.has('arrowright'))-Number(keys.has('a')||keys.has('arrowleft')),dy=Number(keys.has('s')||keys.has('arrowdown'))-Number(keys.has('w')||keys.has('arrowup'));while(acc>=1/60){const t=touch.input(s.p),moving=touch.state('move').id!==null;tick(s,T.input||{dx:moving?t.dx:dx,dy:moving?t.dy:dy,aim:t.aim||aim,attack:t.attack||fire||now<attackUntil||keys.has(' ')},1/60);acc-=1/60}draw(now);requestAnimationFrame(frame)}requestAnimationFrame(frame);
