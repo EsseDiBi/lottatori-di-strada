@@ -1,14 +1,51 @@
-// Lottatori di Strada - funziona anche senza rete e si aggiorna da solo.
-const VERSIONE='lds-236-belgian-rev06';
-const FILE=['./','./index.html','./manifest.webmanifest','./icona-192.png','./icona-512.png','./img/belgian-combat.js?rev=06','./img/belgian/fx-wave-0.png','./img/belgian/fx-wave-1.png','./img/belgian/fx-wave-2.png','./img/belgian/fx-wave-hit.png','./img/belgian/fx-ray-0.png','./img/belgian/fx-ray-1.png','./img/belgian/fx-havana-dust.png','./img/belgian-garage.js','./img/arene/gallarate.png','./img/belgian/silver-kick-return.png','./img/belgian/silver-kick-prep.png','./img/belgian/silver-hit-hard.png','./img/belgian/base-kick-return.png','./img/belgian/base-kick-prep.png','./img/belgian/base-hit-hard.png','./img/belgian/silver-rise-prep.png','./img/belgian/silver-rise-hit.png','./img/belgian/silver-punch-start.png','./img/belgian/silver-punch-prep.png','./img/belgian/silver-palm.png','./img/belgian/silver-core-fire.png','./img/belgian/silver-core-charge.png','./img/belgian/silver-boost.png','./img/belgian/havana-3.png','./img/belgian/havana-2.png','./img/belgian/havana-1.png','./img/belgian/havana-0.png','./img/belgian/fx-pulse.png','./img/belgian/fx-jet.png','./img/belgian/fx-core.png','./img/belgian/fx-beam.png','./img/belgian/base-rise-prep.png','./img/belgian/base-rise-hit.png','./img/belgian/base-punch-start.png','./img/belgian/base-punch-prep.png','./img/belgian/base-block.png','./img/belgian/base-charge.png','./img/belgian/base-ciao.png','./img/belgian/base-crouch.png','./img/belgian/base-down.png','./img/belgian/base-hit.png','./img/belgian/base-jump.png','./img/belgian/base-kick.png','./img/belgian/base-kiss.png','./img/belgian/base-punch.png','./img/belgian/base-walk.png','./img/belgian/base-win.png','./img/belgian/guardia-rev02.png','./img/belgian/ritratto-rev02.png','./img/belgian/silver-block.png','./img/belgian/silver-down.png','./img/belgian/silver-guard.png','./img/belgian/silver-hover.png','./img/belgian/silver-kick.png','./img/belgian/silver-punch.png','./img/finali/belgian.png','./img/motomoto.js','./img/motomoto-combat.js','./img/arene/varese.png','./img/finali/motomoto.png'];
-self.addEventListener('install',e=>{ e.waitUntil(caches.open(VERSIONE).then(c=>c.addAll(FILE))); self.skipWaiting(); });
-self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VERSIONE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())); });
+// Lottatori di Strada: cache valida per versione, senza mescolare HTML e immagini.
+const VERSIONE='lds-237-roster-r07';
+const FILE=['./','./index.html','./manifest.webmanifest','./icona-192.png','./icona-512.png','./img/belgian/fx-wave-0.png?v=07','./img/belgian/fx-wave-1.png?v=07','./img/belgian/fx-wave-2.png?v=07','./img/belgian/fx-wave-hit.png?v=07','./img/belgian/fx-ray-0.png?v=07','./img/belgian/fx-ray-1.png?v=07','./img/belgian/fx-havana-dust.png?v=07','./img/belgian-garage.js','./img/arene/gallarate.png','./img/belgian/silver-kick-return.png?v=07','./img/belgian/silver-kick-prep.png?v=07','./img/belgian/silver-hit-hard.png?v=07','./img/belgian/base-kick-return.png?v=07','./img/belgian/base-kick-prep.png?v=07','./img/belgian/base-hit-hard.png?v=07','./img/belgian/silver-rise-prep.png?v=07','./img/belgian/silver-rise-hit.png?v=07','./img/belgian/silver-punch-start.png?v=07','./img/belgian/silver-punch-prep.png?v=07','./img/belgian/silver-palm.png?v=07','./img/belgian/silver-core-fire.png?v=07','./img/belgian/silver-core-charge.png?v=07','./img/belgian/silver-boost.png?v=07','./img/belgian/havana-3.png?v=07','./img/belgian/havana-2.png?v=07','./img/belgian/havana-1.png?v=07','./img/belgian/havana-0.png?v=07','./img/belgian/fx-pulse.png?v=07','./img/belgian/fx-jet.png?v=07','./img/belgian/fx-core.png?v=07','./img/belgian/fx-beam.png?v=07','./img/belgian/base-rise-prep.png?v=07','./img/belgian/base-rise-hit.png?v=07','./img/belgian/base-punch-start.png?v=07','./img/belgian/base-punch-prep.png?v=07','./img/belgian/base-block.png?v=07','./img/belgian/base-charge.png?v=07','./img/belgian/base-ciao.png?v=07','./img/belgian/base-crouch.png?v=07','./img/belgian/base-down.png?v=07','./img/belgian/base-hit.png?v=07','./img/belgian/base-jump.png?v=07','./img/belgian/base-kick.png?v=07','./img/belgian/base-kiss.png?v=07','./img/belgian/base-punch.png?v=07','./img/belgian/base-walk.png?v=07','./img/belgian/base-win.png?v=07','./img/belgian/guardia-rev02.png?v=07','./img/belgian/ritratto-rev02.png?v=07','./img/belgian/silver-block.png?v=07','./img/belgian/silver-down.png?v=07','./img/belgian/silver-guard.png?v=07','./img/belgian/silver-hover.png?v=07','./img/belgian/silver-kick.png?v=07','./img/belgian/silver-punch.png?v=07','./img/finali/belgian.png','./img/motomoto.js','./img/motomoto-combat.js','./img/arene/varese.png','./img/finali/motomoto.png'];
+const OPTIONAL=FILE.filter(p=>p!=='./'&&p!=='./index.html');
+const LOCAL_PREFIX='lds-';
+const SCOPE=new URL(self.registration.scope);
+const html=req=>req.mode==='navigate'||req.destination==='document';
+const critical=url=>/\/img\/(?:belgian|motomoto)/.test(url.pathname);
+function usable(res,req){
+ if(!res?.ok)return false;
+ const mime=(res.headers.get('Content-Type')||'').toLowerCase();
+ if(req.destination==='image')return mime.startsWith('image/');
+ if(req.destination==='script')return /(?:javascript|ecmascript)/.test(mime);
+ if(req.destination==='style')return mime.startsWith('text/css');
+ return html(req)?mime.startsWith('text/html'):true;
+}
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const cache=await caches.open(VERSIONE);
+ await cache.addAll(['./','./index.html']);
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ const names=await caches.keys();
+ await Promise.all(names.filter(k=>k.startsWith(LOCAL_PREFIX)&&k!==VERSIONE).map(k=>caches.delete(k)));
+ await self.clients.claim();
+ const cache=await caches.open(VERSIONE);
+ for(let i=0;i<OPTIONAL.length;i+=8){
+  await Promise.allSettled(OPTIONAL.slice(i,i+8).map(p=>cache.add(new Request(p,{cache:'reload'}))));
+ }
+})()));
 self.addEventListener('fetch',e=>{
-  const r=e.request; if(r.method!=='GET') return;
-  const u=new URL(r.url);
-  if(u.origin===location.origin){ // prima la rete (cosi' arrivano gli aggiornamenti), poi la copia salvata
-    e.respondWith(fetch(r.url,{cache:'no-cache'}).then(res=>{ /*FUGA2: sempre la versione fresca*/ const c=res.clone(); caches.open(VERSIONE).then(x=>x.put(r,c)); return res; }).catch(()=>caches.match(r).then(x=>x||caches.match('./index.html'))));
-  } else if(u.hostname.endsWith('fonts.googleapis.com')||u.hostname.endsWith('fonts.gstatic.com')){ // caratteri: copia salvata
-    e.respondWith(caches.match(r).then(x=>x||fetch(r).then(res=>{ const c=res.clone(); caches.open(VERSIONE).then(y=>y.put(r,c)); return res; })));
+ const req=e.request;if(req.method!=='GET')return;
+ const url=new URL(req.url);
+ if(url.origin!==SCOPE.origin||!url.pathname.startsWith(SCOPE.pathname))return;
+ e.respondWith((async()=>{
+  const cache=await caches.open(VERSIONE);
+  let live;
+  try{
+   live=await fetch(req,{cache:'no-cache'});
+   if(!usable(live,req)&&critical(url))live=await fetch(req,{cache:'reload'});
+   if(usable(live,req)){e.waitUntil(cache.put(req,live.clone()).catch(()=>{}));return live;}
+  }catch(_){}
+  const known=await cache.match(req);
+  if(usable(known,req))return known;
+  if(html(req)){
+   const page=await cache.match(new URL('./index.html',SCOPE));
+   if(usable(page,req))return page;
   }
+  return live&&!live.ok?live:Response.error();
+ })());
 });
