@@ -48,6 +48,7 @@
   }
 
   function evolve(definition) {
+    definition.defMul*=.93;
     Object.assign(definition, {rangedKind:'frenchieFist', proj:'frenchieFist',
       rangedName:'Pugno a molla', projSpeed:34, projDmg:10, jumpV:-18,
       superName:'Hydra Fists'});
@@ -100,7 +101,7 @@
     const lane=tick/5;
     const y=f.y-115+[0,-27,29,-48,13,-15,43,-35,0][lane];
     projectiles.push({o:f,kind:'frenchieFist',x:f.x+f.facing*54,y,
-      vx:f.facing*(16+lane%3*3),dir:f.facing,dmg:lane===8?6:3.2,
+      vx:f.facing*(16+lane%3*3),dir:f.facing,dmg:lane===8?5:2.6,
       life:64,r:0,sup:true,lane});
   }
 
