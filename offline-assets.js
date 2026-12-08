@@ -1,6 +1,6 @@
 // Generato da tools/update-offline-manifest.py.
 self.LDS_OFFLINE_MANIFEST = {
-  version: "6d515e7cf1241745ad6a0422a5ea67b53a809c28fe9c7177c7227fb64927a8e9",
+  version: "7cae4a9e7ed20b9e3160a68f6a08cfcddee8441913988c0264b360dcb065b56a",
   assets: {
     "forme_ilpro_metal.js": "4c9b08323c3331f27568b1057859e8840bcca8ab59906c8a25f59132d936e4f3",
     "icona-192.png": "c23fa56702c1026006071870599155c7905dd8dcca5bbcb31c3ef781cbe27706",
@@ -598,7 +598,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/maxbiondo.js": "f280925cf5e519e99ef3bd5299dabb3c916e9319afb8bed859647d3406601478",
     "img/mecha2.js": "840dc761c957bfe064866931b75ff69aaf10d41f70683e1eeceec8800d8bcc69",
     "img/metalnerd.png": "69ab5400be3b3ff6d40f42e2bc3d37fe0b6038bae8539cdb5e8c88b031e5bf0f",
-    "img/mondiale.js": "6e2d7967b2add276c4284c534ff7d4040805b122ed355ba05940e8e178a8f58e",
+    "img/mondiale.js": "93877ca92423d57e36c5ef24aae4be8a6d2e0c8bc07c6ceb38b0fc0d069ebac5",
     "img/monica.js": "9564b4e66df414898d9f70104255091e94dc009777ecbb6ce7bf6dc6aebdd5f9",
     "img/monica_dark.js": "249f432eeb1dd01bfa6f17c3ab899ed0d22e3ec721da42b92eeb447b2883904c",
     "img/morex/accovacciato.png": "c2619c32774a2bb92e6f077e7a5b666593d5311a7528272e99f74e54c4029bac",
@@ -764,7 +764,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/proj/pj_pallone.png": "99893db258af64de77700283c4c8307478f940adcb0c2740cf7fa946d26dff09",
     "img/ruben.js": "f2276956c974f823d23fd93521ad32b9979a6bc9f0a8d3a6381b1b62a275ce99",
     "img/sagra.png": "afabc7466d95a1eb789d0b935f5b4bbf55fc1e360526deed188ab33f27f47a87",
-    "img/sale.js": "a3cff28d7ad9d94ab4630895a0238031bc9fb713618297ae0a06ba360cd4464b",
+    "img/sale.js": "cb560a0a5fec8b3d87119b5c1bc7a2af8a5f3f8cabd7963e3cb5bd4a571c6cf0",
     "img/salita.jpg": "16b9624861d753fe5cf043993a508e6ee903505b2ac427224aeb5e3c773317d0",
     "img/scritte.js": "962631912fc732281d35d3a0e4faebc980537a6e056fc67e39a4a89816804c37",
     "img/scritte2.js": "3a3780c4daf39d8280c380aabf1ce066e4a7c53c17183337ed62ccb5dfb4b887",
@@ -852,6 +852,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/socciaman/tifo.png": "f0302d51953c8d40af06652533615a7f063d80d4556b5ae0e1958dbbebb03c50",
     "img/socciaman/tortellino.png": "6814f39110067e0940e52ce22e74687af688fa2e33280280a5c9b07a9fb0b201",
     "img/socciaman/vittoria.png": "9b38e13e989083f974dca1cb8c314940cc07e66ecb3d2a9937b8a7d807f3f23f",
+    "img/stile-lottatori.js": "c17b11c4d8d48c5edcc9db71bf0f98da9935a2351d71e60812b80de3d71a1ea2",
     "img/storie6.js": "c4a935f4a35f87d2d4f592861c5b3b07bb4d6a7b8cc840221c589231af91e7cb",
     "img/tonio.js": "39c76571b98b99f6f0693bd14ea0ab4d1cc4b178f67061cc74663090476e9aa5",
     "img/treno.png": "74cdf66ced4538d9ce7f28a0d2589f1fbbbcd48a2f7849f1d95ba29b856c8104",
@@ -973,7 +974,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/zeta/tuffo_impatto.png": "749c4c11ee594b3d836057f7d5867b19b907dbda2c3432ea73a46f8c7a83b9d9",
     "img/zeta/tuffo_su.png": "cf657be5564755d2e94ed0f7004b073e98a8ff4dad9d230d7bcd10e3bcdb953c",
     "img/zeta/vittoria.png": "d902a19f7e16b2f20a2f10c80e040096629aee3a0548e928c1697ac5d4bd5492",
-    "index.html": "07f1c7b6a54097f248e57401a9cfea199472d93a475b9446b16e2f8662007a80",
+    "index.html": "cefbf469512521141c8e9b1ecdcb4e9b2409f544a37d74b9aeaea49397b5d315",
     "manifest.webmanifest": "4a1eac74e2fc57f3b7a3547e50d975b290ce1b81f980cac68eac9c6b07de8297",
     "metalnerd.png": "69ab5400be3b3ff6d40f42e2bc3d37fe0b6038bae8539cdb5e8c88b031e5bf0f",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",

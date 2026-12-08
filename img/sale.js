@@ -87,14 +87,22 @@ function saleMond(r){ try{ const o=JSON.parse(localStorage.getItem('lds-mond')||
 function saleTrofei(S,M){ M=M||{}; return [['coppa','#c9d2e0','Coppa d\'argento','Torneo vinto a Normale',S.torN>0],['coppa','#ffc933','Coppa d\'oro','Torneo vinto a Difficile',S.torH>0],['corona','#ffc933','Corona','Torneo vinto senza rivincite',S.pul>0],['stella','#3fd6ff','Stella','Un round perfetto, senza un graffio',S.perf>0],['guanto','#ec3a52','Guantone','10 incontri vinti'+(S.w<10?' ('+S.w+'/10)':''),S.w>=10],['sacco','#b0703c','Sacco','10 minuti in sala di allenamento'+(S.tr<600?' ('+Math.floor(S.tr/60)+'/10)':''),S.tr>=600],['mano','#ffc933','Mano d\'Oro','Mondiale degli Schiaffi vinto',M.n>0],['coppa','#b06cff','Coppa spettrale','Evil SDB potenziato battuto dopo il Mondiale',M.evil>0]]; }
 function saleTempo(s){ s=Math.round(s||0); const h=Math.floor(s/3600), m=Math.floor(s%3600/60); return h?h+' h '+m+' min':(m?m+' min':s+' s'); }
 function saleRitr(r){
-  const k=r.spriteKey, oscuro=k+'_dark', SP=SPRITES[r.dark&&SPRITES[oscuro]?oscuro:k]||{};
-  return mostriRitr(r)||portraitOf(r.dark&&SPRITES[oscuro]?oscuro:k)||SP.ritratto?.src||SP.guardia?.src||'';
+  if(mostroOf(r)) return mostriRitr(r);
+  const k=chiaveStile(r), SP=trofeoPose(r);
+  if(!SP) return '';
+  return portraitOf(SPRITES[k]?k:r.spriteKey)||ritrattoLottatore(SP?.ritratto||SP?.guardia,k);
 }
 function salaRitratto(r){
-  const im=new Image(), url=saleRitr(r);
+  const im=new Image();
   im.alt='';
-  if(url) im.src=url;
-  else im.hidden=true;
+  im.hidden=true;
+  const deadline=performance.now()+12000;
+  const mostra=()=>{
+    const url=saleRitr(r);
+    if(url){ im.src=url; im.hidden=false; }
+    else if(performance.now()<deadline) setTimeout(()=>{ if(im.isConnected) mostra(); },150);
+  };
+  mostra();
   return im;
 }
 function saleNome(k){ const r=ROSTER.find(x=>stKey(x)===k||x.spriteKey===k); if(r) return r.name; const p=PRESETS.find(x=>x.spriteKey===k||x.mk===k); return p?p.base:k; }
@@ -140,7 +148,7 @@ function salaStanza(cv,r,S,T){ const g=cv.getContext('2d'), lo=document.createEl
     const im=trofeoPose(r)?.guardia;
     if(evOk(im)){
       const sc=Math.min(1.45,175/im.height,150/im.width), w=im.width*sc, h=im.height*sc;
-      g.drawImage(im,250-w/2,196-h,w,h);
+      g.drawImage(spriteLottatore(im,chiaveStile(r)),250-w/2,196-h,w,h);
     }else if(performance.now()<deadline){
       setTimeout(()=>drawGuardia(deadline),100);
     }else{

@@ -14,3 +14,5 @@ Quando si lavora su Lottatori di Strada, il coordinatore attiva il team in `.cod
 Per un intervento visivo coinvolgi direzione artistica e grafica. Per una modifica al gioco coinvolgi il collaudo dopo l'implementazione. Le revisioni si svolgono in sola lettura salvo esplicita assegnazione. Assegna a un solo agente ogni file da modificare. Raccogli da ciascun ruolo le prove, le priorità e ciò che resta da verificare. Se la chat non offre i profili personalizzati, usa normali subagenti con il mandato corrispondente letto dal TOML.
 
 Prima del collaudo offline e del rilascio, rigenera `offline-assets.js` con `python tools/update-offline-manifest.py` dopo le modifiche a HTML o agli asset. Verifica che il manifesto corrisponda ai file con `python tools/update-offline-manifest.py --check`.
+
+Per gli sprite dei lottatori usa Gio JJ e Biscio base come riferimenti per contorni e ombre. Mantieni i colori identificativi e verifica in arena almeno guardia, attacco, incassato e KO nelle forme interessate. Il trattamento comune in `img/stile-lottatori.js` riguarda i corpi e i ritratti.
