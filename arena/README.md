@@ -10,7 +10,7 @@ Dalla radice del repository, con un checkout del candidato da verificare:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Aprire http://127.0.0.1:8000/arena/ nel browser. Nessuna compilazione necessaria. Chiudere il server con Ctrl+C. Per una prova su un telefono fisico, usare esclusivamente la rete privata autorizzata e seguire [il protocollo dispositivo](docs/device-playtest.md). Non pubblicare né aprire porte verso Internet.
+Aprire http://127.0.0.1:8000/arena/ nel browser. Nessuna compilazione necessaria. Chiudere il server con Ctrl+C. Per una prova su un telefono fisico, non esporre la radice del checkout alla LAN: esportare da SHA soltanto i file runtime in una cartella temporanea nuova, usare esclusivamente la rete privata fidata e autorizzata e seguire [il protocollo dispositivo](docs/device-playtest.md). Non pubblicare né aprire porte verso Internet.
 
 Desktop: WASD/frecce per muovere, mouse per mirare, clic/spazio per attaccare, Q per scavo/riemersione, E per volo/atterraggio. Touch: pad sinistro per muovere, destro per mirare e attaccare, pulsanti Attacco, Scava/emerge, Vola/atterra e Ricomincia.
 
@@ -28,4 +28,4 @@ Il gate scrive report e screenshot fuori dal checkout. Conservare SHA, output e 
 
 ## Stato
 
-P1, P3 e P4 integrati; P5 integrato da Vera il 7 dicembre 2026 con gate automatico 10/10. P5-FIX, P5-TEST e P4-CANCEL-REV rimangono candidati da rivedere e integrare separatamente. La prova su telefono fisico e il playtest umano restano aperti. Multiplayer, roster completo, squadre e progressione non ancora realizzati. Non anticipare il bilanciamento prima della verifica delle correzioni P5. Per fonti e lezioni documentali, vedere [benchmark](docs/benchmark.md).
+Riferimento storico al ramo progetto ce6166c del 8 dicembre 2026: P1, P3, P4, P5, P5-FIX, P5-TEST e P4-CANCEL-REV risultano integrati nei checkpoint di Vera. Gate aggiornato, correzioni KO e HUD e questo protocollo sono ancora candidati da revisionare; verificare sempre HANDOFF per lo stato corrente. La prova su telefono fisico e il playtest umano restano aperti. Multiplayer, roster completo, squadre e progressione non ancora realizzati. Non anticipare il bilanciamento prima dei gate e delle correzioni pendenti. Volo e scavo definitivi dipenderanno dalle mosse specifiche della forma di ciascun lottatore, non dalle abilità dimostrative del prototipo. Per fonti e lezioni documentali, vedere [benchmark](docs/benchmark.md).
