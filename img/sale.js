@@ -59,7 +59,19 @@ try{ const _dhT=drawHUD; if(typeof _dhT!=='function') throw 0; drawHUD=function(
     ctx.textAlign='center'; ctx.lineJoin='round'; ctx.font='700 15px '+FU; ctx.lineWidth=4; ctx.strokeStyle='#120d22'; const a='ALLENAMENTO - Avversario: '+TRDM[SALE.tr.dm][1]; ctx.strokeText(a,W/2,94); ctx.fillStyle='#ffc933'; ctx.fillText(a,W/2,94);
     if(T.lastF>-900){ const b='Ultimo colpo: '+Math.round(T.last)+'   Serie: '+T.cn+(T.cn===1?' colpo, ':' colpi, ')+Math.round(T.cd)+' danni'; ctx.strokeText(b,W/2,114); ctx.fillStyle='#f4efe6'; ctx.fillText(b,W/2,114); }
     ctx.restore(); return r; }; }catch(e){}
-function trMosse(){ const d=G&&G.d1; if(!d) return ''; const M=(typeof MOVESET!=='undefined'&&MOVESET[d.spriteKey])||{}, L=[['Combo','pugno, pugno, calcio, tutti a segno'],['A distanza'+(M.rName?' - '+M.rName:''),'gi\u00f9 poi avanti + P, oppure tieni premuto P'],['Speciale - '+(M.sName||d.special||'Colpo speciale'),'gi\u00f9 poi indietro + C, oppure P + C insieme'],['Montante'+(M.uName?' - '+M.uName:''),'gi\u00f9 + P'],['Sgambetto','gi\u00f9 + C: fa cadere, si para solo bassi'],['Presa','avanti + P attaccati'],['Super - '+(M.supName||d.superName||'Super'),'tasto Super a barra piena'],['Parata','indietro in piedi, gi\u00f9-indietro per i colpi bassi']];
+function trMosse(){ const d=G&&G.d1; if(!d) return ''; const M=(typeof MOVESET!=='undefined'&&MOVESET[d.spriteKey])||{}, L=[
+  ['Combo','pugno, pugno, calcio, tutti a segno'],
+  ['A distanza'+(M.rName?' - '+M.rName:''),'giù, poi avanti + P'],
+  ['Speciale - '+(M.sName||d.special||'Colpo speciale'),'SPEC con leva al centro. Ricarica di 6 secondi'],
+  ['Montante'+(M.uName?' - '+M.uName:''),'giù + P'],
+  ['Pugno basso','giù-indietro + P'],
+  ['Sgambetto','giù + C'],
+  ['Attacco aereo','P o C in salto'],
+  ['Presa','avanti o indietro + P da vicino'],
+  ['Super - '+(M.supName||d.superName||'Super'),'sinistra o destra + SPEC a barra piena'],
+  ['Evoluzione','giù + SPEC a barra piena, se disponibile'],
+  ['Parata','indietro in piedi, giù-indietro per i colpi bassi']
+];
   return L.map(x=>'<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join(''); }
 function trRow(){ const ov=$('#ovPause'); if(!ov) return; let row=document.getElementById('trRow'); if(!row){ row=document.createElement('div'); row.id='trRow'; row.innerHTML='<div class="row"><button class="btn ghost small" id="trDm" type="button"></button><button class="btn ghost small" id="trSup" type="button"></button><button class="btn ghost small" id="trMv" type="button">Mosse</button></div><div id="trList" hidden></div>';
     const rows=ov.querySelectorAll('.row'); ov.insertBefore(row,rows[rows.length-1]||null);

@@ -2,7 +2,10 @@
 (function(root){
   'use strict';
 
-  const references = new Set(['biscio','giojj','giojj_rugby','frenchie','frenchie_uniforme']);
+  const references = new Set(['biscio','giojj','giojj_rugby']);
+  const detailed = new Set([
+    'pappy','pappy_42','ape','ape_mutante','belgian','belgian_argento','frenchie','frenchie_uniforme'
+  ]);
   const nonFighters = new Set(['gatti']);
   const nonFighterPath = /(?:^|\/)(?:fx|proj|arene|finali|vignette)\//i;
   const transformed = new Map();
@@ -56,6 +59,38 @@
     return true;
   }
 
+  // Group neighbouring shades into light/dark masses while keeping the channel differences.
+  function paintDetailed(ctx,width,height){
+    const pixels = ctx.getImageData(0,0,width,height);
+    const out = pixels.data;
+    const source = new Uint8ClampedArray(out);
+    const row = width*4;
+    const near = [-row,-4,4,row];
+    const luma = (r,g,b)=>(r+2*g+b)/4;
+    for(let y=1;y<height-1;y++) for(let x=1;x<width-1;x++){
+      const i = y*row+x*4;
+      const a = source[i+3];
+      if(a<24) continue;
+      const r=source[i],g=source[i+1],b=source[i+2];
+      const light=luma(r,g,b);
+      let sum=light*2,count=2,edge=false;
+      for(const offset of near){
+        const n=i+offset;
+        if(source[n+3]<24) edge=true;
+        if(Math.abs(source[n+3]-a)>24) continue;
+        if(Math.max(Math.abs(r-source[n]),Math.abs(g-source[n+1]),Math.abs(b-source[n+2]))>38) continue;
+        sum+=luma(source[n],source[n+1],source[n+2]);count++;
+      }
+      const ramp=20*Math.round(sum/(20*count));
+      // Reinforce the existing dark rim only. Light highlights and transparent tips stay crisp.
+      const shade=edge&&light<104?Math.min(ramp,light-12):ramp;
+      const delta=Math.max(-Math.min(r,g,b,20),Math.min(255-Math.max(r,g,b),14,Math.round(shade-light)));
+      out[i]=r+delta;out[i+1]=g+delta;out[i+2]=b+delta;
+    }
+    ctx.putImageData(pixels,0,0);
+    return true;
+  }
+
   function sprite(image,key){
     if(!image||image.complete===false||!image.width||!image.height) return image;
     if(references.has(key)||nonFighters.has(key)||unchanged.has(image)) return image;
@@ -71,7 +106,8 @@
       canvas.height=image.height;
       const ctx=canvas.getContext('2d',{willReadFrequently:true});
       ctx.drawImage(image,0,0);
-      if(!paint(ctx,canvas.width,canvas.height)){
+      const painter=detailed.has(key)?paintDetailed:paint;
+      if(!painter(ctx,canvas.width,canvas.height)){
         unchanged.add(image);
         return image;
       }
