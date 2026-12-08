@@ -35,7 +35,7 @@ async function store(cache, previous, url, hash) {
   const known = previous && await previous.match(url, {ignoreSearch: true});
   if (await matches(known, hash, url)) {
     await cache.put(url, known);
-    return;
+    return true;
   }
   let response = await fetch(url);
   if (!await matches(response, hash, url)) {
@@ -43,6 +43,7 @@ async function store(cache, previous, url, hash) {
     if (!await matches(response, hash, url)) throw new Error('Risorsa offline non valida: ' + url);
   }
   await cache.put(url, response);
+  return false;
 }
 
 async function previousGameCache() {
@@ -59,23 +60,33 @@ async function installSnapshot() {
   if (await cache.match(READY)) return;
   try {
     const previous = await previousGameCache();
+    const previousFiles = previous ? (await previous.keys()).filter(request => request.url !== READY) : [];
+    let compatible = previousFiles.length === FILES.size &&
+      previousFiles.every(request => FILES.has(request.url));
     const entries = [[INDEX, FILES.get(INDEX)]];
     for (const entry of FILES) if (entry[0] !== INDEX) entries.push(entry);
     for (let i = 0; i < entries.length; i += 8) {
       const jobs = entries.slice(i, i + 8).map(([url, hash]) => store(cache, previous, url, hash));
-      const failed = (await Promise.allSettled(jobs)).find(job => job.status === 'rejected');
+      const results = await Promise.allSettled(jobs);
+      const failed = results.find(job => job.status === 'rejected');
       if (failed) throw failed.reason;
+      if (compatible) {
+        compatible = results.every((result, offset) => result.value || entries[i + offset][0] === INDEX);
+      }
     }
     await cache.put(READY, new Response(version));
+    return compatible;
   } catch (error) {
     await caches.delete(CACHE);
     throw error;
   }
 }
 
-// L'aggiornamento aspetta la chiusura delle schede controllate: una partita
-// aperta continua a leggere risorse e codice dello stesso rilascio.
-self.addEventListener('install', event => event.waitUntil(installSnapshot()));
+// Se cambia solo l'HTML, la partita aperta può continuare a usare gli stessi
+// asset. La prossima apertura del gioco riceve subito i nuovi comandi.
+self.addEventListener('install', event => event.waitUntil((async () => {
+  if (await installSnapshot()) await self.skipWaiting();
+})()));
 self.addEventListener('activate', event => event.waitUntil((async () => {
   for (const name of await caches.keys()) {
     if (name === CACHE) continue;
