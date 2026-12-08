@@ -1,6 +1,6 @@
 // Generato da tools/update-offline-manifest.py.
 self.LDS_OFFLINE_MANIFEST = {
-  version: "bfeafdc351cb75fb66632ed6538da663a864b321f18899b4bc4f95a83eed4e64",
+  version: "8a1795c335d6a1a6498c8f918e49d9c4b736a20945b3fce4e232cb833b8ac6f6",
   assets: {
     "forme_ilpro_metal.js": "4c9b08323c3331f27568b1057859e8840bcca8ab59906c8a25f59132d936e4f3",
     "icona-192.png": "c23fa56702c1026006071870599155c7905dd8dcca5bbcb31c3ef781cbe27706",
@@ -1085,7 +1085,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/zeta/tuffo_impatto.png": "749c4c11ee594b3d836057f7d5867b19b907dbda2c3432ea73a46f8c7a83b9d9",
     "img/zeta/tuffo_su.png": "cf657be5564755d2e94ed0f7004b073e98a8ff4dad9d230d7bcd10e3bcdb953c",
     "img/zeta/vittoria.png": "d902a19f7e16b2f20a2f10c80e040096629aee3a0548e928c1697ac5d4bd5492",
-    "index.html": "d04b7b7b793b48eabdacbb92241ba7662c797d6f685c8e2d1b2e908cf15d6e16",
+    "index.html": "3d8608b6540c164c3726dfa383693c394eadea5345d0f04caafa11db244b08ed",
     "manifest.webmanifest": "4a1eac74e2fc57f3b7a3547e50d975b290ce1b81f980cac68eac9c6b07de8297",
     "metalnerd.png": "69ab5400be3b3ff6d40f42e2bc3d37fe0b6038bae8539cdb5e8c88b031e5bf0f",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",

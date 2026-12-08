@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta name="lds-release" content="arcade-r02"><script>/*BELGIAN_ATOMIC_R07*/
+<!doctype html><html><head><meta name="lds-release" content="arcade-r03"><script>/*BELGIAN_ATOMIC_R07*/
 /* Bel Gian, candidato: pose pixel art 480p-sourced a posa distinta, set base e argento, ritaglio e allineamento al suolo. */
 (function(root){"use strict";
 const stats={forza:5,resistenza:5,velocita:7,agilita:7}; // REV03: budget 24; portata Havana separata dallo spostamento del lottatore
@@ -920,13 +920,27 @@ function dark3Roster(){
     Object.assign(d,{dark:true,id:base.id+'_dk',name:'Evil '+base.name,base:'Evil '+(base.base||base.name)});
     ROSTER.push(d);
   }
-  if(dark3Roster.loading) return;
-  dark3Roster.loading=true;
-  Promise.all(['img/separatrice_dark.js','img/monica_dark.js','img/dark3.js'].map(src=>new Promise(resolve=>{
+  dark3Sources().then(()=>dark3All(0)).catch(()=>{});
+}
+// Il caricamento dei disegni non aggiunge lottatori né assegna uno sblocco.
+function dark3Sources(){
+  if(!dark3Sources.wait)dark3Sources.wait=Promise.all(['img/separatrice_dark.js','img/monica_dark.js','img/dark3.js'].map(src=>new Promise((resolve,reject)=>{
     const script=document.createElement('script');
-    script.src=src; script.onload=resolve; script.onerror=resolve;
+    script.src=src;script.onload=resolve;script.onerror=()=>{script.remove();reject(new Error(src));};
     document.head.appendChild(script);
-  }))).then(()=>dark3All(0));
+  }))).catch(error=>{dark3Sources.wait=null;throw error;});
+  return dark3Sources.wait;
+}
+function arc2DarkArt(route){
+  const keys=(route||[]).filter(k=>typeof k==='string'&&k.startsWith('dk_')).map(k=>k.slice(3));
+  if(!keys.length)return;
+  dark3Sources().then(()=>{
+    const ready=attempt=>{
+      if(keys.map(k=>dark3Build(k)).every(Boolean))return;
+      if(attempt<100)setTimeout(()=>ready(attempt+1),125);
+    };
+    ready(0);
+  }).catch(()=>{});
 }
 
 // capelli infuocati in pixel art: i capelli diventano fuoco e ne escono lingue di fiamma che tremolano a scatti
@@ -4283,8 +4297,8 @@ function drawLadder(t){ const A=G.arc, n=A.n, sz=34, gap=8, tw=n*sz+(n-1)*gap, x
   ctx.lineWidth=6; ctx.strokeStyle='#120d22'; ctx.strokeText(lab,x0-12,y0+sz/2+1); ctx.fillStyle='#ffc933'; ctx.fillText(lab,x0-12,y0+sz/2+1);
   for(let k=0;k<n;k++){ const x=x0+k*(sz+gap), key=k>=ARC.list.length?'evilsdb':typeof ARC.list[k]==='string'?ARC.list[k]:ROSTER[ARC.list[k]]&&ROSTER[ARC.list[k]].spriteKey,/**/ cur=k===A.i;
     ctx.fillStyle='#120d22'; ctx.fillRect(x-3,y0-3,sz+6,sz+6);
-    if(k<=A.i&&key){ let im=ARC.im[key]; if(!im){ const u=portraitOf(key); if(u){ im=ARC.im[key]=new Image(); im.src=u; } }
-      ctx.fillStyle='#2a2045'; ctx.fillRect(x,y0,sz,sz); if(im&&im.complete) { ctx.imageSmoothingEnabled=false; ctx.drawImage(im,x,y0,sz,sz); }
+    if(k<=A.i&&key){ let im=ARC.im[key]; if(!im){ const u=portraitOf(key.startsWith('dk_')?key.slice(3)+'_dark':key); if(u){ im=ARC.im[key]=new Image(); im.src=u; } }
+      ctx.fillStyle='#2a2045'; ctx.fillRect(x,y0,sz,sz); if(im?.complete&&im.naturalWidth) { ctx.imageSmoothingEnabled=false; ctx.drawImage(im,x,y0,sz,sz); }
       if(k<A.i){ ctx.fillStyle='rgba(10,7,22,.55)'; ctx.fillRect(x,y0,sz,sz); ctx.strokeStyle='#ec3a52'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(x+6,y0+6); ctx.lineTo(x+sz-6,y0+sz-6); ctx.moveTo(x+sz-6,y0+6); ctx.lineTo(x+6,y0+sz-6); ctx.stroke(); } }
     else { ctx.fillStyle='#2a2045'; ctx.fillRect(x,y0,sz,sz); ctx.font='22px '+FD; ctx.textAlign='center'; ctx.fillStyle='#6d5fa0'; ctx.fillText('?',x+sz/2,y0+sz/2+1); }
     if(cur){ ctx.strokeStyle=(t>>3)&1?'#ffc933':'#fff6d0'; ctx.lineWidth=3; ctx.strokeRect(x-1.5,y0-1.5,sz+3,sz+3); } }
@@ -6159,20 +6173,51 @@ if(typeof monAfter==='function'){ const _maA=monAfter; monAfter=function(won){ c
     try{ if(won&&M.round>=5&&(M.diff==='normal'||M.diff==='hard')&&M.me){ const prima=!arc2On(); localStorage.setItem('lds-arcade','1'); localStorage.setItem('lds-arcade-me',M.me); M._arc2=prima?2:1; M._arc2d=M.diff; try{ window.__arc2Tile&&window.__arc2Tile(); }catch(_){} try{ buildArenas(); }catch(_){} } }catch(e){ console.error('ARCADE2 mondiale',e); } return r; }; }
 if(typeof monEnd==='function'){ const _meA=monEnd; monEnd=function(){ const r=_meA.apply(this,arguments); const M=window.__mon||{};
     try{ if(M._arc2){ const bar=monOv().querySelector('#monBar'); const d=M._arc2d; bar.insertBefore(monBtn('Insegui la coppa!',()=>{ M.on=false; M.fighting=false; M.q=[]; M.then=null; try{ monHide(); }catch(_){} arc2Go(d); }),bar.firstChild); if(M._arc2===2) arc2Toast('Sbloccato l\'Arcade: Insegui la coppa!'); M._arc2=0; } }catch(e){ console.error('ARCADE2 fine mondiale',e); } return r; }; }
-// scaletta: 5 lottatori, 5 miniboss trasformati, Mecha-gatto, poi Evil SDB
-{ const _asA=arcStart; arcStart=function(){ const me=ROSTER[sel.picks[0]], meK=me&&(me.mk||me.spriteKey);
-    if(!arc2On()||meK!==arc2Me()){ ARC.v2=0; return _asA.apply(this,arguments); }
-    ARC.v2=1; const no=['pm','evilsdb','mecha'].concat(ARC2.ordine,[meK]);
-    let pool=ROSTER.map((r,i)=>i).filter(i=>{ const r=ROSTER[i]; return r&&i!==sel.picks[0]&&!r.dark&&r.spriteKey&&!no.includes(r.spriteKey)&&!TORMINI.all.includes(r.mk||r.spriteKey)&&!(typeof MOSTRI!=='undefined'&&MOSTRI[r.base])&&!r.dio; });
-    for(let i=pool.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; [pool[i],pool[j]]=[pool[j],pool[i]]; }
-    const reg=pool.slice(0,5), resto=pool.slice(5); const ri=ROSTER.findIndex(r=>r&&r.spriteKey===TOR.riv[meK]&&!r.dark);
-    if(ri>=0&&ri!==sel.picks[0]&&!ARC2.ordine.includes(ROSTER[ri].spriteKey)&&!reg.includes(ri)){ reg[3]=ri; }
-    const mb=ARC2.ordine.map(k=>{ if(k!==meK) return 'mb_'+k; const r=ROSTER[resto.shift()]; return r?'mb_'+r.spriteKey:null; }).filter(Boolean);
-    ARC.list=reg.concat(mb,['mecha']); ARC.i=0; ARC.riv=0; ARC.cont=0; ARC.next=''; startMatch(); }; }
+// Nuova scaletta: 5 sfidanti, 3 miniboss, 2 Evil, Mecha-gatto, Evil SDB.
+function arc2Shuffle(items){
+  const list=items.slice();
+  for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}
+  return list;
+}
+const ARC2_ALIAS={dracula:'biscio',frankenstein:'marico',uomopesce:'faja',zetascheletro:'zeta',marlav:'marouges',fantasma:'socciaman',mummia:'marouges'};
+{ const _asA=arcStart; arcStart=function(){ const me=ROSTER[sel.picks[0]],meK=me&&(me.mk||me.spriteKey);
+    if(!arc2On()||meK!==arc2Me()){ARC.v2=0;return _asA.apply(this,arguments);}
+    ARC.v2=1;
+    const base=key=>ARC2_ALIAS[key]||ARC2_ALIAS[ARC2.mb[key]?.base]||ARC2.mb[key]?.base||key;
+    const playerKeys=new Set([meK,me.spriteKey,base(meK)]);
+    const families=new Map();
+    for(const k of new Set(ARC2.ordine)){
+      const family=base(k);
+      if(playerKeys.has(k)||playerKeys.has(family))continue;
+      if(!families.has(family))families.set(family,[]);
+      families.get(family).push(k);
+    }
+    const miniboss=arc2Shuffle([...families.values()]).slice(0,3).map(choices=>arc2Shuffle(choices)[0]);
+    const reserved=new Set([...playerKeys,...miniboss.map(base),'pm','evilsdb','mecha']);
+    const evil=arc2Shuffle(DARK3KEYS.filter(k=>!reserved.has(k)&&ROSTER.some(r=>r.spriteKey===k&&!r.dark))).slice(0,2);
+    evil.forEach(k=>reserved.add(k));
+    const pool=arc2Shuffle(ROSTER.map((r,i)=>i).filter(i=>{
+      const r=ROSTER[i],k=r&&(r.mk||r.spriteKey);
+      return r&&!r.dark&&!r.dio&&r.spriteKey&&!reserved.has(k)&&!reserved.has(r.spriteKey)&&
+        !TORMINI.all.includes(k)&&!(typeof MOSTRI!=='undefined'&&MOSTRI[r.base]);
+    }));
+    const reg=[],seen=new Set();
+    for(const i of pool){const k=ROSTER[i].spriteKey;if(!seen.has(k)){seen.add(k);reg.push(i);}}
+    const penultimate=meK==='mecha'&&reg.length>5?reg[5]:'mecha';
+    ARC.list=reg.slice(0,5).concat(miniboss.map(k=>'mb_'+k),evil.map(k=>'dk_'+k),[penultimate]);
+    arc2DarkArt(ARC.list);
+    ARC.i=0;ARC.riv=0;ARC.cont=0;ARC.next='';startMatch();
+}; }
+
 function arc2MB(k){ const b=k.slice(3), D=ARC2.mb[b]; return D||{base:b,home:TOR.home[b]||'aula',pos:TPOS[b]||TPOS.stefano}; }
 try{ ITXY['Venezia']=[742,272]; }catch(e){}
 try{ for(const b in ARC2.mb) TPOS['mb_'+b]=ARC2.mb[b].pos; }catch(e){}
-{ const _tsA=torSub; torSub=function(k){ if(typeof k!=='string'||k.indexOf('mb_')!==0) return _tsA.apply(this,arguments);
+{ const _tsA=torSub; torSub=function(k){
+    if(typeof k==='string'&&k.startsWith('dk_')&&DARK3KEYS.includes(k.slice(3))){
+      const base=ROSTER.find(r=>r.spriteKey===k.slice(3)&&!r.dark);
+      if(base){const d=Object.create(base);Object.assign(d,{dark:true,subKey:k,name:'Evil '+base.name,base:'Evil '+(base.base||base.name)});return d;}
+    }
+    if(typeof k!=='string'||k.indexOf('mb_')!==0) return _tsA.apply(this,arguments);
     const D=arc2MB(k); if(!TPOS[k]) TPOS[k]=D.pos; let d;
     if(D.mon&&typeof MOSTRI!=='undefined'&&MOSTRI[D.mon]){ const m=MOSTRI[D.mon]; try{ mostriLoad(m.pack); }catch(e){} d=mostroNuovo(m); d=Object.create(d); d.dmgMul=(d.dmgMul||1)*1.22; d.defMul=(d.defMul||1)*0.85; d.speed=(d.speed||4)*1.08; }
     else { const r=ROSTER.find(x=>x&&x.spriteKey===D.base&&!x.dark&&!(typeof MOSTRI!=='undefined'&&MOSTRI[x.base])); d=Object.create(r); d.mbForm=1; try{ const t=FORME_T[D.base]; if(t&&t.indexOf('img:')===0&&window.FORME_LOAD) FORME_LOAD(t.slice(4)); }catch(e){} }
@@ -6250,7 +6295,7 @@ function arc2Furto(){ /*FURTO3 (20.11.2026): pose ChatGPT del figuro - arriva di
       const sk=BTN.some(b=>press[0][b]||press[1][b]); press=[{},{}]; if(G.phaseT>=FURTO_FINE||(sk&&G.phaseT>30)){ G.phase=G._afterFurto||'mappa'; G.phaseT=0; G.pageI=0; } return; } return _stA2.apply(this,arguments); }; }
 { const _rnA2=render; render=function(){ if(G&&G.phase==='furto'){ ctx.setTransform(DPR,0,0,DPR,0,0); arc2Furto(); return; } return _rnA2.apply(this,arguments); }; }
 // mappa con zoom: da tutta la cartina al tragitto, l'aereo vola, poi si stringe sulla tappa
-function arc2Key(i){ if(i<0) return G.d1.spriteKey; const v=ARC.list[i]; if(v===undefined) return 'evilsdb'; if(typeof v==='string') return v; const r=ROSTER[v]; return r?r.spriteKey:'stefano'; }
+function arc2Key(i){ if(i<0) return G.d1.spriteKey; const v=ARC.list[i]; if(v===undefined) return 'evilsdb'; if(typeof v==='string') return v.startsWith('dk_')?v.slice(3):v; const r=ROSTER[v]; return r?r.spriteKey:'stefano'; }
 function arc2Map(){ const t=G.phaseT, A=G.arc, toK=A.boss?'evilsdb':arc2Key(A.i), frK=arc2Key(A.i-1);
   let img=TORX.mappa, P=k=>torW(k), lvl='w';
   const a=torIt(frK), b=torIt(toK); if(!A.boss&&a&&b&&evOk(ITIMG)){ img=ITIMG; P=k=>torIt(k); lvl='it'; }
@@ -6650,7 +6695,7 @@ try{ if(!window.__salva1){ window.__salva1=1;
         if(w===0&&ARC.diff==='hard'&&!A.boss){ const b=(G.d2&&(G.d2.mbBase||(G.d2.subKey==='mecha'?'mecha':'')))||'', nm=NOMI[b];
           if(nm){ ARC._sb=(ARC._sb||[]); if(!ARC._sb.includes(nm)) ARC._sb.push(nm); if(rl&&!/ora è un|ora è una|Mecha-gatto ora/.test(rl.textContent)) rl.textContent+=' '+nm+' è già fra i tuoi lottatori.'; } }
         if(w===0&&!A.boss){ arcSavePut(ARC.i+1); if(bk) bk.textContent='Salva ed esci'; }
-        else if(w===0&&A.boss){ arcSaveDel(); if(rl){ if(ARC.diff==='hard'){ const L=['Evil SDB','Mecha-gatto'].concat((ARC._sb||[]).filter(x=>x!=='Mecha-gatto')); rl.textContent=A.n+' sfide, nessuna rivincita. Evil SDB è scappato giurando vendetta. Sbloccati: '+L.join(', ')+'.'; } } if(bk) bk.textContent='Torna al titolo'; }
+        else if(w===0&&A.boss){ arcSaveDel(); if(rl){ if(ARC.diff==='hard'){ const L=['Evil SDB','i sei Dark','Mecha-gatto'].concat((ARC._sb||[]).filter(x=>x!=='Mecha-gatto')); rl.textContent=A.n+' sfide, nessuna rivincita. Evil SDB è scappato giurando vendetta. Sbloccati: '+L.join(', ')+'.'; } } if(bk) bk.textContent='Torna al titolo'; }
         else { arcSaveDel(); } }catch(e){ console.error('SALVA1 risultato',e); } return r; }; }
   // "Salva ed esci": il salvataggio e' gia' fatto, si torna al titolo
   $('#backBtn').addEventListener('click',()=>{ try{ if(arcSaveGet()&&$('#backBtn').textContent==='Salva ed esci') arc2Toast('Partita salvata. Per riprendere: Arcade, poi Riprendi.'); }catch(e){} },true);
@@ -6662,6 +6707,7 @@ try{ if(!window.__salva1){ window.__salva1=1;
     const list=[]; for(const x of s.list){ if(x&&typeof x==='object'){ const j=ROSTER.findIndex(r=>r&&keyOf(r)===x.k&&!r.dark&&!(typeof MOSTRI!=='undefined'&&MOSTRI[r.base])); if(j<0){ arc2Toast('Partita salvata non più valida: un avversario non c\'è più.'); return false; } list.push(j); } else list.push(x); }
     try{ ac(); }catch(e){} sel.mode='arcade'; sel.picks[0]=mi; sel.diff=s.diff==='hard'?'hard':'normal';
     try{ for(const b in ARC2.mb){ const D=ARC2.mb[b]; if(D.mon&&typeof MOSTRI!=='undefined'&&MOSTRI[D.mon]) mostriLoad(MOSTRI[D.mon].pack); else { const t=FORME_T[D.base]; if(t&&t.indexOf('img:')===0&&window.FORME_LOAD) FORME_LOAD(t.slice(4)); } } }catch(e){}
+    arc2DarkArt(list);
     ARC.v2=1; ARC.diff=sel.diff; ARC.list=list; ARC.i=Math.max(0,Math.min(s.i|0,list.length)); ARC.riv=0; ARC.cont=s.cont||0; ARC.next=''; ARC._sp=s.sp||[]; ARC._gag=s.gag||[]; ARC._tu=s.tu||[]; ARC._sb=s.sb||[];
     window.__arcCamp=s.me; try{ try{ SFX.confirm(); }catch(_){} try{ goFull(); }catch(_){} startMatch(); showScreen('fight'); } finally{ window.__arcCamp=null; }
     return true; }
