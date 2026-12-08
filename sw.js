@@ -3,10 +3,32 @@ importScripts('./offline-assets.js');
 
 const {version, assets} = self.LDS_OFFLINE_MANIFEST;
 const SCOPE = new URL(self.registration.scope);
-const PREFIX = 'lds-snapshot-1:' + SCOPE.pathname + ':';
+const FULL_PREFIX = 'lds-snapshot-1:' + SCOPE.pathname + ':';
+const PREFIX = 'lds-snapshot-2:' + SCOPE.pathname + ':';
 const CACHE = PREFIX + version;
 const INDEX = new URL('index.html', SCOPE).href;
 const READY = new URL('__lds_snapshot_ready__', SCOPE).href;
+const REFS = new URL('__lds_snapshot_refs_v1__', SCOPE).href;
+const gameCache = name => name.startsWith(PREFIX) || name.startsWith(FULL_PREFIX) || /^lds-\d/.test(name);
+const snapshotRefs = new Map();
+
+// A committed entry points directly to the cache holding its verified bytes.
+function readRefs(name, cache) {
+  if (!snapshotRefs.has(name)) snapshotRefs.set(name, (async () => {
+    const response = await cache.match(REFS);
+    return response ? new Map(await response.json()) : new Map();
+  })().catch(() => new Map()));
+  return snapshotRefs.get(name);
+}
+
+async function locate(name, cache, url) {
+  const match = await cache.match(url);
+  if (match) return {name, response: match};
+  const source = (await readRefs(name, cache)).get(url);
+  if (!source || !gameCache(source) || source === name || !await caches.has(source)) return null;
+  const response = await (await caches.open(source)).match(url);
+  return response ? {name: source, response} : null;
+}
 const FILES = new Map(
   Object.entries(assets).map(([path, hash]) => [new URL(path, SCOPE).href, hash])
 );
@@ -30,11 +52,12 @@ async function matches(response, expected, url) {
   return actual === expected;
 }
 
-async function store(cache, previous, url, hash) {
-  // Riutilizza la risorsa dalla cache precedente solo se ha gli stessi byte.
-  const known = previous && await previous.match(url, {ignoreSearch: true});
-  if (await matches(known, hash, url)) {
-    await cache.put(url, known);
+async function store(cache, previous, refs, url, hash) {
+  // Riutilizza senza ricopiare soltanto byte di cui verifichiamo lo stesso hash.
+  const known = previous && await locate(previous.name, previous.cache, url);
+  if (known && await matches(known.response, hash, url)) {
+    if (url === INDEX) await cache.put(url, known.response);
+    else refs.set(url, known.name);
     return;
   }
   let response = await fetch(url);
@@ -48,9 +71,9 @@ async function store(cache, previous, url, hash) {
 async function previousGameCache() {
   const names = await caches.keys();
   for (const name of names.reverse()) {
-    if (name === CACHE || !(name.startsWith(PREFIX) || /^lds-\d/.test(name))) continue;
+    if (name === CACHE || !gameCache(name)) continue;
     const cache = await caches.open(name);
-    if (await cache.match(INDEX)) return cache;
+    if (await cache.match(INDEX)) return {name, cache};
   }
 }
 
@@ -59,13 +82,15 @@ async function installSnapshot() {
   if (await cache.match(READY)) return;
   try {
     const previous = await previousGameCache();
+    const refs = new Map();
     const entries = [[INDEX, FILES.get(INDEX)]];
     for (const entry of FILES) if (entry[0] !== INDEX) entries.push(entry);
     for (let i = 0; i < entries.length; i += 8) {
-      const jobs = entries.slice(i, i + 8).map(([url, hash]) => store(cache, previous, url, hash));
+      const jobs = entries.slice(i, i + 8).map(([url, hash]) => store(cache, previous, refs, url, hash));
       const failed = (await Promise.allSettled(jobs)).find(job => job.status === 'rejected');
       if (failed) throw failed.reason;
     }
+    if (refs.size) await cache.put(REFS, new Response(JSON.stringify([...refs])));
     await cache.put(READY, new Response(version));
   } catch (error) {
     await caches.delete(CACHE);
@@ -88,15 +113,19 @@ async function compatibleWithActiveGame() {
       finish(data?.type === 'LDS_OFFLINE_STATUS' && data.ready ? data.version : null);
     active.postMessage({type:'LDS_GET_OFFLINE_STATUS'}, [channel.port2]);
   });
-  if (!activeVersion || !await caches.has(PREFIX + activeVersion)) return false;
+  if (!activeVersion) return false;
   if (activeVersion === version) return true;
-  const activeCache = await caches.open(PREFIX + activeVersion);
-  const entries = (await activeCache.keys()).filter(request => request.url !== READY);
-  if (entries.length !== FILES.size || entries.some(request => !FILES.has(request.url))) return false;
-  const resources = entries.filter(request => request.url !== INDEX);
+  const activeName = await caches.has(PREFIX + activeVersion) ? PREFIX + activeVersion : FULL_PREFIX + activeVersion;
+  if (!await caches.has(activeName)) return false;
+  const activeCache = await caches.open(activeName);
+  const entries = new Set((await activeCache.keys()).map(request => request.url)
+    .filter(url => url !== READY && url !== REFS));
+  for (const url of (await readRefs(activeName, activeCache)).keys()) entries.add(url);
+  if (entries.size !== FILES.size || [...entries].some(url => !FILES.has(url))) return false;
+  const resources = [...entries].filter(url => url !== INDEX);
   for (let i = 0; i < resources.length; i += 8) {
-    const checked = await Promise.all(resources.slice(i, i + 8).map(async request =>
-      matches(await activeCache.match(request), FILES.get(request.url), request.url)
+    const checked = await Promise.all(resources.slice(i, i + 8).map(async url =>
+      matches((await locate(activeName, activeCache, url))?.response, FILES.get(url), url)
     ));
     if (checked.includes(false)) return false;
   }
@@ -111,12 +140,12 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   if (await compatibleWithActiveGame().catch(() => false)) await self.skipWaiting();
 })()));
 self.addEventListener('activate', event => event.waitUntil((async () => {
+  const cache = await caches.open(CACHE);
+  const keep = new Set([CACHE, ...(await readRefs(CACHE, cache)).values()]);
   for (const name of await caches.keys()) {
-    if (name === CACHE) continue;
-    if (name.startsWith(PREFIX) || /^lds-\d/.test(name)) {
-      const cache = await caches.open(name);
-      if (await cache.match(INDEX)) await caches.delete(name);
-    }
+    if (keep.has(name) || !gameCache(name)) continue;
+    const candidate = await caches.open(name);
+    if (await candidate.match(INDEX)) await caches.delete(name);
   }
   await self.clients.claim();
 })()));
@@ -131,7 +160,7 @@ self.addEventListener('fetch', event => {
   if (!FILES.has(key)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    return await cache.match(key) || Response.error();
+    return (await locate(CACHE, cache, key))?.response || Response.error();
   })());
 });
 

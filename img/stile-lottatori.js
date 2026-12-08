@@ -7,6 +7,8 @@
     'pappy','pappy_42','ape','ape_mutante','belgian','belgian_argento','frenchie','frenchie_uniforme'
   ]);
   const nonFighters = new Set(['gatti']);
+  // CAFONI: la somiglianza del volto è già disegnata negli asset.
+  const authoredIdentity = new Set(['cafoni','cafoni_ultras']);
   const nonFighterPath = /(?:^|\/)(?:fx|proj|arene|finali|vignette)\//i;
   const transformed = new Map();
   const unchanged = new WeakSet();
@@ -93,7 +95,7 @@
 
   function sprite(image,key){
     if(!image||image.complete===false||!image.width||!image.height) return image;
-    if(references.has(key)||nonFighters.has(key)||unchanged.has(image)) return image;
+    if(references.has(key)||authoredIdentity.has(key)||nonFighters.has(key)||unchanged.has(image)) return image;
     const source=image.currentSrc||image.src;
     if(source&&!source.startsWith('data:')&&nonFighterPath.test(source)) return image;
     const saved=transformed.get(image);

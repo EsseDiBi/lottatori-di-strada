@@ -7,13 +7,13 @@
     suit:'#507c3c',top:'#507c3c',legs:'#303d31',shoes:'#40382b',skin:'#dba077',hair:'#33251f',
     accent:'#80b854',glasses:true,proj:moves.ranged,special:moves.sName,superName:moves.supName,
     bio:'Romano, rugbista e sportivo all’aperto. Calcia in cielo un pallone da rugby che ricade gigantesco: AÒ! Quando evolve, la Curva Sud si veste di giallorosso.'};
-  // Walk/portrait/startup temporarily alias guard; all attacks and reactions have drawn poses.
-  const poses={guard:'guardia guardia2 entrata camminata camminata1 camminata2 ritratto caricapugno caricacalcio caricamentoLancio caricamentoSpeciale super1',
-    punch:'pugno rovescio lancio speciale sfondamento super2',kick:'calcio',
+  // Fotogrammi ricavati dalle tavole di ChatGPT basate sulle foto autorizzate.
+  const poses={guard:'guardia guardia2 entrata camminata camminata1 camminata2 caricapugno caricacalcio caricamentoLancio caricamentoSpeciale super1',
+    portrait:'ritratto',punch:'pugno rovescio lancio speciale sfondamento super2',kick:'calcio',
     block:'parata paratabassa',hit:'colpito colpitobasso stordito sconfitta',grab:'presa',win:'vittoria provocazione',
     crouch:'accovacciato rialzo pugnobasso',sweep:'sgambetto',
     air:'salto attaccoaereo',rise:'montante',down:'aterra ko'};
-  const anchors={base:{guard:.5,punch:.40842,kick:.32143,crouch:.34164,sweep:.20973,air:.11264,rise:.5,down:.5,block:.50855,hit:.51966,grab:.37019,win:.51541},ultra:{guard:.5,punch:.41209,kick:.3346,crouch:.3452,sweep:.2107,air:.20221,rise:.5,down:.5,block:.51282,hit:.51966,grab:.37019,win:.51525}};
+  const anchors={base:{guard:.5,punch:.43711,kick:.27036,crouch:.47826,sweep:.27451,air:.28435,rise:.52790,down:.4975,block:.49627,hit:.46058,grab:.41463,win:.5},ultra:{guard:.5,punch:.44164,kick:.27687,crouch:.47664,sweep:.27684,air:.27974,rise:.50877,down:.50617,block:.50187,hit:.45306,grab:.40798,win:.49784}};
   function pack(evolved){const out={},ax={},map=anchors[evolved?'ultra':'base'];for(const [file,names] of Object.entries(poses)) for(const name of names.split(' ')){out[name]='img/cafoni/'+(evolved?'ultra-':'base-')+file+'.png';ax[name]=map[file]??.5;}out.__ax=ax;return out;}
   const evolved=f=>f.def.lv>=2;
   function evolve(d){Object.assign(d,{rangedKind:'cafoniSmoke',rangedName:'Fumogeno giallorosso',spType:'sbuff',spName:'Sciarpa rotante',special:'Sciarpa rotante',upName:'Montante della curva',superName:'DAJE',glasses:false,lvCol:'#ffb629',accent:'#ffb629'});}
@@ -45,13 +45,16 @@
   }
   const art={};
   if(root.Image){
-    const files={ball:'ball.png',wolf:'wolf.png',smoke:'smoke.png',curve:'curve.png',impact:'impact.png',poles:'poles.png',scarf:'scarf.png',baseGuard:'base-guard.png',ultraGuard:'ultra-guard.png',meteorTitle:'titolo-meteorite-chatgpt.png',dajeTitle:'titolo-daje-chatgpt.png',spallataTitle:'titolo-spallata-chatgpt.png'};
-    const frames=['upper-base-0','upper-base-1','upper-base-2','upper-ultra-0','upper-ultra-1','upper-ultra-2',
+    const files={ball:'ball.png',wolf:'wolf.png',smoke:'smoke.png',curve:'curve.png',impact:'impact.png',poles:'poles.png',scarf:'scarf.png',baseGuard:'base-guard.png',ultraGuard:'ultra-guard.png',meteorTitle:'titolo-meteorite-chatgpt.png',dajeTitle:'titolo-daje-chatgpt.png',spallataTitle:'titolo-spallata-chatgpt.png',arenaTitle:'cartello-colosseo-chatgpt.png'};
+    const frames=['aura-0','aura-1','aura-2','stordito','upper-base-0','upper-base-1','upper-base-2','upper-ultra-0','upper-ultra-1','upper-ultra-2',
       'rise-base-0','rise-base-1','rise-base-2','rise-ultra-0','rise-ultra-1','rise-ultra-2',
       'meteor-0','meteor-1','meteor-2','wolf-0','wolf-1','wolf-2',
       'punch','kick','cpunch','sweep','air','throw','ranged','crash','scarfArc','superBurst','trail','embers'];
     for(const frame of frames)files[frame]='chatgpt/'+frame+'.webp';
-    for(const [name,file] of Object.entries(files)){const im=new root.Image();im.src='img/cafoni/'+file;art[name]=im;}
+    for(const [name,file] of Object.entries(files)){const im=new root.Image();im.src='img/cafoni/'+file;
+      if(name.startsWith('rise-base-'))im.ax=[anchors.base.crouch,anchors.base.rise,anchors.base.guard][Number(name.slice(-1))];
+      if(name.startsWith('rise-ultra-'))im.ax=[anchors.ultra.crouch,anchors.ultra.rise,anchors.ultra.guard][Number(name.slice(-1))];
+      art[name]=im;}
   }
   const ready=im=>!!(im&&im.complete&&im.naturalWidth>0);
   const preferred=(name,fallback)=>ready(art[name])?art[name]:fallback;
@@ -170,7 +173,23 @@
       if(ready(im))blit(g,im,tx,ty,w,w*im.naturalHeight/im.naturalWidth,1,alpha);
     }
   }
-  function registerArena({STAGES,PAINT,BGDATA,BGIMG,THEMES,refresh}){STAGES[arena]='Roma — Dentro il Colosseo';PAINT[arena]=PAINT.rugby;THEMES[arena]={...THEMES.rugby,bpm:112,seed:753};BGDATA[arena]='img/cafoni/arena.png';const im=new root.Image();BGIMG[arena]=im;im.onload=()=>refresh(arena);im.src=BGDATA[arena];}
-  root.Cafoni={key,form,arena,stats,moves,preset,pack,evolve,tune,begin,special,superMove,motion,meleeBox,specialHit,pose,drawProjectile,drawAssist,markImpact,drawImpact,drawFallback,registerArena};
+  function drawEvolution(g,f,x,y,sc,tick){
+    if(!evolved(f)||f.state==='ko'||f.wrapT>0)return;
+    const age=tick-(f._evoT??-999), burst=age>=0&&age<52;
+    if(!burst&&!f.def.lvTop)return;
+    const factor=sc*(f.def.size||1)*(burst?1.18-.18*age/52:1);
+    const w=183*factor,h=224*factor;
+    image(g,'aura-'+(Math.floor(Math.max(0,tick)/8)%3),x,y-h/2,w,h,f.facing,burst?.66:.47);
+  }
+  function drawDizzy(g,x,y,sc,tick){
+    const w=54*sc, h=24*sc;
+    image(g,'stordito',x,y-13*sc+Math.sin(tick*.14)*3*sc,w,h,1,.95);
+  }
+  function drawArenaTitle(g,x,y){
+    const im=art.arenaTitle,w=260;
+    if(ready(im))blit(g,im,x,y,w,w*im.naturalHeight/im.naturalWidth);
+  }
+  function registerArena({STAGES,PAINT,BGDATA,BGIMG,THEMES,refresh}){STAGES[arena]='Roma — Dentro il Colosseo';PAINT[arena]=g=>{g.fillStyle='#120d22';g.fillRect(0,0,g.canvas.width,g.canvas.height);};THEMES[arena]={...THEMES.rugby,bpm:112,seed:753};BGDATA[arena]='img/cafoni/arena.png';const im=new root.Image();BGIMG[arena]=im;im.onload=()=>refresh(arena);im.src=BGDATA[arena];}
+  root.Cafoni={key,form,arena,stats,moves,preset,pack,evolve,tune,begin,special,superMove,motion,meleeBox,specialHit,pose,drawProjectile,drawAssist,markImpact,drawImpact,drawFallback,drawEvolution,drawDizzy,drawArenaTitle,registerArena};
 })(typeof window==='undefined'?globalThis:window);
 

@@ -260,7 +260,8 @@ function salaStanza(cv,r,S,T){ const g=cv.getContext('2d'), lo=document.createEl
   g.imageSmoothingEnabled=false; g.drawImage(lo,0,0,cv.width,cv.height);
   g.textAlign='center'; g.font='700 13px "Chakra Petch",sans-serif'; g.fillStyle='#120d22';
   const title=String(r.name).toUpperCase(), words=title.split(/\s+/);
-  if(g.measureText(title).width>91&&words.length>1){
+  if(r.spriteKey==='cafoni')CafoniLettering.drawName(g,{center:true,x:250,baseline:220,height:14});
+  else if(g.measureText(title).width>91&&words.length>1){
     const cuts=words.slice(1).map((_,i)=>[words.slice(0,i+1).join(' '),words.slice(i+1).join(' ')]);
     cuts.sort((a,b)=>Math.max(...a.map(t=>g.measureText(t).width))-Math.max(...b.map(t=>g.measureText(t).width)));
     g.font='700 11px "Chakra Petch",sans-serif';
@@ -293,7 +294,9 @@ function salaApri(k){ const o=salaEl(); stLoad(); o.hidden=false; const pick=o.q
   mk('*','Tutti','tutti');
   L.forEach(r=>{
     const key=stKey(r), S=SALE.S.f[key]||{};
-    const button=mk(salaChiave(r),esc(r.name),S.torH>0?'oro':(S.tor>0?'arg':''));
+    const name=r.spriteKey==='cafoni'?'<img src="'+CafoniLettering.nameAsset+'" alt="" style="height:1em;max-width:100%;object-fit:contain;image-rendering:pixelated">':esc(r.name);
+    const button=mk(salaChiave(r),name,S.torH>0?'oro':(S.tor>0?'arg':''));
+    if(r.spriteKey==='cafoni')button.setAttribute('aria-label',r.name);
     button.prepend(salaRitratto(r));
   });
   const selected=L.find(r=>salaChiave(r)===k);
@@ -304,7 +307,8 @@ function salaApri(k){ const o=salaEl(); stLoad(); o.hidden=false; const pick=o.q
 function salaUno(body,r){ const key=stKey(r), S=stF(key), fk=r.storyKey||r.spriteKey, LT=(TOR.st.lottatori[fk]||TOR.st.lottatori[key]||{}), bio=salaBio(r,LT,fk);
   const M=saleMond(r), T=saleTrofei(S,M), pct=S.m?Math.round(100*S.w/S.m):0; let top=null, nera=null; for(const a in (S.vs||{})){ const v=S.vs[a]; if(v[0]>0&&(!top||v[0]>top[1])) top=[a,v[0]]; if(v[1]>0&&(!nera||v[1]>nera[1])) nera=[a,v[1]]; }
   const st=[['Incontri',S.m,''],['Vittorie',S.w,S.m?pct+'% degli incontri':''],['Sconfitte',S.l,''],['Round vinti',S.rw,'persi '+S.rl],['K.O. inflitti',S.ko,''],['Perfect',S.perf,'round senza danni'],['Tornei vinti',S.tor,'Normale '+S.torN+' - Difficile '+S.torH],['Sfide del Torneo',S.sf,S.best?'record: sfida '+S.best:''],['Mondiali vinti',M.n||0,'a Difficile '+(M.nH||0)+' - Evil SDB battuto '+(M.evil||0)],['Tempo in campo',saleTempo(S.sec),''],['Allenamento',saleTempo(S.tr),''],['Pi\u00f9 battuto',top?saleNome(top[0]):'-',top?top[1]+(top[1]===1?' volta':' volte'):''],['Bestia nera',nera?saleNome(nera[0]):'-',nera?nera[1]+(nera[1]===1?' sconfitta':' sconfitte'):'']];
-  body.innerHTML='<div class="salaRoom"><canvas id="salaCv" width="320" height="240"></canvas><div class="salaInfo"><h3>'+esc(r.name)+'</h3><p class="salaBio">'+esc(bio)+'</p>'+(S.d?'<p class="salaPrimo">Primo trionfo: '+esc(S.d.split('-').reverse().join('.'))+'.</p>':'')+'<div class="salaTro">'+T.map((t,i)=>'<div class="'+(t[4]?'on':'')+'"><canvas width="36" height="36" data-i="'+i+'"></canvas><p style="margin:0"><b>'+esc(t[2])+'</b><span>'+esc(t[3])+'</span></p></div>').join('')+'</div></div></div>'+
+  const title=r.spriteKey==='cafoni'?'<img src="'+CafoniLettering.nameAsset+'" alt="'+esc(r.name)+'" style="height:1.2em;max-width:100%;object-fit:contain;image-rendering:pixelated">':esc(r.name);
+  body.innerHTML='<div class="salaRoom"><canvas id="salaCv" width="320" height="240"></canvas><div class="salaInfo"><h3>'+title+'</h3><p class="salaBio">'+esc(bio)+'</p>'+(S.d?'<p class="salaPrimo">Primo trionfo: '+esc(S.d.split('-').reverse().join('.'))+'.</p>':'')+'<div class="salaTro">'+T.map((t,i)=>'<div class="'+(t[4]?'on':'')+'"><canvas width="36" height="36" data-i="'+i+'"></canvas><p style="margin:0"><b>'+esc(t[2])+'</b><span>'+esc(t[3])+'</span></p></div>').join('')+'</div></div></div>'+
     '<h4>Il finale a fumetti</h4><div id="salaFin"></div><h4>Statistiche</h4><div class="salaStats">'+st.map(x=>'<div><span>'+esc(x[0])+'</span><b>'+esc(String(x[1]))+'</b>'+(x[2]?'<small>'+esc(x[2])+'</small>':'')+'</div>').join('')+'</div>';
   body.querySelectorAll('.salaTro canvas').forEach(c=>{ const t=T[+c.dataset.i]; saleIco(c.getContext('2d'),t[0],0,0,3,t[1],t[4]); });
   try{ salaStanza(body.querySelector('#salaCv'),r,S,T); }catch(e){}

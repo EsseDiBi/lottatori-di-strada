@@ -29,19 +29,20 @@
     }finally{g.restore();}
     return true;
   }
-  const plates=['nome','nome-cpu'].map(name=>{
-    const im=new Image();im.src='img/cafoni/'+name+'-chatgpt.png';return im;
+  const nameAsset='img/cafoni/nome-chatgpt.png';
+  const plates=[nameAsset,'img/cafoni/nome-cpu-chatgpt.png'].map(src=>{
+    const im=new Image();im.src=src;return im;
   });
-  function drawName(g,{cpu=false,right=false,x,baseline,height}){
+  function drawName(g,{cpu=false,right=false,center=false,x,baseline,height}){
     const im=plates[cpu?1:0];
     if(!im?.complete||!im.naturalWidth)return 0;
     const w=height*im.naturalWidth/im.naturalHeight;
     g.save();
     try{
       g.imageSmoothingEnabled=false;
-      g.drawImage(im,right?x-w:x,baseline-height,w,height);
+      g.drawImage(im,center?x-w/2:right?x-w:x,baseline-height,w,height);
     }finally{g.restore();}
     return w;
   }
-  root.CafoniLettering={has,draw,drawName};
+  root.CafoniLettering={has,draw,drawName,nameAsset};
 })(window);
