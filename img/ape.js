@@ -38,10 +38,13 @@
     if(evolved){
       sprites.mieleCarica='img/ape/evolved-miele-carica.png';
       sprites.mieleLancio='img/ape/evolved-miele-lancio.png';
+      anchors.mieleLancio=0.45;
       sprites.sciameLancio='img/ape/evolved-sciame-lancio.png';
+      anchors.sciameLancio=0.56;
     } else {
       sprites.burgerCarica='img/ape/base-burger-carica.png';
       sprites.burgerLancio='img/ape/base-burger-lancio.png';
+      anchors.burgerLancio=0.43;
       sprites.pizzaLancio='img/ape/base-pizza-lancio.png';
     }
     sprites.__ax = anchors;
@@ -87,7 +90,7 @@
     ctx.imageSmoothingEnabled=false;
     ctx.translate(Math.round(p.x),Math.round(p.y+t*12));
     ctx.scale(dir,1);
-    ctx.globalAlpha *= Math.min(1,p.life/8);
+    ctx.globalAlpha = Math.min(1,p.life/8);
     ctx.drawImage(im,-w/2,-h/2,w,h);
     ctx.restore();
   }
