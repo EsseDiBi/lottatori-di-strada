@@ -1,6 +1,6 @@
 // Generato da tools/update-offline-manifest.py.
 self.LDS_OFFLINE_MANIFEST = {
-  version: "80833f8950fbf4494da6cdaaae83851b70c31237e82214646aff640b2bf50041",
+  version: "6d515e7cf1241745ad6a0422a5ea67b53a809c28fe9c7177c7227fb64927a8e9",
   assets: {
     "forme_ilpro_metal.js": "4c9b08323c3331f27568b1057859e8840bcca8ab59906c8a25f59132d936e4f3",
     "icona-192.png": "c23fa56702c1026006071870599155c7905dd8dcca5bbcb31c3ef781cbe27706",
@@ -697,7 +697,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/pack4.js": "b43de82d9fa16cec2061cc83ff936f17e00a2c58c432d81a7a22c1844bc1a3d4",
     "img/pack5.js": "6192a11d25dbb8cb42e3028d679416a049044377e71bae36253d1ae512f4165e",
     "img/paesaggio_au.png": "ade2aeb02c1d4f1deed05e1522fe6711dfb8b2ade6ed60e9c3136c1980f099d1",
-    "img/pappy.js": "a474c8563e366d0458f5bd0a912c7c5fc0b2b8aa2d57824d9b01f15e2f80953e",
+    "img/pappy.js": "2921608545a89e87452c2e774a16083b71703fd38c06e5e1a37c046be5ac36b6",
     "img/pappy/42-block.png": "2bfe039fda69dd97f97b15c624dccb10df971cc79c19ef4af96357d8f72b5c53",
     "img/pappy/42-burst.png": "96189d076aa9c8f7b14acab206416f371562d3a5a1e1229be2cd9138842b9a6e",
     "img/pappy/42-charge.png": "f496b7eb35fc68df1bec4fad4474a1b89abe049ed4fd11e87039f60d706d220e",
@@ -726,6 +726,12 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/pappy/base-dash.png": "7c14fb3ca3e1c76bba7feaece98fdedb3ed2194d55514dab1c626792d5a4bac5",
     "img/pappy/base-dig.png": "68ea4ef28ac67d1df6ec691c166871a48a91c305485c108eec79b146fa66580e",
     "img/pappy/base-down.png": "b361d656eb162e30fd9a1ea5a6561d7e30646cdf4e6469605a7e370cf3735113",
+    "img/pappy/base-filettatura_innesto.png": "28f659a71b108e8a3f8389fbd4b167f5bfd2f0ae4b3bd93820cf7a20fdc30671",
+    "img/pappy/base-filettatura_rinculo.png": "111ead322d83d0032bf651d045d5c8b93b13ef8e65c9c252d8457654f0a58ae1",
+    "img/pappy/base-filettatura_ripresa.png": "311d5eb33e846f90e330c705a5fb582b03bfb42b3793001dc97e749db6971825",
+    "img/pappy/base-filettatura_scatto.png": "8e1f624ab3e1f9ee3479906963ec3693828e9310fe76df6b09140d3505ba478c",
+    "img/pappy/base-filettatura_sforzo.png": "b2df06bb0cc33b4bfd523320567b73ce1b0926da6334cf261126144c1e945428",
+    "img/pappy/base-filettatura_tensione.png": "9f5630c060db0658c9be817d80e21287a5d7e575aebc2eab98a222b6529cab2a",
     "img/pappy/base-grab.png": "e45f413b297b025ca14fd84e4d161f468858c1cf98677151ed96dfe41340e048",
     "img/pappy/base-guard.png": "d0d89ca3bc2a1fe015a7aa5dddc6c1da004048d01c989b75909824010aa9608c",
     "img/pappy/base-hit.png": "596353a2cf83fffbf7ca6edc970fee00ced42c994cfc3c5a3e42758d0281fe08",
@@ -967,7 +973,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/zeta/tuffo_impatto.png": "749c4c11ee594b3d836057f7d5867b19b907dbda2c3432ea73a46f8c7a83b9d9",
     "img/zeta/tuffo_su.png": "cf657be5564755d2e94ed0f7004b073e98a8ff4dad9d230d7bcd10e3bcdb953c",
     "img/zeta/vittoria.png": "d902a19f7e16b2f20a2f10c80e040096629aee3a0548e928c1697ac5d4bd5492",
-    "index.html": "2a56de8547bbfd65d0f43b7a786659236df239325d067fa3c1d77593bd22e3ec",
+    "index.html": "07f1c7b6a54097f248e57401a9cfea199472d93a475b9446b16e2f8662007a80",
     "manifest.webmanifest": "4a1eac74e2fc57f3b7a3547e50d975b290ce1b81f980cac68eac9c6b07de8297",
     "metalnerd.png": "69ab5400be3b3ff6d40f42e2bc3d37fe0b6038bae8539cdb5e8c88b031e5bf0f",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
