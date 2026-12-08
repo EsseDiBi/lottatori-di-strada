@@ -54,8 +54,11 @@ function beer(fighter,{floatText,tone}){
   if(!rugby(fighter)&&fighter.def.spriteKey!=='frenchie') return false;
   if(fighter.atk?.gioBeer) return true;
   if(fighter.atk) fighter.atk.gioBeer=true;
-  fighter.meter=Math.min(100,(fighter.meter||0)+8);
-  floatText('TERZO TEMPO!',fighter.x,fighter.y-260,'#ffd53d',30,52);
+  const meter=fighter.meter||0;
+  fighter.meter=Math.min(100,meter+8);
+  const gain=Math.round(fighter.meter-meter);
+  const text=gain?'TERZO TEMPO! +'+gain+' SUPER':'TERZO TEMPO! BARRA PIENA';
+  floatText(text,fighter.x,fighter.y-260,'#ffd53d',22,52);
   tone('triangle',180,380,.24,.055);
   return true;
 }

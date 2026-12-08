@@ -18,3 +18,5 @@ Per un intervento visivo coinvolgi direzione artistica e grafica. Per una modifi
 Prima del collaudo offline e del rilascio, rigenera `offline-assets.js` con `python tools/update-offline-manifest.py` dopo le modifiche a HTML o agli asset. Verifica che il manifesto corrisponda ai file con `python tools/update-offline-manifest.py --check`.
 
 Per gli sprite dei lottatori usa Gio JJ e Biscio base come riferimenti per contorni e ombre. Mantieni i colori identificativi e verifica in arena almeno guardia, attacco, incassato e KO nelle forme interessate. Il trattamento comune in `img/stile-lottatori.js` riguarda i corpi e i ritratti.
+
+Ogni lottatore giocabile deve avere pugno, calcio, pugno basso, sgambetto, attacco aereo, presa, montante, mossa a distanza, speciale e super. L’evoluzione è distinta dalle mosse. Per colmare una categoria mancante, parti dalla storia del personaggio e dagli asset approvati. Se la storia non offre elementi sufficienti, usa una mossa standard come un’onda di energia, uno scavo o una picchiata, con pose ed effetti disegnati. Verifica danno o effetto previsto, recupero, comandi e possibilità di vittoria su entrambi i lati.
