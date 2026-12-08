@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova Pappy · Lottatori di strada</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #100d1c; color: #fff3d4; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; }
+  main { width: min(94vw, 680px); background: #1b1529; border: 2px solid #443453; border-radius: 12px; overflow: hidden; }
+  .arena { width: 100%; aspect-ratio: 3 / 1; object-fit: cover; object-position: center; display: block; image-rendering: pixelated; }
+  section { padding: clamp(18px, 5vw, 36px); }
+  h1 { margin: 0; font: 900 clamp(2.4rem, 8vw, 4rem)/1 Impact, system-ui; letter-spacing: .04em; color: #ffce4d; }
+  h2 { font-size: 1rem; margin-top: 1.5rem; }
+  p { line-height: 1.55; }
+  nav { display: flex; flex-wrap: wrap; gap: .75rem; }
+  a { background: #ffce4d; color: #170f23; padding: .8rem 1rem; border-radius: .4rem; font-weight: 800; text-decoration: none; }
+  a + a { background: #a12949; color: white; }
+  a:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+  kbd { padding: .05em .35em; border: 1px solid #8c789f; border-radius: .2em; }
+</style>
+<main>
+  <img class="arena" src="img/arene/fabbrica-busto.png" alt="Telai e ingranaggi nella fabbrica tessile di Busto Arsizio">
+  <section>
+    <h1>PAPPY</h1>
+    <p>Affronta il Bel Gian nella fabbrica di Busto Arsizio. In prova la barra Super è già carica.</p>
+    <nav aria-label="Scegli la forma di Pappy">
+      <a href="index.html?prova=pappy">Forma base</a>
+      <a href="index.html?prova=pappy&amp;forma=evoluto">Forma evoluta · 42</a>
+    </nav>
+    <h2>Comandi</h2>
+    <p><kbd>A</kbd> <kbd>D</kbd> spostamento · <kbd>W</kbd> salto · <kbd>S</kbd> accovacciata<br>
+      <kbd>F</kbd> pugno · <kbd>G</kbd> calcio · <kbd>E</kbd> speciale<br>
+      <kbd>Q</kbd> SCATACRUNCH · <kbd>R</kbd> Super · <kbd>S</kbd> + <kbd>R</kbd> evoluzione</p>
+  </section>
+</main>
+</html>
