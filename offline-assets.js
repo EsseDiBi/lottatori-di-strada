@@ -1,6 +1,6 @@
 // Generato da tools/update-offline-manifest.py.
 self.LDS_OFFLINE_MANIFEST = {
-  version: "f6678601f5eea48db827742943ad2c93e3fdcd48727c0517e4c0cb6a2b104033",
+  version: "49fb74c5e9906845a7bdb74eeaa95704213f6351439436ebb68b6702d763e1e5",
   assets: {
     "forme_ilpro_metal.js": "4c9b08323c3331f27568b1057859e8840bcca8ab59906c8a25f59132d936e4f3",
     "icona-192.png": "c23fa56702c1026006071870599155c7905dd8dcca5bbcb31c3ef781cbe27706",
@@ -763,6 +763,13 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/pappy/fx-glint.png": "68560403c0c0b41bbd7f7629a9ac1450d57494119a0f2565eb262f40080c9d5e",
     "img/pappy/fx-impact.png": "a1ae86cc3e7ad5556d3ba57c720d3ce6e3373ec2547faf7a0b23dc8277d40b80",
     "img/pappy/fx-rupture.png": "426fc3ce755938f8073595eecd065101da20e64355ea363c0de9e834cb707ec1",
+    "img/pazza-grillotalpa/atterraggio.png": "7134b12fac5c6d49f48621d3fdb4527970da366df18fb0c5e7901718b1a45de8",
+    "img/pazza-grillotalpa/crepa.png": "ac2b751f0bc7536baa1a6631e9805a4a9532c084e306bfeafb05241f863508f0",
+    "img/pazza-grillotalpa/emersione.png": "f89fd58a4abea32912a9e5983243faeb30b98b11e6c692f1c5a06c9efcc650d5",
+    "img/pazza-grillotalpa/eruzione.png": "535aa7a826e99c97a7df04119763367f55131a4f8bf03b9e3410b1fede3b1849",
+    "img/pazza-grillotalpa/polvere.png": "e72a8a0f2d321e33ce8e9bb9bab2c6329333ffc8c511556a2dd171dcd7ff2b03",
+    "img/pazza-grillotalpa/scavo.png": "bf23b8e05d49ec76cea6e5628f2495ec682e84d4ba6d97d9674f7a7e4a2cc2ca",
+    "img/pazza-grillotalpa/scritta.png": "bf35e45daf94728533a4e84db53d0bfe603fc1a7a8aa81cafce5feee01adc5ba",
     "img/pazza.js": "7c2283054ed409383b71b82f42aae2611d1ed78f517146e3c571b98c441699ce",
     "img/poseidone.js": "db1dbf465fa7a41449c3533526f7900b01353b4ce2fb9aea9851165d5de14372",
     "img/proj/pj_arepa.png": "55e7b978da6402b8522c196a1c6d751b83ad6ff72720b936b7cf709d2cf6de7e",
@@ -985,7 +992,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/zeta/tuffo_impatto.png": "749c4c11ee594b3d836057f7d5867b19b907dbda2c3432ea73a46f8c7a83b9d9",
     "img/zeta/tuffo_su.png": "cf657be5564755d2e94ed0f7004b073e98a8ff4dad9d230d7bcd10e3bcdb953c",
     "img/zeta/vittoria.png": "d902a19f7e16b2f20a2f10c80e040096629aee3a0548e928c1697ac5d4bd5492",
-    "index.html": "6b892ecfa97bf1e501488cae84783a274521126025a8a5ad3cda2349a8c52069",
+    "index.html": "396329b3213fb4acdd8485ad952ecc6752a428c504ff80236f43342fe0d590ac",
     "manifest.webmanifest": "4a1eac74e2fc57f3b7a3547e50d975b290ce1b81f980cac68eac9c6b07de8297",
     "metalnerd.png": "69ab5400be3b3ff6d40f42e2bc3d37fe0b6038bae8539cdb5e8c88b031e5bf0f",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",

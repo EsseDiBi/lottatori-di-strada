@@ -504,6 +504,16 @@ SPRITE_DATA.poseidone=Object.assign({},window.POSEIDONE_IMG||{}); /*POSEIDONE3*/
 SPRITE_DATA.criceto=Object.assign({},window.CRICETO_IMG||{}); /*CRICETO1*/
 SPRITE_DATA.monica=Object.assign({},window.MONICA_IMG||{}); /*MONICA1*/ SPRITE_DATA.ciuppa=Object.assign({},window.CIUPPA_IMG||{}); /*CIUPPA1*/ SPRITE_DATA.allibrator=Object.assign({},window.ALLIB_IMG||{}); /*ALLIB1*/ SPRITE_DATA.maurino=Object.assign({},window.MAURINO_IMG||{}); /*MAURINO1*/ SPRITE_DATA.ciarli=Object.assign({},window.CIARLI_IMG||{}); /*CIARLI1*/ SPRITE_DATA.hispanico=Object.assign({},window.HISP_IMG||{}); /*HISP1*/ SPRITE_DATA.geme=Object.assign({},window.GEME_IMG||{}); /*GEME1*/ SPRITE_DATA.tonio=Object.assign({},window.TONIO_IMG||{}); /*TONIO1*/ SPRITE_DATA.ugo=Object.assign({},window.UGO_IMG||{}); /*UGO1*/ SPRITE_DATA.pazza=Object.assign({},window.PAZZA_IMG||{}); /*PAZZA1*/ SPRITE_DATA.ilpro=Object.assign({},window.ILPRO_IMG||{}); /*ILPRO1*/ SPRITE_DATA.andre=Object.assign({},window.ANDRE_IMG||{}); /*ANDRE1*/ SPRITE_DATA.marghera=Object.assign({},window.MARGHERA_IMG||{}); /*MARGHERA1*/ SPRITE_DATA.drste=Object.assign({},window.DRSTE_IMG||{}); /*DRSTE1*/ SPRITE_DATA.gale=Object.assign({},window.GALE_IMG||{}); /*GALE1*/ SPRITE_DATA.giovin=Object.assign({},window.GIOVIN_IMG||{}); /*GIOVIN1*/ SPRITE_DATA.livio=Object.assign({},window.LIVIO_IMG||{}); /*LIVIO1*/
 SPRITE_DATA.motomoto=Object.assign({},window.MOTOMOTO?.img);
+const GRILLOTALPA_IMG='img/pazza-grillotalpa/';
+for(const pose of ['scavo','emersione','atterraggio']){
+  SPRITE_DATA.pazza['grillotalpa_'+pose]=GRILLOTALPA_IMG+pose+'.png';
+}
+const GRILLOTALPA_FX={};
+for(const name of ['crepa','polvere','eruzione','scritta']){
+  const image=new Image();
+  image.src=GRILLOTALPA_IMG+name+'.png';
+  GRILLOTALPA_FX[name]=image;
+}
 const {__ax:pappyAnchors,...pappySprites}=Pappy.pack(false);
 SPRITE_DATA.pappy=pappySprites;
 (window.FORME_IMG ||= {})[Pappy.form]=Pappy.pack(true);
@@ -3306,7 +3316,7 @@ function grillotalpaMotion(f,o,a){
   }
   if(a.f===a.m.s){
     f.x=a.exit;
-    floatText('GRILLOTALPA',Math.max(278,Math.min(W-278,f.x)),GROUND-282,'#ffc347',43,56);
+    floatText('GRILLOTALPA',f.x,GROUND-224,'',0,48,'grillotalpa');
     tone('sawtooth',170,38,.32,.13);
     noise(.20,.17,850);
     G.shake=Math.max(G.shake,18);
@@ -3315,88 +3325,46 @@ function grillotalpaMotion(f,o,a){
 function grillotalpaHit(f,o,a){
   if(a.hit||a.f<a.m.s||a.f>=a.m.s+a.m.a||!o.onGround||o.state==='down'||Math.abs(o.x-a.exit)>76) return;
   a.hit=true;
-  hit(f,o,17,14,39,{sup:true,heavy:true,launch:true,dirx:a.digDir,y:GROUND-72});
+  hit(f,o,17,14,39,{sup:true,heavy:true,launch:true,drawnImpact:true,dirx:a.digDir,y:GROUND-72});
   if(o.state==='hit'){
     o.vy=Math.min(o.vy,-15);
     G.shake=Math.max(G.shake,22);
   }
 }
+function drawGrillotalpaImage(g,name,x,bottom,width,opacity,dir=1,height){
+  const image=GRILLOTALPA_FX[name];
+  if(!image.complete||!image.naturalWidth||opacity<=0) return;
+  const h=height||width*image.naturalHeight/image.naturalWidth;
+  g.save();
+  g.translate(x,bottom);
+  g.scale(dir,1);
+  g.globalAlpha*=opacity;
+  g.imageSmoothingEnabled=false;
+  g.drawImage(image,-width/2,-h,width,h);
+  g.restore();
+}
 function drawGrillotalpa(g,f){
   const a=f.atk;
   if(!isGrillotalpa(f)||a.entry===undefined) return false;
   const age=a.f-a.m.s;
-  const x=age<0?f.x:a.exit, y=GROUND+4;
-  g.save();
-  if(age<18){
-    g.globalAlpha=age<0?1:1-age/18;
-    g.beginPath();
-    g.moveTo(a.entry,y);
-    const segments=Math.max(1,Math.ceil(Math.abs(x-a.entry)/19));
-    for(let i=1;i<=segments;i++){
-      g.lineTo(a.entry+(x-a.entry)*i/segments,y+(i===segments?0:(i%2?6:-4)));
-    }
-    for(const [color,width] of [['#291326',14],['#de491d',8],['#ffd252',3]]){
-      g.strokeStyle=color;
-      g.lineWidth=width;
-      g.stroke();
-    }
+  const x=age<0?f.x:a.exit, y=GROUND+7;
+  const width=Math.abs(x-a.entry);
+  if(width>6&&age<22){
+    drawGrillotalpaImage(g,'crepa',(x+a.entry)/2,y,width,age<0?1:1-age/22,a.digDir,18);
   }
-  g.translate(x,y);
   if(age<0){
-    g.globalAlpha=.78;
-    for(let i=0;i<8;i++){
-      const drift=(a.f+i*3)%17;
-      g.fillStyle=i%2?'#e98a38':'#93412a';
-      g.fillRect(-a.digDir*(drift*4+i%3*6),-drift*(1+i%3),8+i%4*3,5+i%3*3);
-    }
-  } else if(age<27){
-    const t=age/27;
-    g.globalAlpha=1-t;
-    const ring=35+age*7;
-    g.beginPath();
-    g.ellipse(0,0,ring,8+age*.68,0,0,Math.PI*2);
-    g.strokeStyle='#ff892c';
-    g.lineWidth=9*(1-t)+1;
-    g.stroke();
-    g.strokeStyle='#fff0ae';
-    g.lineWidth=2;
-    g.stroke();
-    if(age<12){
-      const h=110+age*7;
-      g.beginPath();
-      g.moveTo(-92,0);
-      g.lineTo(-67,-h*.55);
-      g.lineTo(-38,-h*.35);
-      g.lineTo(-28,-h*.92);
-      g.lineTo(-8,-h*.72);
-      g.lineTo(13,-h);
-      g.lineTo(32,-h*.44);
-      g.lineTo(58,-h*.68);
-      g.lineTo(85,0);
-      g.closePath();
-      g.globalAlpha=.88*(1-age/12);
-      g.fillStyle='#ff6729';
-      g.fill();
-      g.strokeStyle='#fff0ae';
-      g.lineWidth=4;
-      g.stroke();
-    }
-    g.globalAlpha=1-t*t;
-    for(let i=0;i<28;i++){
-      const speed=2+(i*7%11);
-      const horizontal=(i%2?1:-1)*speed*(age+2);
-      const vertical=Math.min(5,(-5-i*11%17)*(age+1)+.52*age*age);
-      const size=5+i*5%12;
-      g.save();
-      g.translate(horizontal,vertical);
-      g.rotate((i%2?1:-1)*(age*.12+i));
-      g.fillStyle=i%4===0?'#ffe684':i%3===0?'#ff8b38':'#743b32';
-      g.fillRect(-size/2,-size/2,size,size*.8);
-      g.restore();
-    }
+    drawGrillotalpaImage(g,'polvere',x,y,75+(a.f%8)*3,.88,a.digDir);
+  } else if(age<24){
+    const scale=age<4?.82+age*.07:1.10+(age-4)*.009;
+    drawGrillotalpaImage(g,'eruzione',x,y,242*scale,Math.min(1,(24-age)/11),a.digDir);
   }
-  g.restore();
   return age<0;
+}
+function drawGrillotalpaTitle(g,t){
+  const age=t.max-t.life;
+  const width=385*(age<5?.76+age*.075:1.06-Math.min(age-5,6)*.01);
+  const x=Math.max(width/2+12,Math.min(W-width/2-12,t.x));
+  drawGrillotalpaImage(g,'scritta',x,t.y,width,Math.min(1,t.life/10));
 }
 
 function startAtk(f,type){
@@ -3741,7 +3709,7 @@ function hit(a,d,dmg,kb,stun,o){ if(underground(d)) return; if(d&&d.tifoT>0) dmg
   if(blocking(d,o)){
     if(!o.proj||o.breath) d.hp-=dmg*0.15; // la parata annulla gli attacchi a distanza (non lo sbuffo, che e' un soffio)
     d.state=d.low?'cblock':'block'; d.stun=Math.round(stun*0.65); d.vx=dirx*kb*0.9; d.atk=null;
-    spark(hx,hy,'#9fe7ff',7); SFX.block(); a.meter=Math.min(100,a.meter+2); d.meter=Math.min(100,d.meter+2);
+    if(!isGrillotalpa(a)) spark(hx,hy,'#9fe7ff',7); SFX.block(); a.meter=Math.min(100,a.meter+2); d.meter=Math.min(100,d.meter+2);
   } else {
     if(d.def.armor&&d.atk&&d.onGround&&!o.proj&&!o.sup&&!o.heavy&&!o.launch&&!o.knock&&dmg<8&&d.atk.type!=='throw'){ d.hp-=dmg; d.flash=6; spark(hx,hy,'#ffd34d',8); SFX.hit(); a.meter=Math.min(100,a.meter+4); if(rnd()<0.35) floatText('NON SENTE!',d.x,d.y-215,'#ffffff',15,40,'plain'); if(d.hp<=0) d.hp=0; return; }
     const wasStun=d.stun>0&&d.state==='hit';
@@ -4549,7 +4517,11 @@ function drawSprite(g,F,ox,oy,sc,SP){
   if(F.gp&&SP[F.gp]) im=SP[F.gp];
   else if(a&&a.type==='sup'&&d.lvSP==='biscio_notturno') im=SP.guardia;
   else if(pappy) im=pappy;
-  else if(isGrillotalpa(F)) im=(a.f<GRILLOTALPA_START?SP.caricapalla:a.f<a.m.s+11?SP.montante:SP.rialzo)||im;
+  else if(isGrillotalpa(F)){
+    const pose=a.f<GRILLOTALPA_START?'scavo':a.f<a.m.s+11?'emersione':'atterraggio';
+    im=SP['grillotalpa_'+pose]||im;
+    if(pose==='emersione') bob=-13*Math.sin(Math.PI*Math.min(1,(a.f-a.m.s+1)/12));
+  }
   else if(a&&d.spriteKey==='ape'&&(a.type==='ranged'||a.type==='sup'||a.type==='sbuff')) im=Ape.attackPose(F,SP,early)||im;
   else if(a&&d.spriteKey==='baracus'&&a.type==='sup') im=(early?SP.super1:SP.super2)||im;
   else if(a&&d.spriteKey==='baracus'&&a.type==='ranged') im=(early?SP.caricamentoLancio:(d.lv>=2?SP.lancio:SP.calcio))||im;
@@ -5537,6 +5509,7 @@ function render(){
   for(const p of FX){ if(p.apeImpact){ Ape.drawImpact(ctx,p); continue; } ctx.strokeStyle=p.c; ctx.lineWidth=3; ctx.globalAlpha=Math.min(1,p.life/12); if(p.heart){ ctx.save(); ctx.translate(p.x,p.y); ctx.scale(0.55,0.55); ctx.fillStyle=p.c; ctx.strokeStyle='#120d22'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(0,12); ctx.bezierCurveTo(-26,-6,-12,-24,0,-10); ctx.bezierCurveTo(12,-24,26,-6,0,12); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); ctx.globalAlpha=1; continue; } if(p.flash){ ctx.fillStyle='#ffffff'; ctx.beginPath(); ctx.arc(p.x,p.y,p.flash*(0.4+p.life/8),0,7); ctx.fill(); ctx.globalAlpha=1; continue; } if(p.ring){ ctx.lineWidth=5; ctx.beginPath(); ctx.ellipse(p.x,p.y,p.r,p.r*0.6,0,0,7); ctx.stroke(); continue; } ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p.x-p.vx*2,p.y-p.vy*2); ctx.stroke(); }
   ctx.globalAlpha=1;
   for(const t of TX){
+    if(t.style==='grillotalpa'){ drawGrillotalpaTitle(ctx,t); continue; }
     if(t.style==='pop'){ try{ drawScrPop(t); }catch(e){} continue; }
     if(t.style==='combo'){ // numero grande + COLPI, entra dal bordo
       const age=t.max-t.life, slide=Math.max(0,1-age/8), dir=t.side?1:-1;
