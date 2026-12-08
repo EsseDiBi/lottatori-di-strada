@@ -34,7 +34,12 @@ function fixture(){
   runInNewContext(source.slice(imports.length),context,{filename:'game.mjs (KO input harness)'});
   return {
     state:()=>context.__arena.state,
-    key(key){listeners.get('keydown')({key,repeat:false,preventDefault(){}});listeners.get('keyup')({key})},
+    down(key,target){let prevented=false;listeners.get('keydown')({key,target,repeat:false,preventDefault(){prevented=true}});return prevented},
+    up(key){listeners.get('keyup')({key})},
+    key(key){this.down(key);this.up(key)},
+    pad(id,pointerId,type='pointerdown'){select(id)['on'+type]({pointerId,pointerType:'touch',button:0,clientX:700,clientY:240,preventDefault(){}})},
+    mouse(id){select('canvas').onpointerdown({pointerId:id,pointerType:'mouse',button:0,clientX:700,clientY:240})},
+    hidden(value){context.document.hidden=value;listeners.get('visibilitychange')()},
     pointer(id){select(id).onpointerdown({pointerType:'touch',button:0,preventDefault(){}})},
     click(id){select(id).onclick({detail:0})},
     step(){now+=20;next(now)}
@@ -69,4 +74,27 @@ test('reset unlocks layer inputs and restores a fresh game',()=>{
   f.pointer('#fly');assert.equal(f.state().p.targetZ,65);
   f.click('#fly');assert.equal(f.state().p.targetZ,0);
   f.step();
+});
+
+// Actual handlers + engine: the native button's Space default must not be canceled.
+// This tests event routing, not the browser-generated click itself.
+test('Space on a focused button is not consumed as a gameplay attack',()=>{
+  const f=fixture(),target={closest:selector=>selector==='button'?{}:null};
+  assert.equal(f.down(' ',target),false,'allow native keyboard activation');
+  f.step();assert.equal(f.state().p.cd,0,'no gameplay attack while operating button');
+  f.up(' ');f.click('#reset');assert.equal(f.state().p.hp,100);
+});
+test('Space outside a button still attacks without scrolling',()=>{
+  const f=fixture();assert.equal(f.down(' ',{closest:()=>null}),true);
+  f.step();assert.ok(f.state().p.cd>0);f.up(' ');
+});
+for(const action of ['reset','hidden'])test(action+' clears held keyboard, touch and mouse input',()=>{
+  const f=fixture();f.down('d');f.down(' ');f.pad('#pad-move',1);f.pad('#pad-aim',2);f.mouse(3);f.pointer('#attack');
+  f.step();assert.ok(f.state().p.x>180);assert.ok(f.state().p.cd>0);
+  if(action==='reset')f.pointer('#reset');else f.hidden(true);
+  const x=f.state().p.x,y=f.state().p.y;
+  f.state().p.cd=0; // make a stale attack observable immediately
+  f.pad('#pad-move',1,'pointermove');f.pad('#pad-aim',2,'pointermove');
+  f.step();assert.equal(f.state().p.x,x);assert.equal(f.state().p.y,y);assert.equal(f.state().p.cd,0);
+  f.pad('#pad-move',4);f.step();assert.ok(f.state().p.x>x,'new touch works');
 });
