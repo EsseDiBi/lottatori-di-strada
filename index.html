@@ -299,21 +299,15 @@ kbd{font-family:var(--font-u);font-weight:700;color:var(--fg);background:var(--i
 .acts button{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;border:3px solid rgba(18,13,34,.7);font-family:var(--font-d);color:#fff;text-shadow:2px 2px 0 #120d22;padding:0}
 .acts .bp{left:0;bottom:0;width:45%;aspect-ratio:1;background:rgba(63,214,255,.3);border-color:rgba(18,13,34,.45);font-size:clamp(14px,2.4vw,22px)}
 .acts .bk{right:0;bottom:30%;width:45%;aspect-ratio:1;background:rgba(236,58,82,.32);border-color:rgba(18,13,34,.45);font-size:clamp(14px,2.4vw,22px)}
-.acts .bs,.acts .bz{bottom:108%;width:42%;aspect-ratio:1;font-size:clamp(10px,1.7vw,15px)}
-.acts .bs{right:0;background:rgba(151,94,232,.88)}
-.acts .bs[aria-disabled=true]{background:#302747}
+.acts .bs{bottom:80%;width:42%;aspect-ratio:1;font-size:clamp(10px,1.7vw,15px)}
+.acts .bs{right:27%;background:rgba(151,94,232,.88)}
+.acts .bs[data-cooling]{background:rgba(48,39,71,.87)}
 .spec-time{display:block;font:700 .8em system-ui,sans-serif;color:#fff;pointer-events:none}
 .spec-time[hidden]{display:none}
-.acts .bz{left:0;background:rgba(35,144,122,.9)}
-.acts .bx{display:none;left:29%;bottom:180%;width:42%;aspect-ratio:1;background:rgba(255,201,51,.92);font-size:clamp(9px,1.5vw,13px)}
-.acts .bx.ready{display:block;animation:supready .5s ease-in-out infinite alternate}
-@keyframes supready{from{box-shadow:0 0 0 0 rgba(255,201,51,.0)}to{box-shadow:0 0 18px 6px rgba(255,201,51,.8)}}
-@media (prefers-reduced-motion:reduce){.acts .bx.ready{animation:none}}
-.acts button.hold{box-shadow:0 0 0 4px rgba(90,200,120,.8)}
 .padhint{position:absolute;left:50%;top:20%;transform:translateX(-50%);pointer-events:none;background:rgba(14,11,28,.72);color:#fff;font-weight:700;font-size:clamp(11px,1.8vw,15px);padding:6px 12px;border-radius:6px;white-space:nowrap;transition:opacity .6s}
 .padhint.off{opacity:0}
 .touch-guide{display:none;max-width:min(36em,92%);max-height:28vh;overflow:auto;text-align:left;font-size:clamp(12px,2.1vh,16px)}
-body.coarse .touch-guide{display:block}
+body:has(#pad:not([hidden])) .touch-guide{display:block}
 .touch-guide summary{cursor:pointer;color:var(--gold);font-weight:700}
 .touch-guide p{margin:.35em 0}
 .acts button.on{filter:brightness(1.6);transform:scale(.94)}
@@ -387,7 +381,6 @@ body.coarse .acts .bp,body.coarse .acts .bk{width:47%;font-size:clamp(18px,3.2vw
 body.coarse .acts .bp{background:rgba(63,214,255,.38)} body.coarse .acts .bk{background:rgba(236,58,82,.4)}
 body.coarse .acts button::before{content:"";position:absolute;inset:-18%;border-radius:50%}
 body.coarse .acts button,body.coarse .stick{-webkit-tap-highlight-color:transparent;outline:none}
-body.coarse .acts .bx{width:44%}
 </style>
 
 <div class="wrap">
@@ -436,9 +429,9 @@ body.coarse .acts .bx{width:44%}
       <div class="row"><button class="btn" id="resumeBtn">Riprendi</button><button class="btn ghost" id="quitBtn">Torna alla scelta</button></div>
       <div class="row"><button class="btn ghost small bMusic" type="button">Musica: sì</button><button class="btn ghost small bMute" type="button">Audio: sì</button></div>
       <details class="touch-guide"><summary>Mosse e comandi touch</summary>
-        <p><b>P</b> pugno, <b>C</b> calcio, <b>DIST</b> mossa a distanza, <b>SPEC</b> speciale, pronta dopo 6 secondi dalla fine del colpo. In salto, tocca P o C per attaccare.</p>
-        <p>Giù + P per il montante, giù-indietro + P per il pugno basso, giù + C per lo sgambetto. Da vicino, avanti o indietro + P per la presa. Indietro per parare, giù-indietro per la parata bassa.</p>
-        <p>A barra piena, <b>SUPER</b> lancia la super. Giù + SUPER attiva l’evoluzione se disponibile.</p>
+        <p><b>P</b> pugno, <b>C</b> calcio. Con leva al centro, <b>SPEC</b> fa la speciale, che si ricarica in 6 secondi. In salto, tocca P o C per attaccare.</p>
+        <p>Giù + P per il montante, giù-indietro + P per il pugno basso, giù + C per lo sgambetto. Per la distanza, sposta la leva da giù verso l’avversario e tocca P. Da vicino, avanti o indietro + P per la presa. Indietro per parare, giù-indietro per la parata bassa.</p>
+        <p>A barra piena, <b>sinistra o destra + SPEC</b> lancia la Super. <b>Giù + SPEC</b> attiva l’evoluzione se disponibile, altrimenti lancia la Super. Queste combinazioni possono essere usate anche durante la ricarica di SPEC.</p>
       </details>
     </div>
     <div class="ov" id="ovResult" hidden>
@@ -448,9 +441,9 @@ body.coarse .acts .bx{width:44%}
     <div class="pad" id="pad" hidden>
       <div class="stick" id="stick" aria-label="Croce direzionale: appoggia il pollice sulla direzione"><svg class="dpad" viewBox="0 0 100 100" aria-hidden="true"><rect class="arm" id="dU" x="34" y="3" width="32" height="36" rx="6"/><rect class="arm" id="dD" x="34" y="61" width="32" height="36" rx="6"/><rect class="arm" id="dL" x="3" y="34" width="36" height="32" rx="6"/><rect class="arm" id="dR" x="61" y="34" width="36" height="32" rx="6"/><rect class="mid" x="33" y="33" width="34" height="34"/><path class="tri" d="M50 10l8 11h-16zM50 90l8-11h-16zM10 50l11-8v16zM90 50l-11-8v16z"/></svg><i id="knob"></i></div>
       <div class="acts">
-        <button data-k="p" class="bp">P</button><button data-k="k" class="bk">C</button><button data-k="z" class="bz" type="button" aria-label="Mossa a distanza">DIST</button><button data-k="s" class="bs" type="button" aria-label="Speciale">SPEC<span class="spec-time" aria-hidden="true" hidden></span></button><button data-k="x" class="bx">SUPER</button>
+        <button data-k="p" class="bp" type="button" aria-label="Pugno">P</button><button data-k="k" class="bk" type="button" aria-label="Calcio">C</button><button data-k="s" class="bs" type="button" aria-label="Speciale">SPEC<span class="spec-time" aria-hidden="true" hidden></span></button>
       </div>
-      <button class="mpause" id="mPause" type="button" aria-label="Pausa">II</button><div class="padhint off" id="padHint">DIST per la mossa a distanza. SPEC per la speciale.</div>
+      <button class="mpause" id="mPause" type="button" aria-label="Pausa">II</button><div class="padhint off" id="padHint">Leva al centro + SPEC · Altre mosse in pausa</div>
     </div>
   </div>
   <div class="legend">
@@ -3157,10 +3150,9 @@ function schedMusic(){ if(!AC||!MUSIC.id) return; const th=THEMES[MUSIC.id], son
     if(th.once&&MUSIC.step>=song.length){ stopMusic(); return; } } }
 
 /* ---------- Input ---------- */
-const BTN=['left','right','up','down','p','k','s','x','z'];
+const BTN=['left','right','up','down','p','k','s','x','z','evo','sup'];
 const held=[{},{}]; let press=[{},{}];
 const MAP1={KeyA:'left',KeyD:'right',KeyW:'up',KeyS:'down',KeyF:'p',KeyG:'k',KeyR:'x',KeyE:'s',KeyQ:'z'};
-const PADX=document.querySelector('#pad .bx');
 const PADS=document.querySelector('#pad .bs'), PADS_TIME=PADS.querySelector('.spec-time');
 let padSpecialStatus;
 function paintSpecialButton(status){
@@ -3169,8 +3161,7 @@ function paintSpecialButton(status){
   const text=status<0?'In uso':status>0?status+' s':'';
   PADS_TIME.textContent=text;
   PADS_TIME.hidden=!text;
-  if(text) PADS.setAttribute('aria-disabled','true');
-  else PADS.removeAttribute('aria-disabled');
+  PADS.toggleAttribute('data-cooling',!!text);
   PADS.setAttribute('aria-label',status<0?'Speciale in corso':status>0?'Speciale pronta tra '+status+' secondi':'Speciale');
 }
  const VIB=!!(navigator.vibrate&&window.matchMedia&&matchMedia('(pointer: coarse)').matches);
@@ -3180,8 +3171,8 @@ function target(code){ if(MAP1[code]) return [0,MAP1[code]]; if(MAP2[code]) retu
 addEventListener('keydown',e=>{ if(scr==='title'){ if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&e.code!=='Tab'){ e.preventDefault(); titlePress(); } return; } if(scr!=='fight') return; if(e.code==='Escape'){ togglePause(); return; } const t=target(e.code); if(!t) return; e.preventDefault(); if(!e.repeat) press[t[0]][t[1]]=true; held[t[0]][t[1]]=true; ac(); });
 addEventListener('keyup',e=>{ const t=target(e.code); if(t) held[t[0]][t[1]]=false; });
 addEventListener('blur',()=>held.forEach(h=>BTN.forEach(b=>h[b]=false)));
-function readInput(i){ const h=held[i],p=press[i]; press[i]={}; return {left:!!h.left,right:!!h.right,up:!!h.up,down:!!h.down,pP:!!p.p,pK:!!p.k,pS:!!p.s,pX:!!p.x,pZ:!!p.z}; }
-const EMPTY=()=>({left:false,right:false,up:false,down:false,pP:false,pK:false,pS:false,pX:false,pZ:false});
+function readInput(i){ const h=held[i],p=press[i]; press[i]={}; return {left:!!h.left,right:!!h.right,up:!!h.up,down:!!h.down,pP:!!p.p,pK:!!p.k,pS:!!p.s,pX:!!p.x,pZ:!!p.z,pE:!!p.evo,pSup:!!p.sup}; }
+const EMPTY=()=>({left:false,right:false,up:false,down:false,pP:false,pK:false,pS:false,pX:false,pZ:false,pE:false,pSup:false});
 /*PAD1*/{ /* controller collegabile, 19.11.2026: A pugno, B calcio, X speciale, Y a distanza, dorsali super, Start pausa; nei menu croce, A conferma, B indietro */
   const PB=['left','right','up','down','p','k','s','x','z'];
   const GP={was:[],foc:null,dir:null,hold:0,tt:null,on:false};
@@ -3238,7 +3229,10 @@ const EMPTY=()=>({left:false,right:false,up:false,down:false,pP:false,pK:false,p
 
 document.querySelectorAll('#pad .acts button').forEach(b=>{
   const k=b.dataset.k;
-  const on=e=>{ e.preventDefault(); ac(); held[0][k]=true; press[0][k]=true; b.classList.add('on'); try{b.setPointerCapture(e.pointerId)}catch(_){} };
+  const on=e=>{ e.preventDefault(); ac(); const h=held[0]; h[k]=true;
+    // La leva sceglie fra SPEC e il comando a barra piena, anche per il guest.
+    const action=k!=='s'?k:h.down?'evo':h.left||h.right?'sup':'s';
+    press[0][action]=true; b.classList.add('on'); try{b.setPointerCapture(e.pointerId)}catch(_){} };
   const off=()=>{ held[0][k]=false; b.classList.remove('on'); };
   b.addEventListener('pointerdown',on); b.addEventListener('pointerup',off); b.addEventListener('pointercancel',off); b.addEventListener('lostpointercapture',off);
   b.addEventListener('contextmenu',e=>e.preventDefault());
@@ -3469,7 +3463,8 @@ function updFighter(f,o,inp){
   while(f.dirs.length&&f.t-f.dirs[0].t>48) f.dirs.shift();
   // combinazioni semplici: giù poi avanti + P (distanza), giù poi indietro + C (speciale), giù + P (montante), giù + C (sgambetto)
   const recentDown=inp.down||f.dirs.some(e=>e.d[0]==='D'&&f.t-e.t<=16);
-  const wantEvo=inp.pX&&inp.down&&f.meter>=100&&formeCan(f); const wantSup=inp.pX&&f.meter>=100&&!wantEvo;
+  const meterMove=(inp.pX||inp.pE||inp.pSup)&&f.meter>=100;
+  const wantEvo=meterMove&&(inp.pE||(inp.pX&&inp.down))&&formeCan(f); const wantSup=meterMove&&!wantEvo;
   const wantR=inp.pZ||(inp.pP&&hf&&recentDown);
   const wantSp=(inp.pS||(inp.pK&&hb&&recentDown))&&canSpecial(f);
   const wantU=inp.pU||(inp.pP&&inp.down&&!hf&&!hb); if(inp.pP) f.lastP=f.t; if(inp.pK) f.lastK=f.t;
@@ -3478,7 +3473,7 @@ function updFighter(f,o,inp){
   if(f.stun>0){ f.stun--; if(f.onGround) f.vx*=0.82; if(f.stun===0){ f.dizzy=false; f.state=f.onGround?'idle':'jump'; } }
   else if(f.atk){
     const a=f.atk,m=a.m; a.f++;
-    if((a.type==='punch'||a.type==='kick')&&a.f<=3&&!a.chain&&(wantSp||wantR)&&!projOf(f)){ f.dirs=[]; if(wantR) startAtk(f,'ranged'); else startSpecial(f); } // P+C insieme (telefono): il colpo appena partito diventa la speciale
+    if((a.type==='punch'||a.type==='kick')&&a.f<=3&&!a.chain&&(wantSp||wantR)&&!projOf(f)){ f.dirs=[]; if(wantR) startAtk(f,'ranged'); else startSpecial(f); } // scorciatoia durante l’avvio di un colpo normale
     else if(a.landed&&a.type==='punch'&&!a.next&&a.f>=m.s+m.a&&(a.chain||1)<3&&(((a.chain||1)===1&&(f.lastP||-99)>a.t0&&f.t-f.lastP<=12)||(a.chain===2&&(f.lastK||-99)>a.t0&&f.t-f.lastK<=12))){ // combo: pugno, pugno, calcio a segno, sempre più veloce
       const n=(a.chain||1)+1; a.next=1; startAtk(f,n===3?'kick':'punch'); const b=f.atk; b.chain=n; b.m.s=Math.max(2,b.m.s-(n===3?2:1)); b.m.r=Math.max(4,b.m.r-3); if(n===3){ b.m.dmg*=1.35; b.m.kb+=4; b.m.stun+=8; } G.comboT=100; }
     else if(a.hit&&['punch','kick','cpunch'].includes(a.type)&&a.f>m.s+m.a&&(wantSp||wantR||wantU)&&!projOf(f)){ f.dirs=[]; if(wantU||wantR) startAtk(f,wantU?'rise':'ranged'); else startSpecial(f); }
@@ -4372,7 +4367,7 @@ function step(){
       const status=specialStatus(G.f2);
       if(ONL.special!==status){ ONL.special=status; onlSend({t:'spec',status}); }
     }
-    if(G.tick%60===0&&G.timer>0) G.timer--; if(G.comboT>0) G.comboT--; MUSIC.tempo=(G.f1.hp<30||G.f2.hp<30||G.timer<=15||G.comboT>0)?1.12:1; if(PADX) PADX.classList.toggle('ready',G.f1.meter>=100); // musica più veloce quando si rischia
+    if(G.tick%60===0&&G.timer>0) G.timer--; if(G.comboT>0) G.comboT--; MUSIC.tempo=(G.f1.hp<30||G.f2.hp<30||G.timer<=15||G.comboT>0)?1.12:1; // musica più veloce quando si rischia
     const k1=G.f1.hp<=0,k2=G.f2.hp<=0;
     if(k1||k2) endRound(k1&&k2?-1:(k1?1:0),'ko');
     else if(G.timer<=0) endRound(G.f1.hp===G.f2.hp?-1:(G.f1.hp>G.f2.hp?0:1),'time');
@@ -5360,7 +5355,8 @@ function drawHUD(){
     ctx.fillStyle='#120d22'; ctx.fillRect(x-2,yy-2,224,16); ctx.fillStyle='#2a2045'; ctx.fillRect(x,yy,220,12);
     const mw=220*f.meter/100; ctx.fillStyle=full?((G.frame>>2)%2?'#ffffff':f.def.accent):f.def.accent; ctx.fillRect(rev?x+220-mw:x,yy,mw,12);
     ctx.font='12px '+FD; ctx.fillStyle=full?'#ffc933':'#a8a1c9'; ctx.textAlign=rev?'right':'left';
-    ctx.fillText('SUPER',rev?x+220:x,yy-6);
+    const touchCombo=full&&!document.getElementById('pad').hidden;
+    ctx.fillText(touchCombo?'SUPER · ←/→ + SPEC':'SUPER',rev?x+220:x,yy-6);
     if(f.def&&f.def.lv>1){ const nv=f.def.lvVite||3, vv=nv-(f._fdCad||0); for(let i=0;i<nv;i++){ const px=rev?x+8+i*15:x+212-i*15, py=yy-9; ctx.beginPath(); ctx.moveTo(px,py-6); ctx.lineTo(px+5,py); ctx.lineTo(px,py+6); ctx.lineTo(px-5,py); ctx.closePath(); ctx.fillStyle=i<vv?(f.def.lvCol||'#ffc933'):'#2a2045'; ctx.lineWidth=5; ctx.strokeStyle='#fff3c4'; ctx.stroke(); ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle='#120d22'; ctx.stroke(); } } /*TRECADUTE1 ROMBI2*/
   }
 }
@@ -5841,11 +5837,7 @@ $('#pad').hidden=!coarse; if(coarse) document.body.classList.add('coarse');
 $('#mPause').addEventListener('click',togglePause);
 function goFull(){ if(!coarse) return; try{ const el=document.documentElement, rq=el.requestFullscreen||el.webkitRequestFullscreen; if(rq&&!document.fullscreenElement){ const pr=rq.call(el,{navigationUI:'hide'}); if(pr&&pr.then) pr.then(()=>{ try{ screen.orientation.lock('landscape').catch(()=>{}); }catch(_){} }).catch(()=>{}); } }catch(_){} }
 $('#padBtn').addEventListener('click',()=>{ $('#pad').hidden=!$('#pad').hidden; });
-// Mantiene disponibili la pressione lunga su P e la combinazione P + C.
-{ const bp=$('#pad .bp'), bk=$('#pad .bk'); let tP=-1e9,tK=-1e9,hp=null;
-  bp.addEventListener('pointerdown',()=>{ tP=performance.now(); if(held[0].k&&tP-tK<150) press[0].s=true; clearTimeout(hp); hp=setTimeout(()=>{ if(held[0].p){ press[0].z=true; bp.classList.add('hold'); setTimeout(()=>bp.classList.remove('hold'),260); } },330); });
-  bk.addEventListener('pointerdown',()=>{ tK=performance.now(); if(held[0].p&&tK-tP<150) press[0].s=true; }); }
-function padHint(){ const el=$('#padHint'); if(!el||$('#pad').hidden) return; let n=0; try{ n=+localStorage.getItem('lds-hint')||0; localStorage.setItem('lds-hint',n+1); }catch(_){} if(n>=3) return; el.classList.remove('off'); setTimeout(()=>el.classList.add('off'),6000); }
+function padHint(){ const el=$('#padHint'); if(!el||$('#pad').hidden) return; let n=0; try{ n=+localStorage.getItem('lds-hint-3')||0; localStorage.setItem('lds-hint-3',n+1); }catch(_){} if(n>=3) return; el.classList.remove('off'); setTimeout(()=>el.classList.add('off'),6000); }
 
 /* ---------- Schermata titolo ---------- */
 // logo originale in pixel art: lettere piene a bande, estrusione rossa, contorno scuro e filo azzurro
@@ -6737,19 +6729,17 @@ document.addEventListener('dblclick',function(e){if(inGame())e.preventDefault();
 body.coarse.sc-fight #lsAmb,body.coarse.sc-title #lsAmb{display:block;position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:19;pointer-events:none;background:#0e0b1c;image-rendering:auto}
 body.coarse.sc-fight #scrFight,body.coarse.sc-title #scrTitle{background:transparent}
 body.coarse.sc-fight #scrFight .stage,body.coarse.sc-title #scrTitle .stage{width:min(calc(100vw - 2*max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))),177.78vh,177.78dvh);height:auto;aspect-ratio:16/9;box-shadow:0 0 26px 8px rgba(8,6,18,.6)}
-body.coarse.sc-fight #pad{position:fixed;inset:0;--b:clamp(68px,22vh,94px);--sl:max(12px,calc(env(safe-area-inset-left,0px) + 4px));--sr:max(12px,calc(env(safe-area-inset-right,0px) + 4px));--sb:max(8px,calc(env(safe-area-inset-bottom,0px) + 2px))}
+body.coarse.sc-fight #pad{position:fixed;inset:0;--b:clamp(56px,16vh,72px);--sl:max(12px,calc(env(safe-area-inset-left,0px) + 4px));--sr:max(12px,calc(env(safe-area-inset-right,0px) + 4px));--sb:max(8px,calc(env(safe-area-inset-bottom,0px) + 2px))}
 body.coarse.sc-fight #pad #stick{left:var(--sl);bottom:var(--sb);width:clamp(120px,40vh,170px);max-width:none;pointer-events:none}
 body.coarse.sc-fight #pad .dpad{width:92%;height:92%;margin:4%}
-body.coarse.sc-fight #pad .acts{right:var(--sr);bottom:var(--sb);width:calc(var(--b)*2 + 6px);height:calc(var(--b)*1.42);max-width:none;aspect-ratio:auto}
+body.coarse.sc-fight #pad .acts{right:var(--sr);bottom:var(--sb);width:calc(var(--b)*2 + 6px);height:calc(var(--b)*1.80);max-width:none;aspect-ratio:auto}
 body.coarse.sc-fight #pad .acts button{pointer-events:none;width:var(--b);height:var(--b);aspect-ratio:auto}
 body.coarse.sc-fight #pad .acts .bp{left:0;bottom:0;font-size:calc(var(--b)*.4);background:rgba(63,214,255,.38)}
-body.coarse.sc-fight #pad .acts .bk{right:0;bottom:calc(var(--b)*.42);font-size:calc(var(--b)*.4);background:rgba(236,58,82,.4)}
-body.coarse.sc-fight #pad .acts .bs{right:calc(var(--b)*.08);bottom:calc(var(--b)*1.48);width:calc(var(--b)*.84);height:calc(var(--b)*.84);font-size:calc(var(--b)*.21)}
-body.coarse.sc-fight #pad .acts .bz{left:calc(var(--b)*.08);bottom:calc(var(--b)*1.10);width:calc(var(--b)*.84);height:calc(var(--b)*.84);font-size:calc(var(--b)*.21)}
-body.coarse.sc-fight #pad .acts .bx{left:calc(50% - var(--b)*.42);bottom:calc(var(--b)*2.22);width:calc(var(--b)*.84);height:calc(var(--b)*.84);font-size:calc(var(--b)*.17)}
+body.coarse.sc-fight #pad .acts .bk{right:0;bottom:0;font-size:calc(var(--b)*.4);background:rgba(236,58,82,.4)}
+body.coarse.sc-fight #pad .acts .bs{right:calc(var(--b)*.58 + 3px);bottom:calc(var(--b)*.90);width:calc(var(--b)*.84);height:calc(var(--b)*.84);font-size:calc(var(--b)*.23)}
 body.coarse.sc-fight #pad .lsz{display:block;position:absolute;bottom:0;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
 body.coarse.sc-fight #pad #lszStick{left:0;width:50%;height:50%}
-body.coarse.sc-fight #pad #lszActs{right:0;width:50%;height:80%}
+body.coarse.sc-fight #pad #lszActs{right:0;width:50%;height:calc(var(--b)*2.22 + var(--sb))}
 body.coarse.sc-fight .ov:not([hidden]) ~ #pad .lsz{pointer-events:none}
 body.coarse.sc-fight #pad .mpause{bottom:max(6px,calc(env(safe-area-inset-bottom,0px) + 2px));width:48px;height:32px}
 </style><script>/*TOCCO1 - telefono: tocco largo su tasti e croce, riflesso dell'arena ai lati */
