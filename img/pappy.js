@@ -3,8 +3,9 @@ const Pappy = (() => {
   const arena = 'fabbrica-busto';
   const form = 'pappy_42';
   const stats = {forza:7, resistenza:7, velocita:5, agilita:5};
-  const moves = {ranged:'scatacrunch', sp:'padella', rName:'SCATACRUNCH',
-    sName:'Chiave a tutta corsa', uName:'Montante a cricchetto', supName:'Turno di notte'};
+  const filettatura='filettatura';
+  const moves = {ranged:'scatacrunch', sp:filettatura, rName:'SCATACRUNCH',
+    sName:'Fuori filettatura', uName:'Montante a cricchetto', supName:'Turno di notte'};
   const preset = {base:'PAPPY', spriteKey:'pappy', kind:'suit', size:1.08, suit:'#294c79',
     legs:'#254270', top:'#e69268', accent:'#edb851', proj:moves.ranged,
     special:moves.sName, superName:moves.supName,
@@ -26,12 +27,21 @@ const Pappy = (() => {
     super2:'dash', scavo:'dig', emersione:'burst'
   };
 
+  const wrenchFrames = {innesto:.40, sforzo:.48, tensione:.44, scatto:.38, rinculo:.63, ripresa:.40};
+
   function pack(evolved) {
     const prefix = evolved ? '42' : 'base';
     const sprites = {}, anchors = {};
     for (const [pose, file] of Object.entries(poses)) {
       sprites[pose] = 'img/pappy/' + prefix + '-' + file + '.png';
       anchors[pose] = .5;
+    }
+    if (!evolved) {
+      for (const [phase, anchor] of Object.entries(wrenchFrames)) {
+        const pose='filettatura_'+phase;
+        sprites[pose]='img/pappy/base-'+pose+'.png';
+        anchors[pose]=anchor;
+      }
     }
     return {...sprites, __ax:anchors};
   }
@@ -51,7 +61,6 @@ const Pappy = (() => {
     if (type === 'ranged') Object.assign(m,{s:39,a:6,r:24});
     if (type === 'sup') Object.assign(m,base ? {s:19,a:9,r:24} : {s:24,a:17,r:26});
     if (base && type === 'punch') Object.assign(m,{s:5,dmg:6,reach:94});
-    if (base && type === 'padella') Object.assign(m,{s:11,dmg:11,reach:146,r:21});
     if (!base && type === 'sfonda') Object.assign(m,{s:11,r:22,dmg:10});
   }
 
@@ -89,6 +98,22 @@ const Pappy = (() => {
       }
       return true;
     }
+    if (a.type === filettatura) {
+      const {s,a:active}=a.m, recovery=a.f-s-active;
+      if (!a.dir) a.dir=f.facing;
+      f.vx=!a.hit && recovery>0 && recovery<=8 ? -2.4*a.dir : 0;
+      if (a.f===8) {
+        floatText('GNÈÈÈK…',f.x+a.dir*35,f.y-205,'#ffe19b',21,15);
+        tone('sawtooth',86,134,.22,.07);
+      }
+      if (a.f===s) tone('triangle',420,120,.16,.13);
+      if (recovery===1 && !a.hit) {
+        a.m.r+=6;
+        floatText('SDENG!',f.x+a.dir*62,f.y-174,'#ffc34a',22,21);
+      }
+      if (recovery===14) floatText('Era solo un po’ duro.',f.x,f.y-228,'#ffe19b',16,38,'balloon');
+      return true;
+    }
     if (a.type !== 'sup') return false;
     const evolved = !!f.def.lvSP;
     if (!a.dir) a.dir=f.facing;
@@ -106,6 +131,16 @@ const Pappy = (() => {
       a.impact={x:o.x,y:o.y-49,frame:a.f};
       hit(f,o,f.def.lvSP?12:11,5,24,{proj:true,heavy:true,launch:true,drawnImpact:true,y:GROUND-65,dirx:a.digDir});
       if (o.state==='hit') o.vy=Math.min(o.vy,-13);
+      return;
+    }
+    if (a.type===filettatura) {
+      if (a.f<=m.s || a.f>m.s+m.a) return;
+      const start=f.x+a.dir*18, end=f.x+a.dir*132;
+      if (!ov({x0:Math.min(start,end),x1:Math.max(start,end),y0:f.y-157,y1:f.y-67},hurt(o))) return;
+      a.hit=true;
+      a.impact={x:o.x,y:o.y-106,frame:a.f};
+      hit(f,o,12,10,26,{heavy:true,launch:true,drawnImpact:true,y:f.y-106,dirx:a.dir});
+      if (o.state==='hit') floatText('SDENG–SBAM!',o.x,o.y-216,'#ffc34a',28,40);
       return;
     }
     const evolved=!!f.def.lvSP;
@@ -158,6 +193,15 @@ const Pappy = (() => {
       if (a.f<a.m.s) return sp.scavo;
       if (a.f<a.m.s+11) return sp.emersione;
       return sp.accovacciato;
+    }
+    if (a?.type===filettatura) {
+      const active=a.f-a.m.s;
+      if (a.f<7) return sp.filettatura_innesto;
+      if (a.f<13) return sp.filettatura_sforzo;
+      if (active<=0) return sp.filettatura_tensione;
+      if (active<=a.m.a) return sp.filettatura_scatto;
+      if (active<=a.m.a+9) return sp.filettatura_rinculo;
+      return sp.filettatura_ripresa;
     }
     if (a?.type==='sup') return a.f<=a.m.s
       ? (f.def.lvSP?sp.super1:sp.caricapugno)

@@ -2625,7 +2625,7 @@ for(const [difficulty,base,evolved] of [['easy',1.96,1.64],['normal',2.13,1.82],
   RIQ.b[difficulty].frenchie=base;
   RIQ.e[difficulty].frenchie=evolved;
 }
-function finalize(r){ r.size=parseFloat(r.size)||1; const st=statsOf(r); r.stats=st; r.speed=3.45+0.14*st.velocita; r.dmgMul=1+0.06*(st.forza-6); r.defMul=1-0.06*(st.resistenza-6); if(r.spriteKey==='frenchie') r.defMul*=.93; r.dmgMul*=(TARA[r.spriteKey]||1); r.jumpV=-15.5-(st.agilita-6)*0.4; r.quick=(st.agilita-6)/2; /* scala 1-10, totale 24 */ const p=PROJ[r.proj]||PROJ.scroll; r.projSpeed=p.v; r.projDmg=p.d; const ms=MOVESET[r.spriteKey]; r.rangedKind=ms?ms.ranged:r.proj; r.spType=ms?ms.sp:'special'; r.rangedName=ms?ms.rName:r.special; r.spName=ms?ms.sName:r.special; r.upName=ms?ms.uName:'Montante'; if(ms&&ms.supName) r.superName=ms.supName; r.superRage=!!(ms&&ms.rage); r.temper=!!(ms&&ms.temper); r.traitor=!!(ms&&ms.traitor); r.hot=!!(ms&&ms.hot); r.surf=!!(ms&&ms.surf); r.grill=!!(ms&&ms.grill); r.armor=!!(ms&&ms.armor); r.alt=rot(r.suit); r.lips=!!r.lashes; if(!r.name) r.name=r.base; }
+function finalize(r){ r.size=parseFloat(r.size)||1; const st=statsOf(r); r.stats=st; r.speed=3.45+0.14*st.velocita; r.dmgMul=1+0.06*(st.forza-6); r.defMul=1-0.06*(st.resistenza-6); if(r.spriteKey==='frenchie') r.defMul*=.93; r.dmgMul*=(TARA[r.spriteKey]||1); r.jumpV=-15.5-(st.agilita-6)*0.4; r.quick=(st.agilita-6)/2; /* scala 1-10, totale 24 */ const p=PROJ[r.proj]||PROJ.scroll; r.projSpeed=p.v; r.projDmg=p.d; const ms=MOVESET[r.spriteKey]; if(r.spriteKey==='pappy') r.special=ms.sName; r.rangedKind=ms?ms.ranged:r.proj; r.spType=ms?ms.sp:'special'; r.rangedName=ms?ms.rName:r.special; r.spName=ms?ms.sName:r.special; r.upName=ms?ms.uName:'Montante'; if(ms&&ms.supName) r.superName=ms.supName; r.superRage=!!(ms&&ms.rage); r.temper=!!(ms&&ms.temper); r.traitor=!!(ms&&ms.traitor); r.hot=!!(ms&&ms.hot); r.surf=!!(ms&&ms.surf); r.grill=!!(ms&&ms.grill); r.armor=!!(ms&&ms.armor); r.alt=rot(r.suit); r.lips=!!r.lashes; if(!r.name) r.name=r.base; }
 function fromPreset(p,name){ const r=Object.assign({},BASE,p); r.id=newId(); r.name=name||p.base; r.photo=null; r.img=null; finalize(r); return r; }
 function evilBoss(){ const d=fromPreset(EVILP); d.speed*=1.06;/**/ return d; }
 const EVILP={base:'Evil SDB',kind:'suit',suit:'#141018',legs:'#141018',accent:'#ff2a4a',tie:'#141018',hair:'#3a281c',spriteKey:'evilsdb',superCats:true,size:1.2,special:'Obiezione respinta',superName:'Gatti dell\'inferno',proj:'folder',
@@ -3184,6 +3184,7 @@ const MOVES={
  nuoto:{s:8,a:33,r:16},
  posa:{s:10,a:30,r:14},
  sfonda:{s:8,a:12,r:18,dmg:11,reach:96,hy:-110,hh:120,kb:9,stun:30,heavy:1,knock:1},
+ filettatura:{s:19,a:6,r:22},
  padella:{s:13,a:6,r:20,dmg:9,reach:132,hy:-130,hh:100,kb:9,stun:34,heavy:1,knock:1},
  piroetta:{s:6,a:30,r:16},
  sismico:{s:14,a:8,r:24},
@@ -3465,7 +3466,7 @@ const ov=(a,b)=>a.x0<b.x1&&a.x1>b.x0&&a.y0<b.y1&&a.y1>b.y0;
 function checkHits(a,d){
   const at=a.atk; if(!at||d.state==='ko'||d.motoSwallowed) return; const m=at.m;
   if(Pappy.underground(d)) return;
-  if(a.def.spriteKey==='pappy'&&(at.type==='ranged'||at.type==='sup')){
+  if(a.def.spriteKey==='pappy'&&(at.type==='ranged'||at.type==='sup'||at.type==='filettatura')){
     Pappy.specialHit(a,d,at,{G,GROUND,hit,hurt,ov,floatText,tone});
     return;
   }
