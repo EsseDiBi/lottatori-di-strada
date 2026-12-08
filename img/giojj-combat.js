@@ -51,7 +51,7 @@ function kickEffect(fighter,effects){
   return true;
 }
 function beer(fighter,{floatText,tone}){
-  if(!rugby(fighter)) return false;
+  if(!rugby(fighter)&&fighter.def.spriteKey!=='frenchie') return false;
   if(fighter.atk?.gioBeer) return true;
   if(fighter.atk) fighter.atk.gioBeer=true;
   fighter.meter=Math.min(100,(fighter.meter||0)+8);
