@@ -5582,7 +5582,7 @@ function portraitOf(key){ if(PORTC[key]) return PORTC[key]; const SP=SPRITES[key
   const ws=[]; for(let y=Math.round(yT+hh*0.05);y<yT+hh*0.13;y++){ let l=-1,r=-1; for(let x=0;x<W;x++) if(A(x,y)){ if(l<0) l=x; r=x; } if(l>=0) ws.push(r-l+1); } ws.sort((p,q)=>p-q);
   const hw=ws.length?ws[ws.length>>1]:hh*0.16, side=Math.round(Math.max(hh*0.26,Math.min(hh*0.42,hw*2.05))), x0=Math.round(cx-side/2), y0=Math.round(yT-side*0.06); // la testa occupa sempre la stessa parte del riquadro
   const o=document.createElement('canvas'); o.width=side*2; o.height=side*2; const q=o.getContext('2d'); q.imageSmoothingEnabled=false;
-  q.drawImage(im,x0,y0,side,side,0,0,side*2,side*2); return PORTC[key]=o.toDataURL(); }
+  q.drawImage(c,x0,y0,side,side,0,0,side*2,side*2); return PORTC[key]=o.toDataURL(); }
 function drawCards(){
   cards.forEach((c,i)=>{
     if(c.pdone||c.pending) return;
