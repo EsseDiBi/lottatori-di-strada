@@ -167,7 +167,7 @@ function drawAssist(g,f,ox,oy,sc){
 function victory(){return "img/finali/belgian.png";}
 root.BelGian={stats,preset,moves,pack,setupForms,evolve,tune,attackPose,motion,travel,beam,superHit,drawAssist,drawPulse,effectNames,victory};
 })(typeof window!=="undefined"?window:globalThis);
-</script><script src="img/belgian-garage.js"></script><script src="img/motomoto-combat.js"></script><script src="img/baracus.js?v=6"></script><script src="img/pappy.js"></script>
+</script><script src="img/belgian-garage.js"></script><script src="img/motomoto-combat.js"></script><script src="img/baracus.js?v=6"></script><script src="img/pappy.js"></script><script src="img/ape.js"></script>
 <script src="img/giojj-combat.js"></script>
 <script src="img/frenchie.js"></script><script src="img/giojj-story.js"></script><!--/*FIGURO1*/--><script src="img/figuro.js"></script><!--/*STORIE6*/--><script src="img/storie6.js"></script><!--/*SEPARATRICE1*/--><script src="img/separatrice.js"></script><!--/*SDBTOGA1*/--><script src="img/sdb_base.js"></script><!--/*ALBI1*/--><script src="img/albi.js"></script><!--/*SCRITTE2*/--><script src="img/scritte2.js"></script><!--/*LIVIO1*/--><script src="img/livio.js"></script><!--/*GIOVIN1*/--><script src="img/giovin.js"></script><!--/*GALE1*/--><script src="img/gale.js"></script><!--/*DRSTE1*/--><script src="img/drste.js"></script><!--/*MARGHERA1*/--><script src="img/marghera.js"></script><!--/*ANDRE1*/--><script src="img/andre.js?v=172"></script><!--/*GEME1*/--><script src="img/geme.js?v=174"></script><!--/*TONIO1*/--><script src="img/tonio.js"></script><!--/*UGO1*/--><script src="img/ugo.js"></script><!--/*PAZZA1*/--><script src="img/pazza.js"></script><!--/*ILPRO1*/--><script src="img/motomoto.js"></script><script src="img/ilpro.js"></script><!--/*FINALI2*/--><script src="img/finali2.js"></script><!--/*FINALI3*/--><script src="img/finali3.js"></script><!--/*HISP1*/--><script src="img/hispanico.js"></script><!--/*CIARLI1*/--><script src="img/ciarli.js"></script><!--/*MAURINO1*/--><script src="img/maurino.js"></script><!--/*ALLIB1*/--><script src="img/allibrator.js"></script><!--/*SCRITTE3*/--><script src="img/scritte3.js"></script><!--/*BALLOON1*/--><script src="img/balloon.js"></script><!--/*CIUPPA1*/--><script src="img/ciuppa.js"></script><!--/*MONICA1*/--><script src="img/monica.js"></script><!--/*CRICETO1*/--><script src="img/criceto.js"></script><script>/*PACK1*/(function(){var D=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');window.__pk=function(v){var P=window.PACK;if(P&&typeof v==='string'){var k=v.replace(/^\.\//,'').split('?')[0];if(P[k])return P[k];}return v;};Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:true,get:function(){return D.get.call(this);},set:function(v){D.set.call(this,window.__pk(v));}});})();</script><!--/*FINALI1*/--><script src="img/finali.js"></script><!--/*FORME1*/--><script src="img/forme.js?v=173"></script><!--/*SALE1*/--><script src="img/sale.js"></script><!--/*MOND1*/--><script src="img/mondiale.js"></script><!--/*EVILIN1*/--><script src="img/extra.js"></script><script src="img/mecha2.js"></script><script src="img/maxbiondo.js"></script><script src="img/poseidone.js"></script><!--/*MARLAV1*/--><!--/*MECHA1*/--><!--/*NICOZAGO1*/--><!--/*SCRITTEPOP1*/--><script src="img/scritte.js"></script><script src="img/scritte_sep.js"></script><!--/*MAXBIONDO1*/--><!--/*ORIO1*/--><!--/*RUBEN1*/--><script src="img/ruben.js"></script><!--/*FAJA1*/--><!--/*SOCCIAMAN1*/--><!--/*ESULTANZACENTRO1*/--><!--/*COPERTAJJ1*/--><!--/*TRANSIZIONE1*/--><!--/*YOGHIALTO1*/--><!--/*VITTORIE1*/--><!--/*FIXCOMMENTO1*/--><!--/*SCELTAVITTORIA1*/--><!--/*RITRATTIUGUALI1*/--><!--/*OCCHIPOSE1*/--><!--/*OCCHIKO1*/--><!--/*OCCHIMAX1*/--><!--/*GRIGLIA1*/--><!--/*MENU1*/--><!--/*NOVITA1*/--><!--/*EQUILIBRIO4*/--><!--/*EQUILIBRIO3*/--><meta charset=utf8><!--/*IPHONE1*/--><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e0b1c"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lottatori"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>/*MOBILE2*/
 #roster.pgrid{grid-template-columns:repeat(var(--pc,4),var(--ps))}
@@ -496,6 +496,11 @@ const {__ax:pappyAnchors,...pappySprites}=Pappy.pack(false);
 SPRITE_DATA.pappy=pappySprites;
 (window.FORME_IMG ||= {})[Pappy.form]=Pappy.pack(true);
 (window.__formeLoaded ||= {})[Pappy.form]=1;
+const apePack=Ape.pack(false), apeAnchors=apePack.__ax;
+delete apePack.__ax;
+SPRITE_DATA.ape=apePack;
+(window.FORME_IMG ||= {})[Ape.form]=Ape.pack(true);
+(window.__formeLoaded ||= {})[Ape.form]=1;
 const baracusBasePack = Baracus.pack(false);
 const baracusBaseAnchors = baracusBasePack.__ax;
 delete baracusBasePack.__ax;
@@ -648,6 +653,7 @@ ANCHOR.criceto={"accovacciato": 0.477, "aterra": 0.366, "calcio": 0.462, "cammin
 ANCHOR.livio={"guardia": 0.536, "camminata1": 0.574, "camminata2": 0.59, "pugno": 0.566, "rovescio": 0.574, "calcio": 0.384, "salto": 0.55, "parata": 0.526, "accovacciato": 0.684, "sgambetto": 0.313, "montante": 0.592, "colpito": 0.258, "stordito": 0.26, "ko": 0.5, "aterra": 0.5, "rialzo": 0.611, "provocazione": 0.444, "lancio": 0.62, "caricapugno": 0.596, "vittoria": 0.382, "sconfitta": 0.607, "tifo": 0.521, "super1": 0.476, "sfondamento": 0.661}; ANCHOR.giovin={"guardia": 0.242, "guardia2": 0.251, "camminata1": 0.463, "camminata2": 0.563, "caricapugno": 0.468, "pugno": 0.361, "caricacalcio": 0.482, "calcio": 0.322, "salto": 0.558, "parata": 0.596, "colpito": 0.435, "accovacciato": 0.42, "paratabassa": 0.386, "sgambetto": 0.359, "montante": 0.416, "presa": 0.409, "stordito": 0.496, "ko": 0.523, "aterra": 0.494, "rialzo": 0.481, "provocazione": 0.386, "vittoria": 0.394, "sconfitta": 0.437, "biglietto": 0.477, "super1": 0.31, "nuvola": 0.489, "ritratto": 0.481, "entrata": 0.464, "vittoria2": 0.49, "tifo": 0.412, "lancio": 0.343}; ANCHOR.gale={"guardia": 0.468, "camminata1": 0.468, "camminata2": 0.443, "salto": 0.453, "accovacciato": 0.527, "pugno": 0.395, "calcio": 0.436, "montante": 0.426, "caricapugno": 0.673, "lancio": 0.386, "colpito": 0.482, "parata": 0.449, "stordito": 0.435, "ko": 0.516, "aterra": 0.535, "rialzo": 0.584, "vittoria": 0.355, "sconfitta": 0.549, "tifo": 0.484, "provocazione": 0.501, "sgambetto": 0.399, "blasfemia": 0.518}; ANCHOR.ciarli={"guardia": 0.443, "camminata1": 0.442, "camminata2": 0.376, "pugno": 0.377, "rovescio": 0.314, "calcio": 0.381, "salto": 0.461, "parata": 0.442, "accovacciato": 0.5, "sgambetto": 0.36, "montante": 0.416, "colpito": 0.468, "stordito": 0.411, "ko": 0.5, "aterra": 0.5, "rialzo": 0.504, "provocazione": 0.38, "lancio": 0.331, "caricapugno": 0.405, "vittoria": 0.399, "sconfitta": 0.512, "tifo": 0.54, "super1": 0.311}; ANCHOR.maurino={"guardia": 0.403, "camminata1": 0.441, "camminata2": 0.453, "salto": 0.464, "accovacciato": 0.51, "pugno": 0.394, "calcio": 0.313, "montante": 0.342, "caricacalcio": 0.477, "lancio": 0.342, "colpito": 0.507, "parata": 0.467, "stordito": 0.507, "ko": 0.465, "aterra": 0.508, "rialzo": 0.444, "vittoria": 0.47, "sconfitta": 0.476, "tifo": 0.45, "provocazione": 0.364, "sgambetto": 0.301, "super1": 0.358, "pallone": 0.481, "pallonegigante": 0.57}; ANCHOR.drste={"guardia2": 0.512, "camminata1": 0.515, "camminata2": 0.51, "caricapugno": 0.511, "pugno": 0.441, "caricacalcio": 0.522, "calcio": 0.377, "salto": 0.392, "parata": 0.486, "colpito": 0.511, "accovacciato": 0.491, "paratabassa": 0.48, "sgambetto": 0.416, "montante": 0.264, "presa_debole": 0.481, "stordito": 0.489, "ko": 0.5, "aterra": 0.5, "rialzo": 0.401, "presa": 0.43, "lancio": 0.314, "provetta": 0.5, "aggancio": 0.351, "nebbia": 0.5, "entrata": 0.4, "provocazione": 0.523, "vittoria": 0.524, "sconfitta": 0.5, "trasformazione": 0.586, "guardia": 0.52, "ritratto": 0.5}; ANCHOR.marghera={"guardia": 0.507, "camminata1": 0.446, "camminata2": 0.468, "pugno": 0.382, "calcio": 0.4, "salto": 0.491, "parata": 0.469, "colpito": 0.587, "accovacciato": 0.498, "stordito": 0.431, "ko": 0.515, "aterra": 0.506, "rialzo": 0.558, "sgambetto": 0.282, "montante": 0.674, "vittoria": 0.495, "provocazione": 0.447, "sconfitta": 0.534, "lancio": 0.399, "evoca": 0.418, "super1": 0.494, "tifo": 0.579}; ANCHOR.andre={"stordito": 0.49, "ko": 0.592, "calcio": 0.318, "camminata2": 0.478, "caricapugno": 0.577, "accovacciato": 0.531, "montante": 0.516, "sgambetto": 0.398, "pugno": 0.469, "salto": 0.527, "aterra": 0.5, "rialzo": 0.414, "tifo": 0.557, "sconfitta": 0.5, "guardia": 0.553, "kart2": 0.472, "camminata1": 0.518, "lancio": 0.3, "parata": 0.551, "colpito": 0.459, "kart1": 0.496, "provocazione": 0.467, "ritratto": 0.465, "vittoria": 0.486}; ANCHOR.ilpro={"accovacciato": 0.485, "aterra": 0.509, "calcio": 0.345, "camminata1": 0.388, "camminata2": 0.506, "caricapugno": 0.616, "colpito": 0.572, "guardia": 0.483, "ko": 0.484, "lancio": 0.393, "montante": 0.415, "parata": 0.495, "placcaggio": 0.454, "provocazione": 0.515, "pugno": 0.412, "rialzo": 0.587, "ritratto": 0.5, "salto": 0.491, "sconfitta": 0.52, "sgambetto": 0.284, "stordito": 0.544, "super1": 0.463, "tifo": 0.529, "vittoria": 0.468, "vittoria2": 0.458}; ANCHOR.pazza={"guardia": 0.505, "camminata1": 0.489, "camminata2": 0.5, "salto": 0.464, "accovacciato": 0.545, "parata": 0.5, "pugno": 0.383, "calcio": 0.418, "montante": 0.384, "sgambetto": 0.401, "presa": 0.427, "colpito": 0.48, "colpitobasso": 0.457, "stordito": 0.426, "ko": 0.482, "aterra": 0.507, "rialzo": 0.584, "vittoria": 0.495, "vittoria2": 0.416, "sconfitta": 0.537, "tifo": 0.521, "provocazione": 0.359, "entrata": 0.511, "caricapugno": 0.543, "lancio": 0.575, "fischio": 0.457, "super1": 0.48, "caricapalla": 0.488, "palla0": 0.5, "palla1": 0.5, "palla2": 0.5, "palla3": 0.5, "ritratto": 0.5}; ANCHOR.ugo={"guardia": 0.478, "camminata1": 0.376, "camminata2": 0.472, "salto": 0.477, "accovacciato": 0.477, "parata": 0.49, "pugno": 0.413, "calcio": 0.316, "montante": 0.45, "sgambetto": 0.288, "presa": 0.403, "lancio": 0.329, "caricapugno": 0.56, "colpito": 0.572, "colpitobasso": 0.476, "stordito": 0.445, "aterra": 0.491, "rialzo": 0.506, "ko": 0.434, "sconfitta": 0.506, "vittoria": 0.484, "vittoria2": 0.462, "entrata": 0.417, "provocazione": 0.408, "tifo": 0.454, "fischio": 0.438, "super1": 0.47}; ANCHOR.tonio={"guardia": 0.51, "camminata1": 0.439, "camminata2": 0.429, "salto": 0.465, "accovacciato": 0.506, "pugno": 0.394, "calcio": 0.331, "montante": 0.547, "sgambetto": 0.289, "parata": 0.52, "caricapugno": 0.444, "lancio": 0.445, "presa": 0.512, "colpito": 0.52, "stordito": 0.458, "ko": 0.374, "aterra": 0.493, "rialzo": 0.561, "provocazione": 0.472, "fischio": 0.391, "super1": 0.411, "vittoria": 0.428, "vittoria2": 0.484, "tifo": 0.453, "sconfitta": 0.588, "entrata": 0.461, "colpitobasso": 0.477, "ritratto": 0.588, "gomma": 0.49, "f1a": 0.46, "f1b": 0.487, "fumo": 0.555, "scintille": 0.489, "bandiera": 0.509}; ANCHOR.geme={"accovacciato": 0.537, "aterra": 0.527, "calcio": 0.291, "camminata1": 0.506, "camminata2": 0.495, "caricapugno": 0.573, "colpito": 0.505, "guardia": 0.553, "ko": 0.601, "lancio": 0.496, "montante": 0.543, "parata": 0.561, "presa": 0.421, "provocazione": 0.51, "pugno": 0.485, "rialzo": 0.437, "ritratto": 0.468, "salto": 0.409, "sconfitta": 0.5, "sgambetto": 0.401, "stordito": 0.522, "super1": 0.465, "tifo": 0.528, "vittoria": 0.491, "vittoria2": 0.47}; ANCHOR.hispanico={"guardia": 0.446, "camminata1": 0.448, "camminata2": 0.465, "salto": 0.486, "accovacciato": 0.451, "pugno": 0.422, "calcio": 0.33, "montante": 0.447, "caricapugno": 0.514, "lancio": 0.375, "colpito": 0.492, "parata": 0.517, "stordito": 0.416, "ko": 0.452, "aterra": 0.499, "rialzo": 0.536, "vittoria": 0.537, "sconfitta": 0.542, "tifo": 0.544, "provocazione": 0.484, "sgambetto": 0.269, "super1": 0.564}; ANCHOR.allibrator={"guardia": 0.487, "guardia2": 0.493, "camminata1": 0.508, "camminata2": 0.347, "accovacciato": 0.534, "salto": 0.468, "pugno": 0.436, "calcio": 0.28, "montante": 0.49, "sgambetto": 0.246, "caricapugno": 0.459, "lancio": 0.36, "parata": 0.5, "paratabassa": 0.469, "presa": 0.396, "colpito": 0.498, "stordito": 0.413, "aterra": 0.5, "rialzo": 0.56, "ko": 0.5, "sconfitta": 0.573, "provocazione": 0.443, "vittoria": 0.48, "vittoria2": 0.458, "tifo": 0.461, "super1": 0.396, "vittoria3": 0.561, "spider": 0.506, "ritratto": 0.5, "schedina": 0.5, "discoball": 0.493, "coriandoli": 0.484}; ANCHOR.ciuppa={"guardia": 0.527, "camminata1": 0.54, "camminata2": 0.49, "salto": 0.467, "accovacciato": 0.476, "parata": 0.565, "pugno": 0.403, "calcio": 0.357, "montante": 0.445, "sgambetto": 0.293, "lancio": 0.404, "caricapugno": 0.621, "super1": 0.597, "presa": 0.48, "colpito": 0.532, "stordito": 0.565, "aterra": 0.499, "ko": 0.491, "rialzo": 0.577, "vittoria": 0.502, "tifo": 0.407, "provocazione": 0.507, "sconfitta": 0.552, "vittoria2": 0.479, "ritratto": 0.5, "dna": 0.495, "botte": 0.496, "stivale": 0.292, "pallone": 0.482}; ANCHOR.monica={"guardia": 0.458, "guardia2": 0.443, "camminata1": 0.46, "camminata2": 0.532, "pugno": 0.488, "rovescio": 0.418, "calcio": 0.271, "caricapugno": 0.61, "montante": 0.605, "sgambetto": 0.265, "salto": 0.515, "accovacciato": 0.443, "parata": 0.44, "paratabassa": 0.492, "presa": 0.529, "colpito": 0.544, "stordita": 0.451, "rialzo": 0.584, "ko": 0.477, "sconfitta": 0.47, "aterra": 0.401, "entrata": 0.5, "provocazione": 0.429, "vittoria": 0.442, "tifo": 0.486, "lancio": 0.494, "faldoni": 0.5, "sussurro": 0.474, "obiezione": 0.393, "martello_alza": 0.408, "martello_cala": 0.446, "fischio": 0.383, "dogo_seduto": 0.638, "dogo_corsa1": 0.467, "dogo_corsa2": 0.482, "dogo_salto": 0.574, "dogo_carica": 0.558, "dogo_abbaia": 0.487, "dogo_felice": 0.52, "dogo_distesa": 0.505, "martello": 0.656, "martello_giu": 0.497, "cratere": 0.523, "fascicolo0": 0.492, "fascicolo1": 0.5, "fogli": 0.365, "fogli2": 0.562, "vittoria_dogo1": 0.479, "vittoria_dogo2": 0.469, "vittoria_dogo3": 0.466};
 ANCHOR.motomoto=window.MOTOMOTO?.ax||{};
 ANCHOR.pappy=pappyAnchors;
+ANCHOR.ape=apeAnchors;
 ANCHOR.baracus = baracusBaseAnchors;
 ANCHOR.giojj = gioBaseAnchors;
 ANCHOR.frenchie = Frenchie.pack(false).__ax;
@@ -707,6 +713,7 @@ const FORME_MAX=2;
 const FORME_T={max:'maxbiondo',faja:'poseidone',yoghi:'criceto',jj:'img:jj_cartomante',marouges:'rosa',stefano:'img:stefano_gatto',cugi:'img:cugi_straordinario',ruben:'rc:ruben',laura:'rc:laura',biscio:'img:biscio_notturno',zeta:'img:zeta_23',chooby:'img:chooby_husky',frisbee:'img:frisbee_surf',marico:'img:marico_napoleone',carolluz:'img:carolluz_blu',morex:'img:morex_militare',socciaman:'img:socciaman_cavaliere',orio:'img:orio_viaggiatore',nicozago:'img:nicozago_fiamme',divino:'img:divino_smoking',bdb:'img:bdb_superdentista',monica:'img:monica_toga',hispanico:'img:hispanico_torero',geme:'img:geme_evil',tonio:'img:tonio_box',ugo:'img:ugo_napoleone',pazza:'img:pazza_cane',ilpro:'img:ilpro_metal',motomoto:'img:motomoto_agente',andre:'img:andre_ultras',marghera:'img:marghera_ostetrica',drste:'img:drste_andre',maurino:'img:maurino_brasile',ciarli:'img:ciarli_lama',gale:'img:gale_leone',giovin:'img:giovin_marina',livio:'img:livio_23',ciuppa:'img:ciuppa_febbre',allibrator:'img:allibrator_partboy',albi:'img:albi_toga',separatrice:'img:separatrice_gatto'}; // FORME3: SDB con la toga (ChatGPT, 17.11.2026)
 // FORME4: trasformazioni di solo colore e aura (risparmio): pose del lottatore ricolorate per regole, aura più intensa, scia di cuori
 FORME_T.pappy='img:'+Pappy.form;
+FORME_T.ape='img:'+Ape.form;
 FORME_T.baracus = 'img:' + Baracus.form;
 FORME_T.giojj='img:giojj_rugby';
 FORME_T.frenchie='img:'+Frenchie.form;
@@ -727,6 +734,7 @@ function formeUp(f){ if(!formeCan(f)) return false; f._fd=f._fd||[f.def]; const 
   if(!d){ d=Object.create(base); if(sw&&sw.indexOf('img:')===0) d.lvSP=sw.slice(4); else if(sw&&sw.indexOf('rc:')===0) d.lvRC=sw.slice(3); else if(prev.lvSP) d.lvSP=prev.lvSP; }
   const m=FORME_MUL[top?3:lv], spd=swap?(d.speed||4):(base.speed||4)*m[2]; d=Object.create(d); d.dmgMul=(base.dmgMul||1)*m[0]; d.defMul=(base.defMul||1)*m[1]; d.speed=spd; d.lv=lv; d.lvSwap=swap; if(k==='ciuppa'&&d.lvSP==='ciuppa_febbre') d.size=1.19; if(k==='geme') d.size=1.22; if(k==='drste'&&d.lvSP==='drste_andre') d.size=1.48; /*DRSTEALTO1*/ if(k==='ciarli'&&d.lvSP==='ciarli_lama') d.size=(base.size||1.13)*145/128; /*CIARLIALTO1: il costume da lama lo alza, non lo rimpicciolisce*/ /*GEMEALTO1: la forma col cappuccio misura la guardia con la spada sopra la testa*/ /*ALTCIUPPA1: la febbre ha 2 px vuoti sopra e sotto*/ d.lvTint=!swap&&!d.lvSP&&!d.lvRC&&sw!=='rosa'?(top?3:lv):0; /*ROSAPELLE1*/ d.lvTop=top; d.lvCol=FORME_AC[k]||formeCol(base);
   if(k==='pappy') Pappy.evolve(d);
+  if(k==='ape') Ape.evolve(d);
   if(k==='baracus') Baracus.evolve(d);
   if(k==='giojj') GioJJ.evolve(d);
   if(k==='frenchie') Frenchie.evolve(d);
@@ -738,7 +746,7 @@ function formeUp(f){ if(!formeCan(f)) return false; f._fd=f._fd||[f.def]; const 
   if(k==='belgian') window.BelGian.evolve(d);
   d.name=base.name; /*NOMEFISSO1*/
   if(sw==='rosa'||(prev&&G&&G.rosa&&G.rosa.has(prev))){ try{ (G.rosa||(G.rosa=new Set())).add(d); }catch(e){} }
-  d.lvVite=3; f._fdCad=0; f._fd.push(d); f.def=d; f.meter=0; f._evoT=G.frame; f.vx=0; f.state='idle'; f.gp=null;
+  d.lvVite=3; f._fdCad=0; f._fd.push(d); f.def=d; f.y=Math.min(f.y,Ape.floor(f,GROUND)); f.meter=0; f._evoT=G.frame; f.vx=0; f.state='idle'; f.gp=null;
   G.hitstop=Math.max(G.hitstop||0,26); G.shake=Math.max(G.shake||0,16);
   /* nessuna scritta: ordine dell'Avvocato del 17.11.2026, 03:58 */ if(k==='albi') floatText('CHIHUAHUA!',f.x,f.y-250,'#c8a2ff',34,90); if(k==='ciuppa') floatText('FEBBRE!',f.x,f.y-250,'#ff4fc8',34,90); /*CIUPPA5*/ if(k==='allibrator') floatText('PARTBOY!',f.x,f.y-250,'#ffe14a',34,90); /*ALLIB5: grida PARTBOY all'evoluzione, chiesto dall'Avvocato il 19.11.2026*/ /*ALBICHIU1: unica eccezione, chiesta il 17.11.2026*/ formeSuono(1); return true; }
 function formeSuono(su){ try{ if(su){ tone('sawtooth',160,960,.5,.11); tone('square',320,1280,.55,.06,0.06); tone('sine',640,1920,.7,.09,0.16); tone('p25',1046,1046,.18,.07,0.42); tone('p25',1568,1568,.35,.07,0.52); noise(.6,.28,2400,0.05,0.8); } else { tone('sawtooth',880,110,.55,.12); tone('square',440,80,.5,.05,0.05); noise(.4,.3,500,0,0.8); } }catch(e){} } /*PERDITA1*/
@@ -2317,7 +2325,7 @@ PRESETS.splice(4,0,{base:'Cugi',kind:'hoodie',suit:'#216338',legs:'#173c2c',acce
    bio:'Cugino di SDB. Tallonatore, prima linea: placca tutto quello che si muove. Ma davanti a una macchina fotografica diventa un fotomodello.'});
 PRESETS.push({base:'LaLaura',kind:'hoodie',suit:'#1f6ff0',legs:'#1c1a20',accent:'#2f8fff',tie:'#ffffff',top:'#1f6ff0',shoes:'#f2f2f2',skin:'#f0c4a0',hair:'#4a2618',longHair:true,lashes:true,special:'Flash selfie',superName:'Diretta',proj:'flash',size:0.94,spriteKey:'laura',
     bio:'Corre, si fa i selfie e parla sottovoce. Timidissima, velocissima.'});
-const FIELDS=['id','name','base',...Object.keys(BASE),'photo'];
+const FIELDS=['id','name','base',...Object.keys(BASE),'photo','group','division'];
 /* Scheletro per un lottatore nuovo (posto del PM): niente immagini finché non arrivano le foto.
    Pose che il gioco legge, tutte facoltative tranne la guardia: guardia, guardia2, camminata1, camminata2, accovacciato, paratabassa,
    pugno, caricapugno, calcio, caricacalcio, sgambetto, montante, presa, salto, parata, colpito, stordito, ko, aterra, rialzo,
@@ -2373,6 +2381,11 @@ STATS_BASE.PAPPY='pappy';
 MOVESET.pappy=Pappy.moves;
 PROJ.scatacrunch={l:'SCATACRUNCH',v:0,d:11};
 PROJLBL.scatacrunch=PROJ.scatacrunch.l;
+STATS.ape=Ape.stats; STATS_BASE.APE=Ape.key;
+MOVESET.ape=Ape.moves;
+PROJ.apeNigiri={l:'Onda di nigiri',v:9,d:8};
+PROJ.apeHoney={l:'Getto di miele',v:8,d:10};
+PROJLBL.apeNigiri=PROJ.apeNigiri.l; PROJLBL.apeHoney=PROJ.apeHoney.l;
 STATS.baracus = Baracus.stats;
 STATS_BASE.BARACUS = 'baracus';
 MOVESET.baracus = Baracus.moves;
@@ -2572,6 +2585,7 @@ if(!PRESETS.some(p=>p.spriteKey==='yoghi')) PRESETS.push({base:'Yoghi',kind:'sui
 if(!PRESETS.some(p=>p.spriteKey==='biscio')) PRESETS.push({base:'Biscio',kind:'suit',suit:'#1d2236',legs:'#3d5f9a',accent:'#9fe7ff',tie:'#f4f4f4',top:'#f4f4f4',shoes:'#e8e8e8',skin:'#e0a070',hair:'#4a2a18',special:'Onda di spermatozoi',superName:'Esodo estivo',proj:'sperma',size:1.01,spriteKey:'biscio',
    bio:'Il re delle ferie: sempre in vacanza, tanti figli, sorriso stampato. Amico di SDB e Max.'});
 PRESETS.push(Pappy.preset);
+PRESETS.push(Ape.preset);
 PRESETS.push(Baracus.preset);
 PRESETS.push(GioJJ.preset);
 PRESETS.push(Frenchie.preset);
@@ -2601,6 +2615,15 @@ RIQ.e.hard.motomoto=0.95; RIQ.e.normal.motomoto=0.97; RIQ.e.easy.motomoto=1.06; 
 for(const difficulty of ['easy','normal','hard']){
   RIQ.b[difficulty].pappy=1.14;
   RIQ.e[difficulty].pappy=1.03;
+}
+// APE: scale damage by starting form using the roster's existing balance table.
+for (const [difficulty, base, evolved] of [
+  ['easy', 0.95, 0.69],
+  ['normal', 0.95, 0.74],
+  ['hard', 1.00, 0.68]
+]) {
+  RIQ.b[difficulty].ape = base;
+  RIQ.e[difficulty].ape = evolved;
 }
 /* GIO JJ balance by form and CPU difficulty. */
 for (const [difficulty, base, rugby] of [
@@ -2760,6 +2783,12 @@ function load(){ let arr=null; try{ arr=JSON.parse(localStorage.getItem(KEY)||'n
     save();
   }
   if(!ROSTER.some(r=>r.spriteKey==='pappy')){ ROSTER.push(fromPreset(Pappy.preset)); save(); }
+  const apeRosterEntry=ROSTER.find(r=>r.spriteKey==='ape');
+  if(!apeRosterEntry){ ROSTER.push(fromPreset(Ape.preset)); save(); }
+  else if(apeRosterEntry.bio!==Ape.bio||apeRosterEntry.group!==Ape.preset.group||apeRosterEntry.division!==Ape.preset.division){
+    Object.assign(apeRosterEntry,{bio:Ape.bio,group:Ape.preset.group,division:Ape.preset.division});
+    save();
+  }
   if(!ROSTER.some(r=>r.spriteKey==='baracus')){ ROSTER.push(fromPreset(Baracus.preset)); save(); }
   if(!ROSTER.some(r=>r.spriteKey==='frenchie')){ ROSTER.push(fromPreset(Frenchie.preset)); save(); }
   if(!ROSTER.some(r=>r.spriteKey==='belgian')){ ROSTER.push(fromPreset(PRESETS.find(p=>p.spriteKey==='belgian'))); save(); }
@@ -3210,6 +3239,7 @@ const projOf=f=>P.some(p=>p.o===f&&!p.trap&&!p.noHit);
 function startAtk(f,type){
   const mv=Object.assign({},MOVES[type==='sup'&&f.def.superRage?'blas':type]); if((type==='punch'||type==='kick')&&f.def.quick) mv.s=Math.max(2,mv.s-f.def.quick); if(type==='nuoto'&&f.def.hot) mv.r+=6; if(type==='piroetta') mv.r+=6;
   if(f.def.spriteKey==='pappy') Pappy.tune(f,type,mv);
+  if(f.def.spriteKey==='ape'&&type==='sup') Object.assign(mv,{s:17,a:24,r:24});
   if(f.def.spriteKey==='baracus') Baracus.tune(f,type,mv);
   if(f.def.spriteKey==='frenchie') Frenchie.tune(f,type,mv);
   if(f.def.spriteKey==='belgian') window.BelGian.tune(f,type,mv);
@@ -3237,6 +3267,7 @@ function blocking(d,o){ o=o||{}; const ok=d.onGround && !d.atk && !['hit','ko','
   if(o.low&&!d.low) return false; if(o.air&&d.low) return false; return true; } // colpi bassi: parata accovacciati; colpi in salto: parata in piedi
 
 function updFighter(f,o,inp){
+  if(f.def.spriteKey==='ape') f.y=Math.min(f.y,Ape.floor(f,GROUND));
   if(f.motoSwallowed&&motoSwallowStep(f)) return;
   if(f.mbocca&&motoBoccaStep(f)) return;
   if((f.motoGhost||f.motoFlip)&&!(f.atk&&f.atk.type==='sfonda')){ f.motoGhost=false; f.motoFlip=false; }
@@ -3295,6 +3326,11 @@ function updFighter(f,o,inp){
     else if(a.type==='sup'&&f.def.spriteKey==='giovin'&&a.f===m.s){ callGiovin(f,o); }
     else if(a.type==='sup'&&f.def.spriteKey==='ciarli'&&a.f===m.s){ callCiarli(f,o); }
     else if(a.type==='sup'&&f.def.spriteKey==='maurino'&&a.f===m.s){ callMaurino(f,o); }
+    else if(a.type==='sup'&&f.def.spriteKey==='ape'){
+      f.vx=0;
+      if(a.f===m.s) floatText(f.def.superName+'!',Math.max(145,Math.min(W-145,f.x)),Math.max(85,f.y-244),f.def.accent,24,52);
+      Ape.superMove(f,a,P);
+    }
     else if(a.type==='sup'&&f.def.spriteKey==='baracus'&&a.f===m.s){
       f.vx=0;
       Baracus.superMove(f,o,{P,W,H,floatText,tone});
@@ -3337,7 +3373,7 @@ function updFighter(f,o,inp){
     else if(a.type==='throw'&&a.f===m.s) doThrow(f,o);
     if(f.atk===a){
       if(f.def.spriteKey==='pappy'&&Pappy.motion(f,o,a,{G,W,GROUND,tone,floatText})){}
-      else if(a.type==='sup'&&(GioJJ.isGio(f)||f.def.spriteKey==='frenchie')) f.vx=0;
+      else if(a.type==='sup'&&(GioJJ.isGio(f)||f.def.spriteKey==='frenchie'||f.def.spriteKey==='ape')) f.vx=0;
       else if(f.def.spriteKey==='motomoto'&&motoAttackMotion(f,a)){}
       else if(a.type==='sup'&&f.def.spriteKey==='laura'){ f.vx=0; if(a.f>m.s&&a.f<=m.s+m.a){ if(a.f%2===0) FX.push({x:60+rnd()*840,y:150+rnd()*170,vx:0,vy:0,life:6,c:'#ffffff',flash:20}); if(a.f%3===0){ const hx=f.x+(rnd()-.5)*500; FX.push({x:hx,y:330+rnd()*80,vx:(rnd()-.5)*2,vy:-3-rnd()*3,life:30,c:rnd()<.5?'#ff4f8b':'#ff8fc8',heart:1}); } if(a.f===m.s+1){ floatText('IN DIRETTA',480,150,'#ff3b5c',20,60,'plain'); } } }
       else if(a.type==='sup'&&f.def.grill){ f.vx=0;
@@ -3440,10 +3476,12 @@ function doThrow(f,o){ // presa da vicino: non si para
   if(f.def.spriteKey==='jj'){ FX.push({x:f.x+f.facing*8,y:f.y-150,vx:0,vy:0,life:50,c:'#ff6f9a',heart:true}); floatText('Non è successo niente.',f.x,f.y-245,f.def.accent,16,90,'balloon'); }
 }
 function physics(f){
+  const floor=Ape.floor(f,GROUND);
+  if(f.onGround&&floor<GROUND) f.y=floor;
   f.x+=(f.remT>0&&f.onGround&&(f.state==='walk'||f.state==='walkb'))?f.vx*0.6:f.vx;
   if(!f.onGround){ f.vy+=0.8; f.y+=f.vy;
-    if(f.y>=GROUND){ f.y=GROUND; f.vy=0; f.onGround=true;
-      if(f.state==='ko'){ if(!f.bounced){ f.bounced=true; f.vy=-5; f.onGround=false; f.vx*=0.5; G.shake=Math.max(G.shake,12); spark(f.x,f.y-10,'#d9c7a0',12); } else { f.vx=0; G.shake=Math.max(G.shake,6); } }
+    if(f.y>=floor){ f.y=floor; f.vy=0; f.onGround=true;
+      if(f.state==='ko'){ if(floor===GROUND&&!f.bounced){ f.bounced=true; f.vy=-5; f.onGround=false; f.vx*=0.5; G.shake=Math.max(G.shake,12); spark(f.x,f.y-10,'#d9c7a0',12); } else { f.vx=0; G.shake=Math.max(G.shake,6); } }
       else if(f.knock&&f.state==='hit'){ f.state='down'; f.downT=42; f.stun=0; f.dizzy=false; f.vx*=0.4; G.shake=Math.max(G.shake,7); spark(f.x,f.y-8,'#d9c7a0',8); } // caduta a terra
       else { if(f.state==='jump'||(f.atk&&f.atk.type==='air')) SFX.land(); f.vx=0; if(f.atk&&(f.atk.type==='air'||f.atk.type==='rise')){ const r=f.atk.type==='rise'; f.atk=null; if(r){ f.stun=10; f.state='crouch'; } } if(f.stun===0&&!f.atk&&f.state!=='win') f.state='idle'; }
     } }
@@ -3469,6 +3507,7 @@ function checkHits(a,d){
     Pappy.specialHit(a,d,at,{G,GROUND,hit,hurt,ov,floatText,tone});
     return;
   }
+  if(at.type==='sup'&&a.def.spriteKey==='ape') return;
   if(at.type==='sup'&&a.def.spriteKey==='baracus') return;
   if(at.type==='sup'&&GioJJ.isGio(a)) return;
   if(at.type==='sup'&&a.def.spriteKey==='frenchie') return;
@@ -3637,6 +3676,7 @@ function updProj(){
         G.shake=Math.max(G.shake,guard?2:p.sup?6:4);
         if(p.elastic){ Frenchie.retract(p); continue; }
       }
+      if(p.kind==='apeHoney'&&opp.state==='hit') opp.remT=Math.max(opp.remT||0,72);
       if(p.baracusDrop||p.baracusBall||p.kind==='baracusBeat'||p.kind==='baracusPint'){
         const guard=opp.state==='block'||opp.state==='cblock';
         if(p.baracusDrop||p.baracusBall) Baracus.rangedBurst(p,FX,true,guard);
@@ -3909,6 +3949,12 @@ TOR.st.lottatori.pappy={arena:Pappy.arena,rivale:'baracus',
   motivo:'Dopo l’ultimo turno, Pappy riapre la fabbrica per una partita fra Rugbysti.',
   rivaleq:['Oggi gioco col 42.','Poi offro io.'],
   finale:['Pappy spegne i telai.','Appende la maglia 42 accanto alla salopette.','Domani aiuta a rimettere a posto il pavimento.']};
+TOR.home.ape=Baracus.arena;
+TOR.riv.ape='baracus';
+TPOS.ape={it:[8.85,45.61,'Busto Arsizio']};
+TOR.st.lottatori.ape={arena:Baracus.arena,rivale:'baracus',motivo:Ape.origin,
+  rivaleq:['Al pub dopo la partita.','Prima finisco il giropizza.'],
+  finale:['Baracus riapre il pub.','APE ordina un altro giro di pizze.']};
 TOR.home.baracus=Baracus.arena;
 TOR.riv.baracus='giojj';
 TPOS.baracus={it:[8.85,45.61,'Busto Arsizio']};
@@ -4323,6 +4369,7 @@ function drawSprite(g,F,ox,oy,sc,SP){
   const belg=d.spriteKey==='belgian'&&window.BelGian.attackPose(F,SP);
   if(F.gp&&SP[F.gp]) im=SP[F.gp];
   else if(pappy) im=pappy;
+  else if(a&&d.spriteKey==='ape'&&(a.type==='ranged'||a.type==='sup')) im=(early?SP.super1:SP.super2)||im;
   else if(a&&d.spriteKey==='baracus'&&a.type==='sup') im=(early?SP.super1:SP.super2)||im;
   else if(a&&d.spriteKey==='baracus'&&a.type==='ranged') im=(early?SP.caricamentoLancio:(d.lv>=2?SP.lancio:SP.calcio))||im;
   else if(a&&d.spriteKey==='baracus'&&a.type==='sbuff') im=(early?SP.caricamentoSpeciale:SP.speciale)||im;
@@ -4514,6 +4561,7 @@ function drawSprite(g,F,ox,oy,sc,SP){
 }
 function drawFighter(g,F,ox,oy,sc){
   if(F.def.spriteKey==='pappy'&&Pappy.drawGround(g,F,ox,oy)) return;
+  if(Ape.floor(F,GROUND)<GROUND) oy-=Math.max(0,F.y-Ape.floor(F,GROUND))+Math.sin(F.t*0.25)*3;
   if(F.motoSwallowed&&motoDrawSwallowed(g,F,ox,oy,sc)) return;
   if(F.wrapT>0){ const fg=SPRITES.carolluz&&SPRITES.carolluz.fagotto; if(F.wrapT>50&&fg&&fg.complete&&fg.width){ const h=100*sc, w=fg.width*h/fg.height; g.save(); g.translate(ox,oy); g.rotate(Math.sin(F.t*0.6)*0.12); g.imageSmoothingEnabled=false; g.drawImage(fg,-w/2,-h,w,h); g.restore(); } return; }
   try{ mostriAura(g,F,ox,oy,sc); }catch(e){}
@@ -4550,6 +4598,7 @@ function drawFanCat(p){ const im=catImg(p); if(!im) return; ctx.imageSmoothingEn
   if(p.mode==='leap'){ ctx.rotate(Math.max(-0.5,Math.min(0.5,p.vy*0.05))); ctx.drawImage(im,-w/2,-h/2,w,h); } else ctx.drawImage(im,-w/2,-h,w,h);
   ctx.restore(); }
 function drawProj(p){
+  if(Ape.drawProjectile(ctx,p)) return;
   if(p.kind==='discoBiscio'){
     ctx.save();
     ctx.translate(p.x,p.y);
@@ -5413,6 +5462,8 @@ function refreshPicks(){
   if(sel.mode==='arcade'){ sel.turn=0; cards.forEach((c,i)=>{ c.el.classList.remove('s2'); c.el.querySelector('.badges').innerHTML=sel.picks[0]===i?'<span class="chip p1">G1</span>':''; }); $('#pickHint').textContent='Scegli il tuo lottatore: gli sfidanti arrivano a sorpresa'; }
 }
 /*SCHEDATXT1 - solo righe buffe, niente descrizioni fisiche (19.11.2026) */const SCHEDATXT={"stefano": ["Ha vinto cause perse, discussioni perse e perfino un parcheggio in doppia fila. In Cassazione. Con le spese.", "Quando finisce gli argomenti deposita le gatte. Il giudice ha chiesto un rinvio. Lui ha risposto: \"Miao\". Accolto."], "marouges": ["Fa nascere bambini alle tre di notte. Se la fai aspettare, fa nascere anche i tuoi problemi.", "Perché le ostetriche non perdono mai? Perché sanno sempre quando spingere. Tu, invece, sai solo quando cadere."], "jj": ["Ha sorriso una volta, nel 2009. Il fotografo è ancora in terapia. Il sorriso pure.", "Il suo colore preferito è il nero. Il secondo è il nero. Il terzo l'ha cancellato per eccesso di allegria."], "max": ["Parla alle piante. Le piante gli rispondono di sì, per paura. Il basilico ha chiesto asilo politico.", "Ha la pazienza di un fiammifero. Ma tranquillo: ha un ottimo rapporto con gli estintori. Si danno del tu."], "marico": ["Cucina arepas con una mano e con l'altra solleva il frigo. Per cercare l'arepa caduta dietro. Disciplina.", "Cosa fa un marine in cucina? Il rancio di forza. Il suo HOORAH ha fatto traslocare un vicino in Molise."], "cugi": ["Per lui le porte sono un'opinione e gli ascensori una mischia mal organizzata.", "Del rugby ama tutto, ma soprattutto il terzo tempo. È l'unico tempo in cui non ha mai perso una partita."], "laura": ["Ha più foto del Duomo del Duomo stesso. Il Duomo l'ha bloccata. Lei ha fatto una storia anche di quello.", "Non combatte per vincere: combatte per la luce giusta. Filtro preferito? Quello che ti toglie dall'inquadratura."], "frisbee": ["Non dorme dal 2017. Il sonno, per lei, è come lo Yeti: tutti ne parlano, nessuno l'ha visto.", "Prima ti stende, poi ti mette il cerotto, poi ti chiede se sei vaccinato. Ha un ottimo lancio. E anche un ottimo rilancio."], "carolluz": ["Ha visto più aeroporti di un pilota. Il passaporto ha chiesto le ferie. Gliele ha negate: troppi viaggi.", "Non ha mai perso un bagaglio. I bagagli hanno perso lei. Due volte. Poi sono tornati a scusarsi. In business."], "morex": ["In casa sua non vola una mosca. Le mosche hanno firmato un trattato di non belligeranza. Lei non l'ha ratificato.", "La ciabatta parte prima della domanda. È l'unica arma al mondo con il ritorno a casa garantito."], "biscio": ["Il re delle ferie. Nessuno l'ha mai visto lavorare. Ma, per carità, nemmeno lui.", "Ha il telefono spento da giugno. Di che anno, non si sa. Il suo motto: chi va piano, va in ferie e ci resta."], "faja": ["Conosce ogni pesce per nome. Con le sardine ha un rapporto stretto. Molto stretto. Tipo scatoletta.", "Se perde dà la colpa alla marea. Se vince dà il merito alla marea. La marea, sentito l'avvocato, si è ritirata."], "chooby": ["Dorme di giorno, suona di notte e l'husky gli fa da buttafuori. Il cane, almeno, ha un contratto regolare.", "Il suo drop ha spostato un palazzo di due metri. Il Comune gli ha mandato una multa. Lui l'ha remixata."], "socciaman": ["Misura il tempo in tortellini e le distanze in portici. A Bologna non si perde mai: è sempre al coperto.", "Imprenditore bolognese: firma i contratti con la pipa in bocca. Araldo è socio di minoranza, pagato in crocchette."], "yoghi": ["Nobile svizzero. Puntuale come un orologio, neutrale come la Svizzera. Tranne quando ti mena.", "Perché non gioca a golf con te? Perché ha già fatto buca. In te. Con lo swing perfetto."], "zeta": ["Vive al campetto da così tanto che il Comune lo ha registrato come arredo urbano. Con tanto di targhetta.", "Segna da distanze che la fisica non consente. Newton ha chiesto un time-out. Gli è stato negato."], "divino": ["Dentista di Boston, hummus strategico e nessuna carie in famiglia. Le carie sanno chi chiamare.", "A casa comanda LETIIII, a bordo della sua macchinina elettrica. Lui esegue. Lei sorpassa. Lui paga le multe."], "bdb": ["Il sorriso è perfetto. La pazienza è stata estratta nel 2012. Senza anestesia. Ed era un dente del giudizio.", "Sorella di SDB: da piccola lo batteva a braccio di ferro. Da grande lo batte anche in parcella. Lui nega. Lei lo cura."], "nicozago": ["Direttore di banca. Calmo come un bilancio in pareggio, finché non vede il tuo estratto conto.", "Ogni pugno è un mutuo a tasso variabile: piccolo all'inizio, impossibile da estinguere. E, ovviamente, con commissioni."], "ruben": ["Fa rima con tutto, anche con le multe e il nome del vigile che gliele ha fatte. Rimandato in metrica.", "A Mosca il pubblico è suo prima della prima strofa. Il freddo no. Il freddo è di tutti. Come le sue rime."], "orio": ["Ha più timbri sul passaporto che giorni di ferie. L'ufficio del personale indaga. Lui è già in Australia.", "Conosce ogni vagone e ogni scusa per non avere il biglietto. La migliore? \"Sono di passaggio\". Funziona sempre."], "monica": ["Praticante. Parla una volta al giorno, di solito per scusarsi di aver parlato il giorno prima.", "Non alza mai la voce. Alza il martello. Il dogo, intanto, fa le fotocopie. Male, ma con entusiasmo."], "livio": ["Divorzista. Ha separato più coppie di quante ne abbia sposate il Comune. Al matrimonio porta il biglietto da visita.", "Sul calendario un solo giorno cerchiato: la pensione. Anche lì, la casa coniugale resterà a lui."], "ciarli": ["Il nonno ha fondato l'azienda, il papà l'ha fatta grande, lui la porta avanti a testa alta. Dal ritratto in ufficio, il nonno approva.", "Di giorno piattello, di notte Coco Beach. NILLA la corgi lo segue ovunque, anche in riunione. Zampe corte, fiuto lunghissimo."], "maurino": ["Chiede \"eh?!\" e intanto ti ha già fatto tunnel, ti ha preso il portafoglio e ha prenotato il ristorante. A tuo nome.", "Innamorato di BDB da sempre. Lei ancora non lo sa. Lo sa tutto il resto della Lombardia. E un pezzo di Veneto."], "albi": ["Avvocata penalista: ti difende o ti stende, dipende dalla parcella. Spesso le due cose coincidono.", "Il bulldog francese ha già letto il fascicolo, trovato la nullità e chiesto un croccantino come onorario. In nero."], "separatrice": ["Separa le coppie, i beni, le pentole e, se serve, l'avversario dalle sue certezze.", "Firma qui, qui e qui. E qui. Anche qui. Perché sì: anche l'avversario, alla fine, viene diviso a metà. Del montepremi."], "giovin": ["Civilista british: mai senza ombrello, mai senza champagne. Se piove, apre lo champagne.", "Ti batte con garbo, si scusa con garbo e ti manda la parcella con un garbo che fa più male del pugno."], "allibrator": ["Scommette su tutto: sul meteo, sui piccioni, su questo incontro. Ha già puntato contro di te. E ha la quota bassa.", "Il banco vince sempre. Tranne quando c'è lui. Allora il banco chiude, cambia città e cambia nome."], "hispanico": ["Designer spagnolo: ogni pugno è studiato al pixel, ogni livido ha la sua palette. Sempre di tendenza.", "Cosa fa un torero quando perde? Scappa. Lui invece resta, sventola il drappo e ti ridisegna il pomeriggio in Pantone."], "ciuppa": ["Rugbista di giorno, re della pista di notte. Al mattino, generalmente, disperso con una birra in mano.", "Lancia filamenti di DNA come fossero coriandoli. La genetica non ha ancora capito se denunciarlo o assumerlo."], "gale": ["Inneggia alla Serenissima, beve spritz e non si è mai arreso. Al massimo, al terzo spritz, si è seduto.", "Perché il leone di San Marco ha le ali? Per volare al bacaro prima che chiuda. Il Gale, ovviamente, lo segue."], "evilsdb": ["Non perde mai una causa: vince anche quelle degli altri, anche quelle non ancora iscritte a ruolo.", "Le spese di lite, naturalmente, a tuo carico. Più IVA. Più interessi. Più la pazienza che gli hai fatto perdere."]};
+SCHEDATXT.ape=[Ape.bio,Ape.origin];
+EPICA.ape=SCHEDATXT.ape;
 SCHEDATXT.motomoto=[
   'Prima linea a Varese. Al terzo tempo porta sushi e birra, sempre in quest’ordine.',
   'In nero si muove in moonwalk. Se apre bocca, perfino l’arbitro fa un passo indietro.'
@@ -5464,6 +5515,7 @@ function schedaPos(){ const d=SCH.el; if(!d||d.hidden) return; const r=$(SCH.anc
   const f=Math.max(10,Math.min(16,Math.round(Math.min(w/34,h/15)))); d.style.fontSize=f+'px'; const over=()=>[...d.querySelectorAll('div')].some(x=>x.clientHeight>0&&x.scrollHeight>x.clientHeight+2&&getComputedStyle(x).overflow==='hidden'); let g=f; while(g>8&&over()){ g--; d.style.fontSize=g+'px'; } }
 function schedaShow(i,o){ o=o||{}; const r=o.r||ROSTER[i]; if(!r) return; const d=schedaEl(); SCH.i=i; SCH.ok=o.ok||null; SCH.anchor=o.anchor||null; SCH.mk=o.mk||null;
   const S=statsOf(r), k=r.spriteKey||'', ep=(SCHEDATXT[k]||(EPICA[k]&&EPICA[k][1]?[EPICA[k][1]]:[])).slice(0,2);
+  const affiliations=[r.group&&'Gruppo '+r.group,r.division&&'Girone dei '+r.division].filter(Boolean).join(' · ');
   const R=o.img||(cards[i]&&cards[i].el.querySelector('img')&&cards[i].el.querySelector('img').src)||'';
   const bar=(l,v)=>{ v=Math.max(0,Math.min(10,Math.round(v||0))); let s=''; for(let n=0;n<10;n++) s+='<i style="flex:1;height:.75em;background:'+(n<v?'#ffc933':'#3a3166')+';border:1px solid #120d22"></i>';
     return '<div style="display:flex;align-items:center;gap:.4em;margin:.12em 0"><b style="width:6.6em;font-size:.8em;color:#c9c2e6;text-transform:uppercase;letter-spacing:.02em">'+l+'</b><span style="flex:1;display:flex;gap:2px">'+s+'</span><b style="width:1.4em;text-align:right;color:#ffc933">'+v+'</b></div>'; };
@@ -5474,7 +5526,7 @@ function schedaShow(i,o){ o=o||{}; const r=o.r||ROSTER[i]; if(!r) return; const 
     +'<button type="button" data-x="1" aria-label="Cambia lottatore" style="font:inherit;font-size:.8em;font-weight:700;background:#3a3166;color:#f4f1ea;border:2px solid #120d22;border-radius:4px;padding:.3em .7em;cursor:pointer">Cambia</button></div>'
     +'<div style="flex:1;min-height:0;display:flex;gap:.9em;padding:.5em .7em;overflow:hidden">'
     +'<div style="flex:1.05;min-width:0">'+bar('Forza',S.forza)+bar('Resistenza',S.resistenza)+bar('Velocità',S.velocita)+bar('Agilità',S.agilita)+mv+'</div>'
-    +'<div style="flex:1;min-width:0;font-size:.86em;line-height:1.3;overflow:hidden">'+ep.map(t=>'<p style="margin:0 0 .35em">'+esc(t)+'</p>').join('')+'</div></div>'
+    +'<div style="flex:1;min-width:0;font-size:.86em;line-height:1.3;overflow:hidden">'+(affiliations?'<p style="margin:0 0 .35em;color:#ffc933;font-weight:700">'+esc(affiliations)+'</p>':'')+ep.map(t=>'<p style="margin:0 0 .35em">'+esc(t)+'</p>').join('')+'</div></div>'
     +'<div style="padding:.35em;text-align:center;background:#ec3a52;color:#fff;font-family:Bungee,Impact,sans-serif;font-size:1em;letter-spacing:.03em;border-top:2px solid #120d22">'+(o.foot||'Tocca di nuovo per combattere')+'</div>';
   d.hidden=false; schedaPos(); if(!SCH.ok) try{ $('#pickHint').textContent='Tocca di nuovo per confermare, oppure Cambia'; }catch(e){} }
 function schedaHide(){ if(SCH.el) SCH.el.hidden=true; SCH.i=-1; SCH.ok=null; SCH.anchor=null; SCH.mk=null; try{ if(sel.mode==='arcade'&&mstep===1) $('#pickHint').textContent='Scegli il tuo lottatore: gli sfidanti arrivano a sorpresa'; }catch(e){} }
