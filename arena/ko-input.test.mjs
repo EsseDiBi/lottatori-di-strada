@@ -42,7 +42,7 @@ function fixture(){
     hidden(value){context.document.hidden=value;listeners.get('visibilitychange')()},
     pointer(id){select(id).onpointerdown({pointerType:'touch',button:0,preventDefault(){}})},
     click(id){select(id).onclick({detail:0})},
-    step(){now+=20;next(now)}
+    step(ms=20){now+=ms;next(now)}
   };
 }
 function knockOut(f,winner){
@@ -96,5 +96,33 @@ for(const action of ['reset','hidden'])test(action+' clears held keyboard, touch
   f.state().p.cd=0; // make a stale attack observable immediately
   f.pad('#pad-move',1,'pointermove');f.pad('#pad-aim',2,'pointermove');
   f.step();assert.equal(f.state().p.x,x);assert.equal(f.state().p.y,y);assert.equal(f.state().p.cd,0);
+  if(action==='hidden'){f.hidden(false);f.step()}
   f.pad('#pad-move',4);f.step();assert.ok(f.state().p.x>x,'new touch works');
+});
+
+// Delayed frames must not discard a short attack, and visibility must not accrue simulation debt.
+for(const ms of [50,100,119,120,121,250,1000])test('attack survives a first frame delayed '+ms+' ms',()=>{
+  const f=fixture();f.pointer('#attack');f.step(ms);
+  assert.ok(f.state().p.cd>0,'buffered attack consumed by simulation');
+});
+test('attack buffer spans a short cooldown but does not fire again after expiry',()=>{
+  const f=fixture();f.state().p.cd=.05;f.pointer('#attack');
+  f.step(100);assert.ok(f.state().p.cd>.3);
+  for(let i=0;i<30;i++)f.step();
+  assert.equal(f.state().p.cd,0,'no second attack after short buffer');
+});
+for(const backgroundFrame of [false,true])test('hidden offline match accrues no debt; background RAF='+backgroundFrame,()=>{
+  const f=fixture();f.step(100);const before=JSON.stringify(f.state());
+  f.hidden(true);if(backgroundFrame)f.step(1000);
+  assert.equal(JSON.stringify(f.state()),before);
+  f.hidden(false);f.step(5000);
+  assert.equal(JSON.stringify(f.state()),before,'first resumed frame must only anchor the clock');
+  f.down('d');f.step();assert.ok(f.state().p.x>180,'subsequent frame resumes');
+});
+test('reset and visibility clear a queued attack before its first tick',()=>{
+  for(const action of ['reset','hidden']){
+    const f=fixture();f.pointer('#attack');
+    if(action==='reset')f.pointer('#reset');else{f.hidden(true);f.step(1000);f.hidden(false);f.step(1000)}
+    f.step(100);assert.equal(f.state().p.cd,0,action);
+  }
 });
