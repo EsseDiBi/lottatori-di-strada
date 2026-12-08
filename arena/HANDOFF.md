@@ -586,3 +586,5 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 
 ## Prenotazione ChatGPT — P4-P5-COMPAT-QA
 - EVT-20261208-CHATGPT-054-START | 08.12.2026 20:54 Europe/Rome | ChatGPT | P4-P5-COMPAT-QA, sola lettura candidato reset-clock ab4aee0 e suite P5 integrate; base progetto ec8595cdf91edfc33508c0e839f58c268aa0cd7a; verifica compatibilità motore/terreno/render e candidato, nessuna integrazione né modifica gameplay; solo HANDOFF append-only, autocontrollo. Main e6a2e54199aeeb0fa32d1f006bda84094df630ff.
+
+- EVT-20261208-CHATGPT-054-EXT | ChatGPT | estensione prenotazione: sei regressioni input/terreno/render riprodotte, aggiungere esclusivamente arena/input-terrain.test.mjs su ramo separato arena-p4-p5-compat-chatgpt da ab4aee0ee9c8880e1a2f6b93e5a432a72799aeb3; nessun cambio gioco né integrazione.
