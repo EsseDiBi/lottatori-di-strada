@@ -39,6 +39,8 @@ function fixture(){
     key(key){this.down(key);this.up(key)},
     pad(id,pointerId,type='pointerdown'){select(id)['on'+type]({pointerId,pointerType:'touch',button:0,clientX:700,clientY:240,preventDefault(){}})},
     mouse(id){select('canvas').onpointerdown({pointerId:id,pointerType:'mouse',button:0,clientX:700,clientY:240})},
+    mouseEvent(type,id,x=700,y=240){select('canvas')['on'+type]({pointerId:id,pointerType:'mouse',button:0,clientX:x,clientY:y})},
+    blur(){listeners.get('blur')()},
     hidden(value){context.document.hidden=value;listeners.get('visibilitychange')()},
     pointer(id){select(id).onpointerdown({pointerType:'touch',button:0,preventDefault(){}})},
     click(id){select(id).onclick({detail:0})},
@@ -125,4 +127,32 @@ test('reset and visibility clear a queued attack before its first tick',()=>{
     if(action==='reset')f.pointer('#reset');else{f.hidden(true);f.step(1000);f.hidden(false);f.step(1000)}
     f.step(100);assert.equal(f.state().p.cd,0,action);
   }
+});
+
+// Short presses fully between two simulation ticks; no change to continuous aim joystick.
+for(const ms of [17,33,100,250])for(const kind of ['keyboard','mouse'])test(kind+' tap survives '+ms+' ms frame',()=>{
+  const f=fixture();if(kind==='keyboard')f.key(' ');else{f.mouse(1);f.mouseEvent('pointerup',1);f.mouseEvent('lostpointercapture',1)}
+  f.step(ms);assert.ok(f.state().p.cd>0);
+  f.state().p.cd=0;f.step();assert.equal(f.state().p.cd,0,'tap must not repeat');
+});
+for(const event of ['pointercancel','lostpointercapture'])test('mouse '+event+' is not a tap',()=>{
+  const f=fixture();f.mouse(1);f.mouseEvent(event,1);f.step();assert.equal(f.state().p.cd,0);
+});
+test('short mouse tap retains original aim despite subsequent mouse motion',()=>{
+  const f=fixture();f.mouse(1);f.mouseEvent('pointerup',1);f.mouseEvent('pointermove',1,0,240);
+  f.step(17);assert.ok(f.state().p.cd>0);assert.ok(f.state().p.ax>.99);
+});
+test('short keyboard tap retains aim at keydown',()=>{
+  const f=fixture();f.mouseEvent('pointermove',1,700,240);f.key(' ');f.mouseEvent('pointermove',1,0,240);
+  f.step(17);assert.ok(f.state().p.cd>0);assert.ok(f.state().p.ax>.99);
+});
+for(const kind of ['keyboard','mouse'])for(const action of ['blur','reset','hidden'])test(action+' clears '+kind+' tap',()=>{
+  const f=fixture();if(kind==='keyboard')f.key(' ');else{f.mouse(1);f.mouseEvent('pointerup',1)}
+  if(action==='blur')f.blur();else if(action==='reset')f.pointer('#reset');else{f.hidden(true);f.step();f.hidden(false);f.step()}
+  f.step();assert.equal(f.state().p.cd,0);
+});
+for(const kind of ['keyboard','mouse'])test(kind+' release after a held tick does not queue another attack',()=>{
+  const f=fixture();if(kind==='keyboard')f.down(' ');else f.mouse(1);f.step();assert.ok(f.state().p.cd>0);
+  if(kind==='keyboard')f.up(' ');else f.mouseEvent('pointerup',1);
+  f.state().p.cd=0;f.step();assert.equal(f.state().p.cd,0);
 });
