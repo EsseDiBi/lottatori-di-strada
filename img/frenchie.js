@@ -8,7 +8,7 @@
   const poses = ['accovacciato','aterra','calcio','camminata1','camminata2','caricacalcio',
     'colpito','guardia','ko','lancio','montante','parata','provocazione','pugno','rialzo',
     'ritratto','salto','sconfitta','sgambetto','stordito','super1','tifo','vittoria'];
-  const aliases = {guardia2:'parata', caricapugno:'guardia', rovescio:'pugno',
+  const aliases = {caricapugno:'guardia', rovescio:'pugno',
     paratabassa:'accovacciato', colpitobasso:'colpito', presa:'pugno', entrata:'provocazione',
     caricamentoLancio:'caricacalcio', speciale:'provocazione', super2:'pugno'};
   const rugby = root.GioJJ.rugbyMoves;
@@ -26,7 +26,7 @@
     const sprites = {}, anchors = {};
     for (const [pose, file] of Object.entries({...Object.fromEntries(poses.map(p=>[p,p])), ...aliases})) {
       sprites[pose] = 'img/frenchie/' + prefix + '-' + file + '.png';
-      anchors[pose] = reference[file] ?? .5;
+      anchors[pose] = file==='guardia' ? .5 : reference[file] ?? .5;
     }
     return {...sprites, __ax:anchors};
   }
