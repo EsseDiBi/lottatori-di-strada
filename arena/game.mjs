@@ -27,7 +27,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput(
 // the old pointer is then ignored until a new touch (see touch.test.mjs).
 matchMedia('(orientation: portrait)').addEventListener('change',clearInput);
 function togglePlayer(z){if(!s.winner)toggle(s.p,z)}
-window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();keys.add(k);if(!e.repeat&&k==='q')togglePlayer(-38);if(!e.repeat&&k==='e')togglePlayer(65)});
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k===' '&&e.target?.closest?.('button'))return;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();keys.add(k);if(!e.repeat&&k==='q')togglePlayer(-38);if(!e.repeat&&k==='e')togglePlayer(65)});
 window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 // Buttons act on pointerdown: with another finger held on a pad, Chromium sends no click.
 // onclick only serves keyboard/programmatic activation (detail 0), so a real click acts once.
