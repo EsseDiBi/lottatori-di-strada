@@ -44,6 +44,7 @@ function fixture(){
     hidden(value){context.document.hidden=value;listeners.get('visibilitychange')()},
     pointer(id){select(id).onpointerdown({pointerType:'touch',button:0,preventDefault(){}})},
     click(id){select(id).onclick({detail:0})},
+    elapse(ms){now+=ms},
     step(ms=20){now+=ms;next(now)}
   };
 }
@@ -155,4 +156,33 @@ for(const kind of ['keyboard','mouse'])test(kind+' release after a held tick doe
   const f=fixture();if(kind==='keyboard')f.down(' ');else f.mouse(1);f.step();assert.ok(f.state().p.cd>0);
   if(kind==='keyboard')f.up(' ');else f.mouseEvent('pointerup',1);
   f.state().p.cd=0;f.step();assert.equal(f.state().p.cd,0);
+});
+
+
+// Reset must discard wall-clock time AND residual sub-tick debt from the old match.
+for(const ms of [0,5,16,20,50,100,250,1000])test('reset isolates match clock after '+ms+' ms without RAF',()=>{
+  const f=fixture();f.step(8);f.elapse(ms);f.pointer('#reset');
+  const fresh=JSON.stringify(newGame({terrain:true}));
+  f.step(0);assert.equal(JSON.stringify(f.state()),fresh,'old elapsed time must not reach new match');
+  f.down('d');f.step(20);assert.ok(f.state().p.x>180,'new match accepts fresh movement');
+});
+test('accessible reset discards old clock debt',()=>{
+  const f=fixture();f.step(8);f.elapse(250);f.click('#reset');
+  f.step(0);assert.equal(JSON.stringify(f.state()),JSON.stringify(newGame({terrain:true})));
+});
+test('reset clears sub-tick remainder even without a long delay',()=>{
+  const f=fixture();f.step(15);f.pointer('#reset');const fresh=JSON.stringify(f.state());
+  f.step(2);assert.equal(JSON.stringify(f.state()),fresh);
+  f.down('d');f.step(15);assert.ok(f.state().p.x>180);
+});
+test('reset while hidden stays fresh across resume',()=>{
+  const f=fixture();f.step(8);f.hidden(true);f.elapse(1000);f.pointer('#reset');
+  f.step(0);f.hidden(false);f.step(5000);
+  assert.equal(JSON.stringify(f.state()),JSON.stringify(newGame({terrain:true})));
+  f.down('d');f.step(20);assert.ok(f.state().p.x>180);
+});
+test('reset discards old held input and elapsed time',()=>{
+  const f=fixture();f.down('d');f.down(' ');f.step(8);f.elapse(250);
+  f.pointer('#reset');f.step(0);assert.equal(JSON.stringify(f.state()),JSON.stringify(newGame({terrain:true})));
+  f.down('d');f.step(20);assert.ok(f.state().p.x>180);assert.equal(f.state().p.cd,0);
 });
