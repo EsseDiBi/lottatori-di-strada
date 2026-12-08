@@ -596,3 +596,5 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 
 ## Prenotazione ChatGPT — P4-P5-NATIVE-QA
 - EVT-20261208-CHATGPT-055-START | 08.12.2026 21:53 Europe/Rome | ChatGPT | P4-P5-NATIVE-QA, sola lettura candidato bf5bf72986adaaa8c929480148f6068786222f38, base progetto 9d9c3ccf0498bb1ea16bbc1ea38d819834fc76aa; ripetere test nativi di compatibilità e gate unitari se possibile, nessuna integrazione né modifica gameplay; solo HANDOFF append-only; main e6a2e54199aeeb0fa32d1f006bda84094df630ff.
+
+- EVT-20261208-CHATGPT-055-EXT | ChatGPT | mutation QA: six existing tests kill 6/7 isolated regressions; hidden-frame guard removal survives. Extend reservation to only arena/input-terrain.test.mjs on separate arena-p4-p5-visibility-qa-chatgpt based on bf5bf72986adaaa8c929480148f6068786222f38; no gameplay changes or integration.
