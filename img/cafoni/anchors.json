@@ -1,0 +1,480 @@
+{
+  "source": "C:\\Users\\ssoar\\.codex\\generated_images\\01a25763-4209-7331-840d-bda7c45ab116\\exec-18a2ddb9-248e-4476-943c-7c3a63ea891c.png",
+  "grid": [
+    4,
+    4
+  ],
+  "alphaThreshold": 16,
+  "scale": 0.47297297297297297,
+  "guardHeight": 140,
+  "anchorMethod": "bottom-six-percent midpoint; down uses bbox midpoint; review in arena",
+  "base": {
+    "__ax": {
+      "guard": 0.5,
+      "punch": 0.40842,
+      "kick": 0.32143,
+      "crouch": 0.34164,
+      "sweep": 0.20973,
+      "air": 0.11264,
+      "rise": 0.5,
+      "down": 0.5,
+      "block": 0.50855,
+      "hit": 0.51966,
+      "grab": 0.37019,
+      "win": 0.51541
+    },
+    "guard": "base-guard.png",
+    "punch": "base-punch.png",
+    "kick": "base-kick.png",
+    "crouch": "base-crouch.png",
+    "sweep": "base-sweep.png",
+    "air": "base-air.png",
+    "rise": "base-rise.png",
+    "down": "base-down.png",
+    "block": "base-block.png",
+    "hit": "base-hit.png",
+    "grab": "base-grab.png",
+    "win": "base-win.png"
+  },
+  "ultra": {
+    "__ax": {
+      "guard": 0.5,
+      "punch": 0.41209,
+      "kick": 0.3346,
+      "crouch": 0.3452,
+      "sweep": 0.2107,
+      "air": 0.20221,
+      "rise": 0.5,
+      "down": 0.5,
+      "block": 0.51282,
+      "hit": 0.51966,
+      "grab": 0.37019,
+      "win": 0.51525
+    },
+    "guard": "ultra-guard.png",
+    "punch": "ultra-punch.png",
+    "kick": "ultra-kick.png",
+    "crouch": "ultra-crouch.png",
+    "sweep": "ultra-sweep.png",
+    "air": "ultra-air.png",
+    "rise": "ultra-rise.png",
+    "down": "ultra-down.png",
+    "block": "ultra-block.png",
+    "hit": "ultra-hit.png",
+    "grab": "ultra-grab.png",
+    "win": "ultra-win.png"
+  },
+  "frames": {
+    "base-guard.png": {
+      "width": 98,
+      "height": 140,
+      "sourceBox": {
+        "left": 32,
+        "top": 8,
+        "width": 207,
+        "height": 296
+      },
+      "cell": {
+        "left": 0,
+        "top": 0,
+        "width": 314,
+        "height": 314
+      },
+      "__ax": 0.5
+    },
+    "base-punch.png": {
+      "width": 129,
+      "height": 136,
+      "sourceBox": {
+        "left": 339,
+        "top": 16,
+        "width": 273,
+        "height": 288
+      },
+      "cell": {
+        "left": 314,
+        "top": 0,
+        "width": 313,
+        "height": 314
+      },
+      "__ax": 0.40842
+    },
+    "base-kick.png": {
+      "width": 126,
+      "height": 140,
+      "sourceBox": {
+        "left": 660,
+        "top": 8,
+        "width": 266,
+        "height": 295
+      },
+      "cell": {
+        "left": 627,
+        "top": 0,
+        "width": 314,
+        "height": 314
+      },
+      "__ax": 0.32143
+    },
+    "base-crouch.png": {
+      "width": 133,
+      "height": 97,
+      "sourceBox": {
+        "left": 963,
+        "top": 98,
+        "width": 281,
+        "height": 205
+      },
+      "cell": {
+        "left": 941,
+        "top": 0,
+        "width": 313,
+        "height": 314
+      },
+      "__ax": 0.34164
+    },
+    "base-sweep.png": {
+      "width": 141,
+      "height": 89,
+      "sourceBox": {
+        "left": 7,
+        "top": 421,
+        "width": 298,
+        "height": 189
+      },
+      "cell": {
+        "left": 0,
+        "top": 314,
+        "width": 314,
+        "height": 313
+      },
+      "__ax": 0.20973
+    },
+    "base-air.png": {
+      "width": 86,
+      "height": 119,
+      "sourceBox": {
+        "left": 371,
+        "top": 323,
+        "width": 182,
+        "height": 252
+      },
+      "cell": {
+        "left": 314,
+        "top": 314,
+        "width": 313,
+        "height": 313
+      },
+      "__ax": 0.11264
+    },
+    "base-rise.png": {
+      "width": 100,
+      "height": 143,
+      "sourceBox": {
+        "left": 660,
+        "top": 314,
+        "width": 212,
+        "height": 303
+      },
+      "cell": {
+        "left": 627,
+        "top": 314,
+        "width": 314,
+        "height": 313
+      },
+      "__ax": 0.5
+    },
+    "base-down.png": {
+      "width": 145,
+      "height": 40,
+      "sourceBox": {
+        "left": 942,
+        "top": 533,
+        "width": 306,
+        "height": 84
+      },
+      "cell": {
+        "left": 941,
+        "top": 314,
+        "width": 313,
+        "height": 313
+      },
+      "__ax": 0.5
+    },
+    "ultra-guard.png": {
+      "width": 98,
+      "height": 140,
+      "sourceBox": {
+        "left": 32,
+        "top": 636,
+        "width": 207,
+        "height": 295
+      },
+      "cell": {
+        "left": 0,
+        "top": 627,
+        "width": 314,
+        "height": 314
+      },
+      "__ax": 0.5
+    },
+    "ultra-punch.png": {
+      "width": 129,
+      "height": 136,
+      "sourceBox": {
+        "left": 339,
+        "top": 644,
+        "width": 273,
+        "height": 287
+      },
+      "cell": {
+        "left": 314,
+        "top": 627,
+        "width": 313,
+        "height": 314
+      },
+      "__ax": 0.41209
+    },
+    "ultra-kick.png": {
+      "width": 124,
+      "height": 138,
+      "sourceBox": {
+        "left": 659,
+        "top": 637,
+        "width": 263,
+        "height": 292
+      },
+      "cell": {
+        "left": 627,
+        "top": 627,
+        "width": 314,
+        "height": 314
+      },
+      "__ax": 0.3346
+    },
+    "ultra-crouch.png": {
+      "width": 133,
+      "height": 96,
+      "sourceBox": {
+        "left": 963,
+        "top": 727,
+        "width": 281,
+        "height": 203
+      },
+      "cell": {
+        "left": 941,
+        "top": 627,
+        "width": 313,
+        "height": 314
+      },
+      "__ax": 0.3452
+    },
+    "ultra-sweep.png": {
+      "width": 141,
+      "height": 90,
+      "sourceBox": {
+        "left": 6,
+        "top": 1050,
+        "width": 299,
+        "height": 190
+      },
+      "cell": {
+        "left": 0,
+        "top": 941,
+        "width": 314,
+        "height": 313
+      },
+      "__ax": 0.2107
+    },
+    "ultra-air.png": {
+      "width": 129,
+      "height": 110,
+      "sourceBox": {
+        "left": 336,
+        "top": 947,
+        "width": 272,
+        "height": 232
+      },
+      "cell": {
+        "left": 314,
+        "top": 941,
+        "width": 313,
+        "height": 313
+      },
+      "__ax": 0.20221
+    },
+    "ultra-rise.png": {
+      "width": 100,
+      "height": 144,
+      "sourceBox": {
+        "left": 660,
+        "top": 941,
+        "width": 211,
+        "height": 305
+      },
+      "cell": {
+        "left": 627,
+        "top": 941,
+        "width": 314,
+        "height": 313
+      },
+      "__ax": 0.5
+    },
+    "ultra-down.png": {
+      "width": 145,
+      "height": 40,
+      "sourceBox": {
+        "left": 942,
+        "top": 1160,
+        "width": 306,
+        "height": 85
+      },
+      "cell": {
+        "left": 941,
+        "top": 941,
+        "width": 313,
+        "height": 313
+      },
+      "__ax": 0.5
+    },
+    "base-block.png": {
+      "width": 81,
+      "height": 132,
+      "sourceBox": {
+        "left": 98,
+        "top": 47,
+        "width": 234,
+        "height": 382
+      },
+      "cell": {
+        "left": 0,
+        "top": 0,
+        "width": 444,
+        "height": 444
+      },
+      "__ax": 0.50855
+    },
+    "base-hit.png": {
+      "width": 123,
+      "height": 135,
+      "sourceBox": {
+        "left": 468,
+        "top": 39,
+        "width": 356,
+        "height": 391
+      },
+      "cell": {
+        "left": 444,
+        "top": 0,
+        "width": 443,
+        "height": 444
+      },
+      "__ax": 0.51966
+    },
+    "base-grab.png": {
+      "width": 143,
+      "height": 132,
+      "sourceBox": {
+        "left": 890,
+        "top": 47,
+        "width": 416,
+        "height": 382
+      },
+      "cell": {
+        "left": 887,
+        "top": 0,
+        "width": 444,
+        "height": 444
+      },
+      "__ax": 0.37019
+    },
+    "base-win.png": {
+      "width": 101,
+      "height": 148,
+      "sourceBox": {
+        "left": 1408,
+        "top": 7,
+        "width": 292,
+        "height": 429
+      },
+      "cell": {
+        "left": 1331,
+        "top": 0,
+        "width": 443,
+        "height": 444
+      },
+      "__ax": 0.51541
+    },
+    "ultra-block.png": {
+      "width": 81,
+      "height": 132,
+      "sourceBox": {
+        "left": 98,
+        "top": 490,
+        "width": 234,
+        "height": 383
+      },
+      "cell": {
+        "left": 0,
+        "top": 444,
+        "width": 444,
+        "height": 443
+      },
+      "__ax": 0.51282
+    },
+    "ultra-hit.png": {
+      "width": 123,
+      "height": 138,
+      "sourceBox": {
+        "left": 468,
+        "top": 474,
+        "width": 356,
+        "height": 399
+      },
+      "cell": {
+        "left": 444,
+        "top": 444,
+        "width": 443,
+        "height": 443
+      },
+      "__ax": 0.51966
+    },
+    "ultra-grab.png": {
+      "width": 143,
+      "height": 130,
+      "sourceBox": {
+        "left": 890,
+        "top": 495,
+        "width": 416,
+        "height": 378
+      },
+      "cell": {
+        "left": 887,
+        "top": 444,
+        "width": 444,
+        "height": 443
+      },
+      "__ax": 0.37019
+    },
+    "ultra-win.png": {
+      "width": 102,
+      "height": 148,
+      "sourceBox": {
+        "left": 1408,
+        "top": 451,
+        "width": 295,
+        "height": 429
+      },
+      "cell": {
+        "left": 1331,
+        "top": 444,
+        "width": 443,
+        "height": 443
+      },
+      "__ax": 0.51525
+    }
+  },
+  "extraSource": "C:\\Users\\ssoar\\.codex\\generated_images\\01a25763-4209-7331-840d-bda7c45ab116\\exec-db6a70e2-9375-4de3-a536-b689222af6e7.png",
+  "extraScale": 0.34464751958224543,
+  "extraBlockHeight": 132
+}

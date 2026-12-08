@@ -1,0 +1,1875 @@
+{
+  "date": "2026-12-08T21:10:25.451Z",
+  "environment": "158.0.8127.38",
+  "roster": [
+    {
+      "name": "CAFONI",
+      "group": "Rugbysti"
+    }
+  ],
+  "afterReload": [
+    {
+      "name": "CAFONI",
+      "group": "Rugbysti"
+    }
+  ],
+  "results": [
+    {
+      "side": 0,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "punch",
+      "timings": {
+        "s": 4.5,
+        "a": 4,
+        "r": 9,
+        "dmg": 5,
+        "reach": 76,
+        "hy": -124,
+        "hh": 32,
+        "kb": 3,
+        "stun": 15
+      },
+      "damage": 4.6640000000000015,
+      "damages": [
+        {
+          "tick": 4,
+          "damage": 4.6640000000000015
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "kick",
+      "timings": {
+        "s": 7.5,
+        "a": 5,
+        "r": 14,
+        "dmg": 8,
+        "reach": 102,
+        "hy": -72,
+        "hh": 38,
+        "kb": 5,
+        "stun": 19,
+        "heavy": 1
+      },
+      "damage": 7.462400000000002,
+      "damages": [
+        {
+          "tick": 7,
+          "damage": 7.462400000000002
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "cpunch",
+      "timings": {
+        "s": 3,
+        "a": 4,
+        "r": 8,
+        "dmg": 4,
+        "reach": 74,
+        "hy": -74,
+        "hh": 30,
+        "kb": 2,
+        "stun": 13,
+        "low": 1
+      },
+      "damage": 3.731200000000001,
+      "damages": [
+        {
+          "tick": 3,
+          "damage": 3.731200000000001
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "sweep",
+      "timings": {
+        "s": 6,
+        "a": 6,
+        "r": 22,
+        "dmg": 8,
+        "reach": 112,
+        "hy": -14,
+        "hh": 26,
+        "kb": 3,
+        "stun": 20,
+        "low": 1,
+        "knock": 1,
+        "heavy": 1
+      },
+      "damage": 7.462400000000002,
+      "damages": [
+        {
+          "tick": 6,
+          "damage": 7.462400000000002
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "air",
+      "timings": {
+        "s": 4,
+        "a": 14,
+        "r": 0,
+        "dmg": 7,
+        "reach": 86,
+        "hy": -50,
+        "hh": 46,
+        "kb": 4,
+        "stun": 17
+      },
+      "damage": 6.529600000000002,
+      "damages": [
+        {
+          "tick": 4,
+          "damage": 6.529600000000002
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "throw",
+      "timings": {
+        "s": 5,
+        "a": 1,
+        "r": 22
+      },
+      "damage": 11.193600000000004,
+      "damages": [
+        {
+          "tick": 4,
+          "damage": 11.193600000000004
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "rise",
+      "timings": {
+        "s": 3,
+        "a": 16,
+        "r": 0,
+        "dmg": 11,
+        "reach": 72,
+        "hy": -150,
+        "hh": 130,
+        "kb": 5,
+        "stun": 30,
+        "knock": 1,
+        "heavy": 1
+      },
+      "damage": 10.260800000000003,
+      "damages": [
+        {
+          "tick": 3,
+          "damage": 10.260800000000003
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "ranged",
+      "timings": {
+        "s": 15,
+        "a": 1,
+        "r": 25
+      },
+      "damage": 7.462400000000002,
+      "damages": [
+        {
+          "tick": 23,
+          "damage": 7.462400000000002
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "sbuff",
+      "timings": {
+        "s": 27,
+        "a": 1,
+        "r": 31
+      },
+      "damage": 15.857600000000005,
+      "damages": [
+        {
+          "tick": 50,
+          "damage": 15.857600000000005
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "sup",
+      "timings": {
+        "s": 15,
+        "a": 17,
+        "r": 29
+      },
+      "damage": 21.454400000000007,
+      "damages": [
+        {
+          "tick": 49,
+          "damage": 21.454400000000007
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "punch",
+      "timings": {
+        "s": 4.5,
+        "a": 4,
+        "r": 9,
+        "dmg": 5,
+        "reach": 76,
+        "hy": -124,
+        "hh": 32,
+        "kb": 3,
+        "stun": 15
+      },
+      "damage": 4.6640000000000015,
+      "damages": [
+        {
+          "tick": 4,
+          "damage": 4.6640000000000015
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "kick",
+      "timings": {
+        "s": 7.5,
+        "a": 5,
+        "r": 14,
+        "dmg": 8,
+        "reach": 102,
+        "hy": -72,
+        "hh": 38,
+        "kb": 5,
+        "stun": 19,
+        "heavy": 1
+      },
+      "damage": 7.462400000000002,
+      "damages": [
+        {
+          "tick": 7,
+          "damage": 7.462400000000002
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "cpunch",
+      "timings": {
+        "s": 3,
+        "a": 4,
+        "r": 8,
+        "dmg": 4,
+        "reach": 74,
+        "hy": -74,
+        "hh": 30,
+        "kb": 2,
+        "stun": 13,
+        "low": 1
+      },
+      "damage": 3.731200000000001,
+      "damages": [
+        {
+          "tick": 3,
+          "damage": 3.731200000000001
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "sweep",
+      "timings": {
+        "s": 6,
+        "a": 6,
+        "r": 22,
+        "dmg": 8,
+        "reach": 112,
+        "hy": -14,
+        "hh": 26,
+        "kb": 3,
+        "stun": 20,
+        "low": 1,
+        "knock": 1,
+        "heavy": 1
+      },
+      "damage": 7.462400000000002,
+      "damages": [
+        {
+          "tick": 6,
+          "damage": 7.462400000000002
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "air",
+      "timings": {
+        "s": 4,
+        "a": 14,
+        "r": 0,
+        "dmg": 7,
+        "reach": 86,
+        "hy": -50,
+        "hh": 46,
+        "kb": 4,
+        "stun": 17
+      },
+      "damage": 6.529600000000002,
+      "damages": [
+        {
+          "tick": 4,
+          "damage": 6.529600000000002
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "throw",
+      "timings": {
+        "s": 5,
+        "a": 1,
+        "r": 22
+      },
+      "damage": 11.193600000000004,
+      "damages": [
+        {
+          "tick": 4,
+          "damage": 11.193600000000004
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "rise",
+      "timings": {
+        "s": 3,
+        "a": 16,
+        "r": 0,
+        "dmg": 11,
+        "reach": 72,
+        "hy": -150,
+        "hh": 130,
+        "kb": 5,
+        "stun": 30,
+        "knock": 1,
+        "heavy": 1
+      },
+      "damage": 10.260800000000003,
+      "damages": [
+        {
+          "tick": 3,
+          "damage": 10.260800000000003
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "ranged",
+      "timings": {
+        "s": 15,
+        "a": 1,
+        "r": 25
+      },
+      "damage": 7.462400000000002,
+      "damages": [
+        {
+          "tick": 23,
+          "damage": 7.462400000000002
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "sbuff",
+      "timings": {
+        "s": 27,
+        "a": 1,
+        "r": 31
+      },
+      "damage": 15.857600000000005,
+      "damages": [
+        {
+          "tick": 50,
+          "damage": 15.857600000000005
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": false,
+      "setup": {
+        "level": 0,
+        "superName": "Spallata del raccordo",
+        "glasses": true
+      },
+      "type": "sup",
+      "timings": {
+        "s": 15,
+        "a": 17,
+        "r": 29
+      },
+      "damage": 21.454400000000007,
+      "damages": [
+        {
+          "tick": 49,
+          "damage": 21.454400000000007
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "punch",
+      "timings": {
+        "s": 4.5,
+        "a": 4,
+        "r": 9,
+        "dmg": 5,
+        "reach": 76,
+        "hy": -124,
+        "hh": 32,
+        "kb": 3,
+        "stun": 15
+      },
+      "damage": 5.690079999999995,
+      "damages": [
+        {
+          "tick": 4,
+          "damage": 5.690079999999995
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "kick",
+      "timings": {
+        "s": 7.5,
+        "a": 5,
+        "r": 14,
+        "dmg": 8,
+        "reach": 102,
+        "hy": -72,
+        "hh": 38,
+        "kb": 5,
+        "stun": 19,
+        "heavy": 1
+      },
+      "damage": 9.104128000000003,
+      "damages": [
+        {
+          "tick": 7,
+          "damage": 9.104128000000003
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "cpunch",
+      "timings": {
+        "s": 3,
+        "a": 4,
+        "r": 8,
+        "dmg": 4,
+        "reach": 74,
+        "hy": -74,
+        "hh": 30,
+        "kb": 2,
+        "stun": 13,
+        "low": 1
+      },
+      "damage": 4.552064000000001,
+      "damages": [
+        {
+          "tick": 3,
+          "damage": 4.552064000000001
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "sweep",
+      "timings": {
+        "s": 6,
+        "a": 6,
+        "r": 22,
+        "dmg": 8,
+        "reach": 112,
+        "hy": -14,
+        "hh": 26,
+        "kb": 3,
+        "stun": 20,
+        "low": 1,
+        "knock": 1,
+        "heavy": 1
+      },
+      "damage": 9.104128000000003,
+      "damages": [
+        {
+          "tick": 6,
+          "damage": 9.104128000000003
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "air",
+      "timings": {
+        "s": 4,
+        "a": 14,
+        "r": 0,
+        "dmg": 7,
+        "reach": 86,
+        "hy": -50,
+        "hh": 46,
+        "kb": 4,
+        "stun": 17
+      },
+      "damage": 7.966111999999995,
+      "damages": [
+        {
+          "tick": 4,
+          "damage": 7.966111999999995
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "throw",
+      "timings": {
+        "s": 5,
+        "a": 1,
+        "r": 22
+      },
+      "damage": 13.656192000000004,
+      "damages": [
+        {
+          "tick": 4,
+          "damage": 13.656192000000004
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "rise",
+      "timings": {
+        "s": 3,
+        "a": 16,
+        "r": 0,
+        "dmg": 11,
+        "reach": 72,
+        "hy": -150,
+        "hh": 130,
+        "kb": 5,
+        "stun": 30,
+        "knock": 1,
+        "heavy": 1
+      },
+      "damage": 12.518175999999997,
+      "damages": [
+        {
+          "tick": 3,
+          "damage": 12.518175999999997
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "ranged",
+      "timings": {
+        "s": 15,
+        "a": 1,
+        "r": 25
+      },
+      "damage": 10.242143999999996,
+      "damages": [
+        {
+          "tick": 25,
+          "damage": 10.242143999999996
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "sbuff",
+      "timings": {
+        "s": 13,
+        "a": 8,
+        "r": 25
+      },
+      "damage": 14.794207999999998,
+      "damages": [
+        {
+          "tick": 13,
+          "damage": 14.794207999999998
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "sup",
+      "timings": {
+        "s": 27,
+        "a": 20,
+        "r": 34
+      },
+      "damage": 27.31238400000001,
+      "damages": [
+        {
+          "tick": 60,
+          "damage": 27.31238400000001
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "punch",
+      "timings": {
+        "s": 4.5,
+        "a": 4,
+        "r": 9,
+        "dmg": 5,
+        "reach": 76,
+        "hy": -124,
+        "hh": 32,
+        "kb": 3,
+        "stun": 15
+      },
+      "damage": 5.690079999999995,
+      "damages": [
+        {
+          "tick": 4,
+          "damage": 5.690079999999995
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "kick",
+      "timings": {
+        "s": 7.5,
+        "a": 5,
+        "r": 14,
+        "dmg": 8,
+        "reach": 102,
+        "hy": -72,
+        "hh": 38,
+        "kb": 5,
+        "stun": 19,
+        "heavy": 1
+      },
+      "damage": 9.104128000000003,
+      "damages": [
+        {
+          "tick": 7,
+          "damage": 9.104128000000003
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "cpunch",
+      "timings": {
+        "s": 3,
+        "a": 4,
+        "r": 8,
+        "dmg": 4,
+        "reach": 74,
+        "hy": -74,
+        "hh": 30,
+        "kb": 2,
+        "stun": 13,
+        "low": 1
+      },
+      "damage": 4.552064000000001,
+      "damages": [
+        {
+          "tick": 3,
+          "damage": 4.552064000000001
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "sweep",
+      "timings": {
+        "s": 6,
+        "a": 6,
+        "r": 22,
+        "dmg": 8,
+        "reach": 112,
+        "hy": -14,
+        "hh": 26,
+        "kb": 3,
+        "stun": 20,
+        "low": 1,
+        "knock": 1,
+        "heavy": 1
+      },
+      "damage": 9.104128000000003,
+      "damages": [
+        {
+          "tick": 6,
+          "damage": 9.104128000000003
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "air",
+      "timings": {
+        "s": 4,
+        "a": 14,
+        "r": 0,
+        "dmg": 7,
+        "reach": 86,
+        "hy": -50,
+        "hh": 46,
+        "kb": 4,
+        "stun": 17
+      },
+      "damage": 7.966111999999995,
+      "damages": [
+        {
+          "tick": 4,
+          "damage": 7.966111999999995
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "throw",
+      "timings": {
+        "s": 5,
+        "a": 1,
+        "r": 22
+      },
+      "damage": 13.656192000000004,
+      "damages": [
+        {
+          "tick": 4,
+          "damage": 13.656192000000004
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "rise",
+      "timings": {
+        "s": 3,
+        "a": 16,
+        "r": 0,
+        "dmg": 11,
+        "reach": 72,
+        "hy": -150,
+        "hh": 130,
+        "kb": 5,
+        "stun": 30,
+        "knock": 1,
+        "heavy": 1
+      },
+      "damage": 12.518175999999997,
+      "damages": [
+        {
+          "tick": 3,
+          "damage": 12.518175999999997
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "ranged",
+      "timings": {
+        "s": 15,
+        "a": 1,
+        "r": 25
+      },
+      "damage": 10.242143999999996,
+      "damages": [
+        {
+          "tick": 25,
+          "damage": 10.242143999999996
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "sbuff",
+      "timings": {
+        "s": 13,
+        "a": 8,
+        "r": 25
+      },
+      "damage": 14.794207999999998,
+      "damages": [
+        {
+          "tick": 13,
+          "damage": 14.794207999999998
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": true,
+      "setup": {
+        "level": 2,
+        "superName": "DAJE",
+        "glasses": false
+      },
+      "type": "sup",
+      "timings": {
+        "s": 27,
+        "a": 20,
+        "r": 34
+      },
+      "damage": 27.31238400000001,
+      "damages": [
+        {
+          "tick": 60,
+          "damage": 27.31238400000001
+        }
+      ],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    }
+  ],
+  "misses": [
+    {
+      "side": 0,
+      "evolved": false,
+      "type": "punch",
+      "timings": {
+        "s": 4.5,
+        "a": 4,
+        "r": 9,
+        "dmg": 5,
+        "reach": 76,
+        "hy": -124,
+        "hh": 32,
+        "kb": 3,
+        "stun": 15
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": false,
+      "type": "kick",
+      "timings": {
+        "s": 7.5,
+        "a": 5,
+        "r": 14,
+        "dmg": 8,
+        "reach": 102,
+        "hy": -72,
+        "hh": 38,
+        "kb": 5,
+        "stun": 19,
+        "heavy": 1
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": false,
+      "type": "cpunch",
+      "timings": {
+        "s": 3,
+        "a": 4,
+        "r": 8,
+        "dmg": 4,
+        "reach": 74,
+        "hy": -74,
+        "hh": 30,
+        "kb": 2,
+        "stun": 13,
+        "low": 1
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": false,
+      "type": "sweep",
+      "timings": {
+        "s": 6,
+        "a": 6,
+        "r": 22,
+        "dmg": 8,
+        "reach": 112,
+        "hy": -14,
+        "hh": 26,
+        "kb": 3,
+        "stun": 20,
+        "low": 1,
+        "knock": 1,
+        "heavy": 1
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": false,
+      "type": "throw",
+      "timings": {
+        "s": 5,
+        "a": 1,
+        "r": 22
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": false,
+      "type": "rise",
+      "timings": {
+        "s": 3,
+        "a": 16,
+        "r": 0,
+        "dmg": 11,
+        "reach": 72,
+        "hy": -150,
+        "hh": 130,
+        "kb": 5,
+        "stun": 30,
+        "knock": 1,
+        "heavy": 1
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": false,
+      "type": "punch",
+      "timings": {
+        "s": 4.5,
+        "a": 4,
+        "r": 9,
+        "dmg": 5,
+        "reach": 76,
+        "hy": -124,
+        "hh": 32,
+        "kb": 3,
+        "stun": 15
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": false,
+      "type": "kick",
+      "timings": {
+        "s": 7.5,
+        "a": 5,
+        "r": 14,
+        "dmg": 8,
+        "reach": 102,
+        "hy": -72,
+        "hh": 38,
+        "kb": 5,
+        "stun": 19,
+        "heavy": 1
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": false,
+      "type": "cpunch",
+      "timings": {
+        "s": 3,
+        "a": 4,
+        "r": 8,
+        "dmg": 4,
+        "reach": 74,
+        "hy": -74,
+        "hh": 30,
+        "kb": 2,
+        "stun": 13,
+        "low": 1
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": false,
+      "type": "sweep",
+      "timings": {
+        "s": 6,
+        "a": 6,
+        "r": 22,
+        "dmg": 8,
+        "reach": 112,
+        "hy": -14,
+        "hh": 26,
+        "kb": 3,
+        "stun": 20,
+        "low": 1,
+        "knock": 1,
+        "heavy": 1
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": false,
+      "type": "throw",
+      "timings": {
+        "s": 5,
+        "a": 1,
+        "r": 22
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": false,
+      "type": "rise",
+      "timings": {
+        "s": 3,
+        "a": 16,
+        "r": 0,
+        "dmg": 11,
+        "reach": 72,
+        "hy": -150,
+        "hh": 130,
+        "kb": 5,
+        "stun": 30,
+        "knock": 1,
+        "heavy": 1
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": true,
+      "type": "punch",
+      "timings": {
+        "s": 4.5,
+        "a": 4,
+        "r": 9,
+        "dmg": 5,
+        "reach": 76,
+        "hy": -124,
+        "hh": 32,
+        "kb": 3,
+        "stun": 15
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": true,
+      "type": "kick",
+      "timings": {
+        "s": 7.5,
+        "a": 5,
+        "r": 14,
+        "dmg": 8,
+        "reach": 102,
+        "hy": -72,
+        "hh": 38,
+        "kb": 5,
+        "stun": 19,
+        "heavy": 1
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": true,
+      "type": "cpunch",
+      "timings": {
+        "s": 3,
+        "a": 4,
+        "r": 8,
+        "dmg": 4,
+        "reach": 74,
+        "hy": -74,
+        "hh": 30,
+        "kb": 2,
+        "stun": 13,
+        "low": 1
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": true,
+      "type": "sweep",
+      "timings": {
+        "s": 6,
+        "a": 6,
+        "r": 22,
+        "dmg": 8,
+        "reach": 112,
+        "hy": -14,
+        "hh": 26,
+        "kb": 3,
+        "stun": 20,
+        "low": 1,
+        "knock": 1,
+        "heavy": 1
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": true,
+      "type": "throw",
+      "timings": {
+        "s": 5,
+        "a": 1,
+        "r": 22
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": true,
+      "type": "rise",
+      "timings": {
+        "s": 3,
+        "a": 16,
+        "r": 0,
+        "dmg": 11,
+        "reach": 72,
+        "hy": -150,
+        "hh": 130,
+        "kb": 5,
+        "stun": 30,
+        "knock": 1,
+        "heavy": 1
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 0,
+      "evolved": true,
+      "type": "sbuff",
+      "timings": {
+        "s": 13,
+        "a": 8,
+        "r": 25
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": true,
+      "type": "punch",
+      "timings": {
+        "s": 4.5,
+        "a": 4,
+        "r": 9,
+        "dmg": 5,
+        "reach": 76,
+        "hy": -124,
+        "hh": 32,
+        "kb": 3,
+        "stun": 15
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": true,
+      "type": "kick",
+      "timings": {
+        "s": 7.5,
+        "a": 5,
+        "r": 14,
+        "dmg": 8,
+        "reach": 102,
+        "hy": -72,
+        "hh": 38,
+        "kb": 5,
+        "stun": 19,
+        "heavy": 1
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": true,
+      "type": "cpunch",
+      "timings": {
+        "s": 3,
+        "a": 4,
+        "r": 8,
+        "dmg": 4,
+        "reach": 74,
+        "hy": -74,
+        "hh": 30,
+        "kb": 2,
+        "stun": 13,
+        "low": 1
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": true,
+      "type": "sweep",
+      "timings": {
+        "s": 6,
+        "a": 6,
+        "r": 22,
+        "dmg": 8,
+        "reach": 112,
+        "hy": -14,
+        "hh": 26,
+        "kb": 3,
+        "stun": 20,
+        "low": 1,
+        "knock": 1,
+        "heavy": 1
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": true,
+      "type": "throw",
+      "timings": {
+        "s": 5,
+        "a": 1,
+        "r": 22
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": true,
+      "type": "rise",
+      "timings": {
+        "s": 3,
+        "a": 16,
+        "r": 0,
+        "dmg": 11,
+        "reach": 72,
+        "hy": -150,
+        "hh": 130,
+        "kb": 5,
+        "stun": 30,
+        "knock": 1,
+        "heavy": 1
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    },
+    {
+      "side": 1,
+      "evolved": true,
+      "type": "sbuff",
+      "timings": {
+        "s": 13,
+        "a": 8,
+        "r": 25
+      },
+      "damage": 0,
+      "damages": [],
+      "state": "idle",
+      "attacking": false,
+      "target": "idle",
+      "phase": "fight",
+      "projectiles": []
+    }
+  ],
+  "wins": [
+    {
+      "winner": 0,
+      "phase": "end"
+    },
+    {
+      "winner": 1,
+      "phase": "end"
+    }
+  ],
+  "errors": [],
+  "missing": [],
+  "failures": []
+}
