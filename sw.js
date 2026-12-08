@@ -35,7 +35,7 @@ async function store(cache, previous, url, hash) {
   const known = previous && await previous.match(url, {ignoreSearch: true});
   if (await matches(known, hash, url)) {
     await cache.put(url, known);
-    return true;
+    return;
   }
   let response = await fetch(url);
   if (!await matches(response, hash, url)) {
@@ -43,7 +43,6 @@ async function store(cache, previous, url, hash) {
     if (!await matches(response, hash, url)) throw new Error('Risorsa offline non valida: ' + url);
   }
   await cache.put(url, response);
-  return false;
 }
 
 async function previousGameCache() {
@@ -60,32 +59,56 @@ async function installSnapshot() {
   if (await cache.match(READY)) return;
   try {
     const previous = await previousGameCache();
-    const previousFiles = previous ? (await previous.keys()).filter(request => request.url !== READY) : [];
-    let compatible = previousFiles.length === FILES.size &&
-      previousFiles.every(request => FILES.has(request.url));
     const entries = [[INDEX, FILES.get(INDEX)]];
     for (const entry of FILES) if (entry[0] !== INDEX) entries.push(entry);
     for (let i = 0; i < entries.length; i += 8) {
       const jobs = entries.slice(i, i + 8).map(([url, hash]) => store(cache, previous, url, hash));
-      const results = await Promise.allSettled(jobs);
-      const failed = results.find(job => job.status === 'rejected');
+      const failed = (await Promise.allSettled(jobs)).find(job => job.status === 'rejected');
       if (failed) throw failed.reason;
-      if (compatible) {
-        compatible = results.every((result, offset) => result.value || entries[i + offset][0] === INDEX);
-      }
     }
     await cache.put(READY, new Response(version));
-    return compatible;
   } catch (error) {
     await caches.delete(CACHE);
     throw error;
   }
 }
 
+async function compatibleWithActiveGame() {
+  const active = self.registration.active;
+  if (!active) return false;
+  const activeVersion = await new Promise(resolve => {
+    const channel = new MessageChannel();
+    const finish = value => {
+      clearTimeout(timeout);
+      channel.port1.close();
+      resolve(value);
+    };
+    const timeout = setTimeout(() => finish(null), 1500);
+    channel.port1.onmessage = ({data}) =>
+      finish(data?.type === 'LDS_OFFLINE_STATUS' && data.ready ? data.version : null);
+    active.postMessage({type:'LDS_GET_OFFLINE_STATUS'}, [channel.port2]);
+  });
+  if (!activeVersion || !await caches.has(PREFIX + activeVersion)) return false;
+  if (activeVersion === version) return true;
+  const activeCache = await caches.open(PREFIX + activeVersion);
+  const entries = (await activeCache.keys()).filter(request => request.url !== READY);
+  if (entries.length !== FILES.size || entries.some(request => !FILES.has(request.url))) return false;
+  const resources = entries.filter(request => request.url !== INDEX);
+  for (let i = 0; i < resources.length; i += 8) {
+    const checked = await Promise.all(resources.slice(i, i + 8).map(async request =>
+      matches(await activeCache.match(request), FILES.get(request.url), request.url)
+    ));
+    if (checked.includes(false)) return false;
+  }
+  return true;
+}
+
 // Se cambia solo l'HTML, la partita aperta può continuare a usare gli stessi
 // asset. La prossima apertura del gioco riceve subito i nuovi comandi.
 self.addEventListener('install', event => event.waitUntil((async () => {
-  if (await installSnapshot()) await self.skipWaiting();
+  await installSnapshot();
+  // Se il worker attivo non può rispondere, conserva l'attivazione ordinaria.
+  if (await compatibleWithActiveGame().catch(() => false)) await self.skipWaiting();
 })()));
 self.addEventListener('activate', event => event.waitUntil((async () => {
   for (const name of await caches.keys()) {
