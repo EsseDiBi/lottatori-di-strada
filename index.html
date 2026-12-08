@@ -2643,9 +2643,9 @@ for(const difficulty of ['easy','normal','hard']){
 }
 // APE: scale damage by starting form using the roster's existing balance table.
 for (const [difficulty, base, evolved] of [
-  ['easy', 0.95, 0.69],
-  ['normal', 0.95, 0.74],
-  ['hard', 1.00, 0.68]
+  ['easy', 1.14, 0.69],
+  ['normal', 1.14, 0.74],
+  ['hard', 1.20, 0.68]
 ]) {
   RIQ.b[difficulty].ape = base;
   RIQ.e[difficulty].ape = evolved;
@@ -3364,7 +3364,7 @@ function updFighter(f,o,inp){
     else if(a.type==='sup'&&f.def.spriteKey==='maurino'&&a.f===m.s){ callMaurino(f,o); }
     else if(a.type==='sup'&&f.def.spriteKey==='ape'){
       f.vx=0;
-      if(a.f===m.s) floatText(f.def.superName+'!',Math.max(145,Math.min(W-145,f.x)),Math.max(85,f.y-244),f.def.accent,24,52);
+      if(a.f===m.s) floatText(f.def.superName+'!',Math.max(145,Math.min(W-145,f.x)),Math.max(85,f.y-244),f.def.accent,24,52,'plain');
       Ape.superMove(f,a,P);
     }
     else if(a.type==='sup'&&f.def.spriteKey==='baracus'&&a.f===m.s){
@@ -4607,7 +4607,7 @@ function drawSprite(g,F,ox,oy,sc,SP){
 }
 function drawFighter(g,F,ox,oy,sc){
   if(F.def.spriteKey==='pappy'&&Pappy.drawGround(g,F,ox,oy)) return;
-  if(Ape.floor(F,GROUND)<GROUND) oy-=Math.max(0,F.y-Ape.floor(F,GROUND))+Math.sin(F.t*0.25)*3;
+  if(Ape.floor(F,GROUND)<GROUND) oy-=Math.max(0,(F.y??GROUND)-Ape.floor(F,GROUND))+Math.sin(F.t*0.25)*3;
   if(F.motoSwallowed&&motoDrawSwallowed(g,F,ox,oy,sc)) return;
   if(F.wrapT>0){ const fg=SPRITES.carolluz&&SPRITES.carolluz.fagotto; if(F.wrapT>50&&fg&&fg.complete&&fg.width){ const h=100*sc, w=fg.width*h/fg.height; g.save(); g.translate(ox,oy); g.rotate(Math.sin(F.t*0.6)*0.12); g.imageSmoothingEnabled=false; g.drawImage(fg,-w/2,-h,w,h); g.restore(); } return; }
   try{ mostriAura(g,F,ox,oy,sc); }catch(e){}
