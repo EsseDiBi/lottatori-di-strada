@@ -22,11 +22,11 @@
     if(type==='throw')Object.assign(m,{s:6,a:3,r:25});
     if(type==='rise')Object.assign(m,{reach:84,dmg:11});
   }
-  function begin(f,type,target,width){if(type==='sup'){f.atk.buddyTarget=Math.max(70,Math.min(width-70,target.x));f.atk.buddyDir=f.facing;}}
+  function begin(f,type,target,width){if(type==='sup'){f.atk.buddyTarget=Math.max(70,Math.min(width-70,target.x));f.atk.buddyDir=f.facing;f.atk.buddyStageWidth=width;}}
   function ranged(f,P){P.push({o:f,kind:evolved(f)?'buddyDharma':'buddyBeer',x:f.x+f.facing*61,y:f.y-111,vx:f.facing*(evolved(f)?8.7:9.5),dmg:evolved(f)?10:9,dir:f.facing,buddy:true,age:0,r:0,life:80});}
-  function superMove(f,target,{P,GROUND,floatText}){const gold=evolved(f),a=f.atk;
-    P.push({o:f,kind:gold?'buddyLotus':'buddyBall',x:a.buddyTarget,y:gold?GROUND:-60,vx:0,vy:gold?0:4.5,dir:a.buddyDir,buddy:true,age:0,r:0,life:gold?105:100,dmg:gold?27:25});
-    floatText(gold?'LOTO DELLA RINASCITA!':'OVALE GIGANTE!',f.x,Math.max(90,f.y-250),gold?'#ffd05a':'#ffb16b',27,55);
+  function superMove(f,target,{P,GROUND}){const gold=evolved(f),a=f.atk;
+    P.push({o:f,kind:gold?'buddyLotus':'buddyBall',x:a.buddyTarget,y:gold?GROUND:-60,vx:0,vy:gold?0:4.5,dir:a.buddyDir,buddy:true,age:0,r:0,life:gold?105:100,dmg:gold?27:25,
+      buddyTitle:{x:Math.max(170,Math.min((a.buddyStageWidth||960)-170,f.x)),y:104,rot:(Math.random()-.5)*.24}});
   }
   function motion(f,a){if(a.type==='sbuff'){f.vx=!evolved(f)&&active(a)?9.2*f.facing:0;return true;}if(a.type==='sup'){f.vx=0;return true;}return false;}
   function active(a){return a.f>a.m.s&&a.f<=a.m.s+a.m.a;}
@@ -75,24 +75,106 @@
   function pose(f,sp){if(!f.atk)return null;const a=f.atk;if(a.f<=a.m.s)return sp.guardia;return ({punch:sp.pugno,kick:sp.calcio,cpunch:sp.pugnobasso,sweep:sp.sgambetto,air:sp.attaccoaereo,throw:sp.presa,rise:sp.montante,ranged:sp.lancio,sbuff:sp.speciale,sup:sp.super2})[a.type];}
   const art={};if(root.Image)for(const name of ['ball','beer','dharma','lotus','root','impact','aura','trail']){const im=new root.Image();im.src='img/buddy/'+name+'.png';art[name]=im;}
   function image(g,name,x,y,w,h,dir=1,opacity=1,rotation=0){const im=art[name];if(!im||!im.complete||!im.naturalWidth)return;g.save();g.imageSmoothingEnabled=false;g.globalAlpha*=opacity;g.translate(x,y);g.scale(dir,1);if(rotation)g.rotate(rotation);g.drawImage(im,-w/2,-h/2,w,h);g.restore();}
-  function drawProjectile(g,p){if(!p.buddy)return false;
+  const saturate=v=>Math.max(0,Math.min(1,v));
+  const cues=root.Image?new root.Image():null;if(cues)cues.src='img/buddy/cues-v2.svg';
+  const CUE={pale:0,amber:1,light:2,rose:3,petal:4,foam:5,redBlue:6,gold:7};
+  function cue(g,kind,x,y,w,h,opacity=1,dir=1){
+    if(opacity<=0||w<=0||h<=0||!cues?.complete||!cues.naturalWidth)return;
+    g.save();g.imageSmoothingEnabled=false;g.globalAlpha*=saturate(opacity);
+    g.translate(x,y);g.scale(dir,1);
+    g.drawImage(cues,CUE[kind]*64,0,64,64,-w/2,-h/2,w,h);g.restore();
+  }
+  function ring(g,x,y,rx,ry,col,opacity){
+    const kind=col==='#ffb96a'?'rose':col==='#dca95e'||col==='#ffda80'?'amber':col==='#fff5cd'||col==='#fff1c1'?'light':'pale';
+    cue(g,kind,x,y,rx*2,ry*2,opacity);
+  }
+  function trail(g,x,y,dir,sc,t,colours,alpha=.72){
+    cue(g,colours.length===3?'redBlue':'gold',x-dir*(37+t*18)*sc,y+1*sc,86*sc,53*sc,alpha,dir);
+  }
+  function foam(g,p){
+    if(p.spent)return;
+    const fade=saturate(p.age/6),drift=p.age%13/13;
+    cue(g,'foam',p.x-p.dir*(24+drift*13),p.y-16-drift*5,59,46,fade*(.85-drift*.35),p.dir);
+  }
+  function lotusCue(g,p){
+    const t=saturate(p.age/15), bloom=saturate((p.age-12)/17), fade=saturate(p.life/18);
+    const landing=p.impactX??p.x;
+    // The thin oval is a stage cue, not a second damaging area.
+    if(!p.spent)ring(g,p.x,p.y-4,38+46*t,7+7*t,'#ffe7a4',fade*(.24+.52*Math.sin(Math.PI*t*.75)),2);
+    if(p.spent&&p.impactX!==undefined){
+      const burst=saturate((p.impactAge||0)/16);
+      ring(g,landing,p.y-5,54+66*burst,10+11*burst,'#ffb96a',(1-burst)*fade*.8,3);
+    }
+    const age=p.spent?(p.impactAge||0):p.age;
+    if(bloom>0&&age<25){
+      cue(g,'petal',landing,p.y-40-age*.8,108+age*2,54+age*.9,fade*(1-age/25)*.76);
+    }
+  }
+  const titles=root.Image?new root.Image():null;if(titles)titles.src='img/buddy/titles-v2.svg';
+  function titleSprite(g,p){
+    if(!p.buddyTitle||!titles?.complete||!titles.naturalWidth||p.age>51)return;
+    const t=p.buddyTitle,gold=p.kind==='buddyLotus',pop=.8+.2*saturate(p.age/6),w=(gold?323:307)*pop,h=50*pop;
+    g.save();g.imageSmoothingEnabled=false;g.globalAlpha*=saturate((53-p.age)/11);
+    g.translate(t.x,t.y-p.age*.38);g.rotate(t.rot*(1-saturate(p.age/12)));
+    g.drawImage(titles,0,gold?80:0,512,80,-w/2,-h/2,w,h);g.restore();
+  }
+  function drawProjectile(g,p){
+    if(!p.buddy)return false;
     if(p.kind==='buddyImpact'){image(g,'impact',p.x,p.y,85,85,1,p.life/12);return true;}
     if(p.kind==='buddyLotus'){
-      const growth=Math.min(1,p.age/24),fade=Math.min(1,p.life/18);
-      image(g,'lotus',p.x,p.y-175*growth,300*growth,350*growth,1,fade);
-      // Drawn roots and soil cover the sinking opponent; no procedural burial overlay.
-      image(g,'root',p.impactX??p.x,p.y-29*growth,290*growth,112*growth,1,fade);
+      const growth=saturate(.19+(p.age-8)/17),fade=saturate(p.life/18),unfurl=saturate((p.age-9)/15);
+      lotusCue(g,p);
+      if(growth>0)image(g,'lotus',p.x,p.y-175*growth,300*growth,350*growth,1,fade);
+      // The authored root/soil sprite stays in front of the sinking fighter.
+      if(unfurl>0)image(g,'root',p.impactX??p.x,p.y-29*unfurl,290*unfurl,112*unfurl,1,fade*.95);
+    }else if(p.kind==='buddyBall'){
+      const growth=saturate(.26+p.age/29);
+      if(!p.spent){
+        trail(g,p.x,p.y-70*growth,p.dir,growth,1,['#da4048','#47699c','#ffe2ad'],.8);
+        image(g,'trail',p.x,p.y-120*growth,140*growth,250*growth,1,.65,Math.PI/2);
+      }
+      image(g,'ball',p.x,p.y,240*growth,170*growth,p.dir,p.spent?p.life/13:1,p.age*.055);
+    }else{
+      const dharma=p.kind==='buddyDharma';
+      if(dharma&&!p.spent){
+        ring(g,p.x,p.y,34+Math.sin(p.age*.24)*3,34+Math.sin(p.age*.24)*3,'#fff0ac',.57,2);
+        trail(g,p.x,p.y,p.dir,.55,(p.age%14)/14,['#f6b95d','#fff3b7'],.65);
+      }else if(!dharma)foam(g,p);
+      image(g,dharma?'dharma':'beer',p.x,p.y,dharma?74:55,dharma?74:66,p.dir,p.spent?p.life/13:1,dharma?p.age*.09:Math.sin(p.age*.15)*.12);
     }
-    else if(p.kind==='buddyBall'){const growth=Math.min(1,.26+p.age/29);image(g,'trail',p.x,p.y-120*growth,140*growth,250*growth,1,p.spent?0:.8,Math.PI/2);image(g,'ball',p.x,p.y,240*growth,170*growth,p.dir,p.spent?p.life/13:1,p.age*.055);}
-    else {const dharma=p.kind==='buddyDharma';image(g,dharma?'dharma':'beer',p.x,p.y,dharma?74:55,dharma?74:66,p.dir,p.spent?p.life/13:1,dharma?p.age*.09:Math.sin(p.age*.15)*.12);}
-    if(p.spent&&p.impactX!==undefined)image(g,'impact',p.impactX,p.impactY,125,125,1,Math.max(0,1-(p.impactAge||0)/13));return true;
+    if(p.spent&&p.impactX!==undefined)image(g,'impact',p.impactX,p.impactY,125,125,1,saturate(1-(p.impactAge||0)/13));
+    titleSprite(g,p);
+    return true;
   }
   function drawAssist(g,f,ox,oy,sc){
     const gold=evolved(f),a=f.atk,alive=!['ko','down'].includes(f.state);
-    if(gold&&alive)image(g,'aura',ox,oy-130*sc,215*sc,240*sc,1,.28+.06*Math.sin(f.t*.04));
+    if(gold&&alive){
+      ring(g,ox,oy+31*sc,44*sc,9*sc,'#ffda80',.17+.08*Math.sin(f.t*.055),2*sc);
+      image(g,'aura',ox,oy-130*sc,215*sc,240*sc,1,.28+.06*Math.sin(f.t*.04));
+    }
     if(!a)return;
-    if(a.type==='sbuff'&&active(a))image(g,gold?'dharma':'trail',ox+f.facing*(gold?105:-36)*sc,oy-107*sc,(gold?144:150)*sc,(gold?144:95)*sc,f.facing,.9);
-    if(a.type==='sup'&&!gold&&a.f<=a.m.s){const t=a.f/a.m.s;image(g,'ball',ox+f.facing*(50+30*t)*sc,oy-(36+270*t)*sc,(40+25*t)*sc,(27+17*t)*sc,f.facing);}
+    if(a.type==='sbuff'){
+      if(gold){
+        if(a.f>=a.m.s-5&&a.f<=a.m.s+a.m.a){
+          const t=saturate((a.f-a.m.s+5)/(a.m.a+5)),cx=ox+f.facing*(52+43*t)*sc,cy=oy-108*sc;
+          ring(g,cx,cy,(10+25*t)*sc,(13+25*t)*sc,'#fff1c1',.84*(1-.65*t),3*sc);
+          ring(g,cx-f.facing*14*sc,cy,(9+38*t)*sc,(13+31*t)*sc,'#dca95e',.42*(1-t),2*sc);
+        }
+      }else if(active(a)){
+        const t=saturate((a.f-a.m.s)/a.m.a);
+        trail(g,ox-f.facing*15*sc,oy-105*sc,f.facing,sc,t,['#d6454f','#4c70a9','#f8dbad']);
+        image(g,'trail',ox-f.facing*44*sc,oy-106*sc,152*sc,84*sc,f.facing,.5);
+      }
+    }
+    if(a.type==='sup'&&!gold&&a.f<=a.m.s){
+      const t=saturate(a.f/a.m.s);
+      image(g,'ball',ox+f.facing*(46+35*t)*sc,oy-(34+260*t)*sc,(41+24*t)*sc,(28+16*t)*sc,f.facing,1,t*.55);
+    }
+    if(a.type==='sup'&&gold&&a.f<=a.m.s){
+      const t=saturate(a.f/a.m.s),y=oy-106*sc;
+      ring(g,ox,y,(23+63*t)*sc,(35+53*t)*sc,'#ffe59f',.57*Math.sin(Math.PI*t),2*sc);
+      ring(g,ox,y,(14+38*t)*sc,(22+39*t)*sc,'#fff5cd',.76*t,2*sc);
+    }
     if(a.type==='rise')image(g,gold?'aura':'trail',ox,oy-95*sc,110*sc,155*sc,f.facing,.75,-Math.PI/2);
   }
   // Drawn pose is lifted independently of physics: ground commands and low guard stay usable.

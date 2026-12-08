@@ -122,11 +122,11 @@ function saleCss(){ if(document.getElementById('saleCss')) return; const st=docu
   st.textContent='#salaOv{position:fixed;inset:0;z-index:99985;background:#0b0816;color:#f4efe6;overflow:auto;-webkit-overflow-scrolling:touch;font-family:"Chakra Petch","Trebuchet MS",sans-serif}#salaOv[hidden],#salaView[hidden],#trRow[hidden],#trList[hidden]{display:none}'+
   '.salaIn{max-width:980px;margin:0 auto;padding:10px 14px 30px}.salaHead{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:#0b0816;padding:6px 0;z-index:2}'+
   '.salaHead h2{margin:0;font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:clamp(20px,4vw,34px);color:#ffc933;text-shadow:3px 3px 0 #ec3a52}'+
-  '.salaPick{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 10px}.salaPick button{flex:0 0 auto;width:58px;padding:3px;background:#1b1436;border:3px solid #3a2f66;border-radius:8px;color:#f4efe6;cursor:pointer;font:700 9px "Chakra Petch",sans-serif;text-transform:uppercase;position:relative}'+
+  '.salaPick{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 10px}.salaPick button{flex:0 0 auto;width:66px;overflow-wrap:anywhere;padding:3px;background:#1b1436;border:3px solid #3a2f66;border-radius:8px;color:#f4efe6;cursor:pointer;font:700 9px "Chakra Petch",sans-serif;text-transform:uppercase;position:relative}'+
   '.salaPick button img{width:46px;height:46px;display:block;margin:0 auto 2px;image-rendering:pixelated;background:#2a2045}.salaPick button.on{border-color:#3fd6ff;background:#2a2045}.salaPick button.oro{border-color:#ffc933}.salaPick button.arg{border-color:#c9d2e0}.salaPick button.on{box-shadow:0 0 0 2px #3fd6ff}'+
   '.salaPick button.tutti{font-family:Bungee,Impact,sans-serif;font-size:11px;color:#ffc933;display:flex;align-items:center;justify-content:center}'+
-  '.salaRoom{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:14px;align-items:start}.salaRoom canvas{width:100%;height:auto;image-rendering:pixelated;border:4px solid #120d22;outline:3px solid #ffc933;border-radius:4px;display:block}'+
-  '.salaInfo h3{margin:0 0 2px;font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:28px;color:#ffc933;text-shadow:3px 3px 0 #ec3a52}.salaInfo p{margin:0 0 10px;font-size:14px;line-height:1.35;color:#cfc8ea}'+
+  '.salaRoom{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:14px;align-items:start}.salaRoom > canvas{box-sizing:border-box;width:100%;height:auto;image-rendering:pixelated;border:4px solid #120d22;outline:3px solid #ffc933;border-radius:4px;display:block}'+
+  '.salaInfo h3{margin:0 0 2px;font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:28px;color:#ffc933;text-shadow:3px 3px 0 #ec3a52}.salaInfo p{margin:0 0 10px;font-size:14px;line-height:1.5;color:#cfc8ea}.salaInfo .salaBio{max-width:60ch;margin-bottom:12px}.salaInfo .salaPrimo{font-size:12px;color:#a8a1c9}'+
   '.salaTro{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.salaTro div{display:flex;gap:8px;align-items:center;background:#1b1436;border:2px solid #3a2f66;border-radius:8px;padding:6px 8px}.salaTro div.on{border-color:#ffc933;background:#2a2045}.salaTro canvas{width:36px;height:36px;border:0;outline:0;flex:0 0 auto}.salaTro b{display:block;font-size:14px}.salaTro span{display:block;font-size:11px;color:#a8a1c9}.salaTro div.on b{color:#ffc933}'+
   '#salaOv h4{margin:18px 0 8px;font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:18px;color:#3fd6ff;letter-spacing:.04em}'+
   '.salaStrip{border:4px solid #120d22;outline:3px solid #ffc933;border-radius:4px;background:#120d22;cursor:pointer;display:block;width:100%;padding:0}.salaStrip img,.salaStrip canvas{width:100%;display:block;height:auto}'+
@@ -135,7 +135,7 @@ function saleCss(){ if(document.getElementById('saleCss')) return; const st=docu
   '.salaMini{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}.salaMini button{background:#1b1436;border:3px solid #2f2650;border-radius:6px;padding:2px;cursor:pointer}.salaMini img{width:100%;display:block;image-rendering:pixelated;opacity:.35;filter:grayscale(1)}.salaMini .arg{border-color:#c9d2e0}.salaMini .oro{border-color:#ffc933}.salaMini .arg img,.salaMini .oro img,#salaAltri img{opacity:1;filter:none}'+
   '#salaView{position:fixed;inset:0;z-index:99986;background:rgba(6,3,14,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;cursor:pointer;overflow:auto}#salaView img,#salaView canvas{max-width:100%;max-height:62vh;width:auto;height:auto;border:4px solid #ffc933}#salaView ol{max-width:900px;margin:10px auto 0;padding-left:22px;color:#ffc933;font:700 15px "Chakra Petch",sans-serif;line-height:1.4}#salaView p{color:#a8a1c9;font-size:12px;margin:8px 0 0}'+
   '#trList{max-width:560px;margin:4px auto 8px;text-align:left;font-size:13px;max-height:42vh;overflow:auto}#trList div{display:flex;gap:8px;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.12);padding:3px 0}#trList b{color:#ffc933}#trList span{text-align:right;color:#f4efe6}'+
-  '@media (max-height:480px){#trList{max-height:30vh;font-size:12px}}@media (max-width:640px){.salaRoom{grid-template-columns:1fr}.salaRoom canvas{max-width:340px;margin:0 auto}}@media (max-height:480px) and (orientation:landscape){.salaRoom{grid-template-columns:minmax(160px,230px) 1fr}}';
+  '@media (max-height:480px){#trList{max-height:30vh;font-size:12px}}@media (max-width:640px){.salaRoom{grid-template-columns:1fr}.salaRoom > canvas{max-width:340px;margin:0 auto}}@media (max-height:480px) and (orientation:landscape){.salaRoom{grid-template-columns:minmax(160px,230px) minmax(0,1fr)}}';
   document.head.appendChild(st); }
 function salaEl(){ let o=document.getElementById('salaOv'); if(o) return o; saleCss(); o=document.createElement('div'); o.id='salaOv'; o.hidden=true;
   o.innerHTML='<div class="salaIn"><div class="salaHead"><h2>Sala dei trofei</h2><button type="button" class="btn ghost small" id="salaX">Chiudi</button></div><div class="salaPick" id="salaPick"></div><div id="salaBody"></div></div>';
@@ -144,23 +144,140 @@ function salaEl(){ let o=document.getElementById('salaOv'); if(o) return o; sale
   addEventListener('keydown',e=>{ if(e.code!=='Escape') return; if(!v.hidden){ v.hidden=true; v.innerHTML=''; } else if(!o.hidden) o.hidden=true; });
   return o; }
 function salaVedi(node,righe){ const v=document.getElementById('salaView'); v.innerHTML=''; v.appendChild(node); if(righe&&righe.length){ const ol=document.createElement('ol'); righe.forEach(t=>{ const li=document.createElement('li'); li.textContent=t; ol.appendChild(li); }); v.appendChild(ol); } const p=document.createElement('p'); p.textContent='Tocca per chiudere'; v.appendChild(p); v.hidden=false; }
+/* Backstory della sola Sala dei trofei: non cambia dialoghi, finali o progressi. */
+const SALE_BIO=Object.freeze({
+  marouges:"In reparto Marouges non perde un secondo. Sul ring passa dal bacio volante al BOING: se l'arbitro le chiede un minuto, arriva la Blasfemia.",
+  stefano:"SDB ha obiettato perfino al gong. Mentre l'arbitro cerca il regolamento, Boogie e Mocambo si sono già sedute agli angoli: la difesa è schierata.",
+  max:"Max parla alle piante e si allena a nuoto. Il primo cactus lo lancia per avvertire: il secondo ha già preso fuoco.",
+  frisbee:"Ostetrica, surfista e specialista dei rientri: lancia il disco, fa una piroetta e lo riprende sull'onda. Nessuno le ha ancora spiegato che sul ring non c'è il mare.",
+  marico:"Marico accende la griglia, impasta le arepas e tiene la porta con una spalla. Al gong parte un HOORAH: perfino le sedie vogliono cambiare tavolo.",
+  yoghi:"Il suo drive passa fra due schiaffi e atterra sul green. Se Yoghi ride per il colpo riuscito, non applaudite: la risata è il primo avviso del Criceto Mannaro.",
+  biscio:"Biscio è già in ferie quando lo chiamano per il primo round. Arriva lo stesso, fa partire l'Esodo estivo e chiede se la coppa vale come bagaglio a mano.",
+  zeta:"Il numero 18 ha trasformato il ring in un campetto. Zeta tira da tre anche da fuori inquadratura e, se va corto, sceglie la schiacciata.",
+  albi:"Albizzescion apre il fascicolo nero e abbassa la voce: è il segnale di Dexter. Se poi arriva il martello della toga, il bulldog sa già dove non sedersi.",
+  monica:"The Praticant entra coi faldoni sottobraccio. Ne apre uno, sussurra due parole e BLUE si mette in guardia: tutto il contrario di un pisolino.",
+  separatrice:"La Separatrice combatte in smartworking: tra una videochiamata e l'altra taglia tutto a metà. Baghera e Baloo si sono già presi la metà comoda della sedia.",
+  livio:"Il Divorzista ha segnato il 23 sulla maglia e la pensione sul calendario. Per accorciare l'attesa, prova a chiudere ogni contesa con una schiacciata.",
+  giovin:"Il Giovin Signore arriva con l'ombrello anche quando non piove. Se lo chiude e tira fuori lo champagne, vuol dire che il bollettino annuncia la Pioggia di Londra.",
+  ciarli:"Il Ciarli passa dal piattello al cannone senza cambiare mira. NILLA entra prima di lui: è l'unica che può fermare uno scontro chiedendo il bis.",
+  gale:"Gale si presenta scalzo, col cappellino al contrario e lo spritz in mano. Quando ruggisce il Leone di San Marco, non è ancora chiaro chi dei due stia facendo il verso all'altro.",
+  maurino:"Maurino alza i palmi e chiede «Eh?!». Quando l'avversario guarda in basso il tunnel c'è già stato; nel dubbio torna con un pallone grande il doppio.",
+  hispanico:"Hispanico ha disegnato il trofeo e lo trova ancora brutto. Va a riprenderselo col mantello rosso: il toro, per fortuna, non si occupa di revisioni.",
+  geme:"Geme entra in giacca e cravatta e ordina un NegVoni senza ghiaccio. Che il bicchiere passi dall'altra parte del ring è, per lui, un semplice problema di servizio.",
+  tonio:"Tonio ha fatto il giro più veloce fra il banco degli attrezzi e il ring. Furio e Odino presidiano il muretto dei box: se parte la monoposto, non è per fare rifornimento.",
+  ugo:"Ugo apre la Borsa con una moneta d'oro e la chiude con un'onda di burro. Da Napoleone pretende anche il Monte Bianco: lo vuole a bilancio prima di cena.",
+  pazza:"Pazza Idea vede il pallone, ci gira intorno e finisce per diventare il pallone. Il cane lo aspetta alla moto; al traguardo si sente solo «CHEGGIOCATORE!».",
+  motomoto:"La prima linea di Varese entra con sushi e birra, rigorosamente in quest'ordine. Quando mette il completo da Agente, persino il moonwalk sembra una mischia al contrario.",
+  ilpro:"Il Pro calcola la traiettoria, placca e aggiunge un «Vabbene». Poi accorda il contrabbasso: la versione metal comincia quando anche il pavimento perde il tempo.",
+  andre:"A Evil Geme non sfugge un F24. Se lega la sciarpa in fronte e chiama la zebra, l'accertamento è finito: comincia il Maximum Attack.",
+  marghera:"Marghera chiama la Cicogna Express, ma in fila ci sono già Odino e Furio. Quando le diventa argento la chioma, perfino la tigre siberiana aspetta il suo turno.",
+  drste:"Londra, 1886. Dr. Ste distilla il Negroni verde e ne beve un sorso: mentre Big Ben batte tredici, Mr. Andre esce con una carrozza e un tombino di troppo.",
+  allibrator:"The Allibrator ha quotato perfino il prossimo gong. Poi si lega la cravatta in testa e apre la festa: a quel punto è il banco che chiede una pausa.",
+  ciuppa:"Ciuppa esce dal fango, piazza il placcaggio e spinge al terzo tempo una botte grande come un pilone. Se attacca la musica, le scarpe da rugby non gli servono più.",
+  divino:"Il Divino entra col trapano e l'hummus strategico. Appena urla «LETIIII!», la macchinina rosa arriva sul ring: la sala d'attesa resta senza parcheggio.",
+  bdb:"BDB non sbaglia un'otturazione, neanche da un capo all'altro del ring. Marrao la guarda lavorare: l'anestesia sarà facoltativa, il suo giudizio no.",
+  nicozago:"NicoZago lancia il cilindro quando il conto non torna. Se lo rimette in testa è per fare i conti: il prossimo colpo arriva con gli interessi.",
+  orio:"Orio cerca un timbro nuovo e ha il treno fra due minuti. Per non perdere la coincidenza allunga un braccio di gomma da un lato all'altro del ring.",
+  ruben:"Sul microfono dei Gagsters, Ruben fa rima anche col gong. Quando ruota la pelliccia, entra il basso: le sedie viaggiano prima del ritornello.",
+  carolluz:"Carolluz ha già fatto il check-in per il viaggio premio. Il solo problema è che la valigia vola prima del suo volo e l'arbitro non ha comprato l'imbarco prioritario.",
+  morex:"Morex trova un granello di polvere anche sotto le corde. La ciabatta è teleguidata; quando arriva Maria, l'arbitro sa già chi dovrà rimettere a posto il ring.",
+  faja:"Faja distingue ogni pesce, ma la remora sale sulla tavola per prima. Se l'onda anomala entra a metà round, per il biologo marino è solo un cambio di corrente.",
+  chooby:"Chooby mette sul piatto un vinile, alza i bassi e aspetta il drop. L'husky controlla la porta: nessuno entra senza aver sentito il fischio.",
+  socciaman:"Socciaman misura le distanze in portici e i round in tortellini. Araldo tiene d'occhio il brodo: il primo a versarlo ricomincia da capo.",
+  cugi:"Per Cugi una porta stretta è solo una mischia già pronta. Sulla linea di meta si tuffa, ma davanti all'obiettivo si ferma: la foto deve venire bene.",
+  laura:"LaLaura corre verso il Duomo, scatta in diretta e abbaglia l'avversario senza smettere di correre. Il pubblico chiede il replay, lei è già alla foto successiva.",
+  jj:"JJ veste di nero, legge i tarocchi e lascia che sia l'occhiata a parlare. Se per te esce una carta calda, controlla bene: è la coperta.",
+  giojj:"GIO JJ chiude i mercati a Milano e mette il quaderno accanto al paradenti. Pazzaidea ha spedito l'ultimo ovale sul tetto: davanti alla scala, Gio commenta «Ci lavoriamo».",
+  pappy:"Pappy spegne i telai e appende la salopette: adesso tocca alla maglia 42. Dopo il Turno di notte rimette a posto anche il ring. Quello che ne resta.",
+  ape:"Al SuperMegaSushi di Rescaldina, APE ingoia un'ape mutante insieme al nigiri. Il Giropizza parte come al solito, ma adesso ha anche il ronzio.",
+  cafoni:"Lo zaino di CAFONI arriva al Colosseo prima del pullman. Un «AÒ!», e l'ovale da rugby torna giù come un meteorite; con la sciarpa giallorossa il grido diventa «DAJE!».",
+  buddy:"Al pub BUDDY placca con la maglia a righe rosse e blu. Poi chiude gli occhi, si solleva color oro e fa fiorire un loto gigante: nessuno aveva prenotato il tavolo sopra.",
+  baracus:"Baracus entra al pub di Busto in abito blu, sorride e piazza un drop. Quando la catena d'oro tintinna è troppo tardi per chiedergli chi offre il terzo tempo.",
+  frenchie:"A Gallarate, FRENCHIE ha costruito Parigi con gli scatoloni del club. Quando atterra, le gambe a molla salvano la Torre Eiffel: i pugni di gomma, invece, no.",
+  belgian:"Nel garage di Gallarate, Havana controlla il Ciao rosso mentre IL BEL GIAN si sistema il blazer. Appena si chiude il casco d'argento, perfino il minivan gli fa spazio.",
+  dracula:"Il Conte Biscio ha prolungato le ferie in Transilvania. Viaggia in bara con le ruote; quando parte il carro funebre, i pipistrelli sono già al check-in.",
+  frankenstein:"Marico Frankenstein si è svegliato sotto due elettrodi. Ha trovato subito il modo di usare la scarica per riaccendere la griglia: il laboratorio non ha più un salvavita.",
+  uomopesce:"Faja ha seguito la remora in un tempio sommerso ed è tornato con le branchie. La rana in testa dirige lo Tsunami di Melma: sa già dove non saltare.",
+  zetascheletro:"In Scozia, Zeta ha voluto la rivincita al cimitero dopo mezzanotte. Gli sono rimasti gli occhiali e il tiro da tre; il pallone è un teschio che reclama il cambio.",
+  mummia:"Dopo tremila anni nel sarcofago, Marouges Mummia non vuole aspettare neanche il gong. Un colpo d'anca, BOING, e le bende saltano il turno.",
+  fantasma:"Socciaman è uscito da un castello di Praga con i guantoni ma senza le gambe. Ha ancora paura di scricchiolare; quando si gonfia il lenzuolo, però, scricchiola tutto il castello.",
+  evilsdb:"Una parcella impagata e mille obiezioni respinte hanno dato forma a Evil SDB. Le sue arringhe non finiscono: è il gong che, prima o poi, si arrende.",
+  separatrice_dark:"La Separatrice ha trovato la modalità scura dello smartworking. Le forbici tagliano lo stesso: adesso l'altra metà bisogna andarla a cercare al buio.",
+  monica_dark:"Evil The Praticant ha archiviato la luce in un faldone. A BLUE basta un sussurro per trovare il fascicolo giusto; all'avversario conviene non farsi sentire.",
+  morex_dark:"L'ombra di Morex ha spento la luce per vedere chi riga il pavimento. La ciabatta vola lo stesso: è l'unica che conosce la strada a memoria.",
+  laura_dark:"Evil LaLaura corre al buio e fa un solo scatto. Quando il flash passa, sul ring non c'è più nessuno: ha già tagliato il traguardo.",
+  cugi_dark:"Evil Cugi arriva al terzo tempo prima che finiscano gli altri due. Nella foto di squadra si vede solo una scia: il resto è ancora in mischia.",
+  ruben_dark:"Evil Ruben ha aspettato che spegnessero il palco per provare il suo pezzo. Prima del ritornello, il basso ha già fatto saltare la luce in tutto il quartiere.",
+  mecha:"Boogie e Mocambo hanno trovato una base spaziale e l'hanno fatta diventare un gatto gigante. In cabina tengono gli occhiali da sole: il pulsante MIAO è quello che fa più luce.",
+  marlav:"Marouges ha finito il turno, ma è ancora in divisa rosa. Mette la borsa in spalla e parte: chi le chiude l'uscita scopre il BOING di fine turno.",
+  maxbiondo:"Quando Max diventa verde e platino, non cerca più un cactus. Afferra l'ulivo intero: la differenza tra un colpo e un terremoto diventa botanica.",
+  criceto:"Yoghi ha riso una volta di troppo sotto la luna. Da Criceto Mannaro fa il giro della ruota, sputa semi e segue la Luna di formaggio senza mai chiedere il carrello.",
+  poseidone:"Per salvare una remora Faja si è tuffato così a fondo da riemergere con corona e tridente. Da Dio del Mare non chiede precedenza: fa alzare il mare."
+});
+function salaBio(r,LT,fk){
+  const key=(r.storyKey||r.mk||r.spriteKey)+(r.dark?'_dark':'');
+  if(Object.prototype.hasOwnProperty.call(SALE_BIO,key)) return SALE_BIO[key];
+  const description=[r.bio,LT.bio,EPICA?.[fk]?.[0]].find(s=>typeof s==='string'&&s.trim());
+  return description||'Il suo prossimo round deve ancora essere raccontato.';
+}
+
+// Misura il disegno, non il margine trasparente del file sorgente.
+const SALE_BOUNDS=new WeakMap();
+function salaLimiti(im){
+  const found=SALE_BOUNDS.get(im);
+  if(found) return found;
+  const iw=im.naturalWidth||im.width, ih=im.naturalHeight||im.height;
+  let box={x:0,y:0,w:iw,h:ih};
+  try{
+    const c=document.createElement('canvas');
+    const scale=Math.min(1,256/Math.max(iw,ih));
+    c.width=Math.max(1,Math.round(iw*scale)); c.height=Math.max(1,Math.round(ih*scale));
+    const g=c.getContext('2d',{willReadFrequently:true});
+    g.drawImage(im,0,0,c.width,c.height);
+    const data=g.getImageData(0,0,c.width,c.height).data;
+    let x1=c.width,y1=c.height,x2=-1,y2=-1;
+    for(let y=0;y<c.height;y++) for(let x=0;x<c.width;x++){
+      if(data[(y*c.width+x)*4+3]<32) continue;
+      x1=Math.min(x1,x); y1=Math.min(y1,y); x2=Math.max(x2,x); y2=Math.max(y2,y);
+    }
+    if(x2>=x1&&y2>=y1){
+      // Rimetti un pixel di margine per i bordi antialias e le sagome eteree.
+      const x=Math.floor(Math.max(0,x1-1)*iw/c.width), y=Math.floor(Math.max(0,y1-1)*ih/c.height);
+      box={x,y,w:Math.ceil(Math.min(c.width,x2+2)*iw/c.width)-x,h:Math.ceil(Math.min(c.height,y2+2)*ih/c.height)-y};
+    }
+  }catch(e){ /* usa il fotogramma intero se non è leggibile */ }
+  SALE_BOUNDS.set(im,box);
+  return box;
+}
 function salaStanza(cv,r,S,T){ const g=cv.getContext('2d'), lo=document.createElement('canvas'); lo.width=160; lo.height=120; const q=lo.getContext('2d');
   q.fillStyle='#2b1f4d'; q.fillRect(0,0,160,120); for(let y=0;y<84;y+=8) for(let x=(y/8%2)*8-8;x<160;x+=16){ q.fillStyle=((x+y)/8)%3?'#33265a':'#30235a'; q.fillRect(x+1,y+1,14,6); }
   q.fillStyle='#120d22'; q.fillRect(0,84,160,3); q.fillStyle='#7a4a26'; q.fillRect(0,87,160,33); for(let x=0;x<160;x+=20){ q.fillStyle='#693d1e'; q.fillRect(x,87,1,33); } q.fillStyle='#8c5830'; q.fillRect(0,87,160,2);
-  q.fillStyle='#120d22'; q.fillRect(6,40,92,5); q.fillStyle='#b0703c'; q.fillRect(7,41,90,3); q.fillStyle='#120d22'; q.fillRect(12,45,3,6); q.fillRect(90,45,3,6);
+  q.fillStyle='#120d22'; q.fillRect(6,40,85,5); q.fillStyle='#b0703c'; q.fillRect(7,41,83,3); q.fillStyle='#120d22'; q.fillRect(12,45,3,6); q.fillRect(83,45,3,6);
   q.fillStyle='#120d22'; q.fillRect(100,96,50,16); q.fillStyle='#c9a24a'; q.fillRect(101,97,48,14); q.fillStyle='#e8c66a'; q.fillRect(101,97,48,3); q.fillStyle='#120d22'; q.fillRect(96,110,58,8); q.fillStyle='#a8832e'; q.fillRect(97,111,56,6);
   q.fillStyle='rgba(255,246,208,.10)'; q.beginPath(); q.moveTo(116,0); q.lineTo(134,0); q.lineTo(158,96); q.lineTo(92,96); q.closePath(); q.fill(); q.fillStyle='rgba(255,246,208,.08)'; q.beginPath(); q.moveTo(120,0); q.lineTo(130,0); q.lineTo(146,96); q.lineTo(104,96); q.closePath(); q.fill(); q.fillStyle='#120d22'; q.fillRect(112,0,26,4); q.fillStyle='#ffc933'; q.fillRect(114,0,22,3);
   q.fillStyle='#120d22'; q.fillRect(6,68,50,5); q.fillStyle='#b0703c'; q.fillRect(7,69,48,3); q.fillStyle='#120d22'; q.fillRect(12,73,3,6); q.fillRect(48,73,3,6);
-  T=T||saleTrofei(S); T.forEach((t,i)=>saleIco(q,t[0],9+(i%6)*15,i<6?27:55,1,t[1],t[4]));
+  T=T||saleTrofei(S); T.forEach((t,i)=>saleIco(q,t[0],9+(i%6)*13,i<6?27:55,1,t[1],t[4]));
   g.imageSmoothingEnabled=false; g.drawImage(lo,0,0,cv.width,cv.height);
   g.textAlign='center'; g.font='700 13px "Chakra Petch",sans-serif'; g.fillStyle='#120d22';
-  g.fillText(String(r.name).toUpperCase(),250,217,130);
+  const title=String(r.name).toUpperCase(), words=title.split(/\s+/);
+  if(g.measureText(title).width>91&&words.length>1){
+    const cuts=words.slice(1).map((_,i)=>[words.slice(0,i+1).join(' '),words.slice(i+1).join(' ')]);
+    cuts.sort((a,b)=>Math.max(...a.map(t=>g.measureText(t).width))-Math.max(...b.map(t=>g.measureText(t).width)));
+    g.font='700 11px "Chakra Petch",sans-serif';
+    g.fillText(cuts[0][0],250,208,91); g.fillText(cuts[0][1],250,220,91);
+  }else g.fillText(title,250,217,91);
   const drawGuardia=(deadline)=>{
-    if(!cv.isConnected||cv.closest('#salaOv').hidden) return;
+    if(!cv.isConnected||cv.closest('#salaOv')?.hidden) return;
     const im=trofeoPose(r)?.guardia;
-    if(evOk(im)){
-      const sc=Math.min(1.45,175/im.height,150/im.width), w=im.width*sc, h=im.height*sc;
-      g.drawImage(spriteLottatore(im,chiaveStile(r)),250-w/2,196-h,w,h);
+    if(evOk(im)&&(!('naturalWidth' in im)||im.naturalWidth>0)){
+      const art=spriteLottatore(im,chiaveStile(r));
+      const {x,y,w,h}=salaLimiti(art);
+      const size=Number.isFinite(r.size)&&r.size>0?r.size:1;
+      const standing=Math.min(174,Math.max(131,151+55*(size-1)));
+      const scale=Math.min(standing/h,134/w);
+      const dw=Math.max(1,Math.round(w*scale)), dh=Math.max(1,Math.round(h*scale));
+      const foot=195-(r.storyKey==='fantasma'?7:0);
+      g.drawImage(art,x,y,w,h,Math.round(250-dw/2),foot-dh,dw,dh);
     }else if(performance.now()<deadline){
       setTimeout(()=>drawGuardia(deadline),100);
     }else{
@@ -172,7 +289,7 @@ function salaStanza(cv,r,S,T){ const g=cv.getContext('2d'), lo=document.createEl
 }
 function salaChiave(r){ return r.dark?stKey(r)+'_dark':stKey(r); }
 function salaApri(k){ const o=salaEl(); stLoad(); o.hidden=false; const pick=o.querySelector('#salaPick'), body=o.querySelector('#salaBody'), L=ROSTER.filter(r=>r.spriteKey&&r.spriteKey!=='pm'); if(k===undefined) k=SALE.cur||'*'; SALE.cur=k;
-  pick.innerHTML=''; const mk=(key,html,cls)=>{ const b=document.createElement('button'); b.type='button'; b.className=cls+(key===k?' on':''); b.innerHTML=html; b.addEventListener('click',()=>{ try{ ac(); SFX.select(); }catch(e){} salaApri(key); }); pick.appendChild(b); return b; };
+  pick.innerHTML=''; const mk=(key,html,cls)=>{ const b=document.createElement('button'); b.type='button'; b.className=cls+(key===k?' on':''); b.setAttribute('aria-pressed',String(key===k)); b.innerHTML=html; b.addEventListener('click',()=>{ try{ ac(); SFX.select(); }catch(e){} salaApri(key); }); pick.appendChild(b); return b; };
   mk('*','Tutti','tutti');
   L.forEach(r=>{
     const key=stKey(r), S=SALE.S.f[key]||{};
@@ -184,16 +301,37 @@ function salaApri(k){ const o=salaEl(); stLoad(); o.hidden=false; const pick=o.q
   else salaTutti(body,L);
   const on=pick.querySelector('.on'); if(on&&on.scrollIntoView) try{ on.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){}
   o.scrollTop=0; }
-function salaUno(body,r){ const key=stKey(r), S=stF(key), fk=r.storyKey||r.spriteKey, LT=(TOR.st.lottatori[fk]||TOR.st.lottatori[key]||{}), bio=LT.bio||((typeof EPICA!=='undefined'&&EPICA[fk])?EPICA[fk][0]:'')||r.bio||'';
+function salaUno(body,r){ const key=stKey(r), S=stF(key), fk=r.storyKey||r.spriteKey, LT=(TOR.st.lottatori[fk]||TOR.st.lottatori[key]||{}), bio=salaBio(r,LT,fk);
   const M=saleMond(r), T=saleTrofei(S,M), pct=S.m?Math.round(100*S.w/S.m):0; let top=null, nera=null; for(const a in (S.vs||{})){ const v=S.vs[a]; if(v[0]>0&&(!top||v[0]>top[1])) top=[a,v[0]]; if(v[1]>0&&(!nera||v[1]>nera[1])) nera=[a,v[1]]; }
   const st=[['Incontri',S.m,''],['Vittorie',S.w,S.m?pct+'% degli incontri':''],['Sconfitte',S.l,''],['Round vinti',S.rw,'persi '+S.rl],['K.O. inflitti',S.ko,''],['Perfect',S.perf,'round senza danni'],['Tornei vinti',S.tor,'Normale '+S.torN+' - Difficile '+S.torH],['Sfide del Torneo',S.sf,S.best?'record: sfida '+S.best:''],['Mondiali vinti',M.n||0,'a Difficile '+(M.nH||0)+' - Evil SDB battuto '+(M.evil||0)],['Tempo in campo',saleTempo(S.sec),''],['Allenamento',saleTempo(S.tr),''],['Pi\u00f9 battuto',top?saleNome(top[0]):'-',top?top[1]+(top[1]===1?' volta':' volte'):''],['Bestia nera',nera?saleNome(nera[0]):'-',nera?nera[1]+(nera[1]===1?' sconfitta':' sconfitte'):'']];
-  body.innerHTML='<div class="salaRoom"><canvas id="salaCv" width="320" height="240"></canvas><div class="salaInfo"><h3>'+esc(r.name)+'</h3><p>'+esc(bio)+(S.d?' Primo trionfo: '+S.d.split('-').reverse().join('.')+'.':'')+'</p><div class="salaTro">'+T.map((t,i)=>'<div class="'+(t[4]?'on':'')+'"><canvas width="36" height="36" data-i="'+i+'"></canvas><p style="margin:0"><b>'+esc(t[2])+'</b><span>'+esc(t[3])+'</span></p></div>').join('')+'</div></div></div>'+
+  body.innerHTML='<div class="salaRoom"><canvas id="salaCv" width="320" height="240"></canvas><div class="salaInfo"><h3>'+esc(r.name)+'</h3><p class="salaBio">'+esc(bio)+'</p>'+(S.d?'<p class="salaPrimo">Primo trionfo: '+esc(S.d.split('-').reverse().join('.'))+'.</p>':'')+'<div class="salaTro">'+T.map((t,i)=>'<div class="'+(t[4]?'on':'')+'"><canvas width="36" height="36" data-i="'+i+'"></canvas><p style="margin:0"><b>'+esc(t[2])+'</b><span>'+esc(t[3])+'</span></p></div>').join('')+'</div></div></div>'+
     '<h4>Il finale a fumetti</h4><div id="salaFin"></div><h4>Statistiche</h4><div class="salaStats">'+st.map(x=>'<div><span>'+esc(x[0])+'</span><b>'+esc(String(x[1]))+'</b>'+(x[2]?'<small>'+esc(x[2])+'</small>':'')+'</div>').join('')+'</div>';
   body.querySelectorAll('.salaTro canvas').forEach(c=>{ const t=T[+c.dataset.i]; saleIco(c.getContext('2d'),t[0],0,0,3,t[1],t[4]); });
   try{ salaStanza(body.querySelector('#salaCv'),r,S,T); }catch(e){}
-  const fin=body.querySelector('#salaFin'), im=finImg(S.fk||fk);
-  if(S.strip){ const b=document.createElement('button'); b.type='button'; b.className='salaStrip'; b.setAttribute('aria-label','Guarda il finale a tutto schermo'); const i2=new Image(); i2.alt='Finale di '+r.name; i2.src=im.src; b.appendChild(i2); b.addEventListener('click',()=>{ const i3=new Image(); i3.src=im.src; salaVedi(i3,LT.finale||[]); }); fin.appendChild(b); }
-  else fin.innerHTML='<div class="salaLock"><div class="q"><i>?</i><i>?</i><i>?</i></div>Vinci il Torneo supermegafotonico con '+esc(r.name)+' per appendere qui il suo finale.</div>'; }
+  const fin=body.querySelector('#salaFin');
+  if(S.strip){
+    const panels=Array.isArray(LT.finale)?LT.finale.filter(Boolean):[];
+    const fallback=()=>{
+      if(!fin.isConnected)return;
+      const note=document.createElement('p');
+      note.className='salaLock';
+      note.textContent=panels.length?'Finale sbloccato. La tavola illustrata non è disponibile.':'Finale sbloccato. La tavola non è ancora disponibile.';
+      fin.replaceChildren(note);
+      if(panels.length){
+        const list=document.createElement('ol');
+        for(const text of panels){const row=document.createElement('li');row.textContent=text;list.appendChild(row);}
+        fin.appendChild(list);
+      }
+    };
+    const im=finImg(S.fk||fk);
+    if(!im){fallback();return;}
+    const b=document.createElement('button');b.type='button';b.className='salaStrip';
+    b.setAttribute('aria-label','Guarda il finale a tutto schermo');
+    const i2=new Image();i2.alt='Finale di '+r.name;i2.addEventListener('error',fallback,{once:true});
+    i2.src=im.src;b.appendChild(i2);
+    b.addEventListener('click',()=>{if(evOk(i2)){const i3=new Image();i3.src=im.src;salaVedi(i3,panels);}});
+    fin.appendChild(b);
+  }else fin.innerHTML='<div class="salaLock"><div class="q"><i>?</i><i>?</i><i>?</i></div>Vinci il Torneo supermegafotonico con '+esc(r.name)+' per appendere qui il suo finale.</div>'; }
 function salaTutti(body,L){ const S=SALE.S, R=stReq(), tot={m:0,w:0,ko:0,perf:0,tor:0,sec:0,tr:0}; for(const k in S.f){ const x=S.f[k]; for(const a in tot) tot[a]+=x[a]||0; }
   const nH=R.filter(k=>S.f[k]&&S.f[k].torH>0).length, nT=R.filter(k=>S.f[k]&&S.f[k].tor>0).length, strisce=Object.keys(S.f).filter(k=>S.f[k].strip).length, ex=stAllHard();
   let mon=0, cor=0; try{ const MO=JSON.parse(localStorage.getItem('lds-mond')||'{}')||{}; for(const k in MO){ mon+=MO[k].n||0; cor+=MO[k].corrotto||0; } }catch(e){}
@@ -218,7 +356,7 @@ function salaTutti(body,L){ const S=SALE.S, R=stReq(), tot={m:0,w:0,ko:0,perf:0,
     altri.forEach(r=>aggiungi(griglia,r));
   }
   const E=body.querySelector('#salaExtra');
-  if(ex){ const mkc=()=>{ const c=document.createElement('canvas'); c.width=W; c.height=H; try{ drawExtra(999,c.getContext('2d')); }catch(e){} return c; }; const b=document.createElement('button'); b.type='button'; b.className='salaStrip'; b.setAttribute('aria-label','Guarda la vignetta extra a tutto schermo'); b.appendChild(mkc()); b.addEventListener('click',()=>salaVedi(mkc(),[])); E.appendChild(b); const ti=finImg('tutti'); if(!evOk(ti)) ti.addEventListener('load',()=>{ if(b.isConnected){ b.innerHTML=''; b.appendChild(mkc()); } }); }
+  if(ex){ const mkc=()=>{ const c=document.createElement('canvas'); c.width=W; c.height=H; try{ drawExtra(999,c.getContext('2d')); }catch(e){} return c; }; const b=document.createElement('button'); b.type='button'; b.className='salaStrip'; b.setAttribute('aria-label','Guarda la vignetta extra a tutto schermo'); b.appendChild(mkc()); b.addEventListener('click',()=>salaVedi(mkc(),[])); E.appendChild(b); const ti=finImg('tutti'); if(ti&&!evOk(ti)) ti.addEventListener('load',()=>{ if(b.isConnected){ b.innerHTML=''; b.appendChild(mkc()); } }); }
   else E.innerHTML='<div class="salaLock"><div class="q uno"><i>?</i></div>Vinci il Torneo a Difficile con tutti i '+R.length+' lottatori: mancano '+(R.length-nH)+'. Bordo oro: fatto. Bordo argento: vinto, ma non a Difficile.</div>'; }
 (function(){ const add=()=>{ const m=document.querySelector('.modes'); if(!m){ setTimeout(add,300); return; } if(document.getElementById('m-train')) return;
   const i=document.createElement('input'); i.type='radio'; i.name='mode'; i.id='m-train'; i.value='train'; const l=document.createElement('label'); l.htmlFor='m-train'; l.className='mtile'; l.innerHTML='<b>Allenamento</b><span>Sala di allenamento</span>';

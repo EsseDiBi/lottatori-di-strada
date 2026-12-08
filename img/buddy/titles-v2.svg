@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="160" viewBox="0 0 512 160" shape-rendering="crispEdges">
+  <title>Lettering disegnato: Ovale gigante e Loto della rinascita</title>
+  <defs>
+    <path id="O" d="M1 0h3v1h1v5H4v1H1V6H0V1h1zm0 1v5h3V1z" fill-rule="evenodd"/>
+    <path id="V" d="M0 0h1v4h1v1h1V4h1V0h1v4H4v2H3v1H2V6H1V4H0z"/>
+    <path id="A" d="M1 0h3v1h1v6H4V4H1v3H0V1h1zm0 1v2h3V1z" fill-rule="evenodd"/>
+    <path id="L" d="M0 0h1v6h4v1H0z"/>
+    <path id="E" d="M0 0h5v1H1v2h3v1H1v2h4v1H0z"/>
+    <path id="G" d="M1 0h4v1H1v5h3V4H2V3h3v4H1V6H0V1h1z"/>
+    <path id="I" d="M0 0h5v1H3v5h2v1H0V6h2V1H0z"/>
+    <path id="N" d="M0 0h1v1h1v1h1v1h1V0h1v7H4V5H3V4H2V3H1v4H0z"/>
+    <path id="T" d="M0 0h5v1H3v6H2V1H0z"/>
+    <path id="D" d="M0 0h4v1h1v5H4v1H0zm1 1v5h3V1z" fill-rule="evenodd"/>
+    <path id="R" d="M0 0h4v1h1v3H4v1h1v2H4V6H3V5H2V4H1v3H0zm1 1v2h3V1z" fill-rule="evenodd"/>
+    <path id="S" d="M1 0h4v1H1v2h3v1h1v2H4v1H0V6h4V4H1V3H0V1h1z"/>
+    <path id="C" d="M1 0h4v1H1v5h4v1H1V6H0V1h1z"/>
+    <path id="bang" d="M2 0h1v5H2zm0 6h1v1H2z"/>
+  </defs>
+  <path d="M34 22l22-12h394l24 12-11 13 14 14-13 12-26 8H67L41 58l-13-13 11-13z" fill="#111021"/>
+  <path d="M43 23l15-8h391l16 8-8 9 10 14-11 9-24 8H69l-24-11-8-8 11-12z" fill="#8c2748"/>
+  <path d="M60 17h390l-5 5H56zm6 40h378l-14 4H74z" fill="#384e98"/>
+  <path d="M33 35h9v3h-9zm439 2h7v3h-7z" fill="#ffd7a3"/>
+  <g transform="translate(57 21) scale(4.9 5.3)" fill="#ffead0" stroke="#1b1325" stroke-width=".28" paint-order="stroke fill">
+    <use href="#O"/><use href="#V" x="6"/><use href="#A" x="12"/><use href="#L" x="18"/><use href="#E" x="24"/>
+    <use href="#G" x="33"/><use href="#I" x="39"/><use href="#G" x="45"/><use href="#A" x="51"/><use href="#N" x="57"/><use href="#T" x="63"/><use href="#E" x="69"/><use href="#bang" x="75"/>
+  </g>
+  <path d="M9 115l18-14h44l18-9h336l16 9h43l18 14-17 16h-44l-27 12H97l-26-12H27z" fill="#201323"/>
+  <path d="M16 114l14-10h48l13-8h331l12 8h46l15 10-13 12h-42l-26 12H99l-22-12H32z" fill="#9b6829"/>
+  <path d="M36 104h47l11-6h323l9 6h48v3h-48l-8-5H96l-11 5H36zm-4 18h54l17 11h303l18-11h51v3h-49l-17 11H102l-18-11H32z" fill="#ffd67b"/>
+  <g transform="translate(28 108) scale(3.83 3.1)" fill="#fff2b7" stroke="#322038" stroke-width=".36" paint-order="stroke fill">
+    <use href="#L"/><use href="#O" x="6"/><use href="#T" x="12"/><use href="#O" x="18"/>
+    <use href="#D" x="27"/><use href="#E" x="33"/><use href="#L" x="39"/><use href="#L" x="45"/><use href="#A" x="51"/>
+    <use href="#R" x="60"/><use href="#I" x="66"/><use href="#N" x="72"/><use href="#A" x="78"/><use href="#S" x="84"/><use href="#C" x="90"/><use href="#I" x="96"/><use href="#T" x="102"/><use href="#A" x="108"/><use href="#bang" x="114"/>
+  </g>
+</svg>

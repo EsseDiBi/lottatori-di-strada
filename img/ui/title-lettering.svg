@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="188" height="58" viewBox="0 0 188 58" shape-rendering="crispEdges">
+  <title>Press Start · Invio, spazio o tocca lo schermo · Crediti 99 · 1 contro 1</title>
+  <defs>
+    <path id="a" d="M1 0h3v1H1zM0 1h1v6H0zM4 1h1v6H4zM1 3h3v1H1z"/>
+    <path id="c" d="M1 0h4v1H1zM0 1h1v5H0zM1 6h4v1H1z"/>
+    <path id="d" d="M0 0h4v1H0zM0 1h1v6H0zM4 1h1v5H4zM1 6h3v1H1z"/>
+    <path id="e" d="M0 0h5v1H0zM0 1h1v5H0zM1 3h3v1H1zM0 6h5v1H0z"/>
+    <path id="h" d="M0 0h1v7H0zM4 0h1v7H4zM1 3h3v1H1z"/>
+    <path id="i" d="M0 0h5v1H0zM2 1h1v5H2zM0 6h5v1H0z"/>
+    <path id="l" d="M0 0h1v6H0zM0 6h5v1H0z"/>
+    <path id="m" d="M0 0h1v7H0zM4 0h1v7H4zM1 1h1v2H1zM3 1h1v2H3zM2 3h1v1H2z"/>
+    <path id="n" d="M0 0h1v7H0zM4 0h1v7H4zM1 1h1v2H1zM2 3h1v1H2zM3 4h1v2H3z"/>
+    <path id="o" d="M1 0h3v1H1zM0 1h1v5H0zM4 1h1v5H4zM1 6h3v1H1z"/>
+    <path id="p" d="M0 0h4v1H0zM0 1h1v6H0zM4 1h1v2H4zM1 3h3v1H1z"/>
+    <path id="r" d="M0 0h4v1H0zM0 1h1v6H0zM4 1h1v2H4zM1 3h3v1H1zM2 4h1v1H2zM3 5h1v1H3zM4 6h1v1H4z"/>
+    <path id="s" d="M1 0h4v1H1zM0 1h1v2H0zM1 3h3v1H1zM4 4h1v2H4zM0 6h4v1H0z"/>
+    <path id="t" d="M0 0h5v1H0zM2 1h1v6H2z"/>
+    <path id="v" d="M0 0h1v4H0zM4 0h1v4H4zM1 4h1v2H1zM3 4h1v2H3zM2 6h1v1H2z"/>
+    <path id="z" d="M0 0h5v1H0zM4 1h1v1H4zM3 2h1v1H3zM2 3h1v1H2zM1 4h1v1H1zM0 5h1v1H0zM0 6h5v1H0z"/>
+    <path id="uno" d="M2 0h1v6H2zM1 1h1v1H1zM0 6h5v1H0z"/>
+    <path id="nove" d="M1 0h3v1H1zM0 1h1v2H0zM4 1h1v5H4zM1 3h3v1H1zM0 6h4v1H0z"/>
+    <path id="virgola" d="M2 6h2v1H2zM1 7h1v1H1z"/>
+    <g id="start">
+      <use href="#p"/><use href="#r" x="6"/><use href="#e" x="12"/><use href="#s" x="18"/><use href="#s" x="24"/>
+      <use href="#s" x="34"/><use href="#t" x="40"/><use href="#a" x="46"/><use href="#r" x="52"/><use href="#t" x="58"/>
+    </g>
+    <g id="hint">
+      <use href="#i"/><use href="#n" x="6"/><use href="#v" x="12"/><use href="#i" x="18"/><use href="#o" x="24"/><use href="#virgola" x="29"/>
+      <use href="#s" x="38"/><use href="#p" x="44"/><use href="#a" x="50"/><use href="#z" x="56"/><use href="#i" x="62"/><use href="#o" x="68"/>
+      <use href="#o" x="78"/>
+      <use href="#t" x="88"/><use href="#o" x="94"/><use href="#c" x="100"/><use href="#c" x="106"/><use href="#a" x="112"/>
+      <use href="#l" x="122"/><use href="#o" x="128"/>
+      <use href="#s" x="138"/><use href="#c" x="144"/><use href="#h" x="150"/><use href="#e" x="156"/><use href="#r" x="162"/><use href="#m" x="168"/><use href="#o" x="174"/>
+    </g>
+    <g id="credit">
+      <use href="#c"/><use href="#r" x="6"/><use href="#e" x="12"/><use href="#d" x="18"/><use href="#i" x="24"/><use href="#t" x="30"/><use href="#i" x="36"/>
+      <use href="#nove" x="46"/><use href="#nove" x="52"/>
+    </g>
+    <g id="versus">
+      <use href="#uno"/><use href="#c" x="10"/><use href="#o" x="16"/><use href="#n" x="22"/><use href="#t" x="28"/><use href="#r" x="34"/><use href="#o" x="40"/><use href="#uno" x="50"/>
+    </g>
+  </defs>
+  <g stroke="#120d22" fill="#120d22" stroke-width="1.5" stroke-linejoin="round">
+    <use href="#start" x="2" y="12"/><use href="#start" x="2" y="1"/>
+    <use href="#hint" x="2" y="25"/>
+    <use href="#credit" x="2" y="37"/><use href="#versus" x="2" y="48"/>
+  </g>
+  <use href="#start" x="2" y="1" fill="#ffc933"/>
+  <use href="#start" x="2" y="12" fill="#fffdf2"/>
+  <use href="#hint" x="2" y="25" fill="#e1dcf8"/>
+  <use href="#credit" x="2" y="37" fill="#7fe7ff"/>
+  <use href="#versus" x="2" y="48" fill="#7fe7ff"/>
+</svg>

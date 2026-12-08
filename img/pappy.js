@@ -6,7 +6,7 @@ const Pappy = (() => {
   const filettatura='filettatura';
   const moves = {ranged:'scatacrunch', sp:filettatura, rName:'SCATACRUNCH',
     sName:'Fuori filettatura', uName:'Montante a cricchetto', supName:'Turno di notte'};
-  const preset = {base:'PAPPY', spriteKey:'pappy', kind:'suit', size:1.08, suit:'#294c79',
+  const preset = {base:'PAPPY', spriteKey:'pappy', kind:'suit', size:1.12, suit:'#294c79',
     legs:'#254270', top:'#e69268', accent:'#edb851', proj:moves.ranged,
     special:moves.sName, superName:moves.supName,
     bio:'Operaio dal cuore d’oro ed ex giocatore di football americano. Per i Rugbysti rimette la maglia 42.'};

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="64" viewBox="0 0 512 64" shape-rendering="crispEdges">
+  <title>Segnali visivi di BUDDY: energia dorata, petali, schiuma e scie da rugby</title>
+  <defs>
+    <path id="ring" d="M22 4h20v4h9v4h6v7h4v8h2v10h-2v8h-4v7h-6v4h-9v4H22v-4h-9v-4H7v-7H3v-8H1V27h2v-8h4v-7h6V8h9zm1 3v4h-8v4H9v6H6v8H4v6h2v8h3v6h6v4h8v4h18v-4h8v-4h6v-6h3v-8h2v-6h-2v-8h-3v-6h-6v-4h-8V7z" fill-rule="evenodd"/>
+  </defs>
+  <use href="#ring" fill="#ffe7a4"/>
+  <use href="#ring" x="64" fill="#dca95e"/>
+  <use href="#ring" x="128" fill="#fff5ce"/>
+  <use href="#ring" x="192" fill="#ffb96a"/>
+  <g transform="translate(256)">
+    <path d="M1 33h4v-5h4v-3h4v5h-3v6H6v4H2zm20-16h4v-7h4v-3h4v5h-4v7h-4v4h-4zm22 9h4v-4h5v-2h3v5h-3v5h-5v5h-4zm11 22h3v-4h4v6h-3v5h-4z" fill="#ffd7a3"/>
+    <path d="M13 46h4v-5h5v4h-3v6h-6zm22-23h4v-5h4v5h-3v5h-5zm-4 18h4v-6h4v4h-2v5h-6z" fill="#fff3c1"/>
+    <path d="M7 30h2v-2h2v3H9v4H7zm19-20h3v-2h2v3h-2v4h-3zm20 17h3v-3h3v3h-2v4h-4z" fill="#ef9868"/>
+  </g>
+  <g transform="translate(320)">
+    <path d="M7 9h4v2h2v4h-2v2H7v-2H5v-4h2zm18 12h5v3h3v5h-3v3h-5v-3h-3v-5h3zm17 16h6v2h2v4h-2v2h-6v-2h-2v-4h2zM3 36h3v3h2v3H6v2H3v-2H1v-3h2zm55-14h3v2h2v3h-2v2h-3v-2h-2v-3h2z" fill="#ffefd7"/>
+    <path d="M8 11h2v2H8zm18 13h3v2h-3zm17 15h3v2h-3z" fill="#fff"/>
+  </g>
+  <g transform="translate(384)">
+    <path d="M6 17h48v2h9v3H44v2H6v-2H1v-3h5z" fill="#c92f43"/>
+    <path d="M12 32h42v2h7v3H43v1H12v-1H5v-3h7z" fill="#4465aa"/>
+    <path d="M3 45h34v3h7v3h-8v1H3v-2H0v-3h3z" fill="#f3d9b2"/>
+    <path d="M29 18h26v2H29zm1 15h25v2H30z" fill="#ffc482" opacity=".8"/>
+  </g>
+  <g transform="translate(448)">
+    <path d="M5 18h49v2h9v3H41v2H5v-2H0v-3h5z" fill="#edb65f"/>
+    <path d="M12 36h41v2h7v3H37v2H12v-2H7v-3h5z" fill="#fff2b6"/>
+    <path d="M26 20h30v2H26zm8 18h19v2H34z" fill="#ffe7a5"/>
+  </g>
+</svg>
+

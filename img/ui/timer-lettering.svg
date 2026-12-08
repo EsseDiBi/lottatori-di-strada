@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="64" viewBox="0 0 220 64" shape-rendering="crispEdges">
+  <title>Cifre del timer in oro e corallo</title>
+  <defs>
+    <path id="d0" fill-rule="evenodd" d="M5 2h12v3h3v22h-3v3H5v-3H2V5h3zm3 6v16h6V8z"/>
+    <path id="d1" d="M8 2h7v22h5v6H3v-6h5V11H3V7h5z"/>
+    <path id="d2" d="M5 2h12v3h3v9h-3v3h-6v3H8v4h12v6H2V18h3v-3h5v-3h4V8H2V5h3z"/>
+    <path id="d3" d="M2 2h15v3h3v8h-3v4h3v10h-3v3H2v-6h12v-6H6v-6h8V8H2z"/>
+    <path id="d4" d="M2 2h6v13h6V2h6v28h-6v-9H2z"/>
+    <path id="d5" d="M2 2h18v6H8v5h9v3h3v11h-3v3H2v-6h12v-5H2z"/>
+    <path id="d6" fill-rule="evenodd" d="M5 2h15v6H8v5h9v3h3v11h-3v3H5v-3H2V5h3zm3 17v5h6v-5z"/>
+    <path id="d7" d="M2 2h18v10h-3v5h-3v5h-3v8H5V20h3v-5h3v-5h3V8H2z"/>
+    <path id="d8" fill-rule="evenodd" d="M5 2h12v3h3v8h-3v4h3v10h-3v3H5v-3H2V17h3v-4H2V5h3zm3 6v5h6V8zm0 10v6h6v-6z"/>
+    <path id="d9" fill-rule="evenodd" d="M5 2h12v3h3v22h-3v3H2v-6h12v-5H5v-3H2V5h3zm3 6v5h6V8z"/>
+    <g id="digits">
+      <use href="#d0"/><use href="#d1" x="22"/><use href="#d2" x="44"/><use href="#d3" x="66"/><use href="#d4" x="88"/>
+      <use href="#d5" x="110"/><use href="#d6" x="132"/><use href="#d7" x="154"/><use href="#d8" x="176"/><use href="#d9" x="198"/>
+    </g>
+  </defs>
+  <g stroke="#120d22" stroke-width="2" stroke-linejoin="round">
+    <use href="#digits" fill="#ffc933"/>
+    <use href="#digits" y="32" fill="#ff675b"/>
+  </g>
+</svg>

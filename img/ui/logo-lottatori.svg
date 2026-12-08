@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="228" height="88" viewBox="0 0 228 88" shape-rendering="crispEdges">
+  <title>Lottatori di Strada</title>
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff5c3"/><stop offset=".32" stop-color="#ffe13a"/>
+      <stop offset=".62" stop-color="#ffa329"/><stop offset="1" stop-color="#ed4c25"/>
+    </linearGradient>
+    <path id="l" d="M0 0h6v19h11v6H0z"/>
+    <path id="o" fill-rule="evenodd" d="M3 0h13v3h3v19h-3v3H3v-3H0V3h3zM6 6v13h7V6z"/>
+    <path id="t" d="M0 0h20v6h-7v19H7V6H0z"/>
+    <path id="a" d="M4 0h12v3h3v22h-6v-8H6v8H0V3h4zM6 6v5h7V6z" fill-rule="evenodd"/>
+    <path id="r" fill-rule="evenodd" d="M0 0h16v3h3v9h-3v3h-3v2h3v4h3v4h-7v-4h-3v-4H6v8H0zM6 6v5h7V6z"/>
+    <path id="i" d="M0 0h15v6h-5v13h5v6H0v-6h4V6H0z"/>
+    <path id="d" fill-rule="evenodd" d="M0 0h14v3h3v19h-3v3H0zM6 6v13h5V6z"/>
+    <path id="s" d="M3 0h14v6H6v4h9v3h3v9h-3v3H0v-6h12v-4H3v-3H0V3h3z"/>
+    <g id="line1">
+      <use href="#l"/><use href="#o" x="21"/><use href="#t" x="44"/><use href="#t" x="68"/><use href="#a" x="92"/><use href="#t" x="115"/><use href="#o" x="139"/><use href="#r" x="162"/><use href="#i" x="185"/>
+    </g>
+    <g id="line2">
+      <use href="#d"/><use href="#i" x="21"/><use href="#s" x="49"/><use href="#t" x="71"/><use href="#r" x="95"/><use href="#a" x="118"/><use href="#d" x="141"/><use href="#a" x="162"/>
+    </g>
+  </defs>
+  <path d="M47 48h147l-8 30H39z" fill="#ec3a52" stroke="#120d22" stroke-width="3"/>
+  <path d="M44 70h143l-2 7H42z" fill="#a3162c"/>
+  <path d="M49 51h141v2H48z" fill="#ff8a9a"/>
+  <g transform="translate(12 17)">
+    <use href="#line1" x="4" y="5" fill="#8e1830" stroke="#3fd6ff" stroke-width="5"/>
+    <use href="#line1" x="2" y="2" fill="#8e1830" stroke="#120d22" stroke-width="5"/>
+    <use href="#line1" fill="#ffe346" stroke="#120d22" stroke-width="2"/>
+    <use href="#line1" fill="url(#gold)"/>
+  </g>
+  <use href="#line2" transform="translate(64 56) scale(.60 .57)" fill="#fff3ce" stroke="#120d22" stroke-width="2"/>
+</svg>

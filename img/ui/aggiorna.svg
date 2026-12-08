@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="9" viewBox="0 0 56 9" role="img" aria-label="Aggiorna" shape-rendering="crispEdges">
+  <defs>
+    <path id="a" d="M1 0h3v1H1zM0 1h1v6H0zM4 1h1v6H4zM1 3h3v1H1z"/>
+    <path id="g" d="M1 0h4v1H1zM0 1h1v5H0zM1 6h4v1H1zM4 3h1v3H4zM2 3h2v1H2z"/>
+    <path id="i" d="M0 0h5v1H0zM2 1h1v5H2zM0 6h5v1H0z"/>
+    <path id="o" d="M1 0h3v1H1zM0 1h1v5H0zM4 1h1v5H4zM1 6h3v1H1z"/>
+    <path id="r" d="M0 0h4v1H0zM0 1h1v6H0zM4 1h1v2H4zM1 3h3v1H1zM2 4h1v1H2zM3 5h1v1H3zM4 6h1v1H4z"/>
+    <path id="n" d="M0 0h1v7H0zM4 0h1v7H4zM1 1h1v1H1zM2 2h1v2H2zM3 4h1v2H3z"/>
+  </defs>
+  <g fill="#211628" transform="translate(0 1)"><use href="#a" x="0"/><use href="#g" x="7"/><use href="#g" x="14"/><use href="#i" x="21"/><use href="#o" x="28"/><use href="#r" x="35"/><use href="#n" x="42"/><use href="#a" x="49"/></g>
+  <g fill="#ffe6aa"><use href="#a" x="0"/><use href="#g" x="7"/><use href="#g" x="14"/><use href="#i" x="21"/><use href="#o" x="28"/><use href="#r" x="35"/><use href="#n" x="42"/><use href="#a" x="49"/></g>
+</svg>

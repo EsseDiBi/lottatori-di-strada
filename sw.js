@@ -136,10 +136,34 @@ self.addEventListener('fetch', event => {
 });
 
 self.addEventListener('message', event => {
-  if (event.data?.type !== 'LDS_GET_OFFLINE_STATUS' || !event.ports[0]) return;
+  if (!event.ports[0]) return;
+  const port = event.ports[0];
+  if (event.data?.type === 'LDS_APPLY_OFFLINE_UPDATE') {
+    event.waitUntil((async () => {
+      const cache = await caches.open(CACHE);
+      if (!await cache.match(READY)) {
+        port.postMessage({result:'not-ready'});
+        return;
+      }
+      const game = (await self.clients.matchAll({type:'window', includeUncontrolled:true})).filter(client => {
+        const url = new URL(client.url);
+        return url.origin === SCOPE.origin && (url.pathname === SCOPE.pathname ||
+          url.pathname === new URL(INDEX).pathname);
+      });
+      // Evita che un’altra partita aperta cambi asset sotto il giocatore.
+      if (game.length !== 1 || game[0].id !== event.source?.id) {
+        port.postMessage({result:'other-clients'});
+        return;
+      }
+      port.postMessage({result:'accepted'});
+      await self.skipWaiting();
+    })());
+    return;
+  }
+  if (event.data?.type !== 'LDS_GET_OFFLINE_STATUS') return;
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    event.ports[0].postMessage({
+    port.postMessage({
       type: 'LDS_OFFLINE_STATUS',
       ready: !!(await cache.match(READY)),
       version,
