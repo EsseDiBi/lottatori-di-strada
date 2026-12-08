@@ -37,7 +37,7 @@ window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k===' '&&keys
 function button(id,act){const b=document.querySelector(id);b.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();act()};b.onclick=e=>{if(e.detail===0)act()}}
 // Buffer a short button press in simulation time so a delayed frame still consumes it.
 button('#attack',()=>{attackUntil=.12});
-button('#burrow',()=>togglePlayer(-38));button('#fly',()=>togglePlayer(65));button('#reset',()=>{s=newGame({terrain:true});clearInput()});
+button('#burrow',()=>togglePlayer(-38));button('#fly',()=>togglePlayer(65));button('#reset',()=>{s=newGame({terrain:true});clearInput();last=performance.now();acc=0});
 function draw(now){drawArena(g,s,now);status.textContent=s.winner?'Vince '+s.winner:'Moto Moto '+s.p.hp+' PV — Il Pro '+s.b.hp+' PV';}
 let last=performance.now(),acc=0;function frame(now){if(document.hidden){last=null;acc=0;requestAnimationFrame(frame);return}if(last===null)last=now;acc+=Math.min(.1,(now-last)/1000);last=now;let dx=Number(keys.has('d')||keys.has('arrowright'))-Number(keys.has('a')||keys.has('arrowleft')),dy=Number(keys.has('s')||keys.has('arrowdown'))-Number(keys.has('w')||keys.has('arrowup'));while(acc>=1/60){const t=touch.input(s.p),moving=touch.state('move').id!==null;// Only bridge taps wholly between ticks. Held inputs keep their existing repeat/cooldown semantics.
 const input={dx:moving?t.dx:dx,dy:moving?t.dy:dy,aim:t.aim||(tap?tap.aim:aim),attack:t.attack||fire||attackUntil>0||keys.has(' ')||!!tap};tick(s,T.input||input,1/60);mouseFresh=keyFresh=tap=null;attackUntil=Math.max(0,attackUntil-1/60);acc-=1/60}draw(now);requestAnimationFrame(frame)}requestAnimationFrame(frame);
