@@ -190,7 +190,7 @@ const SALE_BIO=Object.freeze({
   giojj:"GIO JJ chiude i mercati a Milano e mette il quaderno accanto al paradenti. Pazzaidea ha spedito l'ultimo ovale sul tetto: davanti alla scala, Gio commenta «Ci lavoriamo».",
   pappy:"Pappy spegne i telai e appende la salopette: adesso tocca alla maglia 42. Dopo il Turno di notte rimette a posto anche il ring. Quello che ne resta.",
   ape:"Al SuperMegaSushi di Rescaldina, APE ingoia un'ape mutante insieme al nigiri. Il Giropizza parte come al solito, ma adesso ha anche il ronzio.",
-  cafoni:"Lo zaino di CAFONI arriva al Colosseo prima del pullman. Un «AÒ!», e l'ovale da rugby torna giù come un meteorite; con la sciarpa giallorossa il grido diventa «DAJE!».",
+  cafoni:"CAFONI entra al Colosseo con la sciarpa giallorossa: «DAJE!». Poi mette lo zaino, diventa il super sportivo e calcia così in alto che l’ovale torna giù come un meteorite.",
   buddy:"Al pub BUDDY placca con la maglia a righe rosse e blu. Poi chiude gli occhi, si solleva color oro e fa fiorire un loto gigante: nessuno aveva prenotato il tavolo sopra.",
   baracus:"Baracus entra al pub di Busto in abito blu, sorride e piazza un drop. Quando la catena d'oro tintinna è troppo tardi per chiedergli chi offre il terzo tempo.",
   frenchie:"A Gallarate, FRENCHIE ha costruito Parigi con gli scatoloni del club. Quando atterra, le gambe a molla salvano la Torre Eiffel: i pugni di gomma, invece, no.",

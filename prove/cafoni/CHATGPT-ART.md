@@ -7,8 +7,12 @@
 
 ## Seconda revisione: somiglianza e animazioni
 
-Le due guardie, i ritratti e il set di pose di entrambe le forme sono stati ridisegnati con ChatGPT usando le foto di riferimento autorizzate. Le foto restano private e non fanno parte del repository. Nella forma evoluta: volto scoperto, senza cappellino né occhiali. I tre fotogrammi del montante usano le nuove pose, agganciate al punto di appoggio. Non applicare al volto il filtro di quantizzazione né le cicatrici disegnate dal motore.
+Le due guardie, i ritratti e il set di pose di entrambe le forme sono stati ridisegnati con ChatGPT usando le foto di riferimento autorizzate. Le foto restano private e non fanno parte del repository. Nella forma iniziale di tifoso: volto scoperto, senza cappellino né occhiali. I tre fotogrammi del montante usano le nuove pose, agganciate al punto di appoggio. Non applicare al volto il filtro di quantizzazione né le cicatrici disegnate dal motore.
 
 Sono illustrati anche l'aura e le stelle, il cartello del Colosseo, le didascalie dell'introduzione e il finale a tre vignette. I colori e gli effetti originali sono negli asset. I testi di interfaccia e i controlli comuni non sono disegni di CAFONI.
 
 Il service worker verifica i byte aggiornati prima di adottare una release e riutilizza le risorse immutate per riferimento, senza ricopiare un intero gioco. Una risorsa corrotta non rende disponibile un pacchetto parziale; il gioco offline precedente resta disponibile affinché l'aggiornamento possa essere riprovato.
+
+## Progressione aggiornata
+
+CAFONI entra da tifoso della Roma, con sciarpa, fumogeno, Sciarpa rotante e DAJE. L'evoluzione è il super sportivo, con zaino, bastoncini, Meteorite romano con palla ovale e Spallata del raccordo. Le mosse seguono il relativo costume, senza cambiare la progressione generale delle statistiche o l'identità salvata. I due cartelli aggiornati dell'introduzione sono nuove illustrazioni di ChatGPT.

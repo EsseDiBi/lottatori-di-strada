@@ -1,12 +1,14 @@
 (function(root){
   'use strict';
-  const key='cafoni', form='cafoni_ultras', arena='colosseo';
+  const key='cafoni', form='cafoni_sportivo', arena='colosseo';
   const stats={forza:7,resistenza:7,velocita:5,agilita:5};
-  const moves={ranged:'cafoniPoles',sp:'sbuff',rName:'Raffica di bastoncini',sName:'Meteorite romano',uName:'Montante in salita',supName:'Spallata del raccordo'};
+  const moves={ranged:'cafoniSmoke',sp:'sbuff',rName:'Fumogeno giallorosso',sName:'Sciarpa rotante',uName:'Montante della curva',supName:'DAJE'};
+  const sport={ranged:'cafoniPoles',sp:'sbuff',rName:'Raffica di bastoncini',sName:'Meteorite romano',uName:'Montante in salita',supName:'Spallata del raccordo'};
+  const colors={suit:'#8c1f24',top:'#8c1f24',legs:'#eee3d2',shoes:'#40382b',accent:'#ffb629',glasses:false};
+  const outdoor={suit:'#507c3c',top:'#507c3c',legs:'#303d31',shoes:'#40382b',accent:'#80b854',glasses:true};
   const preset={base:'CAFONI',spriteKey:key,group:'Rugbysti',kind:'sport',size:1.08,
-    suit:'#507c3c',top:'#507c3c',legs:'#303d31',shoes:'#40382b',skin:'#dba077',hair:'#33251f',
-    accent:'#80b854',glasses:true,proj:moves.ranged,special:moves.sName,superName:moves.supName,
-    bio:'Romano, rugbista e sportivo all’aperto. Calcia in cielo un pallone da rugby che ricade gigantesco: AÒ! Quando evolve, la Curva Sud si veste di giallorosso.'};
+    ...colors,skin:'#dba077',hair:'#33251f',proj:moves.ranged,special:moves.sName,superName:moves.supName,
+    bio:'Tifoso della Roma, si presenta con la sciarpa giallorossa. Quando evolve mette lo zaino: il super sportivo fa piovere un ovale da rugby.'};
   // Fotogrammi ricavati dalle tavole di ChatGPT basate sulle foto autorizzate.
   const poses={guard:'guardia guardia2 entrata camminata camminata1 camminata2 caricapugno caricacalcio caricamentoLancio caricamentoSpeciale super1',
     portrait:'ritratto',punch:'pugno rovescio lancio speciale sfondamento super2',kick:'calcio',
@@ -14,32 +16,34 @@
     crouch:'accovacciato rialzo pugnobasso',sweep:'sgambetto',
     air:'salto attaccoaereo',rise:'montante',down:'aterra ko'};
   const anchors={base:{guard:.5,punch:.43711,kick:.27036,crouch:.47826,sweep:.27451,air:.28435,rise:.52790,down:.4975,block:.49627,hit:.46058,grab:.41463,win:.5},ultra:{guard:.5,punch:.44164,kick:.27687,crouch:.47664,sweep:.27684,air:.27974,rise:.50877,down:.50617,block:.50187,hit:.45306,grab:.40798,win:.49784}};
-  function pack(evolved){const out={},ax={},map=anchors[evolved?'ultra':'base'];for(const [file,names] of Object.entries(poses)) for(const name of names.split(' ')){out[name]='img/cafoni/'+(evolved?'ultra-':'base-')+file+'.png';ax[name]=map[file]??.5;}out.__ax=ax;return out;}
+  function pack(upgraded){const out={},ax={},sheet=upgraded?'base':'ultra',map=anchors[sheet];for(const [file,names] of Object.entries(poses)) for(const name of names.split(' ')){out[name]='img/cafoni/'+sheet+'-'+file+'.png';ax[name]=map[file]??.5;}out.__ax=ax;return out;}
   const evolved=f=>f.def.lv>=2;
-  function evolve(d){Object.assign(d,{rangedKind:'cafoniSmoke',rangedName:'Fumogeno giallorosso',spType:'sbuff',spName:'Sciarpa rotante',special:'Sciarpa rotante',upName:'Montante della curva',superName:'DAJE',glasses:false,lvCol:'#ffb629',accent:'#ffb629'});}
+  const roman=f=>!evolved(f);
+  function syncBase(d){Object.assign(d,colors,{proj:moves.ranged,special:moves.sName,superName:moves.supName,bio:preset.bio});}
+  function evolve(d){Object.assign(d,outdoor,{proj:sport.ranged,rangedKind:sport.ranged,rangedName:sport.rName,projSpeed:10,projDmg:8,spType:sport.sp,spName:sport.sName,special:sport.sName,upName:sport.uName,superName:sport.supName,lvCol:'#80b854'});}
   function tune(f,type,m){
     if(type==='ranged')Object.assign(m,{s:15,a:1,r:25});
-    if(type==='sbuff')Object.assign(m,evolved(f)?{s:13,a:8,r:25}:{s:27,a:1,r:31});
-    if(type==='sup')Object.assign(m,evolved(f)?{s:27,a:20,r:34}:{s:15,a:17,r:29});
+    if(type==='sbuff')Object.assign(m,roman(f)?{s:13,a:8,r:25}:{s:27,a:1,r:31});
+    if(type==='sup')Object.assign(m,roman(f)?{s:27,a:20,r:34}:{s:15,a:17,r:29});
   }
-  function begin(f,type,target,width){if(type==='sbuff'&&!evolved(f))f.atk.cafoniTarget=Math.max(65,Math.min(width-65,target.x));if(type==='sup')f.atk.cafoniDir=f.facing;}
+  function begin(f,type,target,width){if(type==='sbuff'&&!roman(f))f.atk.cafoniTarget=Math.max(65,Math.min(width-65,target.x));if(type==='sup')f.atk.cafoniDir=f.facing;}
   function special(f,target,{P,W}){
-    if(evolved(f))return; // Sciarpa uses one melee collision, never a second projectile.
+    if(roman(f))return; // Sciarpa uses one melee collision, never a second projectile.
     P.push({o:f,kind:'cafoniMeteor',x:f.atk.cafoniTarget??Math.max(65,Math.min(W-65,target.x)),y:-65,vx:0,vy:5,g:.64,bk:3.1,dmg:17,dir:f.facing,sky:true,r:0,life:100});
   }
-  function superMove(f,{P}){if(!evolved(f))return;
+  function superMove(f,{P}){if(!roman(f))return;
     const dir=f.atk.cafoniDir||f.facing;
     P.push({o:f,kind:'cafoniWolf',x:f.x+dir*72,y:f.y-108,vx:dir*14,bk:3.4,dmg:24,sup:true,dir,r:0,life:65});
   }
   function active(a){return a.f>a.m.s&&a.f<=a.m.s+a.m.a;}
-  function motion(f,a){if(a.type!=='sup')return false;f.vx=!evolved(f)&&active(a)?10*(a.cafoniDir||f.facing):0;return true;}
+  function motion(f,a){if(a.type!=='sup')return false;f.vx=!roman(f)&&active(a)?10*(a.cafoniDir||f.facing):0;return true;}
   function meleeBox(f,a){
     const reach=a.type==='sbuff'?142:115,dir=a.cafoniDir||f.facing;
     return {x0:dir>0?f.x-10:f.x-reach,x1:dir>0?f.x+reach:f.x+10,y0:f.y-175,y1:f.y-25};
   }
   function specialHit(f,target,{hit,hurt,ov}){
     const a=f.atk;if(!a||!(a.type==='sup'||a.type==='sbuff'))return false;
-    if((a.type==='sup'&&evolved(f))||(a.type==='sbuff'&&!evolved(f)))return true;
+    if((a.type==='sup'&&roman(f))||(a.type==='sbuff'&&!roman(f)))return true;
     if(!a.hit&&active(a)&&!['ko','down'].includes(target.state)&&ov(meleeBox(f,a),hurt(target))){a.hit=true;hit(f,target,a.type==='sup'?23:13,10,31,{sup:a.type==='sup',heavy:true,launch:true,drawnImpact:true,dirx:a.cafoniDir||f.facing,y:target.y-100});}
     return true;
   }
@@ -60,7 +64,7 @@
   const preferred=(name,fallback)=>ready(art[name])?art[name]:fallback;
   function pose(f,sp){
     if(!f.atk)return null;
-    const a=f.atk, gold=evolved(f), t=a.f-a.m.s;
+    const a=f.atk, gold=roman(f), t=a.f-a.m.s;
     if(a.type==='rise'){
       const phase=t<=0?0:t<=Math.max(3,a.m.a)?1:t<=a.m.a+9?2:-1;
       if(phase<0)return sp.guardia;
@@ -97,7 +101,7 @@
     image(g,name,hit.x,hit.y,width,width*.74,f.facing,opacity);
   }
   function drawFallback(g,f,x,y,sc){
-    const im=preferred(evolved(f)?'ultraGuard':'baseGuard',art.baseGuard);
+    const im=preferred(roman(f)?'ultraGuard':'baseGuard',art.baseGuard);
     if(!ready(im))return;
     const h=196*sc*(f.def.size||1),w=h*im.naturalWidth/im.naturalHeight;
     blit(g,im,x,y-h/2,w,h,f.facing);
@@ -125,7 +129,7 @@
   }
   function drawAssist(g,f,ox,oy,sc){
     const a=f.atk;if(!a)return;
-    const gold=evolved(f), kind=a.type, t=a.f-a.m.s, dir=a.cafoniDir||f.facing||1, z=Math.min(sc,1.3);
+    const gold=roman(f), kind=a.type, t=a.f-a.m.s, dir=a.cafoniDir||f.facing||1, z=Math.min(sc,1.3);
     const fx=(key,x,y,w,h,opacity=1,angle=0)=>image(g,key,ox+dir*x*z,oy+y*z,w*z,h*z,dir,opacity,angle);
     if(M[kind]){
       const [x,y,w,h]=M[kind];
@@ -179,7 +183,7 @@
     if(!burst&&!f.def.lvTop)return;
     const factor=sc*(f.def.size||1)*(burst?1.18-.18*age/52:1);
     const w=183*factor,h=224*factor;
-    image(g,'aura-'+(Math.floor(Math.max(0,tick)/8)%3),x,y-h/2,w,h,f.facing,burst?.66:.47);
+    image(g,'upper-base-'+(Math.floor(Math.max(0,tick)/8)%2?2:0),x,y-h/2,w,h,f.facing,burst?.52:.30);
   }
   function drawDizzy(g,x,y,sc,tick){
     const w=54*sc, h=24*sc;
@@ -190,6 +194,6 @@
     if(ready(im))blit(g,im,x,y,w,w*im.naturalHeight/im.naturalWidth);
   }
   function registerArena({STAGES,PAINT,BGDATA,BGIMG,THEMES,refresh}){STAGES[arena]='Roma — Dentro il Colosseo';PAINT[arena]=g=>{g.fillStyle='#120d22';g.fillRect(0,0,g.canvas.width,g.canvas.height);};THEMES[arena]={...THEMES.rugby,bpm:112,seed:753};BGDATA[arena]='img/cafoni/arena.png';const im=new root.Image();BGIMG[arena]=im;im.onload=()=>refresh(arena);im.src=BGDATA[arena];}
-  root.Cafoni={key,form,arena,stats,moves,preset,pack,evolve,tune,begin,special,superMove,motion,meleeBox,specialHit,pose,drawProjectile,drawAssist,markImpact,drawImpact,drawFallback,drawEvolution,drawDizzy,drawArenaTitle,registerArena};
+  root.Cafoni={key,form,arena,stats,moves,preset,pack,syncBase,evolve,tune,begin,special,superMove,motion,meleeBox,specialHit,pose,drawProjectile,drawAssist,markImpact,drawImpact,drawFallback,drawEvolution,drawDizzy,drawArenaTitle,registerArena};
 })(typeof window==='undefined'?globalThis:window);
 

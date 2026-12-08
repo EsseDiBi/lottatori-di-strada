@@ -2,9 +2,9 @@
 (function(root){
   'use strict';
   const lines=[
-    ['Dal sentiero al Colosseo: oggi la salita è tutta dell’avversario.','motivo'],
+    ['Dal Colosseo al sentiero','motivo'],
     ['Romano e rugbista: sul sentiero avanza, al Colosseo placca.','romano'],
-    ['Quando evolve arrivano sciarpa giallorossa, Curva Sud e un solo grido: DAJE!','curva']
+    ['Si evolve: super sportivo','sportivo']
   ];
   const byLine=new Map(lines.map(([text,name])=>{
     const im=new Image();
@@ -12,10 +12,10 @@
     return [text,{name,im}];
   }));
   function has(p){return p?.k==='cafoni'&&byLine.has(p.t);}
-  function draw(g,p,base,ultra,t,a,W,H){
+  function draw(g,p,base,sportivo,t,a,W,H){
     const it=byLine.get(p.t);
     if(!it)return;
-    const fighter=it.name==='curva'?ultra:base;
+    const fighter=it.name==='sportivo'?sportivo:base;
     g.save();
     try{
       g.globalAlpha*=Math.max(0,Math.min(1,a));

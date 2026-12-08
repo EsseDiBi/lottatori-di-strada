@@ -8,7 +8,7 @@
   ]);
   const nonFighters = new Set(['gatti']);
   // CAFONI: la somiglianza del volto è già disegnata negli asset.
-  const authoredIdentity = new Set(['cafoni','cafoni_ultras']);
+  const authoredIdentity = new Set(['cafoni','cafoni_sportivo']);
   const nonFighterPath = /(?:^|\/)(?:fx|proj|arene|finali|vignette)\//i;
   const transformed = new Map();
   const unchanged = new WeakSet();
