@@ -430,3 +430,5 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 
 ## Prenotazione ChatGPT — P4-DEVICE-PROTOCOL preflight, 2026-12-08 01:53 Europe/Rome
 - EVT-20261208-CHATGPT-035-START | 08.12.2026 01:53 Europe/Rome | ChatGPT | P4-DEVICE-PROTOCOL preflight, sola revisione documentale | base ce6166c31836b5797957172bc765ed4121ddcc65 | candidato 67ab131 | file arena/README.md, docs/device-playtest.md, index.html, game.mjs, touch.mjs in lettura; verificare istruzioni e sicurezza server locale, nessuna integrazione né prova fisica dichiarata. Autocontrollo. Main 09e0278c721869dac03aa4c98e4a3ca19e60d0d1.
+
+- EVT-20261208-CHATGPT-035-ADD | P4-DEVICE-PROTOCOL | ChatGPT | riscontro HTTP su fixture sintetica: server radice espone /.git/config; riservati esclusivamente README.md e docs/device-playtest.md sul branch arena-p4-device-protocol-chatgpt, base 67ab1317cbaa1a01aa17306d1dcd6d121df1127f; correzione documentale con export dei soli 7 file runtime e stato aggiornato; nessun merge.
