@@ -645,8 +645,8 @@ ANCHOR.livio={"guardia": 0.536, "camminata1": 0.574, "camminata2": 0.59, "pugno"
 ANCHOR.motomoto=window.MOTOMOTO?.ax||{};
 ANCHOR.baracus = baracusBaseAnchors;
 ANCHOR.giojj = gioBaseAnchors;
-ANCHOR.frenchie = Frenchie.pack(false, ANCHOR.maurino).__ax;
-(window.FORME_IMG ||= {})[Frenchie.form] = Frenchie.pack(true, ANCHOR.maurino);
+ANCHOR.frenchie = Frenchie.pack(false).__ax;
+(window.FORME_IMG ||= {})[Frenchie.form] = Frenchie.pack(true);
 (window.__formeLoaded ||= {})[Frenchie.form] = 1;
 ANCHOR.belgian=window.BelGian.pack(false).__ax;
 ANCHOR.albi={"guardia": 0.448, "guardia2": 0.429, "camminata1": 0.414, "camminata2": 0.591, "caricapugno": 0.463, "pugno": 0.431, "rovescio": 0.444, "calcio": 0.3, "salto": 0.526, "parata": 0.463, "paratabassa": 0.559, "accovacciato": 0.569, "sgambetto": 0.293, "montante": 0.327, "presa": 0.411, "colpito": 0.532, "stordita": 0.474, "ko": 0.492, "aterra": 0.51, "rialzo": 0.588, "sconfitta": 0.54, "entrata": 0.52, "vittoria": 0.45, "provocazione": 0.432, "lancio": 0.282, "fischio": 0.505, "sussurro": 0.381, "obiezione": 0.403, "dogo_seduto": 0.579, "dogo_felice": 0.617, "dogo_corsa1": 0.561, "dogo_corsa2": 0.565, "dogo_carica": 0.527, "dogo_abbaia": 0.416, "dogo_distesa": 0.523, "vittoria_dogo1": 0.531, "vittoria_dogo2": 0.494, "vittoria_dogo3": 0.525, "fascicolo1": 0.5, "fogli": 0.5, "fogli2": 0.5, "cratere": 0.5, "faldoni": 0.5, "martello_giu": 0.5};
@@ -4268,6 +4268,9 @@ function drawSprite(g,F,ox,oy,sc,SP){
   else if(a&&d.spriteKey==='baracus'&&a.type==='sup') im=(early?SP.super1:SP.super2)||im;
   else if(a&&d.spriteKey==='baracus'&&a.type==='ranged') im=(early?SP.caricamentoLancio:(d.lv>=2?SP.lancio:SP.calcio))||im;
   else if(a&&d.spriteKey==='baracus'&&a.type==='sbuff') im=(early?SP.caricamentoSpeciale:SP.speciale)||im;
+  else if(a&&d.spriteKey==='frenchie'&&a.type==='ranged') im=(early?SP.caricapugno:(d.lvSP?SP.lancio:SP.calcio))||im;
+  else if(a&&d.spriteKey==='frenchie'&&a.type==='sup') im=(early?SP.super1:SP.super2)||im;
+  else if(a&&d.spriteKey==='frenchie'&&a.type==='sbuff') im=(early?SP.parata:SP.speciale)||im;
   else if(a&&d.spriteKey==='giojj'&&a.type==='sbuff') im=(early?SP.caricamentoSpeciale:SP.speciale)||im;
   else if(a&&d.spriteKey==='giojj'&&a.type==='sup') im=(early?SP.super1:SP.super2)||im;
   else if(a&&d.spriteKey==='giojj'&&a.type==='ranged') im=(early?SP.caricamentoLancio:SP.lancio)||im;

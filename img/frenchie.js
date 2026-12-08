@@ -1,16 +1,24 @@
-/* Frenchie — poses de Maurino, rugby de Gio JJ et forme élastique. */
+/* Frenchie — sprite originali, rugby e forma elastica. */
 (function (root) {
   'use strict';
   const key = 'frenchie';
   const form = 'frenchie_uniforme';
   const arena = 'parigi-cartapesta';
   const background = 'img/arene/parigi-cartapesta.png';
-  const poses = ['accovacciato','aterra','calcio','camminata1','camminata2','caricacalcio',
-    'colpito','guardia','ko','lancio','montante','parata','provocazione','pugno','rialzo',
-    'ritratto','salto','sconfitta','sgambetto','stordito','super1','tifo','vittoria'];
-  const aliases = {caricapugno:'guardia', rovescio:'pugno',
-    paratabassa:'accovacciato', colpitobasso:'colpito', presa:'pugno', entrata:'provocazione',
-    caricamentoLancio:'caricacalcio', speciale:'provocazione', super2:'pugno'};
+  const fist = new Image();
+  fist.src = 'img/frenchie/pugno-hydra.png';
+  const poses = {
+    guardia:.50, ritratto:.50, camminata1:.50, camminata2:.50, accovacciato:.48,
+    parata:.48, pugno:.39, calcio:.33, montante:.45, sgambetto:.32, salto:.50,
+    colpito:.51, aterra:.52, presa:.43, caricapugno:.52, lancio:.37,
+    vittoria:.49, sconfitta:.50, super:.42, 'terzo-tempo':.50
+  };
+  const aliases = {
+    caricacalcio:'caricapugno', ko:'colpito', provocazione:'guardia', rialzo:'accovacciato',
+    stordito:'sconfitta', stordita:'sconfitta', rovescio:'lancio', paratabassa:'accovacciato',
+    colpitobasso:'colpito', entrata:'camminata1', caricamentoLancio:'caricapugno',
+    speciale:'terzo-tempo', super1:'caricapugno', super2:'super', tifo:'vittoria'
+  };
   const rugby = root.GioJJ.rugbyMoves;
   const stats = root.GioJJ.stats;
   const preset = {
@@ -21,12 +29,12 @@
   const moves = {ranged:rugby.rangedKind, sp:rugby.spType, rName:rugby.rangedName,
     sName:rugby.spName, uName:rugby.upName, supName:rugby.superName};
 
-  function pack(evolved, reference = {}) {
+  function pack(evolved) {
     const prefix = evolved ? 'uniforme' : 'rugby';
     const sprites = {}, anchors = {};
-    for (const [pose, file] of Object.entries({...Object.fromEntries(poses.map(p=>[p,p])), ...aliases})) {
+    for (const [pose, file] of Object.entries({...Object.fromEntries(Object.keys(poses).map(p=>[p,p])), ...aliases})) {
       sprites[pose] = 'img/frenchie/' + prefix + '-' + file + '.png';
-      anchors[pose] = file==='guardia' ? .5 : reference[file] ?? .5;
+      anchors[pose] = poses[file];
     }
     return {...sprites, __ax:anchors};
   }
@@ -81,15 +89,10 @@
     arm(g,tail,p.sup?p.y+Math.sin(p.r)*29:f.y-119,p.x,p.y,color,'#fff0c1',26*Math.sin(p.r));
     g.translate(p.x,p.y);
     g.scale(dir,1);
-    g.beginPath();
-    g.moveTo(-20,-8); g.lineTo(-13,-17); g.lineTo(13,-18); g.lineTo(23,-10);
-    g.lineTo(23,9); g.lineTo(14,17); g.lineTo(-9,17); g.lineTo(-20,8);
-    g.closePath();
-    g.fillStyle='#edb78b'; g.fill();
-    g.strokeStyle='#1c162b'; g.lineWidth=4; g.stroke();
-    g.fillStyle='#a46152'; g.fillRect(-8,8,22,6);
-    g.fillStyle='#ffe2ad'; g.fillRect(6,-14,12,4);
-    g.fillStyle=color; g.fillRect(-22,-7,8,15);
+    if (fist.naturalWidth) {
+      g.imageSmoothingEnabled=false;
+      g.drawImage(fist,-20,-20,47,40);
+    }
     g.restore();
   }
 
