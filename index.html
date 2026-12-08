@@ -2370,7 +2370,8 @@ MOVESET.giojj = GioJJ.moves;
 STATS.frenchie = Frenchie.stats;
 STATS_BASE.FRENCHIE = 'frenchie';
 MOVESET.frenchie = Frenchie.moves;
-PROJ.frenchieFist = {l:'Pugno a molla',v:18,d:10};
+PROJ.frenchieFist = {l:'Jab elastico',v:29,d:9};
+PROJLBL.frenchieFist=PROJ.frenchieFist.l;
 STATS.belgian={...window.BelGian.stats}; STATS_BASE['IL BEL GIAN']='belgian'; MOVESET.belgian={...window.BelGian.moves};
 MOVESET.ilpro={ranged:'formula',sp:'sfonda',rName:'Formula noiosa',sName:'Placcaggio',uName:'Teorema',supName:'Assolo di contrabbasso'};
 STATS.ilpro={forza:7,resistenza:8,velocita:5,agilita:5}; STATS_BASE['IL PRO']='ilpro'; /*ILPRO1*/
@@ -3532,12 +3533,9 @@ function spawnProj(f){ if(f.def.spriteKey==='criceto'&&!spawnProj._c){ spawnProj
 { const _spO=spawnProj; spawnProj=function(f){ _spO(f); const k=f.def.rangedKind||f.def.proj; if(k!=='elastico') return; const pj=P[P.length-1], sh=elSh(f); if(!pj||pj.kind!=='elastico') return; pj.dir=f.facing; pj.vx=20*f.facing; if(sh){ pj.x=sh.x+f.facing*30*sh.S; pj.y=sh.top+36*sh.S; } if(rnd()<0.4) quip(f,['Arrivo. Con calma.','Braccio lungo, voglia corta.','Da qui ci arrivo.']); }; }
 { const _spN=spawnProj; spawnProj=function(f){ _spN(f); if(f.def.spriteKey!=='nicozago') return; const pj=P[P.length-1]; if(!pj||pj.kind!=='cilindro') return; pj.x=f.x+f.facing*120; pj.y=f.y-175; if(rnd()<0.4) quip(f,['Tenga il cappello!','Omaggio della banca.','Prenda e porti a casa.']); }; }
 { const spawn=spawnProj; spawnProj=function(f){
+  if(f.def.spriteKey==='frenchie'){ Frenchie.startFist(f,P); SFX.swing(); return; }
   const before=P.length; spawn(f); const projectile=P[before];
   if(projectile&&projectile.o===f&&projectile.kind==='ovaleP') GioJJ.kickEffect(f,{floatText,tone,W});
-  if(projectile?.o===f&&f.def.spriteKey==='frenchie'){
-    projectile.dir=f.facing;
-    if(projectile.kind==='frenchieFist'){ projectile.y=f.y-119; projectile.life=22; }
-  }
   if(projectile&&projectile.o===f&&f.def.spriteKey==='baracus'&&projectile.kind==='ovaleP'){
     projectile.baracusDrop=true;
     Baracus.rangedBurst(projectile,FX,false);
@@ -3583,6 +3581,10 @@ function updProj(){
   for(let i=P.length-1;i>=0;i--){ const p=P[i]; if(p.noHit){ if(--p.life<=0) P.splice(i,1); continue; } if(p.fan){ if(updFanCat(p)){ P.splice(i,1); continue; } if(p.mode!=='leap') continue; } else { p.x+=p.vx; if(p.vy) p.y+=p.vy; } if(p.g&&!p.fan){ p.vy+=p.g; p.t=(p.t||0)+1; if(p.y>GROUND-12){ for(let k=0;k<8;k++) FX.push({x:p.x+(rnd()-.5)*30,y:GROUND-6,vx:(rnd()-.5)*6,vy:-rnd()*3,life:18,c:'#d8cdb8'}); P.splice(i,1); continue; } } p.r+=0.2;
     if(!p.fan&&(p.x<-60||p.x>W+60||(p.life!==undefined&&--p.life<=0))){ P.splice(i,1); continue; }
     if(p.kind==='elastico'){ if(elStep(p)){ P.splice(i,1); continue; } if(p.ret||p.hitDone) continue; }
+    if(p.elastic){
+      if(Frenchie.stepFist(p,W)){ P.splice(i,1); continue; }
+      if(p.returning) continue;
+    }
     if(p.kind==='frisbee'){ p.vx-=p.dir*0.24; p.y+=Math.sin(p.r*0.5)*0.7; if(Math.sign(p.vx)===-p.dir&&Math.abs(p.x-p.o.x)<36){ P.splice(i,1); continue; } }
     const opp=p.o===G.f1?G.f2:G.f1, bk=p.kind==='bla'?blaK(p):(p.bk||1), box={x0:p.x-20*bk,x1:p.x+20*bk,y0:p.kind==='baracusBelch'?0:p.y-16*bk,y1:p.kind==='baracusBelch'?H:p.y+16*bk};
     if(p.trap){ if(opp.onGround&&!opp.wrapT&&!['ko','down'].includes(opp.state)&&Math.abs(opp.x-p.x)<26){ hit(p.o,opp,p.dmg,5,30,{proj:true,low:true,air:true,launch:true,heavy:true,dirx:opp.x>=p.o.x?1:-1,y:GROUND-30});
@@ -3593,6 +3595,12 @@ function updProj(){
       else if(p.kind==='moneta') hit(p.o,opp,p.dmg,p.big?9:2,p.big?40:24,{proj:true,low:true,air:true,heavy:p.big,launch:p.big,dirx:p.dir,y:p.y}); // la beneficenza non si rifiuta: non si para
       else if(p.kind==='sbuff') hit(p.o,opp,p.dmg,13,34,{proj:true,breath:true,heavy:true,dirx:Math.sign(p.vx),y:p.y});
       else hit(p.o,opp,p.dmg,4,p.kind==='rose'?55:stunK?55:p.kind==='flashMoto'?32:p.sup?30:22,{proj:true,low:p.kind==='rose',breath:p.kind==='flashfoto',dirx:p.sky?p.dir:Math.sign(p.vx),y:p.y});
+      if(p.kind==='frenchieFist'){
+        const guard=opp.state==='block'||opp.state==='cblock';
+        spark(p.x,p.y,guard?'#a7dcff':p.sup?'#ffbf68':'#ffd9a1',guard?8:15);
+        G.shake=Math.max(G.shake,guard?2:p.sup?6:4);
+        if(p.elastic){ Frenchie.retract(p); continue; }
+      }
       if(p.baracusDrop||p.baracusBall||p.kind==='baracusBeat'||p.kind==='baracusPint'){
         const guard=opp.state==='block'||opp.state==='cblock';
         if(p.baracusDrop||p.baracusBall) Baracus.rangedBurst(p,FX,true,guard);
@@ -3639,7 +3647,7 @@ function updProj(){
       if(p.kind==='codice'){ try{ codiceBoomGPT(p.x,p.y); }catch(e){} } if(p.kind==='folder'&&isEvil(p.o)){ try{ evilBoom(p.x,p.y); }catch(e){} } if(p.kind==='codice'&&opp.state==='hit') floatText('SBAM!',opp.x,opp.y-200,'#ffffff',22);
       if(p.kind==='cat'&&opp.state==='hit'){ floatText('MIAO!',opp.x,opp.y-200,'#ffffff',22); if(p.g){ G.shake=Math.max(G.shake,8); for(let k=0;k<6;k++) FX.push({x:p.x,y:p.y,vx:(rnd()-.5)*9,vy:(rnd()-.5)*9,life:14,c:'#ffffff'}); } } // scoppio solo sull'impatto
       if(stunK&&opp.state==='hit'){ opp.dizzy=true; } if(p.fan){ p.mode='back'; p.t=0; p.g=0; continue; } if(p.kind==='elastico'){ if(opp.state==='hit'){ if(!p.sup) floatText('TOING!',opp.x,opp.y-205,'#ffc933',22); if(p.sup){ opp.vy=-8; opp.onGround=false; opp.knock=true; G.shake=Math.max(G.shake,12); try{ auraStart(p.o); }catch(e){} } } if(p.sup) p.hitDone=1; else { p.ret=1; p.vx=-p.dir*16; } continue; } if(p.kind==='timbro'&&opp.state==='hit') floatText('TIMBRATO!',opp.x,opp.y-205,'#ffc933',22); P.splice(i,1); continue; }
-    for(let j=P.length-1;j>=0;j--){ const q=P[j]; if(q!==p&&q.o!==p.o&&!p.g&&!q.g&&!p.trap&&!q.trap&&!q.noHit&&!p.fan&&!q.fan&&Math.abs(q.x-p.x)<34){ /*SPERMA2*/ if(p.kind==='sperma'||q.kind==='sperma'){ if(p.kind==='sperma'&&q.kind==='sperma'){ spark((p.x+q.x)/2,p.y,'#ffffff',14); P.splice(Math.max(i,j),1); P.splice(Math.min(i,j),1); i=P.length; break; } const loser=p.kind==='sperma'?j:i; spark(P[loser].x,P[loser].y,'#ffffff',10); P.splice(loser,1); if(loser===i){ i=P.length; break; } if(j<i) i--; continue; } spark((p.x+q.x)/2,p.y,'#ffffff',14); floatText('SCONTRO!',(p.x+q.x)/2,p.y-50,'#ffffff',15); P.splice(Math.max(i,j),1); P.splice(Math.min(i,j),1); i=P.length; break; } }
+    for(let j=P.length-1;j>=0;j--){ const q=P[j]; if(q!==p&&q.o!==p.o&&!p.g&&!q.g&&!p.trap&&!q.trap&&!q.noHit&&!q.returning&&!p.fan&&!q.fan&&Math.abs(q.x-p.x)<34){ /*SPERMA2*/ if(p.kind==='sperma'||q.kind==='sperma'){ if(p.kind==='sperma'&&q.kind==='sperma'){ spark((p.x+q.x)/2,p.y,'#ffffff',14); P.splice(Math.max(i,j),1); P.splice(Math.min(i,j),1); i=P.length; break; } const loser=p.kind==='sperma'?j:i; spark(P[loser].x,P[loser].y,'#ffffff',10); P.splice(loser,1); if(loser===i){ i=P.length; break; } if(j<i) i--; continue; } spark((p.x+q.x)/2,p.y,'#ffffff',14); floatText('SCONTRO!',(p.x+q.x)/2,p.y-50,'#ffffff',15); P.splice(Math.max(i,j),1); P.splice(Math.min(i,j),1); i=P.length; break; } }
   }
 }
 
@@ -4268,7 +4276,7 @@ function drawSprite(g,F,ox,oy,sc,SP){
   else if(a&&d.spriteKey==='baracus'&&a.type==='sup') im=(early?SP.super1:SP.super2)||im;
   else if(a&&d.spriteKey==='baracus'&&a.type==='ranged') im=(early?SP.caricamentoLancio:(d.lv>=2?SP.lancio:SP.calcio))||im;
   else if(a&&d.spriteKey==='baracus'&&a.type==='sbuff') im=(early?SP.caricamentoSpeciale:SP.speciale)||im;
-  else if(a&&d.spriteKey==='frenchie'&&a.type==='ranged') im=(early?SP.caricapugno:(d.lvSP?SP.lancio:SP.calcio))||im;
+  else if(a&&d.spriteKey==='frenchie'&&a.type==='ranged') im=(early?SP.caricapugno:(P.some(p=>p.o===F&&p.elastic)?SP.elastico:SP.guardia))||im;
   else if(a&&d.spriteKey==='frenchie'&&a.type==='sup') im=(early?SP.super1:SP.super2)||im;
   else if(a&&d.spriteKey==='frenchie'&&a.type==='sbuff') im=(early?SP.parata:SP.speciale)||im;
   else if(a&&d.spriteKey==='giojj'&&a.type==='sbuff') im=(early?SP.caricamentoSpeciale:SP.speciale)||im;
@@ -4508,7 +4516,6 @@ function drawProj(p){
     return;
   }
   if(p.kind==='frenchieFist'){ Frenchie.drawFist(ctx,p); return; }
-  if(p.kind==='ovaleP'&&p.o.def.spriteKey==='frenchie') Frenchie.drawDrop(ctx,p);
   if(Baracus.drawProjectile(ctx,p,H,pazzaImg)) return;
   if(p.kind==='belgianPulse'){ window.BelGian.drawPulse(ctx,p); return; }
   if(p.kind==='sushiMoto'||p.kind==='flashMoto'){ drawMotoProj(ctx,p); return; }
