@@ -1,3 +1,14 @@
 # Lottatori di Strada
 
 Quando il proprietario chiede «lancialo» o «caricalo», pubblica la modifica in entrambi i canali del gioco: il sito GitHub Pages e l’app Android. Verifica che il sito serva la modifica e che l’APK pubblicato la contenga.
+
+## Team a chiamata
+
+Quando si lavora su Lottatori di Strada, il coordinatore attiva il team in `.codex/agents/`. Coinvolge tutti e quattro i ruoli, a turni se necessario, con un mandato proporzionato alla richiesta. Per una chiamata mirata del proprietario attiva il ruolo richiesto.
+
+- `direzione_artistica` valuta la coerenza del gioco e indica i riferimenti di stile.
+- `grafica` verifica gli asset in partita e realizza le modifiche grafiche assegnate.
+- `sviluppo` segue motore, integrazione e modifiche al codice.
+- `collaudo` riproduce difetti e verifica in modo indipendente il risultato delle modifiche.
+
+Per un intervento visivo coinvolgi direzione artistica e grafica. Per una modifica al gioco coinvolgi il collaudo dopo l'implementazione. Le revisioni si svolgono in sola lettura salvo esplicita assegnazione. Assegna a un solo agente ogni file da modificare. Raccogli da ciascun ruolo le prove, le priorità e ciò che resta da verificare. Se la chat non offre i profili personalizzati, usa normali subagenti con il mandato corrispondente letto dal TOML.
