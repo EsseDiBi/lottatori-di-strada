@@ -86,7 +86,17 @@ function saleIco(g,name,x,y,px,col,on){ const M=SALEICO[name], C=on?{X:'#120d22'
 function saleMond(r){ try{ const o=JSON.parse(localStorage.getItem('lds-mond')||'{}')||{}; return o[r.mk||r.spriteKey]||o[stKey(r)]||{}; }catch(e){ return {}; } }
 function saleTrofei(S,M){ M=M||{}; return [['coppa','#c9d2e0','Coppa d\'argento','Torneo vinto a Normale',S.torN>0],['coppa','#ffc933','Coppa d\'oro','Torneo vinto a Difficile',S.torH>0],['corona','#ffc933','Corona','Torneo vinto senza rivincite',S.pul>0],['stella','#3fd6ff','Stella','Un round perfetto, senza un graffio',S.perf>0],['guanto','#ec3a52','Guantone','10 incontri vinti'+(S.w<10?' ('+S.w+'/10)':''),S.w>=10],['sacco','#b0703c','Sacco','10 minuti in sala di allenamento'+(S.tr<600?' ('+Math.floor(S.tr/60)+'/10)':''),S.tr>=600],['mano','#ffc933','Mano d\'Oro','Mondiale degli Schiaffi vinto',M.n>0],['coppa','#b06cff','Coppa spettrale','Evil SDB potenziato battuto dopo il Mondiale',M.evil>0]]; }
 function saleTempo(s){ s=Math.round(s||0); const h=Math.floor(s/3600), m=Math.floor(s%3600/60); return h?h+' h '+m+' min':(m?m+' min':s+' s'); }
-function saleRitr(k){ let u=null; try{ u=portraitOf(k); }catch(e){} if(u) return u; const SP=SPRITES[k]||{}; return (SP.ritratto&&SP.ritratto.src)||(SP.guardia&&SP.guardia.src)||''; }
+function saleRitr(r){
+  const k=r.spriteKey, oscuro=k+'_dark', SP=SPRITES[r.dark&&SPRITES[oscuro]?oscuro:k]||{};
+  return mostriRitr(r)||portraitOf(r.dark&&SPRITES[oscuro]?oscuro:k)||SP.ritratto?.src||SP.guardia?.src||'';
+}
+function salaRitratto(r){
+  const im=new Image(), url=saleRitr(r);
+  im.alt='';
+  if(url) im.src=url;
+  else im.hidden=true;
+  return im;
+}
 function saleNome(k){ const r=ROSTER.find(x=>stKey(x)===k||x.spriteKey===k); if(r) return r.name; const p=PRESETS.find(x=>x.spriteKey===k||x.mk===k); return p?p.base:k; }
 function saleCss(){ if(document.getElementById('saleCss')) return; const st=document.createElement('style'); st.id='saleCss';
   st.textContent='#salaOv{position:fixed;inset:0;z-index:99985;background:#0b0816;color:#f4efe6;overflow:auto;-webkit-overflow-scrolling:touch;font-family:"Chakra Petch","Trebuchet MS",sans-serif}#salaOv[hidden],#salaView[hidden],#trRow[hidden],#trList[hidden]{display:none}'+
@@ -102,7 +112,7 @@ function saleCss(){ if(document.getElementById('saleCss')) return; const st=docu
   '.salaStrip{border:4px solid #120d22;outline:3px solid #ffc933;border-radius:4px;background:#120d22;cursor:pointer;display:block;width:100%;padding:0}.salaStrip img,.salaStrip canvas{width:100%;display:block;height:auto}'+
   '.salaLock{border:3px dashed #3a2f66;border-radius:8px;padding:10px;background:#140f2a;text-align:center;color:#a8a1c9;font-size:14px}.salaLock .q{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}.salaLock .q i{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;max-height:120px;width:100%;background:#1b1436;border:3px solid #2f2650;font:400 40px Bungee,Impact,sans-serif;color:#3a2f66;font-style:normal}.salaLock .q.uno{grid-template-columns:1fr}.salaLock .q.uno i{aspect-ratio:3/1}'+
   '.salaStats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.salaStats div{background:#1b1436;border:2px solid #3a2f66;border-radius:8px;padding:8px 10px}.salaStats b{display:block;font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:22px;color:#ffc933;line-height:1.1}.salaStats span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#a8a1c9}.salaStats small{display:block;font-size:11px;color:#cfc8ea}'+
-  '.salaMini{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}.salaMini button{background:#1b1436;border:3px solid #2f2650;border-radius:6px;padding:2px;cursor:pointer}.salaMini img{width:100%;display:block;image-rendering:pixelated;opacity:.35;filter:grayscale(1)}.salaMini .arg{border-color:#c9d2e0}.salaMini .oro{border-color:#ffc933}.salaMini .arg img,.salaMini .oro img{opacity:1;filter:none}'+
+  '.salaMini{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}.salaMini button{background:#1b1436;border:3px solid #2f2650;border-radius:6px;padding:2px;cursor:pointer}.salaMini img{width:100%;display:block;image-rendering:pixelated;opacity:.35;filter:grayscale(1)}.salaMini .arg{border-color:#c9d2e0}.salaMini .oro{border-color:#ffc933}.salaMini .arg img,.salaMini .oro img,#salaAltri img{opacity:1;filter:none}'+
   '#salaView{position:fixed;inset:0;z-index:99986;background:rgba(6,3,14,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;cursor:pointer;overflow:auto}#salaView img,#salaView canvas{max-width:100%;max-height:62vh;width:auto;height:auto;border:4px solid #ffc933}#salaView ol{max-width:900px;margin:10px auto 0;padding-left:22px;color:#ffc933;font:700 15px "Chakra Petch",sans-serif;line-height:1.4}#salaView p{color:#a8a1c9;font-size:12px;margin:8px 0 0}'+
   '#trList{max-width:560px;margin:4px auto 8px;text-align:left;font-size:13px;max-height:42vh;overflow:auto}#trList div{display:flex;gap:8px;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.12);padding:3px 0}#trList b{color:#ffc933}#trList span{text-align:right;color:#f4efe6}'+
   '@media (max-height:480px){#trList{max-height:30vh;font-size:12px}}@media (max-width:640px){.salaRoom{grid-template-columns:1fr}.salaRoom canvas{max-width:340px;margin:0 auto}}@media (max-height:480px) and (orientation:landscape){.salaRoom{grid-template-columns:minmax(160px,230px) 1fr}}';
@@ -123,14 +133,35 @@ function salaStanza(cv,r,S,T){ const g=cv.getContext('2d'), lo=document.createEl
   q.fillStyle='#120d22'; q.fillRect(6,68,50,5); q.fillStyle='#b0703c'; q.fillRect(7,69,48,3); q.fillStyle='#120d22'; q.fillRect(12,73,3,6); q.fillRect(48,73,3,6);
   T=T||saleTrofei(S); T.forEach((t,i)=>saleIco(q,t[0],9+(i%6)*15,i<6?27:55,1,t[1],t[4]));
   g.imageSmoothingEnabled=false; g.drawImage(lo,0,0,cv.width,cv.height);
-  const SP=SPRITES[r.spriteKey]||{}, im=(S.tor>0&&evOk(SP.vittoria))?SP.vittoria:(evOk(SP.guardia)?SP.guardia:null);
-  if(im){ const sc=Math.min(1.45,175/im.height,150/im.width), w=im.width*sc, h=im.height*sc; g.drawImage(im,250-w/2,196-h,w,h); }
-  g.textAlign='center'; g.font='700 13px "Chakra Petch",sans-serif'; g.fillStyle='#120d22'; g.fillText(String(r.name).toUpperCase(),250,217);
+  g.textAlign='center'; g.font='700 13px "Chakra Petch",sans-serif'; g.fillStyle='#120d22';
+  g.fillText(String(r.name).toUpperCase(),250,217,130);
+  const drawGuardia=(deadline)=>{
+    if(!cv.isConnected||cv.closest('#salaOv').hidden) return;
+    const im=trofeoPose(r)?.guardia;
+    if(evOk(im)){
+      const sc=Math.min(1.45,175/im.height,150/im.width), w=im.width*sc, h=im.height*sc;
+      g.drawImage(im,250-w/2,196-h,w,h);
+    }else if(performance.now()<deadline){
+      setTimeout(()=>drawGuardia(deadline),100);
+    }else{
+      g.fillStyle='#f4efe6';
+      g.fillText('Guardia non disponibile',250,150,128);
+    }
+  };
+  drawGuardia(performance.now()+20000);
 }
+function salaChiave(r){ return r.dark?stKey(r)+'_dark':stKey(r); }
 function salaApri(k){ const o=salaEl(); stLoad(); o.hidden=false; const pick=o.querySelector('#salaPick'), body=o.querySelector('#salaBody'), L=ROSTER.filter(r=>r.spriteKey&&r.spriteKey!=='pm'); if(k===undefined) k=SALE.cur||'*'; SALE.cur=k;
   pick.innerHTML=''; const mk=(key,html,cls)=>{ const b=document.createElement('button'); b.type='button'; b.className=cls+(key===k?' on':''); b.innerHTML=html; b.addEventListener('click',()=>{ try{ ac(); SFX.select(); }catch(e){} salaApri(key); }); pick.appendChild(b); return b; };
-  mk('*','Tutti','tutti'); L.forEach(r=>{ const key=stKey(r), S=SALE.S.f[key]||{}; mk(key,'<img alt="" src="'+saleRitr(r.spriteKey)+'">'+esc(r.name),S.torH>0?'oro':(S.tor>0?'arg':'')); });
-  if(k==='*'){ salaTutti(body,L); } else { const r=L.find(x=>stKey(x)===k)||L[0]; salaUno(body,r); }
+  mk('*','Tutti','tutti');
+  L.forEach(r=>{
+    const key=stKey(r), S=SALE.S.f[key]||{};
+    const button=mk(salaChiave(r),esc(r.name),S.torH>0?'oro':(S.tor>0?'arg':''));
+    button.prepend(salaRitratto(r));
+  });
+  const selected=L.find(r=>salaChiave(r)===k);
+  if(selected) salaUno(body,selected);
+  else salaTutti(body,L);
   const on=pick.querySelector('.on'); if(on&&on.scrollIntoView) try{ on.scrollIntoView({inline:'center',block:'nearest'}); }catch(e){}
   o.scrollTop=0; }
 function salaUno(body,r){ const key=stKey(r), S=stF(key), fk=r.storyKey||r.spriteKey, LT=(TOR.st.lottatori[fk]||TOR.st.lottatori[key]||{}), bio=LT.bio||((typeof EPICA!=='undefined'&&EPICA[fk])?EPICA[fk][0]:'')||r.bio||'';
@@ -149,7 +180,23 @@ function salaTutti(body,L){ const S=SALE.S, R=stReq(), tot={m:0,w:0,ko:0,perf:0,
   const st=[['Incontri',tot.m,''],['Vittorie',tot.w,tot.m?Math.round(100*tot.w/tot.m)+'% degli incontri':''],['K.O. inflitti',tot.ko,''],['Perfect',tot.perf,''],['Tornei vinti',tot.tor,''],['Mondiali vinti',mon,''],['Strisce vinte',strisce,'su '+L.length+' lottatori'],['Tempo in campo',saleTempo(tot.sec),''],['Allenamento',saleTempo(tot.tr),'']];
   body.innerHTML='<h4>La bacheca di tutti</h4><div class="salaStats">'+st.map(x=>'<div><span>'+esc(x[0])+'</span><b>'+esc(String(x[1]))+'</b>'+(x[2]?'<small>'+esc(x[2])+'</small>':'')+'</div>').join('')+'</div>'+
     '<h4>Torneo vinto: '+nT+' su '+R.length+' - a Difficile: '+nH+' su '+R.length+'</h4><div class="salaMini" id="salaMini"></div><h4>La vignetta extra</h4><div id="salaExtra"></div>';
-  const mini=body.querySelector('#salaMini'); R.forEach(k=>{ const x=S.f[k]||{}, b=document.createElement('button'); b.type='button'; b.className=x.torH>0?'oro':(x.tor>0?'arg':''); b.title=saleNome(k); b.setAttribute('aria-label',saleNome(k)); b.innerHTML='<img alt="" src="'+saleRitr(k)+'">'; b.addEventListener('click',()=>{ const r=L.find(q=>stKey(q)===k); if(r) salaApri(k); }); mini.appendChild(b); });
+  const perChiave=new Map(L.filter(r=>!r.dark).map(r=>[stKey(r),r]));
+  const aggiungi=(griglia,r)=>{
+    const k=stKey(r), x=S.f[k]||{}, b=document.createElement('button');
+    b.type='button'; b.className=x.torH>0?'oro':(x.tor>0?'arg':'');
+    b.title=r.name; b.setAttribute('aria-label',r.name);
+    b.appendChild(salaRitratto(r));
+    b.addEventListener('click',()=>salaApri(salaChiave(r)));
+    griglia.appendChild(b);
+  };
+  const mini=body.querySelector('#salaMini');
+  R.forEach(k=>{ if(perChiave.has(k)) aggiungi(mini,perChiave.get(k)); });
+  const altri=L.filter(r=>r.dark||!R.includes(stKey(r)));
+  if(altri.length){
+    mini.insertAdjacentHTML('afterend','<h4>Altri lottatori disponibili</h4><div class="salaMini" id="salaAltri"></div>');
+    const griglia=body.querySelector('#salaAltri');
+    altri.forEach(r=>aggiungi(griglia,r));
+  }
   const E=body.querySelector('#salaExtra');
   if(ex){ const mkc=()=>{ const c=document.createElement('canvas'); c.width=W; c.height=H; try{ drawExtra(999,c.getContext('2d')); }catch(e){} return c; }; const b=document.createElement('button'); b.type='button'; b.className='salaStrip'; b.setAttribute('aria-label','Guarda la vignetta extra a tutto schermo'); b.appendChild(mkc()); b.addEventListener('click',()=>salaVedi(mkc(),[])); E.appendChild(b); const ti=finImg('tutti'); if(!evOk(ti)) ti.addEventListener('load',()=>{ if(b.isConnected){ b.innerHTML=''; b.appendChild(mkc()); } }); }
   else E.innerHTML='<div class="salaLock"><div class="q uno"><i>?</i></div>Vinci il Torneo a Difficile con tutti i '+R.length+' lottatori: mancano '+(R.length-nH)+'. Bordo oro: fatto. Bordo argento: vinto, ma non a Difficile.</div>'; }

@@ -5,9 +5,79 @@
   const form = 'frenchie_uniforme';
   const arena = 'parigi-cartapesta';
   const background = 'img/arene/parigi-cartapesta.png';
+  // Shared colour ramps for both outfits, the stretch sprites and the Hydra fist.
+  const palette = [
+    // Outlines and dark textiles.
+    0x121019,0x211c2b,0x30293b,0x453951,0x594965,0x745f7e,0x947d94,
+    0x1d2138,0x292d4b,0x373d61,0x4b547e,0x636e98,0x818bb1,
+    0x32304e,0x493866,0x654e8a,0x866cac,0xa18ab9,
+    // Skin, leather and gold details.
+    0x38211b,0x553022,0x754028,0x955331,0xb7693c,0xcf8250,
+    0xe59a60,0xf5af73,0xf6c48c,0xf7d7a6,0xf8e2bc,
+    0x6a462a,0x926237,0xb78549,0xd4a45f,0xecc17a,0xf2d295,
+    // Scarlet trim, cool whites and cream fabric.
+    0x3c1628,0x622136,0x8e2832,0xb93b39,0xd34d41,0xe66a58,0xf0927c,
+    0x645c71,0x837a8d,0xa698a5,0xc0adba,0xdacabf,0xece0d4,0xf7ede1,
+    0x83705b,0xa58c6d,0xc5a783,0xdfc19a,0xf1d5ae,0xf7e5c4
+  ].map(colour=>[colour>>16,(colour>>8)&255,colour&255]);
+  const paletteIndex = new Int16Array(32*32*32).fill(-1);
+
+  function paletteColour(r,g,b) {
+    // All poses use the same lookup, including pixels on separately drawn arms.
+    const key=((r>>3)<<10)|((g>>3)<<5)|(b>>3);
+    if(paletteIndex[key]===-1){
+      const red=((key>>10)<<3)+4, green=(((key>>5)&31)<<3)+4, blue=((key&31)<<3)+4;
+      let best=Infinity;
+      for(let i=0;i<palette.length;i++){
+        const [pr,pg,pb]=palette[i];
+        const distance=2*(red-pr)**2+4*(green-pg)**2+3*(blue-pb)**2;
+        if(distance<best){ best=distance; paletteIndex[key]=i; }
+      }
+    }
+    return palette[paletteIndex[key]];
+  }
+
+  function paintSprites(ctx,width,height) {
+    const pixels=ctx.getImageData(0,0,width,height);
+    const out=pixels.data, source=new Uint8ClampedArray(out);
+    const row=width*4, neighbors=[-row-4,-row,-row+4,-4,4,row-4,row,row+4];
+    for(let y=0;y<height;y++) for(let x=0;x<width;x++){
+      const i=(y*width+x)*4;
+      if(!source[i+3]) continue;
+      const r=source[i],g=source[i+1],b=source[i+2];
+      let red=r*2,green=g*2,blue=b*2,count=2;
+      if(x>0&&x<width-1&&y>0&&y<height-1){
+        // Fold small texture variations into the local colour, preserving hard edges.
+        for(const offset of neighbors){
+          const n=i+offset;
+          if(source[n+3]!==source[i+3]) continue;
+          if(Math.max(Math.abs(r-source[n]),Math.abs(g-source[n+1]),Math.abs(b-source[n+2]))>38) continue;
+          red+=source[n]; green+=source[n+1]; blue+=source[n+2]; count++;
+        }
+      }
+      const [pr,pg,pb]=paletteColour(red/count,green/count,blue/count);
+      out[i]=pr; out[i+1]=pg; out[i+2]=pb;
+    }
+    ctx.putImageData(pixels,0,0);
+  }
+
   function loadArt(name) {
-    const image = new Image();
-    image.src = 'img/frenchie/'+name+'.png';
+    const image = new Image(), source = new Image();
+    source.onload=()=>{
+      try{
+        const canvas=document.createElement('canvas');
+        canvas.width=source.naturalWidth;
+        canvas.height=source.naturalHeight;
+        const ctx=canvas.getContext('2d',{willReadFrequently:true});
+        ctx.drawImage(source,0,0);
+        paintSprites(ctx,canvas.width,canvas.height);
+        image.src=canvas.toDataURL();
+      }catch(error){
+        console.warn('Palette Frenchie',error);
+        image.src=source.src;
+      }
+    };
+    source.src='img/frenchie/'+name+'.png';
     return image;
   }
   const fist = loadArt('pugno-hydra');
@@ -157,5 +227,5 @@
     image.src=background;
   }
 
-  root.Frenchie={key,form,arena,stats,preset,moves,pack,evolve,tune,startFist,stepFist,retract,hydra,drawFist,registerArena};
+  root.Frenchie={key,form,arena,stats,preset,moves,pack,evolve,tune,paintSprites,startFist,stepFist,retract,hydra,drawFist,registerArena};
 })(window);
