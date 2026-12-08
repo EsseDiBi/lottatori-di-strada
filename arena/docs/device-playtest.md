@@ -6,8 +6,17 @@ Autore ChatGPT, 7 dicembre 2026. **Protocollo non ancora eseguito su dispositivo
 
 - Usare un checkout completo e pulito del candidato approvato per il test. Annotare `git rev-parse HEAD` e `git status --porcelain`; se il checkout non è pulito, non attribuire i risultati allo SHA.
 - Usare un computer e un telefono sulla stessa rete locale privata autorizzata. Individuare l'IPv4 privata del computer (ad esempio 192.168.x.x) con ipconfig su Windows o ip addr su Linux. Non modificare firewall, router o policy di rete per aggirare un blocco.
-- Dalla radice del repository sul computer: `python3 -m http.server 8000 --bind IP_PRIVATO` (sostituire IP_PRIVATO; su Windows, se necessario, usare `py -3` invece di python3). Sul telefono, aprire `http://IP_PRIVATO:8000/arena/` con il browser nativo. Non usare tunnel, port forwarding, server pubblici o dati di terzi. Terminare il server con Ctrl+C a fine prova.
-- Se la pagina non si carica, annotare errore e condizioni di rete come BLOCCATO; non chiamarlo difetto del gioco. Non alterare policy. Evitare cache vecchia: nuova sessione privata o ricarica completa, e verificare che il server serva il checkout scelto.
+- Non servire la radice del repository sulla LAN: il server Python non esclude automaticamente `.git`, documenti o altri file. Preparare una cartella temporanea nuova e vuota, esterna al checkout, e un archivio ZIP esterno a tale cartella. Dalla radice del checkout, sostituire FULL_SHA con lo SHA completo verificato, PERCORSO_ZIP con il percorso assoluto dell'archivio e CARTELLA_EXPORT con quello della cartella vuota (mantenere le virgolette):
+
+```sh
+git archive --format=zip --output="PERCORSO_ZIP" FULL_SHA arena/index.html arena/game.mjs arena/engine.mjs arena/touch.mjs arena/render.mjs arena/terrain.mjs arena/terrain-path.mjs
+python3 -m zipfile -e "PERCORSO_ZIP" "CARTELLA_EXPORT"
+python3 -m http.server 8000 --bind IP_PRIVATO --directory "CARTELLA_EXPORT"
+```
+
+- L'elenco dei sette file corrisponde al prototipo verificato su ce6166c: prima di un test futuro controllare eventuali nuove dipendenze/asset runtime e includere soltanto quelli necessari e autorizzati. Se un comando fallisce, fermarsi. Su Windows si può usare `py -3` invece di `python3`. Sostituire IP_PRIVATO con l'indirizzo privato autorizzato. Verificare che siano raggiungibili solo i file esportati: `/arena/` deve rispondere, `/.git/config` e un file del checkout non esportato devono restituire 404. La rete deve essere privata e fidata: http.server non autentica i client e non cifra il traffico.
+- Sul telefono aprire `http://IP_PRIVATO:8000/arena/` con il browser nativo. Non usare tunnel, port forwarding, server pubblici o dati di terzi. Terminare il server con Ctrl+C a fine prova; rimuovere soltanto l'archivio e la cartella temporanea creati per questo test.
+- Se la pagina non si carica, annotare errore e condizioni di rete come BLOCCATO; non chiamarlo difetto del gioco. Non alterare policy. Evitare cache vecchia: nuova sessione privata o ricarica completa, e verificare che il server serva la cartella esportata dallo SHA scelto.
 - Registrare marca/modello, OS/versione, browser/versione, orientamento, dimensione schermo/viewport se disponibile, data/ora, SHA e operatore. Android/Chrome e iPhone/Safari sono due configurazioni distinte: non inferire l'una dall'altra.
 
 ## 2. Casi manuali
@@ -42,3 +51,7 @@ Un dispositivo supera questa checklist solo se tutti i dodici casi sono PASS con
 ## 4. Stato al 7 dicembre 2026
 
 Nessun dispositivo fisico utilizzato in questa sessione. Confermata compatibilità dei cinque test di touch-events.test.mjs (ramo P4-CANCEL-QA b7dee79) con game.mjs e touch.mjs del ramo P5 integrato c95b6a9: Node 22.16.0 nativo, 5/5 PASS, tre hash Git identici. È un harness DOM simulato, non prova del browser o del telefono. Chromium locale di ChatGPT bloccato in preflight su pagina HTTP elementare con ERR_BLOCKED_BY_ADMINISTRATOR. Vera ha documentato gate P5 e smoke browser nel checkpoint del 7/12 12:55; la prova fisica resta esplicitamente aperta.
+
+## 5. Revisione del protocollo — 8 dicembre 2026
+
+ChatGPT, P4-DEVICE-PROTOCOL: riscontro su repository sintetico con Git e Python nativi. Il server della radice restituiva HTTP 200 per un file fittizio `.git/config`, anche tramite `/arena/../.git/config`. L'esportazione da SHA dei soli sette file runtime ha conservato 7/7 contenuti; sul server loopback della cartella esportata, 12/12 risposte attese (8 HTTP 200, 4 HTTP 404 per file esclusi). Nessun accesso a dati reali, nessuna esposizione in LAN, nessun browser del gioco o telefono fisico. Controllo degli import statici del prototipo ce6166c: index → game → engine/touch/render, engine → terrain/terrain-path, terrain-path → terrain; nessun asset esterno rilevato nei file letti. Il protocollo è consegnato per revisione Vera, non è un gate superato su hardware reale.
