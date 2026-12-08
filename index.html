@@ -301,6 +301,9 @@ kbd{font-family:var(--font-u);font-weight:700;color:var(--fg);background:var(--i
 .acts .bk{right:0;bottom:30%;width:45%;aspect-ratio:1;background:rgba(236,58,82,.32);border-color:rgba(18,13,34,.45);font-size:clamp(14px,2.4vw,22px)}
 .acts .bs,.acts .bz{bottom:108%;width:42%;aspect-ratio:1;font-size:clamp(10px,1.7vw,15px)}
 .acts .bs{right:0;background:rgba(151,94,232,.88)}
+.acts .bs[aria-disabled=true]{background:#302747}
+.spec-time{display:block;font:700 .8em system-ui,sans-serif;color:#fff;pointer-events:none}
+.spec-time[hidden]{display:none}
 .acts .bz{left:0;background:rgba(35,144,122,.9)}
 .acts .bx{display:none;left:29%;bottom:180%;width:42%;aspect-ratio:1;background:rgba(255,201,51,.92);font-size:clamp(9px,1.5vw,13px)}
 .acts .bx.ready{display:block;animation:supready .5s ease-in-out infinite alternate}
@@ -433,7 +436,7 @@ body.coarse .acts .bx{width:44%}
       <div class="row"><button class="btn" id="resumeBtn">Riprendi</button><button class="btn ghost" id="quitBtn">Torna alla scelta</button></div>
       <div class="row"><button class="btn ghost small bMusic" type="button">Musica: sì</button><button class="btn ghost small bMute" type="button">Audio: sì</button></div>
       <details class="touch-guide"><summary>Mosse e comandi touch</summary>
-        <p><b>P</b> pugno, <b>C</b> calcio, <b>DIST</b> mossa a distanza, <b>SPEC</b> speciale. In salto, tocca P o C per attaccare.</p>
+        <p><b>P</b> pugno, <b>C</b> calcio, <b>DIST</b> mossa a distanza, <b>SPEC</b> speciale, pronta dopo 6 secondi dalla fine del colpo. In salto, tocca P o C per attaccare.</p>
         <p>Giù + P per il montante, giù-indietro + P per il pugno basso, giù + C per lo sgambetto. Da vicino, avanti o indietro + P per la presa. Indietro per parare, giù-indietro per la parata bassa.</p>
         <p>A barra piena, <b>SUPER</b> lancia la super. Giù + SUPER attiva l’evoluzione se disponibile.</p>
       </details>
@@ -445,7 +448,7 @@ body.coarse .acts .bx{width:44%}
     <div class="pad" id="pad" hidden>
       <div class="stick" id="stick" aria-label="Croce direzionale: appoggia il pollice sulla direzione"><svg class="dpad" viewBox="0 0 100 100" aria-hidden="true"><rect class="arm" id="dU" x="34" y="3" width="32" height="36" rx="6"/><rect class="arm" id="dD" x="34" y="61" width="32" height="36" rx="6"/><rect class="arm" id="dL" x="3" y="34" width="36" height="32" rx="6"/><rect class="arm" id="dR" x="61" y="34" width="36" height="32" rx="6"/><rect class="mid" x="33" y="33" width="34" height="34"/><path class="tri" d="M50 10l8 11h-16zM50 90l8-11h-16zM10 50l11-8v16zM90 50l-11-8v16z"/></svg><i id="knob"></i></div>
       <div class="acts">
-        <button data-k="p" class="bp">P</button><button data-k="k" class="bk">C</button><button data-k="z" class="bz" type="button" aria-label="Mossa a distanza">DIST</button><button data-k="s" class="bs" type="button" aria-label="Speciale">SPEC</button><button data-k="x" class="bx">SUPER</button>
+        <button data-k="p" class="bp">P</button><button data-k="k" class="bk">C</button><button data-k="z" class="bz" type="button" aria-label="Mossa a distanza">DIST</button><button data-k="s" class="bs" type="button" aria-label="Speciale">SPEC<span class="spec-time" aria-hidden="true" hidden></span></button><button data-k="x" class="bx">SUPER</button>
       </div>
       <button class="mpause" id="mPause" type="button" aria-label="Pausa">II</button><div class="padhint off" id="padHint">DIST per la mossa a distanza. SPEC per la speciale.</div>
     </div>
@@ -453,7 +456,7 @@ body.coarse .acts .bx{width:44%}
   <div class="legend">
     <div><h3>Giocatore 1</h3><p><kbd>A</kbd> <kbd>D</kbd> muovi, <kbd>W</kbd> salta, <kbd>S</kbd> abbassati. <kbd>F</kbd> pugno, <kbd>G</kbd> calcio, <kbd>R</kbd> super, <kbd>E</kbd> speciale, <kbd>Q</kbd> a distanza. Contro il computer valgono anche le frecce.</p></div>
     <div><h3>Controller</h3><p>Levetta o croce per muovere. <kbd>A</kbd> pugno, <kbd>B</kbd> calcio, <kbd>X</kbd> speciale, <kbd>Y</kbd> a distanza, dorsali super, <kbd>Start</kbd> pausa. Nei menu: croce per scegliere, <kbd>A</kbd> conferma, <kbd>B</kbd> indietro. Con due controller in Due giocatori, il secondo muove il Giocatore 2.</p></div><div><h3>Giocatore 2</h3><p>Frecce per muovere. <kbd>K</kbd> pugno, <kbd>L</kbd> calcio, <kbd>I</kbd> a distanza, <kbd>O</kbd> speciale, <kbd>P</kbd> super.</p></div>
-    <div><h3>Tecnica</h3><p>Combo: pugno, pugno, calcio, tutti a segno. Giù poi avanti + pugno: a distanza. Giù poi indietro + calcio: speciale. Giù + pugno: montante. Giù-indietro + pugno: pugno basso. Giù + calcio: sgambetto. Pugno o calcio in salto: attacco aereo. Avanti o indietro + pugno da vicino: presa. A barra piena, Super per la super oppure giù + Super per evolvere. Indietro para in piedi, giù-indietro para bassi: lo sgambetto si para solo bassi. La parata annulla gli attacchi a distanza. <kbd>Esc</kbd> pausa.</p></div>
+    <div><h3>Tecnica</h3><p>Combo: pugno, pugno, calcio, tutti a segno. Giù poi avanti + pugno: a distanza. Giù poi indietro + calcio: speciale. Giù + pugno: montante. Giù-indietro + pugno: pugno basso. Giù + calcio: sgambetto. Pugno o calcio in salto: attacco aereo. Avanti o indietro + pugno da vicino: presa. A barra piena, Super per la super oppure giù + Super per evolvere. Indietro para in piedi, giù-indietro para bassi: lo sgambetto si para solo bassi. La speciale si ricarica in 6 secondi dalla fine della mossa. La parata annulla gli attacchi a distanza. <kbd>Esc</kbd> pausa.</p></div>
   </div>
 </section>
 </div>
@@ -3157,7 +3160,20 @@ function schedMusic(){ if(!AC||!MUSIC.id) return; const th=THEMES[MUSIC.id], son
 const BTN=['left','right','up','down','p','k','s','x','z'];
 const held=[{},{}]; let press=[{},{}];
 const MAP1={KeyA:'left',KeyD:'right',KeyW:'up',KeyS:'down',KeyF:'p',KeyG:'k',KeyR:'x',KeyE:'s',KeyQ:'z'};
-const PADX=document.querySelector('#pad .bx'); const VIB=!!(navigator.vibrate&&window.matchMedia&&matchMedia('(pointer: coarse)').matches);
+const PADX=document.querySelector('#pad .bx');
+const PADS=document.querySelector('#pad .bs'), PADS_TIME=PADS.querySelector('.spec-time');
+let padSpecialStatus;
+function paintSpecialButton(status){
+  if(status===padSpecialStatus) return;
+  padSpecialStatus=status;
+  const text=status<0?'In uso':status>0?status+' s':'';
+  PADS_TIME.textContent=text;
+  PADS_TIME.hidden=!text;
+  if(text) PADS.setAttribute('aria-disabled','true');
+  else PADS.removeAttribute('aria-disabled');
+  PADS.setAttribute('aria-label',status<0?'Speciale in corso':status>0?'Speciale pronta tra '+status+' secondi':'Speciale');
+}
+ const VIB=!!(navigator.vibrate&&window.matchMedia&&matchMedia('(pointer: coarse)').matches);
 const MAP2={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',KeyK:'p',KeyL:'k',KeyI:'z',KeyO:'s',KeyP:'x',Numpad1:'p',Numpad2:'k',Numpad4:'z',Numpad5:'s',Numpad0:'x'};
 let scr='title', G=null;
 function target(code){ if(MAP1[code]) return [0,MAP1[code]]; if(MAP2[code]) return [G&&G.mode==='cpu'?0:1,MAP2[code]]; return null; }
@@ -3367,6 +3383,26 @@ function drawGrillotalpaTitle(g,t){
   drawGrillotalpaImage(g,'scritta',x,t.y,width,Math.min(1,t.life/10));
 }
 
+const SPECIAL_RECHARGE=6*60;
+function syncSpecial(f){
+  if(f.specialAttack&&f.atk!==f.specialAttack){
+    f.specialAttack=null;
+    f.specialReadyTick=G.tick+SPECIAL_RECHARGE;
+  }
+}
+function canSpecial(f){
+  return !f.specialAttack&&G.tick>=(f.specialReadyTick||0);
+}
+function specialStatus(f){
+  if(f.specialAttack) return -1;
+  return Math.max(0,Math.ceil(((f.specialReadyTick||0)-G.tick)/60));
+}
+function startSpecial(f){
+  const before=f.atk;
+  startAtk(f,f.def.spType);
+  // Rileva l'attacco anche se un lottatore lo traduce in un altro tipo.
+  if(f.atk&&f.atk!==before) f.specialAttack=f.atk;
+}
 function startAtk(f,type){
   const mv=Object.assign({},MOVES[type==='sup'&&f.def.superRage?'blas':type]); if((type==='punch'||type==='kick')&&f.def.quick) mv.s=Math.max(2,mv.s-f.def.quick); if(type==='nuoto'&&f.def.hot) mv.r+=6; if(type==='piroetta') mv.r+=6;
   if(isGrillotalpa(f,type)) Object.assign(mv,{s:34,a:7,r:23});
@@ -3435,17 +3471,17 @@ function updFighter(f,o,inp){
   const recentDown=inp.down||f.dirs.some(e=>e.d[0]==='D'&&f.t-e.t<=16);
   const wantEvo=inp.pX&&inp.down&&f.meter>=100&&formeCan(f); const wantSup=inp.pX&&f.meter>=100&&!wantEvo;
   const wantR=inp.pZ||(inp.pP&&hf&&recentDown);
-  const wantSp=inp.pS||(inp.pK&&hb&&recentDown);
+  const wantSp=(inp.pS||(inp.pK&&hb&&recentDown))&&canSpecial(f);
   const wantU=inp.pU||(inp.pP&&inp.down&&!hf&&!hb); if(inp.pP) f.lastP=f.t; if(inp.pK) f.lastK=f.t;
   const threat=(o.atk&&(!['special','ranged','arringa'].includes(o.atk.type)||o.def.spriteKey==='pappy'))||P.some(p=>p.o===o&&Math.abs(p.x-f.x)<300);
   f.guard=false;
   if(f.stun>0){ f.stun--; if(f.onGround) f.vx*=0.82; if(f.stun===0){ f.dizzy=false; f.state=f.onGround?'idle':'jump'; } }
   else if(f.atk){
     const a=f.atk,m=a.m; a.f++;
-    if((a.type==='punch'||a.type==='kick')&&a.f<=3&&!a.chain&&(wantSp||wantR)&&!projOf(f)){ f.dirs=[]; startAtk(f,wantR?'ranged':f.def.spType); } // P+C insieme (telefono): il colpo appena partito diventa la speciale
+    if((a.type==='punch'||a.type==='kick')&&a.f<=3&&!a.chain&&(wantSp||wantR)&&!projOf(f)){ f.dirs=[]; if(wantR) startAtk(f,'ranged'); else startSpecial(f); } // P+C insieme (telefono): il colpo appena partito diventa la speciale
     else if(a.landed&&a.type==='punch'&&!a.next&&a.f>=m.s+m.a&&(a.chain||1)<3&&(((a.chain||1)===1&&(f.lastP||-99)>a.t0&&f.t-f.lastP<=12)||(a.chain===2&&(f.lastK||-99)>a.t0&&f.t-f.lastK<=12))){ // combo: pugno, pugno, calcio a segno, sempre più veloce
       const n=(a.chain||1)+1; a.next=1; startAtk(f,n===3?'kick':'punch'); const b=f.atk; b.chain=n; b.m.s=Math.max(2,b.m.s-(n===3?2:1)); b.m.r=Math.max(4,b.m.r-3); if(n===3){ b.m.dmg*=1.35; b.m.kb+=4; b.m.stun+=8; } G.comboT=100; }
-    else if(a.hit&&['punch','kick','cpunch'].includes(a.type)&&a.f>m.s+m.a&&(wantSp||wantR||wantU)&&!projOf(f)){ f.dirs=[]; startAtk(f,wantU?'rise':wantR?'ranged':f.def.spType); }
+    else if(a.hit&&['punch','kick','cpunch'].includes(a.type)&&a.f>m.s+m.a&&(wantSp||wantR||wantU)&&!projOf(f)){ f.dirs=[]; if(wantU||wantR) startAtk(f,wantU?'rise':'ranged'); else startSpecial(f); }
     else if(a.type==='ranged'&&f.def.spriteKey==='pappy'){} // Lo scavo usa movimento e collisioni del lottatore.
     else if((a.type==='special'||a.type==='ranged')&&a.f===m.s){ if(a.type==='ranged'&&f.def.traitor&&rnd()<0.5) quip(f,['Smack!','Per te, amore.','Un bacino...']); if(a.type==='ranged'&&f.def.spriteKey==='marlav'){ bountyCall(f,o); } else if(a.type==='ranged'&&f.def.rangedKind==='cat'){ spawnCat(f,(f.catN=(f.catN||0)+1)%2); } else if(a.type==='ranged'&&f.def.spriteKey==='jj'&&typeof jjRoseRanged==='function') jjRoseRanged(f); else spawnProj(f); }
     else if(a.type==='arringa'&&a.f>m.s&&(a.f-m.s)%7===1&&a.n<6){ spawnBla(f,a.n++); }
@@ -3564,7 +3600,7 @@ function updFighter(f,o,inp){
     if(wantEvo) formeUp(f); else if(wantSup) startAtk(f,'sup');
     else if(wantU){ f.dirs=[]; startAtk(f,'rise'); }
     else if(wantR&&!projOf(f)){ f.dirs=[]; startAtk(f,'ranged'); }
-    else if(wantSp&&!projOf(f)){ f.dirs=[]; startAtk(f,f.def.spType); }
+    else if(wantSp&&!projOf(f)){ f.dirs=[]; startSpecial(f); }
     else if(inp.pP&&close&&(hf||hb)&&!recentDown) startAtk(f,'throw');
     else if(inp.pP) startAtk(f,inp.down?'cpunch':'punch');
     else if(inp.pK) startAtk(f,inp.down?'sweep':'kick');
@@ -4028,7 +4064,7 @@ function updFx(){
 function aiInput(f,o){
   const c=(G&&G.aiC)||DIFF[G.diff], inp=EMPTY(), /*MONAI1*/ A=f.ai, dx=o.x-f.x, dist=Math.abs(dx), tw=dx>0?'right':'left', aw=dx>0?'left':'right';
   if(f.atk&&f.atk.landed&&f.atk.type==='punch'&&(f.atk.chain||1)<3&&rnd()<c.react*0.09){ if((f.atk.chain||1)===1) inp.pP=true; else inp.pK=true; return inp; } // il computer usa la combo
-  if(f.atk&&f.atk.hit&&(f.atk.type==='punch'||f.atk.type==='kick')&&rnd()<c.react*0.12){ inp.pS=true; return inp; }
+  if(f.atk&&f.atk.hit&&(f.atk.type==='punch'||f.atk.type==='kick')&&canSpecial(f)&&rnd()<c.react*0.12){ inp.pS=true; return inp; }
   if(A.hold>0){ A.hold--; Object.assign(inp,A.act); return inp; }
   A.act={};
   const inc=P.find(p=>p.o===o&&Math.sign(f.x-p.x)===Math.sign(p.vx)&&Math.abs(f.x-p.x)<240);
@@ -4046,9 +4082,9 @@ function aiInput(f,o){
   if(dist>95){
     const r=rnd(); if(r<0.012*c.agg){ inp.up=true; inp[tw]=true; return inp; }
     if(r<0.02*c.agg&&!projOf(f)){ if(f.def.spriteKey==='frenchie'){
-      if(dist>160&&f.meter<=92&&!threat&&rnd()<.3) inp.pS=true;
+      if(dist>160&&f.meter<=92&&!threat&&canSpecial(f)&&rnd()<.3) inp.pS=true;
       else inp.pZ=true;
-    } else if(dist<300&&rnd()<0.6) inp.pS=true; else inp.pZ=true; return inp; }
+    } else if(dist<300&&canSpecial(f)&&rnd()<0.6) inp.pS=true; else inp.pZ=true; return inp; }
     A.act={[tw]:true}; A.hold=4+(rnd()*8|0); Object.assign(inp,A.act); return inp;
   }
   const r=rnd();
@@ -4169,7 +4205,7 @@ function resetRound(){ ORST.length=0; BTY.length=0; MLX.length=0; RBX.length=0; 
     if(new URLSearchParams(location.search).get('forma')==='rugby') formeUp(G.f1);
     G.f1.meter=100;
   }
-  if(!G.stage) G.stage=(sel.stage==='casuale'||!stOpen(sel.stage))?pick(Object.keys(STAGES).filter(stOpen)):sel.stage;/**/ buildBg(G.stage); playMusic(G.stage); P.length=0; FX.length=0; TX.length=0; G.timer=99; G.tick=0; G.phase='intro'; G.phaseT=0; G.winner=-1; press=[{},{}];
+  if(!G.stage) G.stage=(sel.stage==='casuale'||!stOpen(sel.stage))?pick(Object.keys(STAGES).filter(stOpen)):sel.stage;/**/ buildBg(G.stage); playMusic(G.stage); P.length=0; FX.length=0; TX.length=0; G.timer=99; G.tick=0; paintSpecialButton(0); G.phase='intro'; G.phaseT=0; G.winner=-1; press=[{},{}];
 }
 function endRound(w,how){
   G.phase='end'; G.phaseT=0; G.winner=w; const fs=[G.f1,G.f2];
@@ -4313,7 +4349,7 @@ function step(){
     if(G.phaseT===16){ SFX.heavy(); G.shake=14; } if(G.phaseT===44||G.phaseT===100) SFX.select();
     if(G.phaseT>=215||(sk&&G.phaseT>24)){ G.phase='intro'; G.phaseT=0; G.shake=0; } return; }
   let i1=EMPTY(), i2=EMPTY();
-  if(G.phase==='fight'){ i1=readInput(0); i2=G.mode==='cpu'?aiInput(G.f2,G.f1):readInput(1); } else press=[{},{}];
+  if(G.phase==='fight'){ syncSpecial(G.f1); syncSpecial(G.f2); i1=readInput(0); i2=G.mode==='cpu'?aiInput(G.f2,G.f1):readInput(1); } else press=[{},{}];
   if(G.phase==='intro'){
     if(G.phaseT===1){ const fin=G.wins[0]===1&&G.wins[1]===1; banner(fin?'FINAL ROUND':'ROUND '+G.round,'','#ffc933',70); SFX.round(); }
     if(G.phaseT===76){ banner('FIGHT!','','#ff5a4a',46); SFX.fight(); announce('Fight!'); }
@@ -4329,7 +4365,14 @@ function step(){
   checkHits(first,second); checkHits(second,first); updProj();
   for(const f of [G.f1,G.f2]) if(f.dhp>f.hp) f.dhp=Math.max(f.hp,f.dhp-0.6);
   if(G.phase==='fight'){
-    G.tick++; if(G.tick%60===0&&G.timer>0) G.timer--; if(G.comboT>0) G.comboT--; MUSIC.tempo=(G.f1.hp<30||G.f2.hp<30||G.timer<=15||G.comboT>0)?1.12:1; if(PADX) PADX.classList.toggle('ready',G.f1.meter>=100); // musica più veloce quando si rischia
+    G.tick++;
+    syncSpecial(G.f1); syncSpecial(G.f2);
+    paintSpecialButton(specialStatus(G.f1));
+    if(ONL.role==='host'&&ONL.conn?.open){
+      const status=specialStatus(G.f2);
+      if(ONL.special!==status){ ONL.special=status; onlSend({t:'spec',status}); }
+    }
+    if(G.tick%60===0&&G.timer>0) G.timer--; if(G.comboT>0) G.comboT--; MUSIC.tempo=(G.f1.hp<30||G.f2.hp<30||G.timer<=15||G.comboT>0)?1.12:1; if(PADX) PADX.classList.toggle('ready',G.f1.meter>=100); // musica più veloce quando si rischia
     const k1=G.f1.hp<=0,k2=G.f2.hp<=0;
     if(k1||k2) endRound(k1&&k2?-1:(k1?1:0),'ko');
     else if(G.timer<=0) endRound(G.f1.hp===G.f2.hp?-1:(G.f1.hp>G.f2.hp?0:1),'time');
@@ -5303,6 +5346,14 @@ function drawHUD(){
   ctx.textAlign='left'; ctx.strokeText(n1,50,y+44); ctx.fillText(n1,50,y+44);
   ctx.textAlign='right'; ctx.strokeText(n2,W-50,y+44); ctx.fillText(n2,W-50,y+44);
   for(const [f,px] of [[G.f1,6],[G.f2,W-46]]){ const SP=(f._fd&&f._fd.length>1)?(SPRITES[f._fd[0].spriteKey]||rosaSP(f)):dioSP(f,rosaSP(f)); /*RITRBASE1 NOMEFISSO1: in alto sempre il lottatore di base*/ if(SP&&SP.ritratto&&SP.ritratto.complete){ ctx.fillStyle='#ffc933'; ctx.fillRect(px-2,y-4,44,44); ctx.imageSmoothingEnabled=false; ctx.drawImage(spriteLottatore(SP.ritratto,chiaveStile(f.def)),px,y-2,40,40); ctx.imageSmoothingEnabled=true; } }
+  ctx.font='700 14px '+FU; ctx.fillStyle='#f4efe6';
+  for(const [f,x,align] of [[G.f1,50,'left'],[G.f2,W-50,'right']]){
+    const status=specialStatus(f);
+    if(!status) continue;
+    const label=status<0?'SPEC IN USO':'SPEC '+status+' s';
+    ctx.textAlign=align;
+    ctx.strokeText(label,x,y+65); ctx.fillText(label,x,y+65);
+  }
   for(let i=0;i<2;i++){ for(const [side,bx] of [[0,50+bw-14-i*22],[1,W-50-bw+14+i*22]]){ ctx.beginPath(); ctx.arc(bx,y+40,7,0,7); ctx.fillStyle=G.wins[side]>i?'#ffc933':'#2a2045'; ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle='#120d22'; ctx.stroke(); } }
   for(const [f,x,rev] of [[G.f1,50,false],[G.f2,W-50-220,true]]){
     const yy=H-34, full=f.meter>=100;
@@ -5876,7 +5927,7 @@ function onlOpen(){ const o=onlEl(); o.style.display='flex'; o.style.background=
   const bs=b.querySelectorAll('button'); bs[0].addEventListener('click',onlHost); bs[1].addEventListener('click',()=>onlJoin(b.querySelector('#onlCode').value)); }
 function onlLib(cb){ if(window.Peer){ cb(); return; } onlMsg('Carico il collegamento...'); const s=document.createElement('script'); s.src='peerjs.min.js'; s.onload=cb; s.onerror=()=>onlMsg('Non riesco a caricare il collegamento. Controlla la rete e riprova.'); document.head.appendChild(s); }
 function onlOpts(){ let c=null; try{ c=localStorage.getItem('lds-peer'); }catch(e){} if(c){ const a=c.split(':'); return {host:a[0],port:+a[1],path:'/',secure:false,debug:1}; } return {debug:1}; }
-function onlStop(){ try{ if(ONL.call) ONL.call.close(); }catch(e){} try{ if(ONL.conn) ONL.conn.close(); }catch(e){} try{ if(ONL.peer) ONL.peer.destroy(); }catch(e){} if(ONL.tm) clearInterval(ONL.tm); const v=document.getElementById('onlVid'); if(v) v.remove(); const bar=document.getElementById('onlBar'); if(bar) bar.remove(); if(ONL.role==='guest'){ try{ showScreen('title'); }catch(e){} } ONL.peer=ONL.conn=ONL.call=ONL.role=null; ONL.tm=0; held[1]={}; }
+function onlStop(){ try{ if(ONL.call) ONL.call.close(); }catch(e){} try{ if(ONL.conn) ONL.conn.close(); }catch(e){} try{ if(ONL.peer) ONL.peer.destroy(); }catch(e){} if(ONL.tm) clearInterval(ONL.tm); const v=document.getElementById('onlVid'); if(v) v.remove(); const bar=document.getElementById('onlBar'); if(bar) bar.remove(); if(ONL.role==='guest'){ try{ showScreen('title'); }catch(e){} } ONL.peer=ONL.conn=ONL.call=ONL.role=null; ONL.tm=0; ONL.special=null; paintSpecialButton(0); held[1]={}; }
 function onlErr(e){ const t=e&&e.type; onlEl().style.display='flex'; onlMsg(t==='peer-unavailable'?'Stanza non trovata. Controlla il codice: chi ospita deve avere la stanza aperta.':t==='unavailable-id'?'Codice già in uso. Riprova a creare la stanza.':t==='network'||t==='server-error'||t==='socket-error'||t==='socket-closed'?'Il servizio di collegamento non risponde. Riprova fra poco.':'Collegamento non riuscito ('+(t||'errore')+'). Riprovate, magari da un\'altra rete.'); }
 function onlSend(o){ try{ if(ONL.conn&&ONL.conn.open) ONL.conn.send(o); }catch(e){} }
 function onlStatus(m,go){ onlSend({t:'st',m,go:go?1:0}); }
@@ -5885,7 +5936,7 @@ function onlHost(){ try{ ac(); }catch(e){} onlLib(()=>{ const A='ABCDEFGHJKLMNPQ
   const p=ONL.peer=new Peer('lds-strada-'+c,onlOpts()); onlMsg('Apro la stanza...');
   p.on('open',()=>{ onlMsg('Codice stanza: '+c+'  -  dillo al tuo amico. In attesa che entri...'); onlEl().querySelector('#onlBody').innerHTML=''; });
   p.on('error',onlErr);
-  p.on('connection',conn=>{ if(ONL.conn&&ONL.conn.open){ try{ conn.close(); }catch(e){} return; } ONL.conn=conn;
+  p.on('connection',conn=>{ if(ONL.conn&&ONL.conn.open){ try{ conn.close(); }catch(e){} return; } ONL.conn=conn; ONL.special=null;
     conn.on('open',()=>{ onlMsg('Amico collegato! Scegli il tuo lottatore e l\'arena, poi premi Combatti. Lui sceglie il suo dal suo schermo.');
       try{ const r=document.getElementById('m-2p'); r.checked=true; r.dispatchEvent(new Event('change',{bubbles:true})); showScreen('select'); setStep(1); }catch(e){}
       try{ const cv=document.getElementById('game'), st=cv.captureStream(30); try{ const a=ac(); if(a&&window.__ldsComp){ const md=a.createMediaStreamDestination(); window.__ldsComp.connect(md); md.stream.getAudioTracks().forEach(t=>st.addTrack(t)); } }catch(e){} ONL.stream=st; ONL.call=p.call(conn.peer,st); }catch(e){ onlMsg('Questo dispositivo non riesce a trasmettere la partita. Fai ospitare l\'amico.'); }
@@ -5900,7 +5951,7 @@ function onlJoin(code){ code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g
       conn.on('open',()=>{ const o=onlEl(), b=o.querySelector('#onlBody'); onlMsg('Sei nella stanza '+code+'. Scegli il tuo lottatore: giochi a destra.');
         b.innerHTML='<select id="onlPick" style="background:#fff;color:#120d22;padding:11px;font:700 17px sans-serif;border:3px solid #120d22;border-radius:8px;max-width:100%">'+ROSTER.filter(r=>r.spriteKey&&r.spriteKey!=='pm').map(r=>'<option value="'+(r.mk||r.spriteKey)+'">'+r.name+'</option>').join('')+'</select><div id="onlSt" style="margin-top:12px;font-size:14px;color:#c9bfe6"></div>';
         const sl=b.querySelector('#onlPick'); sl.selectedIndex=Math.min(1,sl.options.length-1); const snd=()=>onlSend({t:'pick',k:sl.value}); sl.addEventListener('change',snd); snd(); });
-      conn.on('data',d=>{ if(d&&d.t==='st'){ const s=document.getElementById('onlSt'); if(s) s.textContent=d.m; const bar=document.getElementById('onlBarT'); if(bar) bar.textContent=d.m; if(d.go) onlEl().style.display='none'; } });
+      conn.on('data',d=>{ if(d&&d.t==='st'){ const s=document.getElementById('onlSt'); if(s) s.textContent=d.m; const bar=document.getElementById('onlBarT'); if(bar) bar.textContent=d.m; if(d.go) onlEl().style.display='none'; } else if(d?.t==='spec'&&Number.isInteger(d.status)&&d.status>=-1&&d.status<=6) paintSpecialButton(d.status); });
       conn.on('close',()=>{ onlStop(); onlEl().style.display='flex'; onlMsg('Collegamento chiuso da chi ospita.'); onlEl().querySelector('#onlBody').innerHTML=''; }); });
     p.on('call',call=>{ ONL.call=call; call.answer(); call.on('stream',st=>{ G=null; try{ showScreen('fight'); }catch(e){} const cv=document.getElementById('game'); let v=document.getElementById('onlVid'); if(!v){ v=document.createElement('video'); v.id='onlVid'; v.autoplay=true; v.playsInline=true; v.setAttribute('playsinline',''); v.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;background:#000;z-index:2;pointer-events:none;object-fit:contain'; const par=cv.parentNode; if(getComputedStyle(par).position==='static') par.style.position='relative'; par.insertBefore(v,cv.nextSibling); }
         v.srcObject=st; const pl=v.play(); if(pl&&pl.catch) pl.catch(()=>{ v.muted=true; v.play().catch(()=>{}); });
