@@ -72,3 +72,17 @@ for(const z of [-38,65])test('short tap at layer '+z+' attacks without damaging 
   assert.ok(f.state().p.cd>0,'attack not delivered');assert.equal(cell(f),30);
   assert.equal(f.state().terrainVersion,0);
 });
+
+test('repeated hidden frames never advance damaged terrain or CPU',()=>{
+  const f=fixture();near(f);damageCell(f.state().terrain,8,7,15);f.step();
+  const before=JSON.stringify(f.state());f.hidden(true);
+  for(const ms of [20,100,1000]){f.step(ms);assert.equal(JSON.stringify(f.state()),before,'hidden tick advanced after first frame')}
+  f.hidden(false);f.step(1000);assert.equal(JSON.stringify(f.state()),before,'resume tick advanced');
+  f.step(20);assert.ok(JSON.stringify(f.state())!==before,'simulation did not resume');
+});
+test('hidden and visible transitions without RAF discard elapsed time',()=>{
+  const f=fixture();near(f);f.step(8);const before=JSON.stringify(f.state());
+  f.hidden(true);f.elapse(1000);f.hidden(false);f.step(0);
+  assert.equal(JSON.stringify(f.state()),before,'elapsed hidden time advanced simulation');
+  f.step(20);assert.ok(JSON.stringify(f.state())!==before,'simulation did not resume');
+});
