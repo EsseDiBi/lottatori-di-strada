@@ -1,0 +1,162 @@
+{
+  "source": "C:\\Users\\ssoar\\Documents\\Codex\\2026-12-08\\riprendi-lo-sviluppo-del-giocatore-del\\prove\\buddy\\fx-atlas.png",
+  "grid": [
+    4,
+    2
+  ],
+  "form": "fx",
+  "scale": 1,
+  "guardHeight": null,
+  "anchorMethod": "bottom-six-percent midpoint; review all airborne/crossed-leg poses in arena",
+  "frames": {
+    "ball.png": {
+      "width": 375,
+      "height": 339,
+      "cell": {
+        "left": 0,
+        "top": 0,
+        "width": 444,
+        "height": 444
+      },
+      "sourceBox": {
+        "left": 39,
+        "top": 73,
+        "width": 375,
+        "height": 339
+      },
+      "anchor": 0.26267,
+      "edgeTouch": false
+    },
+    "beer.png": {
+      "width": 411,
+      "height": 282,
+      "cell": {
+        "left": 444,
+        "top": 0,
+        "width": 443,
+        "height": 444
+      },
+      "sourceBox": {
+        "left": 458,
+        "top": 106,
+        "width": 411,
+        "height": 282
+      },
+      "anchor": 0.32725,
+      "edgeTouch": false
+    },
+    "dharma.png": {
+      "width": 394,
+      "height": 383,
+      "cell": {
+        "left": 887,
+        "top": 0,
+        "width": 444,
+        "height": 444
+      },
+      "sourceBox": {
+        "left": 911,
+        "top": 32,
+        "width": 394,
+        "height": 383
+      },
+      "anchor": 0.50127,
+      "edgeTouch": false
+    },
+    "lotus.png": {
+      "width": 377,
+      "height": 430,
+      "source": "prove/buddy/lotus-source.png",
+      "sourceBox": {
+        "left": 207,
+        "top": 153,
+        "width": 839,
+        "height": 957
+      },
+      "anchor": 0.5,
+      "edgeTouch": false
+    },
+    "impact.png": {
+      "width": 407,
+      "height": 368,
+      "cell": {
+        "left": 0,
+        "top": 444,
+        "width": 444,
+        "height": 443
+      },
+      "sourceBox": {
+        "left": 19,
+        "top": 472,
+        "width": 407,
+        "height": 368
+      },
+      "anchor": 0.41278,
+      "edgeTouch": false
+    },
+    "aura.png": {
+      "width": 396,
+      "height": 366,
+      "cell": {
+        "left": 444,
+        "top": 444,
+        "width": 443,
+        "height": 443
+      },
+      "sourceBox": {
+        "left": 467,
+        "top": 476,
+        "width": 396,
+        "height": 366
+      },
+      "anchor": 0.5202,
+      "edgeTouch": false
+    },
+    "trail.png": {
+      "width": 428,
+      "height": 154,
+      "cell": {
+        "left": 887,
+        "top": 444,
+        "width": 444,
+        "height": 443
+      },
+      "sourceBox": {
+        "left": 895,
+        "top": 573,
+        "width": 428,
+        "height": 154
+      },
+      "anchor": 0.5736,
+      "edgeTouch": false
+    },
+    "root.png": {
+      "width": 430,
+      "height": 239,
+      "cell": {
+        "left": 1331,
+        "top": 444,
+        "width": 443,
+        "height": 443
+      },
+      "sourceBox": {
+        "left": 1336,
+        "top": 540,
+        "width": 430,
+        "height": 239
+      },
+      "anchor": 0.50581,
+      "edgeTouch": false
+    }
+  },
+  "__ax": {
+    "ball": 0.26267,
+    "beer": 0.32725,
+    "dharma": 0.50127,
+    "lotus": 0.5,
+    "impact": 0.41278,
+    "aura": 0.5202,
+    "trail": 0.5736,
+    "root": 0.50581
+  }
+}

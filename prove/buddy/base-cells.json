@@ -1,0 +1,17 @@
+{
+  "guard":{"left":0,"top":0,"width":307,"height":330},
+  "punch":{"left":307,"top":0,"width":308,"height":330},
+  "kick":{"left":615,"top":0,"width":307,"height":330},
+  "crouch":{"left":922,"top":0,"width":278,"height":330},
+  "sweep":{"left":1200,"top":0,"width":336,"height":330},
+  "air":{"left":0,"top":340,"width":307,"height":315},
+  "rise":{"left":307,"top":340,"width":308,"height":315},
+  "grab":{"left":615,"top":340,"width":307,"height":315},
+  "block":{"left":922,"top":340,"width":307,"height":315},
+  "hit":{"left":1229,"top":340,"width":307,"height":315},
+  "down":{"left":0,"top":675,"width":340,"height":349},
+  "win":{"left":340,"top":675,"width":260,"height":349},
+  "ranged":{"left":600,"top":675,"width":290,"height":349},
+  "special":{"left":890,"top":675,"width":330,"height":349},
+  "super":{"left":1220,"top":675,"width":316,"height":349}
+}

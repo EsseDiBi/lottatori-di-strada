@@ -1,0 +1,227 @@
+{
+  "timestamp": "2026-12-08T21:24:35.457Z",
+  "mode": "offline",
+  "environment": "Windows Chrome headless, temporary persistent disk profile, local HTTP; original HTML/service worker, cold offline reload",
+  "fingerprints": {
+    "index.html": "ca6458a681da068bd82c76da58f7989216a395d9119f9e36bd80e7a736f47cb9",
+    "img/buddy.js": "b55bf28732a19dade54f3cccb65eca52db0fbab66cd1c385c3b7752bea28f75a",
+    "offline-assets.js": "5f77b079d2e9c9cc1479835c671352b5c59365887959ae266bb1e54920f3c9d5"
+  },
+  "checks": [
+    {
+      "name": "offline-cache-buddy",
+      "ok": true,
+      "details": {
+        "keys": [
+          "lds-snapshot-1:/:5e799f279b213d9513e804e81168d8539ac811bd37ffe6f28f2e9a5f3ed8d39b"
+        ],
+        "total": 1073,
+        "sample": [
+          "/icona-192.png",
+          "/icona-512.png",
+          "/forme_ilpro_metal.js",
+          "/img/albi.js",
+          "/img/andre.js",
+          "/img/allibrator.js",
+          "/ilpro.js",
+          "/index.html"
+        ],
+        "last": [
+          "/img/zeta/tiro2.png",
+          "/img/zeta/tuffo_carica.png",
+          "/img/zeta/tuffo_giu.png",
+          "/img/zeta/vittoria.png",
+          "/img/zeta/tuffo_su.png",
+          "/img/zeta/tuffo_impatto.png",
+          "/manifest.webmanifest",
+          "/peerjs.min.js",
+          "/qr-scarica.png",
+          "/scarica.html",
+          "/metalnerd.png",
+          "/__lds_snapshot_ready__"
+        ],
+        "index": true,
+        "ready": true,
+        "quota": {
+          "quota": 11060138722,
+          "usage": 322720482,
+          "usageDetails": {
+            "caches": 322607616,
+            "serviceWorkerRegistrations": 112866
+          }
+        },
+        "buddy": [
+          "/img/buddy.js",
+          "/img/buddy/ball.png",
+          "/img/buddy/aura.png",
+          "/img/buddy/base-air.png",
+          "/img/buddy/base-block.png",
+          "/img/buddy/base-crouch.png",
+          "/img/buddy/base-down.png",
+          "/img/buddy/base-grab.png",
+          "/img/buddy/base-hit.png",
+          "/img/buddy/base-guard.png",
+          "/img/buddy/base-kick.png",
+          "/img/buddy/base-punch.png",
+          "/img/buddy/base-ranged.png",
+          "/img/buddy/base-super.png",
+          "/img/buddy/base-rise.png",
+          "/img/buddy/base-special.png",
+          "/img/buddy/base-sweep.png",
+          "/img/buddy/base-win.png",
+          "/img/buddy/beer.png",
+          "/img/buddy/gold-air.png",
+          "/img/buddy/dharma.png",
+          "/img/buddy/gold-crouch.png",
+          "/img/buddy/gold-down.png",
+          "/img/buddy/gold-block.png",
+          "/img/buddy/gold-guard.png",
+          "/img/buddy/gold-grab.png",
+          "/img/buddy/gold-hit.png",
+          "/img/buddy/gold-kick.png",
+          "/img/buddy/gold-punch.png",
+          "/img/buddy/gold-special.png",
+          "/img/buddy/gold-rise.png",
+          "/img/buddy/gold-ranged.png",
+          "/img/buddy/gold-super.png",
+          "/img/buddy/gold-sweep.png",
+          "/img/buddy/gold-win.png",
+          "/img/buddy/impact.png",
+          "/img/buddy/lotus.png",
+          "/img/buddy/trail.png",
+          "/img/buddy/root.png"
+        ]
+      }
+    },
+    {
+      "name": "offline-cold-reload",
+      "ok": true
+    },
+    {
+      "name": "offline-cold-art",
+      "ok": true,
+      "details": [
+        {
+          "name": "base-guard",
+          "ok": true
+        },
+        {
+          "name": "gold-guard",
+          "ok": true
+        },
+        {
+          "name": "lotus",
+          "ok": true
+        },
+        {
+          "name": "ball",
+          "ok": true
+        },
+        {
+          "name": "root",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "no-page-errors",
+      "ok": true,
+      "details": []
+    },
+    {
+      "name": "no-buddy-404",
+      "ok": true,
+      "details": []
+    }
+  ],
+  "moves": [],
+  "cpu": [],
+  "errors": [],
+  "failed": [],
+  "worker": {
+    "files": 1072,
+    "cache": "lds-snapshot-1:/:5e799f279b213d9513e804e81168d8539ac811bd37ffe6f28f2e9a5f3ed8d39b",
+    "missing": [
+      {
+        "url": "http://127.0.0.1:64911/forme_ilpro_metal.js",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/icona-192.png",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/icona-512.png",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/ilpro.js",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/img/albi.js",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/img/allibrator.js",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/img/andre.js",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/img/ape.js",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/img/ape/base-block.png",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/img/ape/base-burger-carica.png",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/img/ape/base-burger-lancio.png",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/img/ape/base-down.png",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/img/ape/base-guard.png",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/img/ape/base-hit.png",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/img/ape/base-jump.png",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/img/ape/base-kick.png",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/img/ape/base-launch.png",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/img/ape/base-lunge.png",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/img/ape/base-pizza-lancio.png",
+        "present": true
+      },
+      {
+        "url": "http://127.0.0.1:64911/img/ape/base-portrait.png",
+        "present": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "source": "C:\\Users\\ssoar\\Documents\\Codex\\2026-12-08\\riprendi-lo-sviluppo-del-giocatore-del\\prove\\buddy\\gold-atlas.png",
+  "grid": [
+    5,
+    3
+  ],
+  "form": "gold",
+  "scale": 0.3448275862068966,
+  "guardHeight": 100,
+  "anchorMethod": "bottom-six-percent midpoint, overridden by visual torso/pelvis axes for base air/special and all gold; review in arena",
+  "frames": {
+    "gold-guard.png": {
+      "width": 75,
+      "height": 100,
+      "cell": {
+        "left": 0,
+        "top": 0,
+        "width": 324,
+        "height": 324
+      },
+      "sourceBox": {
+        "left": 63,
+        "top": 17,
+        "width": 218,
+        "height": 290
+      },
+      "anchor": 0.5,
+      "edgeTouch": false
+    },
+    "gold-punch.png": {
+      "width": 89,
+      "height": 100,
+      "cell": {
+        "left": 324,
+        "top": 0,
+        "width": 324,
+        "height": 324
+      },
+      "sourceBox": {
+        "left": 362,
+        "top": 18,
+        "width": 258,
+        "height": 289
+      },
+      "anchor": 0.43,
+      "edgeTouch": false
+    },
+    "gold-kick.png": {
+      "width": 100,
+      "height": 99,
+      "cell": {
+        "left": 648,
+        "top": 0,
+        "width": 323,
+        "height": 324
+      },
+      "sourceBox": {
+        "left": 653,
+        "top": 18,
+        "width": 290,
+        "height": 287
+      },
+      "anchor": 0.37,
+      "edgeTouch": false
+    },
+    "gold-crouch.png": {
+      "width": 92,
+      "height": 86,
+      "cell": {
+        "left": 971,
+        "top": 0,
+        "width": 304,
+        "height": 324
+      },
+      "sourceBox": {
+        "left": 989,
+        "top": 54,
+        "width": 267,
+        "height": 249
+      },
+      "anchor": 0.44,
+      "edgeTouch": false
+    },
+    "gold-sweep.png": {
+      "width": 104,
+      "height": 93,
+      "cell": {
+        "left": 1275,
+        "top": 0,
+        "width": 344,
+        "height": 324
+      },
+      "sourceBox": {
+        "left": 1293,
+        "top": 36,
+        "width": 303,
+        "height": 269
+      },
+      "anchor": 0.38,
+      "edgeTouch": false
+    },
+    "gold-air.png": {
+      "width": 90,
+      "height": 96,
+      "cell": {
+        "left": 0,
+        "top": 324,
+        "width": 324,
+        "height": 323
+      },
+      "sourceBox": {
+        "left": 47,
+        "top": 342,
+        "width": 260,
+        "height": 277
+      },
+      "anchor": 0.47,
+      "edgeTouch": false
+    },
+    "gold-rise.png": {
+      "width": 73,
+      "height": 102,
+      "cell": {
+        "left": 324,
+        "top": 324,
+        "width": 324,
+        "height": 323
+      },
+      "sourceBox": {
+        "left": 376,
+        "top": 325,
+        "width": 211,
+        "height": 295
+      },
+      "anchor": 0.48,
+      "edgeTouch": false
+    },
+    "gold-grab.png": {
+      "width": 93,
+      "height": 93,
+      "cell": {
+        "left": 648,
+        "top": 324,
+        "width": 323,
+        "height": 323
+      },
+      "sourceBox": {
+        "left": 669,
+        "top": 347,
+        "width": 271,
+        "height": 270
+      },
+      "anchor": 0.4,
+      "edgeTouch": false
+    },
+    "gold-block.png": {
+      "width": 76,
+      "height": 95,
+      "cell": {
+        "left": 971,
+        "top": 324,
+        "width": 324,
+        "height": 323
+      },
+      "sourceBox": {
+        "left": 1001,
+        "top": 342,
+        "width": 219,
+        "height": 276
+      },
+      "anchor": 0.52,
+      "edgeTouch": false
+    },
+    "gold-hit.png": {
+      "width": 89,
+      "height": 94,
+      "cell": {
+        "left": 1295,
+        "top": 324,
+        "width": 324,
+        "height": 323
+      },
+      "sourceBox": {
+        "left": 1310,
+        "top": 347,
+        "width": 257,
+        "height": 272
+      },
+      "anchor": 0.5,
+      "edgeTouch": false
+    },
+    "gold-down.png": {
+      "width": 106,
+      "height": 44,
+      "cell": {
+        "left": 0,
+        "top": 647,
+        "width": 324,
+        "height": 324
+      },
+      "sourceBox": {
+        "left": 17,
+        "top": 780,
+        "width": 306,
+        "height": 128
+      },
+      "anchor": 0.5,
+      "edgeTouch": false
+    },
+    "gold-win.png": {
+      "width": 76,
+      "height": 98,
+      "cell": {
+        "left": 324,
+        "top": 647,
+        "width": 324,
+        "height": 324
+      },
+      "sourceBox": {
+        "left": 366,
+        "top": 657,
+        "width": 220,
+        "height": 285
+      },
+      "anchor": 0.5,
+      "edgeTouch": false
+    },
+    "gold-ranged.png": {
+      "width": 95,
+      "height": 96,
+      "cell": {
+        "left": 648,
+        "top": 647,
+        "width": 323,
+        "height": 324
+      },
+      "sourceBox": {
+        "left": 651,
+        "top": 663,
+        "width": 276,
+        "height": 279
+      },
+      "anchor": 0.4,
+      "edgeTouch": false
+    },
+    "gold-special.png": {
+      "width": 91,
+      "height": 97,
+      "cell": {
+        "left": 955,
+        "top": 647,
+        "width": 317,
+        "height": 324
+      },
+      "sourceBox": {
+        "left": 971,
+        "top": 664,
+        "width": 263,
+        "height": 281
+      },
+      "anchor": 0.42,
+      "edgeTouch": false
+    },
+    "gold-super.png": {
+      "width": 106,
+      "height": 99,
+      "cell": {
+        "left": 1272,
+        "top": 647,
+        "width": 347,
+        "height": 324
+      },
+      "sourceBox": {
+        "left": 1286,
+        "top": 655,
+        "width": 308,
+        "height": 287
+      },
+      "anchor": 0.5,
+      "edgeTouch": false
+    }
+  },
+  "__ax": {
+    "guard": 0.5,
+    "punch": 0.43,
+    "kick": 0.37,
+    "crouch": 0.44,
+    "sweep": 0.38,
+    "air": 0.47,
+    "rise": 0.48,
+    "grab": 0.4,
+    "block": 0.52,
+    "hit": 0.5,
+    "down": 0.5,
+    "win": 0.5,
+    "ranged": 0.4,
+    "special": 0.42,
+    "super": 0.5
+  }
+}

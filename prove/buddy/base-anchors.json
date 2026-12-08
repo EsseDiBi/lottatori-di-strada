@@ -1,0 +1,300 @@
+{
+  "source": "C:\\Users\\ssoar\\Documents\\Codex\\2026-12-08\\riprendi-lo-sviluppo-del-giocatore-del\\prove\\buddy\\base-atlas.png",
+  "grid": [
+    5,
+    3
+  ],
+  "form": "base",
+  "scale": 0.5128205128205128,
+  "guardHeight": 140,
+  "anchorMethod": "bottom-six-percent midpoint, overridden by visual torso/pelvis axes for base air/special and all gold; review in arena",
+  "frames": {
+    "base-guard.png": {
+      "width": 126,
+      "height": 140,
+      "cell": {
+        "left": 0,
+        "top": 0,
+        "width": 307,
+        "height": 330
+      },
+      "sourceBox": {
+        "left": 36,
+        "top": 35,
+        "width": 245,
+        "height": 273
+      },
+      "anchor": 0.46122,
+      "edgeTouch": false
+    },
+    "base-punch.png": {
+      "width": 146,
+      "height": 140,
+      "cell": {
+        "left": 307,
+        "top": 0,
+        "width": 308,
+        "height": 330
+      },
+      "sourceBox": {
+        "left": 320,
+        "top": 35,
+        "width": 284,
+        "height": 273
+      },
+      "anchor": 0.38908,
+      "edgeTouch": false
+    },
+    "base-kick.png": {
+      "width": 143,
+      "height": 144,
+      "cell": {
+        "left": 615,
+        "top": 0,
+        "width": 307,
+        "height": 330
+      },
+      "sourceBox": {
+        "left": 621,
+        "top": 29,
+        "width": 278,
+        "height": 280
+      },
+      "anchor": 0.20504,
+      "edgeTouch": false
+    },
+    "base-crouch.png": {
+      "width": 128,
+      "height": 107,
+      "cell": {
+        "left": 922,
+        "top": 0,
+        "width": 278,
+        "height": 330
+      },
+      "sourceBox": {
+        "left": 935,
+        "top": 101,
+        "width": 249,
+        "height": 208
+      },
+      "anchor": 0.51004,
+      "edgeTouch": false
+    },
+    "base-sweep.png": {
+      "width": 158,
+      "height": 102,
+      "cell": {
+        "left": 1200,
+        "top": 0,
+        "width": 336,
+        "height": 330
+      },
+      "sourceBox": {
+        "left": 1207,
+        "top": 97,
+        "width": 309,
+        "height": 199
+      },
+      "anchor": 0.20388,
+      "edgeTouch": false
+    },
+    "base-air.png": {
+      "width": 124,
+      "height": 127,
+      "cell": {
+        "left": 0,
+        "top": 340,
+        "width": 307,
+        "height": 315
+      },
+      "sourceBox": {
+        "left": 43,
+        "top": 351,
+        "width": 241,
+        "height": 248
+      },
+      "anchor": 0.44,
+      "edgeTouch": false
+    },
+    "base-rise.png": {
+      "width": 107,
+      "height": 158,
+      "cell": {
+        "left": 307,
+        "top": 340,
+        "width": 308,
+        "height": 315
+      },
+      "sourceBox": {
+        "left": 349,
+        "top": 342,
+        "width": 208,
+        "height": 308
+      },
+      "anchor": 0.5,
+      "edgeTouch": false
+    },
+    "base-grab.png": {
+      "width": 143,
+      "height": 138,
+      "cell": {
+        "left": 615,
+        "top": 340,
+        "width": 307,
+        "height": 315
+      },
+      "sourceBox": {
+        "left": 618,
+        "top": 381,
+        "width": 279,
+        "height": 270
+      },
+      "anchor": 0.40323,
+      "edgeTouch": false
+    },
+    "base-block.png": {
+      "width": 113,
+      "height": 141,
+      "cell": {
+        "left": 922,
+        "top": 340,
+        "width": 307,
+        "height": 315
+      },
+      "sourceBox": {
+        "left": 932,
+        "top": 376,
+        "width": 221,
+        "height": 274
+      },
+      "anchor": 0.5,
+      "edgeTouch": false
+    },
+    "base-hit.png": {
+      "width": 120,
+      "height": 145,
+      "cell": {
+        "left": 1229,
+        "top": 340,
+        "width": 307,
+        "height": 315
+      },
+      "sourceBox": {
+        "left": 1241,
+        "top": 369,
+        "width": 234,
+        "height": 282
+      },
+      "anchor": 0.4594,
+      "edgeTouch": false
+    },
+    "base-down.png": {
+      "width": 158,
+      "height": 52,
+      "cell": {
+        "left": 0,
+        "top": 675,
+        "width": 340,
+        "height": 349
+      },
+      "sourceBox": {
+        "left": 20,
+        "top": 879,
+        "width": 309,
+        "height": 101
+      },
+      "anchor": 0.5,
+      "edgeTouch": false
+    },
+    "base-win.png": {
+      "width": 108,
+      "height": 158,
+      "cell": {
+        "left": 340,
+        "top": 675,
+        "width": 260,
+        "height": 349
+      },
+      "sourceBox": {
+        "left": 353,
+        "top": 679,
+        "width": 211,
+        "height": 308
+      },
+      "anchor": 0.51896,
+      "edgeTouch": false
+    },
+    "base-ranged.png": {
+      "width": 143,
+      "height": 139,
+      "cell": {
+        "left": 600,
+        "top": 675,
+        "width": 290,
+        "height": 349
+      },
+      "sourceBox": {
+        "left": 612,
+        "top": 714,
+        "width": 278,
+        "height": 272
+      },
+      "anchor": 0.3795,
+      "edgeTouch": true
+    },
+    "base-special.png": {
+      "width": 159,
+      "height": 118,
+      "cell": {
+        "left": 890,
+        "top": 675,
+        "width": 330,
+        "height": 349
+      },
+      "sourceBox": {
+        "left": 892,
+        "top": 754,
+        "width": 310,
+        "height": 231
+      },
+      "anchor": 0.4,
+      "edgeTouch": false
+    },
+    "base-super.png": {
+      "width": 143,
+      "height": 150,
+      "cell": {
+        "left": 1220,
+        "top": 675,
+        "width": 316,
+        "height": 349
+      },
+      "sourceBox": {
+        "left": 1226,
+        "top": 694,
+        "width": 279,
+        "height": 292
+      },
+      "anchor": 0.24552,
+      "edgeTouch": false
+    }
+  },
+  "__ax": {
+    "guard": 0.46122,
+    "punch": 0.38908,
+    "kick": 0.20504,
+    "crouch": 0.51004,
+    "sweep": 0.20388,
+    "air": 0.44,
+    "rise": 0.5,
+    "grab": 0.40323,
+    "block": 0.5,
+    "hit": 0.4594,
+    "down": 0.5,
+    "win": 0.51896,
+    "ranged": 0.3795,
+    "special": 0.4,
+    "super": 0.24552
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "crouch":{"left":971,"top":0,"width":304,"height":324},
+  "sweep":{"left":1275,"top":0,"width":344,"height":324},
+  "special":{"left":955,"top":647,"width":317,"height":324},
+  "super":{"left":1272,"top":647,"width":347,"height":324}
+}
