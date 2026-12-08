@@ -22,7 +22,8 @@ for(const side of ['move','aim']){
   pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{if(touch.end(e.pointerId))renderPads()};
 }
 window.addEventListener('blur',clearInput);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput()});
+// Offline match pauses while hidden; discard elapsed time on both transitions.
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput();last=null;acc=0});
 // Rotating moves the pads away from a held finger: its old vector would stay stuck. Clear it;
 // the old pointer is then ignored until a new touch (see touch.test.mjs).
 matchMedia('(orientation: portrait)').addEventListener('change',clearInput);
@@ -32,7 +33,8 @@ window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 // Buttons act on pointerdown: with another finger held on a pad, Chromium sends no click.
 // onclick only serves keyboard/programmatic activation (detail 0), so a real click acts once.
 function button(id,act){const b=document.querySelector(id);b.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();act()};b.onclick=e=>{if(e.detail===0)act()}}
-button('#attack',()=>{attackUntil=performance.now()+120});
+// Buffer a short button press in simulation time so a delayed frame still consumes it.
+button('#attack',()=>{attackUntil=.12});
 button('#burrow',()=>togglePlayer(-38));button('#fly',()=>togglePlayer(65));button('#reset',()=>{s=newGame({terrain:true});clearInput()});
 function draw(now){drawArena(g,s,now);status.textContent=s.winner?'Vince '+s.winner:'Moto Moto '+s.p.hp+' PV — Il Pro '+s.b.hp+' PV';}
-let last=performance.now(),acc=0;function frame(now){acc+=Math.min(.1,(now-last)/1000);last=now;let dx=Number(keys.has('d')||keys.has('arrowright'))-Number(keys.has('a')||keys.has('arrowleft')),dy=Number(keys.has('s')||keys.has('arrowdown'))-Number(keys.has('w')||keys.has('arrowup'));while(acc>=1/60){const t=touch.input(s.p),moving=touch.state('move').id!==null;tick(s,T.input||{dx:moving?t.dx:dx,dy:moving?t.dy:dy,aim:t.aim||aim,attack:t.attack||fire||now<attackUntil||keys.has(' ')},1/60);acc-=1/60}draw(now);requestAnimationFrame(frame)}requestAnimationFrame(frame);
+let last=performance.now(),acc=0;function frame(now){if(document.hidden){last=null;acc=0;requestAnimationFrame(frame);return}if(last===null)last=now;acc+=Math.min(.1,(now-last)/1000);last=now;let dx=Number(keys.has('d')||keys.has('arrowright'))-Number(keys.has('a')||keys.has('arrowleft')),dy=Number(keys.has('s')||keys.has('arrowdown'))-Number(keys.has('w')||keys.has('arrowup'));while(acc>=1/60){const t=touch.input(s.p),moving=touch.state('move').id!==null;tick(s,T.input||{dx:moving?t.dx:dx,dy:moving?t.dy:dy,aim:t.aim||aim,attack:t.attack||fire||attackUntil>0||keys.has(' ')},1/60);attackUntil=Math.max(0,attackUntil-1/60);acc-=1/60}draw(now);requestAnimationFrame(frame)}requestAnimationFrame(frame);
