@@ -613,3 +613,9 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 
 ## Prenotazione ChatGPT — P5-GATE-CANDIDATE-AUDIT
 - EVT-20261208-CHATGPT-057-START | 08.12.2026 23:51 Europe/Rome | ChatGPT | P5-GATE-CANDIDATE-AUDIT, sola lettura gate corrente e candidato discovery 2e4b78c, verifica copertura e test del runner ove possibile; base 859a67504ccc60b1f394614e70c138d37e220972; solo HANDOFF append-only, nessuna integrazione o modifica gameplay. Main al controllo 90d81b2b13f7e736b3ea34b727a6357e591a0e38.
+
+## Checkpoint ChatGPT — P5-GATE-CANDIDATE-AUDIT
+- EVT-20261208-CHATGPT-057-END | 09.12.2026 00:49 Europe/Rome | Recupero chiusura: rapporto precedente documenta 12/12 test nativi Python/Node/Git del runner candidato 20bcc68c89bf5bd0bd5014ba987b24ca79e71867 e controprova negativa omissione touch, non riprodotti in questo giro. Nessun test gioco, browser o integrazione. Prenotazione fc4b17a; consegnato per review.
+
+## Prenotazione ChatGPT — P4-P5-CANDIDATE-INVENTORY
+- EVT-20261209-CHATGPT-058-START | 09.12.2026 00:49 Europe/Rome | ChatGPT | P4-P5-CANDIDATE-INVENTORY: verifica di compatibilità dei blob e prerequisiti del gate sul candidato f0db13a, smoke 9ab43d9 e gate 20bcc68; base progetto fc4b17aee524d8e34a30ded188ea5d3c2239c33e; solo lettura e HANDOFF append-only, nessuna integrazione, autocontrollo. Main 61667804e675777b52141655e3044700b6aef931.
