@@ -448,3 +448,5 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 
 ## Prenotazione ChatGPT — P1V1-INPUT-QA, 2026-12-08 03:55 Europe/Rome
 - EVT-20261208-CHATGPT-037-START | 08.12.2026 03:55 Europe/Rome | ChatGPT | P1V1-INPUT-QA, revisione del ciclo KO/reset e input del prototipo, distinta da P4-KO-INPUT (solo lettura iniziale, eventuale candidato separato se difetto concreto) | base e3a0efb8153462b682d4b3636383fc2c1765e99a | arena/game.mjs, engine.mjs, touch.mjs, test e candidati in coda | nessun tuning o merge, autocontrollo. Main 09e0278c721869dac03aa4c98e4a3ca19e60d0d1.
+
+- EVT-20261208-CHATGPT-037-ADD | ChatGPT | P1V1-INPUT-QA estende il candidato P4-KO-INPUT esistente (nessun nuovo ramo) | ramo arena-p4-ko-input-chatgpt, base d1de3b23eebf9504e58ccf2909ce46e9dfc1cd50 | soli arena/game.mjs e arena/ko-input.test.mjs. Node 22.16.0 nativo: rilevato preventDefault globale su Space anche per pulsante focalizzato e attacco indebito; regressione 8/9 prima e 9/9 dopo, motore 24/24. Nessuna prova del click nativo browser. Prenotazione prima del commit remoto.
