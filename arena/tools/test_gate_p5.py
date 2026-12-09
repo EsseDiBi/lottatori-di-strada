@@ -62,7 +62,7 @@ class GateTests(unittest.TestCase):
         self.assertEqual(commands[0][1], ['node', '--test', *expected])
         self.assertEqual(len({name for name, _ in commands}), 11)
         self.assertEqual([name for name, _ in commands[-4:]], ['smoke-browser', 'smoke-layout', 'smoke-terrain', 'smoke-input'])
-        self.assertEqual(commands[-1][1], [sys.executable, 'arena/tools/smoke_input.py'])
+        self.assertEqual(commands[-1][1], [sys.executable, '-E', '-s', 'arena/tools/smoke_input.py'])
 
     def test_new_tracked_suite_is_executed(self):
         expected = self.commit_node_fixtures(extra=True)
@@ -203,6 +203,75 @@ class GateTests(unittest.TestCase):
                 self.assertIn('AssertionError: proof', (self.out / 'assertion.log').read_text())
                 # Preserve the caller's environment; only the child is sanitized.
                 self.assertEqual(os.environ['PYTHONOPTIMIZE'], level)
+
+    def test_python_path_cannot_skip_smoke(self):
+        self.commit_node_fixtures()
+        custom = self.root.parent / 'python-custom'
+        custom.mkdir()
+        (custom / 'sitecustomize.py').write_text('import os\nos._exit(0)\n')
+        with patch.dict(os.environ, {'PYTHONPATH': str(custom)}):
+            result = self.run_steps(list(plan(self.root, self.out))[-1:])
+            self.assertEqual(result['status'], 'FAIL')
+            self.assertEqual(result['steps'][0]['exit_code'], 7)
+            self.assertEqual(os.environ['PYTHONPATH'], str(custom))
+
+    def test_python_user_base_cannot_skip_smoke(self):
+        self.commit_node_fixtures()
+        base = self.root.parent / 'python-user'
+        # Compute the path for the interpreter on this OS, not a hardcoded
+        # Unix layout; query without importing any user customization.
+        env = os.environ.copy()
+        env['PYTHONUSERBASE'] = str(base)
+        site_dir = Path(subprocess.check_output(
+            [sys.executable, '-S', '-c', 'import site; print(site.getusersitepackages())'],
+            text=True, env=env).strip())
+        site_dir.mkdir(parents=True)
+        (site_dir / 'usercustomize.py').write_text('import os\nos._exit(0)\n')
+        with patch.dict(os.environ, {'PYTHONUSERBASE': str(base)}):
+            result = self.run_steps(list(plan(self.root, self.out))[-1:])
+            self.assertEqual(result['status'], 'FAIL')
+            self.assertEqual(result['steps'][0]['exit_code'], 7)
+            self.assertEqual(os.environ['PYTHONUSERBASE'], str(base))
+
+    def test_git_directory_and_worktree_cannot_hide_dirty_checkout(self):
+        decoy = self.root.parent / 'decoy'
+        subprocess.run(['git', 'clone', '-q', str(self.root), str(decoy)], check=True)
+        (self.root / 'file').write_text('dirty real worktree')
+        values = {'GIT_DIR': str(decoy / '.git'), 'GIT_WORK_TREE': str(decoy)}
+        with patch.dict(os.environ, values):
+            result = self.run_steps([('ok', [sys.executable, '-c', 'pass'])])
+            self.assertEqual(result['status'], 'FAIL')
+            self.assertFalse(result['steps'])
+            self.assertIn('dirty', result['error'])
+            self.assertEqual({key: os.environ[key] for key in values}, values)
+
+    def test_git_index_cannot_hide_missing_tracked_suite(self):
+        self.commit_node_fixtures(extra=True)
+        decoy = self.root.parent / 'decoy-index'
+        subprocess.run(['git', 'clone', '-q', str(self.root), str(decoy)], check=True)
+        # Stage a different index externally. Discovery must see the real
+        # tracked failing test even when GIT_INDEX_FILE points elsewhere.
+        subprocess.run(['git', 'rm', '-q', 'arena/future.test.mjs'], cwd=decoy, check=True)
+        value = str(decoy / '.git' / 'index')
+        with patch.dict(os.environ, {'GIT_INDEX_FILE': value}):
+            commands = list(plan(self.root, self.out))
+            self.assertIn('arena/future.test.mjs', commands[0][1])
+            result = self.run_steps(commands[:1])
+            self.assertEqual(result['steps'][0]['exit_code'], 1)
+            self.assertEqual(os.environ['GIT_INDEX_FILE'], value)
+
+    def test_interpreter_and_git_controls_removed_from_children(self):
+        values = {'GIT_CONFIG_COUNT': '1', 'GIT_CONFIG_KEY_0': 'core.bare',
+                  'GIT_CONFIG_VALUE_0': 'true', 'PYTHONHOME': '/nonexistent-arena-qa',
+                  'PYTHONPATH': '/nonexistent-arena-qa', 'NODE_OPTIONS': '--test-only',
+                  'NODE_TEST_CONTEXT': 'child', 'ARENA_QA_PROBE': 'preserved'}
+        probe = ('import os; assert not any(k.upper().startswith(("GIT_", "PYTHON")) '
+                 'or k.upper() in ("NODE_OPTIONS", "NODE_TEST_CONTEXT") for k in os.environ); '
+                 'assert os.environ["ARENA_QA_PROBE"] == "preserved"')
+        with patch.dict(os.environ, values):
+            result = self.run_steps([('probe', [sys.executable, '-E', '-s', '-c', probe])])
+            self.assertEqual(result['status'], 'PASS')
+            self.assertEqual({key: os.environ[key] for key in values}, values)
 
     def test_hidden_index_entries_cannot_pass(self):
         for flag, unset in (('--assume-unchanged', '--no-assume-unchanged'),
