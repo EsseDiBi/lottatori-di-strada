@@ -1,5 +1,5 @@
 """Run the P5 acceptance suite in a clean checkout. No install or publish.
-Usage: python3 arena/tools/gate_p5.py --expect-sha FULL_SHA [--timeout 300]
+Usage: python3 -E -s -B arena/tools/gate_p5.py --expect-sha FULL_SHA [--timeout 300]
 Evidence is written outside the checkout; exit 0 means all automated checks
 passed, not a human playtest, physical phone test or integration approval.
 """
@@ -13,8 +13,18 @@ import tempfile
 import time
 
 
+def clean_env():
+    # Keep PATH, virtualenv and browser settings, but never let inherited
+    # interpreter/Git controls redirect checkout checks or skip child tests.
+    # The outer gate interpreter and installed system packages must be trusted;
+    # start the gate with -E -s to ignore Python startup customization.
+    return {key: value for key, value in os.environ.items()
+            if not key.upper().startswith(('GIT_', 'PYTHON'))
+            and key.upper() not in ('NODE_OPTIONS', 'NODE_TEST_CONTEXT')}
+
+
 def git(root, *args):
-    return subprocess.check_output(['git', *args], cwd=root, text=True).strip()
+    return subprocess.check_output(['git', *args], cwd=root, text=True, env=clean_env()).strip()
 
 
 def check_checkout(root, expected):
@@ -50,24 +60,15 @@ def plan(root, out):
     for name in ['bot', 'touch', 'render', 'terrain', 'replay', 'perf']:
         yield f'qa-{name}', ['node', f'arena/tools/qa_{name}.mjs']
     for name in ['browser', 'layout', 'terrain']:
-        yield f'smoke-{name}', [sys.executable, f'arena/tools/smoke_{name}.py', str(out / name)]
+        yield f'smoke-{name}', [sys.executable, '-E', '-s', f'arena/tools/smoke_{name}.py', str(out / name)]
     # This smoke has no screenshot-directory argument.
-    yield 'smoke-input', [sys.executable, smoke_input]
+    yield 'smoke-input', [sys.executable, '-E', '-s', smoke_input]
 
 
 def execute(root, expected, out, commands, timeout):
     report = {'expected_sha': expected, 'steps': [], 'status': 'FAIL',
               'limits': 'Automated suite only; independent review and human/device playtest not established.'}
-    # Browser smoke scripts rely on Python assert statements. Never inherit
-    # PYTHONOPTIMIZE, which silently removes those acceptance checks.
-    child_env = os.environ.copy()
-    child_env.pop('PYTHONOPTIMIZE', None)
-    # Node's inherited test filters can silently skip failing tests and
-    # still return exit 0. Use the explicit acceptance command only.
-    child_env.pop('NODE_OPTIONS', None)
-    # NODE_TEST_CONTEXT makes `node --test` believe it is a nested runner:
-    # it skips every test file and exits 0. Never inherit it.
-    child_env.pop('NODE_TEST_CONTEXT', None)
+    child_env = clean_env()
     try:
         report['head_before'] = check_checkout(root, expected)
         for name, argv in commands:
