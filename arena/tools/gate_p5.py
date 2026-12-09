@@ -62,6 +62,9 @@ def execute(root, expected, out, commands, timeout):
     # PYTHONOPTIMIZE, which silently removes those acceptance checks.
     child_env = os.environ.copy()
     child_env.pop('PYTHONOPTIMIZE', None)
+    # Node's inherited test filters can silently skip failing tests and
+    # still return exit 0. Use the explicit acceptance command only.
+    child_env.pop('NODE_OPTIONS', None)
     try:
         report['head_before'] = check_checkout(root, expected)
         for name, argv in commands:
