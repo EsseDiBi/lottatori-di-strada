@@ -33,7 +33,7 @@ class GateTests(unittest.TestCase):
     def commit_node_fixtures(self, omit=None, extra=False):
         arena = self.root / 'arena'
         arena.mkdir()
-        names = ['engine', 'touch', 'touch-events', 'render', 'docs', 'terrain', 'terrain-path', 'terrain-integration']
+        names = ['engine', 'touch', 'touch-events', 'render', 'docs', 'terrain', 'terrain-path', 'terrain-integration', 'ko-input', 'input-terrain']
         expected = []
         for name in names:
             if name != omit:
@@ -44,6 +44,8 @@ class GateTests(unittest.TestCase):
             (arena / 'future.test.mjs').write_text(
                 'import test from "node:test"; test("new failure", () => { throw Error("proof"); });\n')
             expected.append('arena/future.test.mjs')
+        (arena / 'tools').mkdir()
+        (arena / 'tools' / 'smoke_input.py').write_text('import sys\nassert len(sys.argv) == 1\nraise SystemExit(7)\n')
         (arena / 'nested').mkdir()
         (arena / 'nested' / 'nested.test.mjs').write_text('throw Error("not top-level");\n')
         (self.root / '.gitignore').write_text('arena/ignored.test.mjs\n')
@@ -56,10 +58,11 @@ class GateTests(unittest.TestCase):
     def test_complete_plan(self):
         expected = self.commit_node_fixtures()
         commands = list(plan(self.root, self.out))
-        self.assertEqual(len(commands), 10)
+        self.assertEqual(len(commands), 11)
         self.assertEqual(commands[0][1], ['node', '--test', *expected])
-        self.assertEqual(len({name for name, _ in commands}), 10)
-        self.assertEqual([name for name, _ in commands[-3:]], ['smoke-browser', 'smoke-layout', 'smoke-terrain'])
+        self.assertEqual(len({name for name, _ in commands}), 11)
+        self.assertEqual([name for name, _ in commands[-4:]], ['smoke-browser', 'smoke-layout', 'smoke-terrain', 'smoke-input'])
+        self.assertEqual(commands[-1][1], [sys.executable, 'arena/tools/smoke_input.py'])
 
     def test_new_tracked_suite_is_executed(self):
         expected = self.commit_node_fixtures(extra=True)
@@ -86,6 +89,37 @@ class GateTests(unittest.TestCase):
         self.assertEqual(result['status'], 'FAIL')
         self.assertFalse(result['steps'])
         self.assertIn('arena/touch-events.test.mjs', result['error'])
+
+    def test_missing_ko_input_cannot_pass(self):
+        self.commit_node_fixtures(omit='ko-input')
+        result = self.run_steps(plan(self.root, self.out))
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertFalse(result['steps'])
+        self.assertIn('arena/ko-input.test.mjs', result['error'])
+
+    def test_missing_input_terrain_cannot_pass(self):
+        self.commit_node_fixtures(omit='input-terrain')
+        result = self.run_steps(plan(self.root, self.out))
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertFalse(result['steps'])
+        self.assertIn('arena/input-terrain.test.mjs', result['error'])
+
+    def test_missing_tracked_smoke_input_cannot_pass(self):
+        self.commit_node_fixtures()
+        git(self.root, 'rm', 'arena/tools/smoke_input.py')
+        git(self.root, '-c', 'user.name=QA', '-c', 'user.email=qa@example.invalid', 'commit', '-qm', 'remove smoke')
+        self.sha = git(self.root, 'rev-parse', 'HEAD')
+        result = self.run_steps(plan(self.root, self.out))
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertFalse(result['steps'])
+        self.assertIn('arena/tools/smoke_input.py', result['error'])
+
+    def test_smoke_input_failure_is_not_ignored(self):
+        self.commit_node_fixtures()
+        commands = list(plan(self.root, self.out))
+        result = self.run_steps(commands[-1:])
+        self.assertEqual(result['status'], 'FAIL')
+        self.assertEqual(result['steps'][0]['exit_code'], 7)
 
     def test_pass_logs_and_sha(self):
         result = self.run_steps([('ok', [sys.executable, '-c', 'print("proof")'])])
