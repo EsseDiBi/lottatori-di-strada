@@ -70,7 +70,15 @@ function advanceAltitude(s,f,dt){
       landing=resolveLanding(s.terrain,f.x,f.y,15,{margin:18,maxShift:Math.hypot(s.terrain.cols*CELL,s.terrain.rows*CELL)});
     }
     // A completely blocked map has no safe landing: never force an overlap.
-    if(!landing){f.z=Math.sign(f.z)*13;return;}
+    if(!landing){
+      // A blocked air/underground crossover must not hover indefinitely at the
+      // surface or pass through solid terrain. Cancel back to the authorized
+      // starting layer; an ordinary landing request (target 0) stays pending.
+      if(canReach(f,f.z)&&Math.sign(f.targetZ)===-Math.sign(f.z)&&canReach(f,f.targetZ)){
+        f.targetZ=f.z>0?65:-38;
+      }
+      f.z=Math.sign(f.z)*13;return;
+    }
     f.x=landing.x;f.y=landing.y;
   }
   f.z=next;
