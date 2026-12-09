@@ -84,6 +84,26 @@ class GateTests(unittest.TestCase):
                 self.assertIn('new failure', (self.out / 'node-tests.log').read_text())
                 self.assertEqual(os.environ['NODE_OPTIONS'], options)
 
+    def test_node_preload_cannot_bypass_test_or_qa(self):
+        self.commit_node_fixtures(extra=True)
+        preload = self.root / 'exit-zero.cjs'
+        preload.write_text('process.exit(0);\n')
+        qa = self.root / 'arena/tools/qa_bot.mjs'
+        qa.write_text('throw Error("qa proof");\n')
+        git(self.root, 'add', str(preload), str(qa))
+        git(self.root, '-c', 'user.name=QA', '-c', 'user.email=qa@example.invalid', 'commit', '-qm', 'preload fixture')
+        self.sha = git(self.root, 'rev-parse', 'HEAD')
+        commands = list(plan(self.root, self.out))
+        options = f'--require="{preload}"'
+        with patch.dict(os.environ, {'NODE_OPTIONS': options, 'PYTHONOPTIMIZE': '2'}):
+            result = self.run_steps(commands[:2])
+            self.assertEqual(result['status'], 'FAIL')
+            self.assertEqual([s['exit_code'] for s in result['steps']], [1, 1])
+            self.assertIn('new failure', (self.out / 'node-tests.log').read_text())
+            self.assertIn('qa proof', (self.out / 'qa-bot.log').read_text())
+            self.assertEqual(os.environ['NODE_OPTIONS'], options)
+            self.assertEqual(os.environ['PYTHONOPTIMIZE'], '2')
+
     def test_missing_required_suite_cannot_pass(self):
         self.commit_node_fixtures(omit='engine')
         result = self.run_steps(plan(self.root, self.out))
