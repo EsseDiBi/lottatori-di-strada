@@ -83,6 +83,39 @@ function separateOverlays(a,b){
     b.barY=below<=473?below:a.barY-7;
   }
 }
+// Keep the established locator/bar separation, then repair bars that cover a visible head.
+// Only move vertically, preserving each bar's horizontal association with its fighter.
+function avoidHeadOcclusion(a,b,p,q){
+  const overlays=[a,b],fighters=[p,q];
+  const overlaps=(u,v)=>u.x<v.x+v.w&&u.x+u.w>v.x&&u.y<v.y+v.h&&u.y+u.h>v.y;
+  const barRect=o=>({x:o.barX,y:o.barY,w:44,h:7});
+  const heads=[],bodies=[],rays=[],locators=[];
+  for(let i=0;i<2;i++){
+    const o=overlays[i],f=fighters[i];
+    if(f.z>=-12){
+      // Head outline spans 16x18; horizontal facing shifts it by at most 4px.
+      heads.push({x:o.x-12,y:o.y-36,w:24,h:18});
+      bodies.push({x:o.x-16,y:o.y-36,w:32,h:42});
+    }else{
+      bodies.push({x:o.x-18,y:o.ground-18,w:36,h:28});
+    }
+    const ax=bound(o.x,30,770),ay=bound(o.aimY,30,450);
+    const x1=ax+f.ax*19,x2=ax+f.ax*28,y1=ay+f.ay*19,y2=ay+f.ay*28;
+    rays.push({x:Math.min(x1,x2)-1,y:Math.min(y1,y2)-1,w:Math.abs(x2-x1)+2,h:Math.abs(y2-y1)+2});
+    if(o.locator)locators.push({x:o.locatorX-8,y:10,w:16,h:13});
+  }
+  for(const o of overlays){
+    const original=barRect(o);
+    if(!heads.some(h=>overlaps(original,h)))continue;
+    const blockers=[...heads,...bodies,...rays,...locators,barRect(o===a?b:a)];
+    // A nearest free interval begins at an obstacle boundary or at the canvas edge.
+    const candidates=[2,473];
+    for(const k of blockers)candidates.push(bound(Math.floor(k.y-7),2,473),bound(Math.ceil(k.y+k.h),2,473));
+    candidates.sort((u,v)=>Math.abs(u-original.y)-Math.abs(v-original.y)||u-v);
+    const safe=candidates.find(y=>!blockers.some(k=>overlaps({...original,y},k)));
+    if(safe!==undefined)o.barY=safe;
+  }
+}
 function drawObject(g,o){
   const x=Math.round(o.x),y=Math.round(o.y);
   ellipse(g,x,y,26,15,'#344c31');
@@ -111,6 +144,6 @@ export function drawArena(g,s,now=0){
   items.sort((a,b)=>a.y-b.y).forEach(item=>item.draw());
   for(const e of s.effects)ellipse(g,e.x,e.y-Math.max(0,e.z||0),e.kind==='attack'?22:12,9,e.kind==='attack'?'#ffe98c99':'#c5a277');
   // HUD after scenery/effects, so later depth-sorted objects cannot erase earlier HP.
-  const a=overlayPosition(s.p),b=overlayPosition(s.b);separateOverlays(a,b);
+  const a=overlayPosition(s.p),b=overlayPosition(s.b);separateOverlays(a,b);avoidHeadOcclusion(a,b,s.p,s.b);
   drawOverlay(g,s.p,'moto',a);drawOverlay(g,s.b,'pro',b);
 }
