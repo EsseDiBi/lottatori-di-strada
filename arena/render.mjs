@@ -83,9 +83,9 @@ function separateOverlays(a,b){
     b.barY=below<=473?below:a.barY-7;
   }
 }
-// Keep the established locator/bar separation, then repair bars that cover a visible head.
-// Only move vertically, preserving each bar's horizontal association with its fighter.
-function avoidHeadOcclusion(a,b,p,q){
+// Keep locator/bar separation and repair HUD collisions with heads and aim rays.
+// Bars move vertically; locators move horizontally only when obstructing aim.
+function avoidHudOcclusion(a,b,p,q){
   const overlays=[a,b],fighters=[p,q];
   const overlaps=(u,v)=>u.x<v.x+v.w&&u.x+u.w>v.x&&u.y<v.y+v.h&&u.y+u.h>v.y;
   const barRect=o=>({x:o.barX,y:o.barY,w:44,h:7});
@@ -104,9 +104,25 @@ function avoidHeadOcclusion(a,b,p,q){
     rays.push({x:Math.min(x1,x2)-1,y:Math.min(y1,y2)-1,w:Math.abs(x2-x1)+2,h:Math.abs(y2-y1)+2});
     if(o.locator)locators.push({x:o.locatorX-8,y:10,w:16,h:13});
   }
+  // Shift only obstructing locators horizontally, before resolving bars.
+  // Keep the 2px clearance between locators, and avoid existing HP bars.
+  const locatorRect=o=>({x:o.locatorX-8,y:10,w:16,h:13});
+  for(const o of overlays){
+    if(!o.locator||!rays.some(r=>overlaps(locatorRect(o),r)))continue;
+    const other=o===a?b:a;
+    const blockers=[...rays,barRect(a),barRect(b)];
+    if(other.locator)blockers.push({x:other.locatorX-10,y:10,w:20,h:13});
+    const origin=o.locatorX,candidates=[8,792];
+    for(const k of blockers)candidates.push(bound(Math.floor(k.x-8),8,792),bound(Math.ceil(k.x+k.w+8),8,792));
+    candidates.sort((u,v)=>Math.abs(u-origin)-Math.abs(v-origin)||u-v);
+    const safe=candidates.find(x=>!blockers.some(k=>overlaps({x:x-8,y:10,w:16,h:13},k)));
+    if(safe!==undefined)o.locatorX=safe;
+  }
+  locators.length=0;
+  for(const o of overlays)if(o.locator)locators.push(locatorRect(o));
   for(const o of overlays){
     const original=barRect(o);
-    if(!heads.some(h=>overlaps(original,h)))continue;
+    if(![...heads,...rays].some(h=>overlaps(original,h)))continue;
     const blockers=[...heads,...bodies,...rays,...locators,barRect(o===a?b:a)];
     // A nearest free interval begins at an obstacle boundary or at the canvas edge.
     const candidates=[2,473];
@@ -144,6 +160,6 @@ export function drawArena(g,s,now=0){
   items.sort((a,b)=>a.y-b.y).forEach(item=>item.draw());
   for(const e of s.effects)ellipse(g,e.x,e.y-Math.max(0,e.z||0),e.kind==='attack'?22:12,9,e.kind==='attack'?'#ffe98c99':'#c5a277');
   // HUD after scenery/effects, so later depth-sorted objects cannot erase earlier HP.
-  const a=overlayPosition(s.p),b=overlayPosition(s.b);separateOverlays(a,b);avoidHeadOcclusion(a,b,s.p,s.b);
+  const a=overlayPosition(s.p),b=overlayPosition(s.b);separateOverlays(a,b);avoidHudOcclusion(a,b,s.p,s.b);
   drawOverlay(g,s.p,'moto',a);drawOverlay(g,s.b,'pro',b);
 }
