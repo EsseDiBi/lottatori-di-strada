@@ -62,12 +62,16 @@ function botSteer(s,b,p){
 function advanceAltitude(s,f,dt){
   const dz=f.targetZ-f.z,next=f.z+Math.sign(dz)*Math.min(Math.abs(dz),140*dt);
   if(s.terrain&&layer(f)!==0&&next>=-12&&next<=12){
-    let landing=resolveLanding(s.terrain,f.x,f.y,15,{margin:18,maxShift:64});
+    // Only ground entry must be clear of the other fighter. Normal movement
+    // retains its contact rules; do not make fighters global obstacles.
+    const other=f===s.p?s.b:s.p;
+    const avoid=layer(other)===0?{x:other.x,y:other.y,r:15}:null;
+    let landing=resolveLanding(s.terrain,f.x,f.y,15,{margin:18,maxShift:64,avoid});
     // An unauthorized layer can only come from invalid external state today.
     // Recover to a collision-free ground candidate anywhere in the arena, but
     // retain the bounded landing rule for fighters with the current ability.
     if(!landing&&!canReach(f,f.z)){
-      landing=resolveLanding(s.terrain,f.x,f.y,15,{margin:18,maxShift:Math.hypot(s.terrain.cols*CELL,s.terrain.rows*CELL)});
+      landing=resolveLanding(s.terrain,f.x,f.y,15,{margin:18,maxShift:Math.hypot(s.terrain.cols*CELL,s.terrain.rows*CELL),avoid});
     }
     // A completely blocked map has no safe landing: never force an overlap.
     if(!landing){
