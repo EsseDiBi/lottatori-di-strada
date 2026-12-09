@@ -117,4 +117,21 @@ function gridBot(s,b,p,dt){
   }
   if(nearest){[b.ax,b.ay]=unit(nearest.x-b.x,nearest.y-b.y);attack(s,b,p);}
 }
-export function tick(s,input,dt){if(s.winner)return;for(const f of [s.p,s.b]){f.cd=Math.max(0,f.cd-dt);if(!canReach(f,f.targetZ))f.targetZ=0;advanceAltitude(s,f,dt)}const p=s.p,b=s.b;move(s,p,input.dx,input.dy,dt);if(input.aim){const [x,y]=unit(input.aim.x-p.x,input.aim.y-p.y);if(x||y){p.ax=x;p.ay=y}}if(input.attack)attack(s,p,b);if(s.winner)return;const [x,y]=unit(p.x-b.x,p.y-b.y);b.ax=x;b.ay=y;updateBotLayer(b,p,dt);if(s.terrain)gridBot(s,b,p,dt);else if(Math.hypot(p.x-b.x,p.y-b.y)>56)move(s,b,...botSteer(s,b,p),dt);else{b.detour=0;move(s,b,0,0,dt);if(layer(b)===layer(p))attack(s,b,p)}for(const e of s.effects)e.t-=dt;s.effects=s.effects.filter(e=>e.t>0)}
+// Resolve departures before ground entries. For simultaneous entries, alternate
+// priority after a successful entry; a fully blocked tick must not consume it.
+// This is deterministic within a match and does not change ordinary XY contacts.
+function advanceAltitudes(s,dt){
+  const fighters=[s.p,s.b];
+  for(const f of fighters){f.cd=Math.max(0,f.cd-dt);if(!canReach(f,f.targetZ))f.targetZ=0;}
+  if(!s.terrain){for(const f of fighters)advanceAltitude(s,f,dt);return;}
+  const entering=[],other=[];
+  for(const f of fighters){
+    const dz=f.targetZ-f.z,next=f.z+Math.sign(dz)*Math.min(Math.abs(dz),140*dt);
+    (layer(f)!==0&&next>=-12&&next<=12?entering:other).push(f);
+  }
+  for(const f of other)advanceAltitude(s,f,dt);
+  if(entering.length===2&&s.landingPriority==='b')entering.reverse();
+  for(const f of entering)advanceAltitude(s,f,dt);
+  if(entering.length===2&&entering.some(f=>layer(f)===0))s.landingPriority=entering[0]===s.p?'b':'p';
+}
+export function tick(s,input,dt){if(s.winner)return;advanceAltitudes(s,dt);const p=s.p,b=s.b;move(s,p,input.dx,input.dy,dt);if(input.aim){const [x,y]=unit(input.aim.x-p.x,input.aim.y-p.y);if(x||y){p.ax=x;p.ay=y}}if(input.attack)attack(s,p,b);if(s.winner)return;const [x,y]=unit(p.x-b.x,p.y-b.y);b.ax=x;b.ay=y;updateBotLayer(b,p,dt);if(s.terrain)gridBot(s,b,p,dt);else if(Math.hypot(p.x-b.x,p.y-b.y)>56)move(s,b,...botSteer(s,b,p),dt);else{b.detour=0;move(s,b,0,0,dt);if(layer(b)===layer(p))attack(s,b,p)}for(const e of s.effects)e.t-=dt;s.effects=s.effects.filter(e=>e.t>0)}
