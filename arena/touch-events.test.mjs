@@ -18,7 +18,7 @@ function fixture(cw=100,ch=100,rw=100,rh=100){
   const elements=new Map(), listeners=new Map(), inputs=[];
   const select=id=>{
     if(!elements.has(id))elements.set(id,{
-      style:{},width:cw,height:ch,getContext:()=>({}),setPointerCapture:()=>{},
+      style:{},width:cw,height:ch,getContext:()=>({}),setPointerCapture:()=>{},setAttribute:()=>{},
       getBoundingClientRect:()=>(id==='canvas'?{left:0,top:0,width:rw,height:rh}:{left:0,top:0,width:100,height:100})
     });
     return elements.get(id);

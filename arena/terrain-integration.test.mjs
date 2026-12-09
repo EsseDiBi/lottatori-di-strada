@@ -112,7 +112,8 @@ test('new grid match resets damage, terrain version and state independently',()=
   assert.equal(s.terrain.cells[id],0,'reset must not mutate previous match');
 });
 test('grid mode retains P1 burrow dodge and delayed bot reaction',()=>{
-  const s=newGame({terrain:true});
+  // Layer scenario: explicit abilities, the default roster neither digs nor flies.
+  const s=newGame({terrain:true,abilities:{p:{burrow:true,fly:true},b:{burrow:true,fly:true}}});
   // cd=.2 is load-bearing: without it the bot strikes before the burrow completes (player at 88 HP after 30 ticks).
   s.b.x=s.p.x+55;s.b.y=s.p.y;s.b.cd=.2;s.p.targetZ=-38;
   for(let i=0;i<30;i++){tick(s,idle,dt);check(s)}

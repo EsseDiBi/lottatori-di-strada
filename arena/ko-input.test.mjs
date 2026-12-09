@@ -14,7 +14,8 @@ const imports=[
   "import {drawArena} from './render.mjs';"
 ].join('\n')+'\n';
 assert.ok(source.startsWith(imports),'game imports changed: review harness dependencies');
-function fixture(){
+// fixture(abilities): every newGame of game.mjs (start and reset) gets these abilities.
+function fixture(abilities){
   const elements=new Map(), listeners=new Map(), context={};
   let focused=null; // fake document.activeElement: only buttons take focus here
   const select=id=>{
@@ -22,7 +23,7 @@ function fixture(){
       const el={
         style:{},width:800,height:480,getContext:()=>({}),setPointerCapture:()=>{},
         getBoundingClientRect:()=>({left:0,top:0,width:800,height:480}),
-        focus(){focused=el},blur(){if(focused===el)focused=null},
+        focus(){focused=el},blur(){if(focused===el)focused=null},setAttribute(k,v){(el.attrs??={})[k]=v},
         closest:selector=>selector==='button'&&id.startsWith('#')&&!id.startsWith('#pad')?el:null
       };
       elements.set(id,el);
@@ -35,11 +36,11 @@ function fixture(){
     document:{querySelector:select,addEventListener,hidden:false},
     window:{addEventListener},matchMedia:()=>({addEventListener}),
     performance:{now:()=>now},requestAnimationFrame:fn=>{next=fn},
-    createTouch,newGame,tick,toggle,drawArena:()=>{}
+    createTouch,newGame:abilities?o=>newGame({abilities,...o}):newGame,tick,toggle,drawArena:()=>{}
   });
   runInNewContext(source.slice(imports.length),context,{filename:'game.mjs (KO input harness)'});
   return {
-    state:()=>context.__arena.state,
+    state:()=>context.__arena.state,el:select,arena:()=>context.__arena,
     down(key,target){let prevented=false;listeners.get('keydown')({key,target,repeat:false,preventDefault(){prevented=true}});return prevented},
     up(key){listeners.get('keyup')({key})},
     key(key){this.down(key);this.up(key)},
@@ -82,8 +83,9 @@ for(const winner of ['Moto Moto','Il Pro']){
     }
   });
 }
+const BOTH={p:{burrow:true,fly:true},b:{burrow:true,fly:true}};
 test('reset unlocks layer inputs and restores a fresh game',()=>{
-  const f=fixture();knockOut(f,'Il Pro');f.pointer('#reset');
+  const f=fixture(BOTH);knockOut(f,'Il Pro');f.pointer('#reset');
   assert.equal(f.state().winner,null);assert.equal(f.state().p.hp,100);
   f.key('q');assert.equal(f.state().p.targetZ,-38);
   f.pointer('#fly');assert.equal(f.state().p.targetZ,65);
@@ -102,8 +104,9 @@ test('Space on a focused button is not consumed as a gameplay attack',()=>{
 // A keyboard-activated button must give focus back: otherwise every later Space
 // re-activates it (reset wipes the match, burrow/fly toggle) and attack is lost.
 for(const id of ['#reset','#burrow','#fly'])test('Space on focused '+id+' acts once, then Space attacks again',()=>{
-  const f=fixture();f.focus(id);
+  const f=fixture(BOTH);f.focus(id);
   assert.equal(f.space(),false,'native activation allowed');f.step();
+  if(id!=='#reset')assert.equal(f.state().p.targetZ,id==='#burrow'?-38:65,'first Space toggles the layer');
   assert.equal(f.focused(),null,id+' keeps keyboard focus after activation');
   const p=f.state().p;assert.equal(p.cd,0,'button activation is not an attack');
   p.x=300;const z=p.targetZ; // a reset would restore x=180; a toggle would change targetZ
@@ -211,4 +214,24 @@ test('reset discards old held input and elapsed time',()=>{
   const f=fixture();f.down('d');f.down(' ');f.step(8);f.elapse(250);
   f.pointer('#reset');f.step(0);assert.equal(JSON.stringify(f.state()),JSON.stringify(newGame({terrain:true})));
   f.down('d');f.step(20);assert.ok(f.state().p.x>180);assert.equal(f.state().p.cd,0);
+});
+
+// P6-ROSTER-ABILITA: default roster (Moto Moto) neither digs nor flies; reset keeps it so.
+test('default roster: layer buttons disabled and every layer input refused, also after reset',()=>{
+  const f=fixture();
+  for(const round of ['start','reset']){
+    for(const id of ['#burrow','#fly']){const b=f.el(id);assert.equal(b.disabled,true,round+id);assert.equal(b.attrs['aria-disabled'],'true',round+id);assert.equal(b.title,'Mossa non disponibile per questo lottatore',round+id)}
+    for(const key of ['q','e'])f.key(key);
+    for(const id of ['#burrow','#fly']){f.pointer(id);f.click(id)}
+    for(let i=0;i<40;i++){f.step();assert.equal(f.state().p.targetZ,0,round);assert.equal(f.state().p.z,0,round)}
+    f.pointer('#reset');
+  }
+});
+test('abilities enable the buttons, and __arena.restart switches back and forth',()=>{
+  const f=fixture(BOTH);
+  for(const id of ['#burrow','#fly']){assert.equal(f.el(id).disabled,false,id);assert.equal(f.el(id).attrs['aria-disabled'],'false',id);assert.equal(f.el(id).title,'',id)}
+  const h=f.arena();h.restart({abilities:{p:{burrow:false,fly:true}}});
+  assert.equal(f.el('#burrow').disabled,true);assert.equal(f.el('#fly').disabled,false);
+  f.key('q');assert.equal(f.state().p.targetZ,0);f.key('e');assert.equal(f.state().p.targetZ,65);
+  assert.equal(f.state().terrain!==undefined,true,'restart keeps the terrain arena');
 });

@@ -20,7 +20,7 @@ function fixture(){
   const elements=new Map(), listeners=new Map(), rects=[], context={};
   const g={fillStyle:'',strokeStyle:'',fillRect(...a){rects.push([this.fillStyle,...a])},strokeRect(){},beginPath(){},ellipse(){},fill(){},moveTo(){},lineTo(){},stroke(){}};
   const select=id=>{
-    if(!elements.has(id))elements.set(id,{style:{},width:800,height:480,getContext:()=>g,setPointerCapture(){},
+    if(!elements.has(id))elements.set(id,{style:{},width:800,height:480,getContext:()=>g,setPointerCapture(){},setAttribute(k,v){(this.attrs??={})[k]=v},
       getBoundingClientRect:()=>({left:0,top:0,width:800,height:480})});
     return elements.get(id);
   };
@@ -35,7 +35,7 @@ function fixture(){
     key(k){listeners.get('keydown')({key:k,repeat:false,preventDefault(){}});listeners.get('keyup')({key:k})},
     mouse(type,x=700,y=240){select('canvas')['on'+type]({pointerId:1,pointerType:'mouse',button:0,clientX:x,clientY:y})},
     pointer(id){select(id).onpointerdown({pointerType:'touch',button:0,preventDefault(){}})},
-    hidden(v){context.document.hidden=v;listeners.get('visibilitychange')()},
+    hidden(v){context.document.hidden=v;listeners.get('visibilitychange')()},el:select,
     step(ms=20){now+=ms;rects.length=0;next(now)},elapse(ms){now+=ms},rects};
 }
 const id=7*25+8;
@@ -68,7 +68,9 @@ test('hidden frame leaves damaged terrain and CPU unchanged',()=>{
   f.hidden(false);f.step(1000);assert.equal(JSON.stringify(f.state()),before,'resume tick advanced');
 });
 for(const z of [-38,65])test('short tap at layer '+z+' attacks without damaging wall',()=>{
-  const f=fixture();near(f);f.state().p.z=f.state().p.targetZ=z;tap(f);
+  // Layer scenario: explicit abilities, the default roster neither digs nor flies.
+  const f=fixture();near(f);Object.assign(f.state().p.can,{burrow:true,fly:true});f.state().p.z=f.state().p.targetZ=z;tap(f);
+  assert.equal(f.state().p.targetZ,z,'layer kept');
   assert.ok(f.state().p.cd>0,'attack not delivered');assert.equal(cell(f),30);
   assert.equal(f.state().terrainVersion,0);
 });
@@ -85,4 +87,11 @@ test('hidden and visible transitions without RAF discard elapsed time',()=>{
   f.hidden(true);f.elapse(1000);f.hidden(false);f.step(0);
   assert.equal(JSON.stringify(f.state()),before,'elapsed hidden time advanced simulation');
   f.step(20);assert.ok(JSON.stringify(f.state())!==before,'simulation did not resume');
+});
+
+test('default roster: Q/E and Scava/Vola leave the player on the ground; buttons disabled',()=>{
+  const f=fixture();
+  for(const id of ['#burrow','#fly']){const b=f.el(id);assert.equal(b.disabled,true,id);assert.equal(b.attrs['aria-disabled'],'true',id);assert.equal(b.title,'Mossa non disponibile per questo lottatore',id)}
+  f.key('q');f.key('e');f.pointer('#burrow');f.pointer('#fly');
+  for(let i=0;i<40;i++){f.step();assert.equal(f.state().p.targetZ,0);assert.equal(f.state().p.z,0);assert.equal(f.state().b.z,0)}
 });
