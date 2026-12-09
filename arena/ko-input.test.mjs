@@ -70,20 +70,22 @@ function knockOut(f,winner){
   assert.equal(s.winner,winner,'fixture must reach actual KO');
   return JSON.stringify(s);
 }
+// KO tests use abilities on purpose: with the default roster the engine already refuses Q/E
+// and Scava/Vola, so only BOTH proves that togglePlayer blocks layer input after KO (review P6).
+const BOTH={p:{burrow:true,fly:true},b:{burrow:true,fly:true}};
 for(const winner of ['Moto Moto','Il Pro']){
   test(winner+': keyboard layer inputs cannot mutate KO state',()=>{
-    const f=fixture(),before=knockOut(f,winner);
+    const f=fixture(BOTH),before=knockOut(f,winner);
     for(const key of ['q','e','q','e',' ','d']){f.key(key);f.step();assert.equal(JSON.stringify(f.state()),before,key)}
   });
   test(winner+': touch and accessible buttons cannot mutate KO state',()=>{
-    const f=fixture(),before=knockOut(f,winner);
+    const f=fixture(BOTH),before=knockOut(f,winner);
     for(const id of ['#burrow','#fly','#attack']){
       f.pointer(id);f.step();assert.equal(JSON.stringify(f.state()),before,id+' pointer');
       f.click(id);f.step();assert.equal(JSON.stringify(f.state()),before,id+' click');
     }
   });
 }
-const BOTH={p:{burrow:true,fly:true},b:{burrow:true,fly:true}};
 test('reset unlocks layer inputs and restores a fresh game',()=>{
   const f=fixture(BOTH);knockOut(f,'Il Pro');f.pointer('#reset');
   assert.equal(f.state().winner,null);assert.equal(f.state().p.hp,100);

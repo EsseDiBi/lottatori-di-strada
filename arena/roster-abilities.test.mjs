@@ -70,7 +70,8 @@ function follow(bot,terrain){
   // Hold the bot far away and harmless so only the layer logic is observed.
   const hold=()=>{s.p.x=120;s.p.y=60;s.b.x=680;s.b.y=420;s.p.hp=s.b.hp=100};
   const phase=(z,n)=>{if(z!==s.p.targetZ)E.toggle(s.p,z===0?s.p.targetZ:z);for(let i=0;i<n;i++){hold();E.tick(s,idle,dt);seen.add(E.layer(s.b));
-    assert.ok(bot.burrow||s.b.z>=0,'bot dug without burrow');assert.ok(bot.fly||s.b.z<=0,'bot flew without fly');}
+    assert.ok(bot.burrow||s.b.z>=0,'bot dug without burrow');assert.ok(bot.fly||s.b.z<=0,'bot flew without fly');
+    assert.ok(E.canReach(s.b,s.b.targetZ),'CPU chose an unreachable layer: '+s.b.targetZ);}
     return E.layer(s.b)};
   return {under:phase(-38,180),ground1:phase(0,180),air:phase(65,180),ground2:phase(0,180),seen};
 }
