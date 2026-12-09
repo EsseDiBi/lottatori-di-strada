@@ -73,6 +73,17 @@ class GateTests(unittest.TestCase):
         self.assertEqual(result['steps'][0]['exit_code'], 1)
         self.assertIn('new failure', (self.out / 'node-tests.log').read_text())
 
+    def test_node_options_cannot_filter_failing_tests(self):
+        self.commit_node_fixtures(extra=True)
+        commands = list(plan(self.root, self.out))
+        for options in ('--test-name-pattern=never-matches', '--test-only'):
+            with self.subTest(options=options), patch.dict(os.environ, {'NODE_OPTIONS': options}):
+                result = self.run_steps(commands[:1])
+                self.assertEqual(result['status'], 'FAIL')
+                self.assertEqual(result['steps'][0]['exit_code'], 1)
+                self.assertIn('new failure', (self.out / 'node-tests.log').read_text())
+                self.assertEqual(os.environ['NODE_OPTIONS'], options)
+
     def test_missing_required_suite_cannot_pass(self):
         self.commit_node_fixtures(omit='engine')
         result = self.run_steps(plan(self.root, self.out))
