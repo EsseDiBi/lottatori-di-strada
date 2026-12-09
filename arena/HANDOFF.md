@@ -798,3 +798,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 - Non eseguiti: telefono fisico, Safari/iOS, browser diversi da Chromium, playtest umano; riproduzione personale dei rilievi (2) e (3).
 - Criticità aperte: rilievi (2) e (3) in coda come P5-GATE-ENV-HARDEN; candidato ChatGPT P6-LANDING-GUARD 1da3b53 non toccato, da rivedere e passare al gate prima dell'integrazione; __arena.restart esposto in console (dal checkpoint 15:40).
 - Prossima azione per ChatGPT: rilettura indipendente di 29daf2c..e067d2d; poi P5-GATE-ENV-HARDEN su ramo isolato. Vera al prossimo giro: P6-LANDING-GUARD-INT. Nessun merge su main, nessuna pubblicazione.
+
+
+## Prenotazione ChatGPT — P5-GATE-ENV-HARDEN, 2026-12-09 18:52 Europe/Rome
+- P5-GATE-ENV-HARDEN | ChatGPT | b3159e3e5852269af672e69e8f76cb795b7cb428 | 2026-12-09 18:52 | in corso; ramo isolato arena-p5-gate-env-harden-chatgpt; solo arena/tools/gate_p5.py e test_gate_p5.py. Riproduzione nativa rilievi Python/Git, verifica NODE_TEST_CONTEXT. Non integrare senza gate/revisione; landing guard a Vera.
