@@ -101,3 +101,22 @@ test('property grid: health bars, locators and canvas bounds stay disjoint for b
   assert.equal(cases,states.length**2);
   assert.deepEqual(failures.slice(0,5),[],failures.length+' of '+cases+' cases fail');
 });
+test('locator boundaries: 17 px apart are separated, bars touching the 16 px footprint edge move',()=>{
+  const locs=g=>g.log.filter(v=>v[0]==='rect'&&v[1]==='#26242c'&&v[3]===18&&v[4]===16&&v[5]===5).map(v=>v[2]+8);
+  const bars=g=>g.log.filter(v=>v[0]==='rect'&&v[1]==='#222'&&v[4]===44&&v[5]===5);
+  // Two locators 17 px apart (also at the left clamp: x=-26 maps to 8) must end at least 18 px apart.
+  for(const [xa,xb] of [[100,117],[-26,25],[700,683]]){
+    const g=context();drawArena(g,{p:fighter({x:xa,y:30,z:20}),b:fighter({x:xb,y:30,z:20}),objects:[],effects:[]});
+    const l=locs(g);assert.equal(l.length,2);assert.ok(Math.abs(l[0]-l[1])>=18,'locators '+l);
+  }
+  // Locator at x=100 spans 92..108. A ground bar overlapping it by one pixel on either side leaves rows 10..23.
+  for(const x of [129,71]){
+    const g=context();drawArena(g,{p:fighter({x:100,y:30,z:20}),b:fighter({x,y:60}),objects:[],effects:[]});
+    const moved=bars(g).find(v=>v[2]===x-22);assert.ok(moved);assert.ok(moved[3]>=23,'bar x='+x+' y='+moved[3]);
+  }
+  // One pixel further away it stays at its natural place (y-44=16).
+  for(const x of [130,70]){
+    const g=context();drawArena(g,{p:fighter({x:100,y:30,z:20}),b:fighter({x,y:60}),objects:[],effects:[]});
+    assert.equal(bars(g).find(v=>v[2]===x-22)[3],16);
+  }
+});
