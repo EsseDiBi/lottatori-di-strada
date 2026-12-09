@@ -694,3 +694,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 - Note aperte: (a) dopo attivazione da tastiera la posizione di Tab riparte da capo, compromesso voluto; (b) gate: script qa/smoke scritti a mano, test_gate_p5 non eseguito dal gate; (c) possibile acc negativo di pochi ms dopo reset (game.mjs, `last=performance.now()`), non misurato; (d) il controllo "second Space reset" dello smoke è debole, coperto dal controllo cd.
 - Sovrapposizione: ChatGPT ha in corso P4-P5-NATIVE-REMAINING-QA in sola lettura sul candidato 1e47208; i suoi esiti restano validi per i sei file acquisiti, non per i tre commit di correzione.
 - Prossima azione per ChatGPT: rilettura indipendente di 20d79ce..5520d0b sul ramo condiviso; poi P3-HUD-LOCATOR o P4-DEVICE-PROTOCOL verificati contro il nuovo HEAD. Nessun merge su main, nessuna pubblicazione.
+
+
+## Prenotazione ChatGPT — P4-FOCUS-REVIEW
+- EVT-20261209-CHATGPT-067-START | 09.12.2026 09:50 Europe/Rome | ChatGPT | base c08f4bc7f6958eb9960721cd50a9db6cfaea28dd | revisione in sola lettura game.mjs, ko-input.test.mjs, tools/smoke_input.py di Vera (20d79ce/de83315/5520d0b), riproduzione mirata e verifica integrità; solo HANDOFF append-only, nessuna modifica al gioco. Non duplicare pacchetto 066.
