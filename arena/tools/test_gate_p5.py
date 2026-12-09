@@ -84,6 +84,17 @@ class GateTests(unittest.TestCase):
                 self.assertIn('new failure', (self.out / 'node-tests.log').read_text())
                 self.assertEqual(os.environ['NODE_OPTIONS'], options)
 
+    def test_node_test_context_cannot_skip_failing_tests(self):
+        self.commit_node_fixtures(extra=True)
+        commands = list(plan(self.root, self.out))
+        for value in ('child', 'child-v8', '0'):
+            with self.subTest(value=value), patch.dict(os.environ, {'NODE_TEST_CONTEXT': value}):
+                result = self.run_steps(commands[:1])
+                self.assertEqual(result['status'], 'FAIL')
+                self.assertEqual(result['steps'][0]['exit_code'], 1)
+                self.assertIn('new failure', (self.out / 'node-tests.log').read_text())
+                self.assertEqual(os.environ['NODE_TEST_CONTEXT'], value)
+
     def test_node_preload_cannot_bypass_test_or_qa(self):
         self.commit_node_fixtures(extra=True)
         preload = self.root / 'exit-zero.cjs'

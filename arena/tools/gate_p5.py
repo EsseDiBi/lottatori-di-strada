@@ -65,6 +65,9 @@ def execute(root, expected, out, commands, timeout):
     # Node's inherited test filters can silently skip failing tests and
     # still return exit 0. Use the explicit acceptance command only.
     child_env.pop('NODE_OPTIONS', None)
+    # NODE_TEST_CONTEXT makes `node --test` believe it is a nested runner:
+    # it skips every test file and exits 0. Never inherit it.
+    child_env.pop('NODE_TEST_CONTEXT', None)
     try:
         report['head_before'] = check_checkout(root, expected)
         for name, argv in commands:
