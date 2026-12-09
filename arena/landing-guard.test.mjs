@@ -55,3 +55,31 @@ for(const z of [-13,13])test('local legal landing remains unchanged z='+z,()=>{
   assert.equal(layer(f),0);
   assert.equal(f.x,x);assert.equal(f.y,y);
 });
+// Vera P6-LANDING-GUARD-INT: rilievi 6 e 7 della revisione ostile.
+// Unico spazio libero all'angolo opposto (oltre 400 px): la ricerca deve coprire tutta l'arena.
+function sparse(free,z){
+  const cells=[];
+  for(let y=0;y<15;y++)for(let x=0;x<25;x++)if(!free(x,y))cells.push([x,y]);
+  const s=newGame({terrain:true});
+  s.terrain=createTerrain(25,15,cells);
+  const f=s.p;f.x=240;f.y=240;f.z=z;f.targetZ=0;
+  s.p.cd=s.b.cd=100;
+  return {s,f,cells:s.terrain.cells.slice()};
+}
+for(const z of [-13,13])test('unauthorized recovery reaches the far corner z='+z,()=>{
+  const {s,f,cells}=sparse((x,y)=>x>=22&&y>=12,z);
+  tick(s,idle,dt);
+  assert.equal(layer(f),0);
+  assert.ok(Math.hypot(f.x-240,f.y-240)>400);
+  assert.equal(hitsTerrain(s.terrain,f.x,f.y,15),false);
+  assert.ok(f.x>=18&&f.x<=782&&f.y>=18&&f.y<=462);
+  assert.deepEqual(s.terrain.cells,cells);
+});
+for(const z of [-13,13])test('unauthorized recovery respects the arena margin on a free border ring z='+z,()=>{
+  const {s,f,cells}=sparse((x,y)=>x===0||y===0||x===24||y===14,z);
+  tick(s,idle,dt);
+  assert.equal(layer(f),0);
+  assert.equal(hitsTerrain(s.terrain,f.x,f.y,15),false);
+  assert.ok(f.x>=18&&f.x<=782&&f.y>=18&&f.y<=462);
+  assert.deepEqual(s.terrain.cells,cells);
+});
