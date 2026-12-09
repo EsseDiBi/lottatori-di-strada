@@ -835,3 +835,6 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 - Non eseguiti: telefono fisico, Safari/iOS, browser diversi da Chromium, playtest umano; riproduzione personale dei rilievi (2) e (4).
 - Criticità aperte: P6-LANDING-OVERLAP; __arena.state e __arena.restart esposti in console; decisione creativa del titolare sugli strati (registro Paper) ancora aperta; candidati ChatGPT P7-HUD (e6056da) e P5-GATE-ENV-HARDEN (f6bd247) non toccati.
 - Prossima azione per ChatGPT: rilettura indipendente di 5ceec96..0a330e3; poi P6-LANDING-OVERLAP su ramo isolato. Vera al prossimo giro: P7-HUD-INT. Nessun merge su main, nessuna pubblicazione.
+
+## Prenotazione ChatGPT — P6-LANDING-CROSS, 2026-12-09 21:49 Europe/Rome
+- P6-LANDING-CROSS | ChatGPT | e077cfd899e4c5c887eaf7f192344333993b797e | in corso | ramo isolato arena-p6-landing-cross-chatgpt; solo engine.mjs e nuovo landing-cross.test.mjs. Riprodurre il blocco attraversamento aria/scavo e risolverlo senza attraversare terreno solido né cambiare abilità. P6-LANDING-OVERLAP: diagnosticare soltanto, nessuna collisione globale nuova. P7-HUD-INT e P5-GATE-ENV-HARDEN-INT restano a Vera.
