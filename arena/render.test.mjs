@@ -179,3 +179,13 @@ test('HUD bars and locators leave both aim rays unobstructed without rotating th
   assert.equal(cases,10368);
   assert.equal(failures,0,'HUD aim overlap '+failures+'/'+cases+' first '+first);
 });
+
+test('shifting a locator away from aim must not newly cover a head',()=>{
+  const p=fighter({x:651.9296592585742,y:47.11430753301829,z:0,ax:0.5169591823639537,ay:0.8560100488718532});
+  const b=fighter({x:676.4997866954654,y:62.09299613907933,z:35,ax:0.016260232270282567,ay:-0.9998677936840032});
+  const g=context();drawArena(g,{p,b,objects:[],effects:[]});
+  const heads=g.log.filter(v=>v[0]==='rect'&&v[1]==='#26242c'&&v[4]===16&&v[5]===18).map(v=>({x:v[2],y:v[3],w:16,h:18}));
+  const locs=g.log.filter(v=>v[0]==='rect'&&v[1]==='#26242c'&&v[3]===18&&v[4]===16&&v[5]===5).map(v=>({x:v[2],y:10,w:16,h:13}));
+  assert.equal(heads.length,2);assert.equal(locs.length,1);
+  for(const l of locs)for(const h of heads)assert.ok(l.x+l.w<=h.x||l.x>=h.x+h.w||l.y+l.h<=h.y||l.y>=h.y+h.h);
+});
