@@ -76,3 +76,28 @@ test('both airborne locators and health bars remain distinct near the upper edge
   assert.ok(Math.abs(loc[0][2]-loc[1][2])>=18);
   for(const l of loc)for(const bar of bars)assert.ok(bar[2]+44<=l[2]||bar[2]>=l[2]+16||bar[3]+7<=10||bar[3]>=23);
 });
+test('property grid: health bars, locators and canvas bounds stay disjoint for both fighters',()=>{
+  // Deterministic grid (no randomness): x at edges and centre, y near the upper edge and lower,
+  // z across burrow, ground, low hop, mid and high flight; every ordered pair covers both p/b orders.
+  const xs=[18,40,400,430,782],ys=[18,22,35,48,60,66,67,68,69,70,240],zs=[-38,0,13,35,65],hps=[100,24,0];
+  const states=[];for(const x of xs)for(const y of ys)for(const z of zs)states.push({x,y,z});
+  const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+  let cases=0;const failures=[];
+  for(let i=0;i<states.length;i++)for(let j=0;j<states.length;j++){
+    const p=fighter({...states[i],hp:hps[(i+j)%3]}),b=fighter({...states[j],hp:hps[(i+2*j)%3]});
+    const g=context();drawArena(g,{p,b,objects:[],effects:[]});cases++;
+    const locs=g.log.filter(v=>v[0]==='rect'&&v[1]==='#26242c'&&v[3]===18&&v[4]===16&&v[5]===5).map(v=>({x:v[2],y:10,w:16,h:13}));
+    const bars=g.log.filter(v=>v[0]==='rect'&&v[1]==='#222'&&v[4]===44&&v[5]===5).map(v=>({x:v[2],y:v[3],w:44,h:7}));
+    const expected=[p,b].filter(f=>f.z>12&&Math.round(f.y-f.z)<36).length;
+    const bad=[];
+    if(bars.length!==2)bad.push('bars='+bars.length);
+    if(locs.length!==expected)bad.push('locators='+locs.length+'/'+expected);
+    for(const bar of bars)for(const loc of locs)if(overlap(bar,loc))bad.push('bar '+bar.x+','+bar.y+' covers locator '+loc.x);
+    if(bars.length===2&&overlap(bars[0],bars[1]))bad.push('bars overlap '+bars[0].y+'/'+bars[1].y);
+    if(locs.length===2&&Math.abs(locs[0].x-locs[1].x)<18)bad.push('locators '+locs[0].x+'/'+locs[1].x);
+    for(const r of [...bars,...locs])if(r.x<0||r.y<0||r.x+r.w>800||r.y+r.h>480)bad.push('out of canvas '+r.x+','+r.y);
+    if(bad.length)failures.push(JSON.stringify({p:states[i],b:states[j]})+' '+bad.join('; '));
+  }
+  assert.equal(cases,states.length**2);
+  assert.deepEqual(failures.slice(0,5),[],failures.length+' of '+cases+' cases fail');
+});
