@@ -70,6 +70,9 @@ def run(page):
         require(state()['p']['cd'] == 0, 'released mouse repeated')
 
     def focus_space():
+        # Layer scenario: explicit abilities (P6-ROSTER-ABILITA); the default build disables #fly.
+        page.evaluate("window.__arena.restart({abilities:{p:{burrow:true,fly:true},b:{burrow:true,fly:true}}})")
+        advance()
         page.evaluate("document.querySelector('#fly').focus()")
         page.keyboard.press('Space')
         advance()
@@ -137,7 +140,23 @@ def run(page):
         finally:
             page.keyboard.up('d')
 
-    cases = [keyboard_tap, mouse_tap, focus_space, reset_focus_space, delayed_button, reset_pending, simulated_visibility]
+    def default_layers_refused():
+        # Default build: Moto Moto neither digs nor flies. Keys, mouse and focus must not change layer.
+        info = page.evaluate("""()=>['#burrow','#fly'].map(id=>{const b=document.querySelector(id);
+            b.focus();return [b.disabled,b.getAttribute('aria-disabled'),document.activeElement===b]})""")
+        require(all(d and a == 'true' and not f for d, a, f in info), f'layer buttons not disabled: {info}')
+        page.keyboard.press('q')
+        page.keyboard.press('e')
+        for sel in ('#burrow', '#fly'):
+            mouse_at(sel)
+            page.mouse.down()
+            page.mouse.up()
+        for _ in range(15):
+            advance()
+            s = state()
+            require((s['p']['targetZ'], s['p']['z'], s['b']['z']) == (0, 0, 0), f"left the ground: {s['p']['targetZ']} {s['p']['z']} {s['b']['z']}")
+
+    cases = [default_layers_refused, keyboard_tap, mouse_tap, focus_space, reset_focus_space, delayed_button, reset_pending, simulated_visibility]
     results = []
     for case in cases:
         try:

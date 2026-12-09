@@ -1,5 +1,7 @@
 // P5 diagnostic: engine tick and path timings, not browser FPS or a timing gate.
 import {newGame,tick,layer} from '../engine.mjs';
+// Layer scenarios: explicit abilities, the default roster neither digs nor flies (P6-ROSTER-ABILITA).
+const LAYERS={p:{burrow:true,fly:true},b:{burrow:true,fly:true}};
 import {createTerrain,hitsTerrain} from '../terrain.mjs';
 import {findGroundPath} from '../terrain-path.mjs';
 const now=globalThis.performance?.now?()=>globalThis.performance.now():()=>Date.now();
@@ -24,7 +26,7 @@ const output=[];
 for(const density of [0,.3,.55,.75]){
   const ticks=[],paths=[];let ko=0,routeTicks=0,pathsFound=0,solid=0,damage=0;
   for(let m=0;m<12;m++){
-    const t=map(density),s=newGame({terrain:true});
+    const t=map(density),s=newGame({terrain:true,abilities:LAYERS});
     s.terrain=t;s.terrainInitial=t.cells.slice();solid+=t.cells.filter(x=>x>0).length;
     // A fixed query on each fresh map, then 480 ticks maximum of actual combat.
     for(let i=0;i<8;i++){

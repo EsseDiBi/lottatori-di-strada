@@ -1,5 +1,7 @@
 import {newGame,tick,layer} from '../engine.mjs';
 import {createTerrain,hitsTerrain,CELL} from '../terrain.mjs';
+// Layer scenarios: explicit abilities, the default roster neither digs nor flies (P6-ROSTER-ABILITA).
+const LAYERS={p:{burrow:true,fly:true},b:{burrow:true,fly:true}};
 
 // P5 integrated bot acceptance against an idle player in dense maps.
 // Not a measure of human skill or balance. Fixed timestep and seed.
@@ -8,7 +10,7 @@ const rnd=()=>((rng=Math.imul(rng,1664525)+1013904223>>>0)/4294967296);
 const cases=[];
 let totalTicks=0,invalid=0,versions=0,maxTicks=0;
 for(let seed=0;seed<150;seed++){
-  const s=newGame({terrain:true});
+  const s=newGame({terrain:true,abilities:LAYERS});
   // First 100 at default spawn, then random positions incl. near edges.
   if(seed>=100){
     for(const f of [s.p,s.b]){

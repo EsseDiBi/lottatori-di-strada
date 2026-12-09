@@ -19,6 +19,22 @@ res = []
 def check(name, ok, info=''):
     res.append((name, bool(ok), info)); print(('PASS ' if ok else 'FAIL ') + name + (' - ' + str(info) if info else ''))
 def st(p): return p.evaluate('JSON.parse(JSON.stringify(window.__arena.state))')
+# P6-ROSTER-ABILITA: la build predefinita (Moto Moto contro Il Pro) non scava e non vola.
+# Gli scenari a strati partono da una partita di collaudo con abilità esplicite.
+LAYERS = "window.__arena.restart({abilities:{p:{burrow:true,fly:true},b:{burrow:true,fly:true}}})"
+def layer_buttons(p):
+    return p.evaluate("""()=>['#burrow','#fly'].map(id=>{const b=document.querySelector(id);
+        return {id,disabled:b.disabled,aria:b.getAttribute('aria-disabled'),title:b.title}})""")
+def check_default(p, where):
+    bs = layer_buttons(p); s = st(p)
+    check(f'{where}: build predefinita senza scavo e volo, Scava/Vola disabilitati',
+          s['p']['can'] == {'burrow': False, 'fly': False} and s['b']['can'] == {'burrow': False, 'fly': False}
+          and all(b['disabled'] and b['aria'] == 'true' and b['title'] == 'Mossa non disponibile per questo lottatore' for b in bs), bs)
+def grounded(p, ms=700):
+    out = []
+    for _ in range(ms // 100):
+        p.wait_for_timeout(100); s = st(p); out.append((s['p']['targetZ'], s['p']['z'], s['b']['z']))
+    return all(v == (0, 0, 0) for v in out), out[-1]
 
 with sync_playwright() as pw:
     b = pw.chromium.launch()
@@ -27,6 +43,15 @@ with sync_playwright() as pw:
     p.on('console', lambda m: m.type == 'error' and errs.append(m.text)); p.on('pageerror', lambda e: errs.append(str(e)))
     p.goto(URL); p.wait_for_timeout(500)
     check('pagina carica e hook di collaudo presente', p.evaluate('!!window.__arena'))
+    check_default(p, 'desktop avvio')
+    p.keyboard.press('q'); p.keyboard.press('e'); ok, last = grounded(p)
+    check('desktop predefinita: Q ed E rifiutati, giocatore e CPU restano a terra', ok, last)
+    for sel in ('#burrow', '#fly'):
+        bb = p.locator(sel).bounding_box(); p.mouse.click(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2)
+    ok, last = grounded(p)
+    check('desktop predefinita: click mouse su Scava e Vola disabilitati non cambia strato', ok, last)
+    p.screenshot(path=os.path.join(OUT, 'desktop_predefinita_1280x800.png'))
+    p.evaluate(LAYERS); p.wait_for_timeout(100)
     s0 = st(p); p.keyboard.down('d'); p.wait_for_timeout(400); p.keyboard.up('d'); s1 = st(p)
     check('movimento tastiera D sposta a destra', s1['p']['x'] > s0['p']['x'] + 20, f"{s0['p']['x']:.0f}->{s1['p']['x']:.0f}")
     box = p.locator('canvas').bounding_box()
@@ -51,6 +76,8 @@ with sync_playwright() as pw:
     p.screenshot(path=os.path.join(OUT, 'desktop_ko.png'))
     p.click('#reset'); p.wait_for_timeout(200); s6 = st(p)
     check('Ricomincia azzera la partita', s6['winner'] is None and s6['p']['hp'] == 100 and s6['b']['hp'] == 100)
+    check_default(p, 'desktop dopo Ricomincia')
+    p.evaluate(LAYERS); p.wait_for_timeout(100)
     # I pulsanti agiscono su pointerdown: un click mouse reale non deve attivarli due volte.
     p.click('#burrow'); p.wait_for_timeout(50); k1 = st(p)['p']; p.wait_for_timeout(600); k2 = st(p)['p']
     check('click mouse su Scava: un solo toggle (scava)', k1['targetZ'] == -38 and k2['z'] < -12, f"targetZ={k1['targetZ']} z={k2['z']:.0f}")
@@ -60,6 +87,7 @@ with sync_playwright() as pw:
     check('Invio da tastiera su Vola: un solo toggle', st(p)['p']['targetZ'] == 65, st(p)['p']['targetZ'])
     p.click('#reset'); p.wait_for_timeout(100)
     check('click mouse su Ricomincia dopo i toggle: partita azzerata', st(p)['p']['targetZ'] == 0 and st(p)['p']['hp'] == 100)
+    check_default(p, 'desktop Ricomincia dopo la partita a strati')
     check('nessun errore console desktop', not errs, errs[:3])
     # Mobile
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True, device_scale_factor=2)
@@ -82,7 +110,16 @@ with sync_playwright() as pw:
     cdp.send('Input.dispatchTouchEvent', {'type':'touchCancel','touchPoints':[]})
     m.wait_for_timeout(120); t2 = st(m); m.wait_for_timeout(500); t3 = st(m)
     check('annullamento touch arresta movimento e attacco', abs(t3['p']['x']-t2['p']['x']) < 1 and t3['p']['cd'] == 0)
-    m.tap('#burrow'); m.wait_for_timeout(700); check('pulsante Scava su mobile', st(m)['p']['z'] < -12)
+    m.click('#reset'); m.wait_for_timeout(100); check_default(m, 'mobile dopo Ricomincia')
+    for i, sel in enumerate(('#burrow', '#fly')):
+        bb = m.locator(sel).bounding_box(); tp = {'x': bb['x'] + bb['width'] / 2, 'y': bb['y'] + bb['height'] / 2, 'id': 70 + i}
+        cdp.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [tp]})
+        cdp.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+    ok, last = grounded(m)
+    check('mobile predefinita: tap touch su Scava e Vola disabilitati non cambia strato', ok, last)
+    m.screenshot(path=os.path.join(OUT, 'mobile_predefinita_390x844.png'))
+    m.evaluate(LAYERS); m.wait_for_timeout(100)
+    m.tap('#burrow'); m.wait_for_timeout(700); check('pulsante Scava su mobile (abilità esplicite)', st(m)['p']['z'] < -12)
     m.screenshot(path=os.path.join(OUT, 'mobile.png'), full_page=True)
 
     # ---- P4-QA (docs/p4-qa.md): rilascio indipendente, rotazione, perdita focus/cattura ----
@@ -199,7 +236,9 @@ with sync_playwright() as pw:
         bb = m.locator(sel).bounding_box(); return {'x': bb['x'] + bb['width'] / 2, 'y': bb['y'] + bb['height'] / 2, 'id': id}
     for side in ('move', 'aim'):
         for sel, nome in (('#burrow', 'Scava'), ('#attack', 'Attacco')):
-            fresh(); lm, ra = pads()
+            fresh()
+            if sel == '#burrow': m.evaluate(LAYERS); m.wait_for_timeout(100)
+            lm, ra = pads()
             hold = pt(lm, -30, 0, 61) if side == 'move' else pt(ra, 0, 0, 61)  # mira al centro: pad occupato, nessun attacco
             touch('touchStart', [hold]); m.wait_for_timeout(150); s1 = P()
             b_ = btn(sel, 62); touch('touchStart', [hold, b_]); touch('touchEnd', [b_]); m.wait_for_timeout(60); s2 = P()

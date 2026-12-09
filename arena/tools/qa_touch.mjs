@@ -3,13 +3,15 @@
 import assert from 'node:assert/strict';
 import {createTouch} from '../touch.mjs';
 import {newGame,tick,toggle,W,H} from '../engine.mjs';
+// Layer scenarios: explicit abilities, the default roster neither digs nor flies (P6-ROSTER-ABILITA).
+const LAYERS={p:{burrow:true,fly:true},b:{burrow:true,fly:true}};
 const seeds=96,steps=1000,sides=['move','aim'];
 const near=(a,b)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<1e-8,`${a} != ${b}`);
 const counts={start:0,accepted:0,move:0,end:0,clear:0,both:0,attacking:0,deadZone:0,engineTicks:0,KO:0};
 for(let seed=1;seed<=seeds;seed++){
   let rng=seed;
   const rand=()=>{rng^=rng<<13;rng^=rng>>>17;rng^=rng<<5;return (rng>>>0)/4294967296};
-  const t=createTouch(),m=new Map();let s=newGame();
+  const t=createTouch(),m=new Map();let s=newGame({abilities:LAYERS});
   const vector=(x,y,r)=>{
     const len=Math.sqrt(x*x+y*y);
     if(r<=0||len<=.15*r)return [0,0];
@@ -50,7 +52,7 @@ for(let seed=1;seed<=seeds;seed++){
         assert.ok([f.x,f.y,f.z,f.hp,f.cd,f.ax,f.ay].every(Number.isFinite));
         assert.ok(f.x>=18&&f.x<=W-18&&f.y>=18&&f.y<=H-18&&f.hp>=0&&f.hp<=100&&f.cd>=0);
       }
-      if(s.winner){counts.KO++;s=newGame();t.clear();m.clear()}
+      if(s.winner){counts.KO++;s=newGame({abilities:LAYERS});t.clear();m.clear()}
     }catch(error){throw new Error(`seed=${seed} step=${i} op=${op} id=${id} side=${side} x=${x} y=${y} r=${r}: ${error.message}`,{cause:error})}
   }
   t.clear();assert.deepEqual(t.input(s.p),{dx:0,dy:0,aim:null,attack:false});

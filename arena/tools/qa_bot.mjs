@@ -2,6 +2,8 @@
 // No browser, no random external state. A blocked pursuit exits 1.
 import assert from 'node:assert/strict';
 import {newGame,tick,toggle,layer,W,H} from '../engine.mjs';
+// Layer scenarios: explicit abilities, the default roster neither digs nor flies (P6-ROSTER-ABILITA).
+const LAYERS={p:{burrow:true,fly:true},b:{burrow:true,fly:true}};
 const DT=1/60;
 const idle={dx:0,dy:0};
 function validate(s){
@@ -37,7 +39,7 @@ const outcomes={};let longestFrames=0;
 for(let seed=1;seed<=64;seed++){
   let rng=seed;
   const rand=()=>((rng=(Math.imul(rng,1664525)+1013904223)>>>0)/4294967296);
-  const s=newGame();let frames=0;
+  const s=newGame({abilities:LAYERS});let frames=0;
   for(;frames<3600&&!s.winner;frames++){
     if(frames%60===0&&rand()<.4)toggle(s.p,rand()<.5?-38:65);
     tick(s,{dx:s.b.x-s.p.x,dy:s.b.y-s.p.y,aim:{x:s.b.x,y:s.b.y},attack:true},DT);

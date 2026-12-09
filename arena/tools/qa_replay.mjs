@@ -2,6 +2,8 @@
 // Tests engine state only: no networking, UI, or human playtest.
 import {newGame,tick,toggle,layer} from '../engine.mjs';
 import {createTerrain,hitsTerrain} from '../terrain.mjs';
+// Layer scenarios: explicit abilities, the default roster neither digs nor flies (P6-ROSTER-ABILITA).
+const LAYERS={p:{burrow:true,fly:true},b:{burrow:true,fly:true}};
 const dt=1/60;
 let rng=602614;
 const rnd=()=>((rng=(Math.imul(rng,1664525)+1013904223)>>>0)/4294967296);
@@ -41,7 +43,7 @@ function replay(s,frames,label,script){
     }
   }
 }
-function map(solids){const s=newGame({terrain:true});s.terrain=createTerrain(25,15,solids);s.terrainInitial=s.terrain.cells.slice();return s}
+function map(solids){const s=newGame({terrain:true,abilities:LAYERS});s.terrain=createTerrain(25,15,solids);s.terrainInitial=s.terrain.cells.slice();return s}
 const chase=s=>({dx:s.b.x-s.p.x,dy:s.b.y-s.p.y,aim:{x:s.b.x,y:s.b.y},attack:true});
 for(let n=0;n<40;n++){
   const cells=[];

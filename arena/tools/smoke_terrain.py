@@ -22,6 +22,9 @@ with socketserver.TCPServer(('127.0.0.1',0),functools.partial(Handler,directory=
             def input_(value): page.evaluate('(v)=>window.__arena.input=v',value)
             idx=7*25+8
             assert state()['terrain']['cells'][idx]==30
+            # Default build (P6-ROSTER-ABILITA): the wall is broken on foot, no dig or flight.
+            assert state()['p']['can']=={'burrow':False,'fly':False}, state()['p']['can']
+            assert page.evaluate("['#burrow','#fly'].every(id=>document.querySelector(id).disabled)")
             input_({'dx':1,'dy':0,'aim':{'x':272,'y':240}})
             page.wait_for_function('window.__arena.state.p.x>=238',timeout=3000)
             page.wait_for_timeout(250)
@@ -38,7 +41,8 @@ with socketserver.TCPServer(('127.0.0.1',0),functools.partial(Handler,directory=
             page.screenshot(path=os.path.join(OUT,f'p5_{name}_passage.png'))
             page.locator('#reset').click()
             page.wait_for_function(f'window.__arena.state.terrain.cells[{idx}]===30 && window.__arena.state.p.hp===100',timeout=3000)
+            assert state()['p']['can']=={'burrow':False,'fly':False} and state()['p']['z']==0
             assert not errors,errors
-            print(f'PASS {name}: collision, crack, destruction, passage, reset, no pageerror')
+            print(f'PASS {name}: default build, collision, crack, destruction on foot, passage, reset, no pageerror')
             page.close()
         browser.close()
