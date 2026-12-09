@@ -151,3 +151,31 @@ test('locator relocation cannot cover the visible head of either fighter',()=>{
   }
   assert.equal(n,2277);assert.equal(failures,0,'head overlap '+failures+'/'+n+' first '+first);
 });
+
+test('HUD bars and locators leave both aim rays unobstructed without rotating them',()=>{
+  const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+  let cases=0,failures=0,first;
+  for(const x of [18,100,400,782])for(const dx of [-20,0,20])for(const y of [18,48,60,78,240,462])
+  for(const za of [-38,0,65])for(const zb of [-38,0,65])for(let i=0;i<16;i++){
+    const a=i*Math.PI/8,b=a+Math.PI/2;
+    const p=fighter({x,y,z:za,ax:Math.cos(a),ay:Math.sin(a)});
+    const q=fighter({x:Math.min(782,Math.max(18,x+dx)),y:Math.min(462,y+20),z:zb,ax:Math.cos(b),ay:Math.sin(b)});
+    const g=context();drawArena(g,{p,b:q,objects:[],effects:[]});
+    const rays=[];for(let j=0;j<g.log.length-1;j++){
+      const m=g.log[j],l=g.log[j+1];
+      if(m[0]!=='move'||l[0]!=='line'||Math.abs(Math.hypot(l[1]-m[1],l[2]-m[2])-9)>1e-6)continue;
+      rays.push({x:Math.min(m[1],l[1])-1,y:Math.min(m[2],l[2])-1,w:Math.abs(l[1]-m[1])+2,h:Math.abs(l[2]-m[2])+2,dx:l[1]-m[1],dy:l[2]-m[2]});
+    }
+    assert.equal(rays.length,2);
+    for(const [j,f] of [p,q].entries()){assert.ok(Math.abs(rays[j].dx-9*f.ax)<1e-8);assert.ok(Math.abs(rays[j].dy-9*f.ay)<1e-8);}
+    const bars=g.log.filter(v=>v[0]==='rect'&&v[1]==='#222'&&v[4]===44&&v[5]===5).map(v=>({x:v[2],y:v[3],w:44,h:7}));
+    const locs=g.log.filter(v=>v[0]==='rect'&&v[1]==='#26242c'&&v[3]===18&&v[4]===16&&v[5]===5).map(v=>({x:v[2],y:10,w:16,h:13}));
+    assert.equal(bars.length,2);assert.ok(!overlap(bars[0],bars[1]));
+    for(const h of bars)for(const l of locs)assert.ok(!overlap(h,l));
+    if(locs.length===2)assert.ok(Math.abs(locs[0].x-locs[1].x)>=18);
+    if(rays.some(r=>[...bars,...locs].some(h=>overlap(r,h)))){failures++;first??=JSON.stringify({p,q,rays,bars,locs});}
+    cases++;
+  }
+  assert.equal(cases,10368);
+  assert.equal(failures,0,'HUD aim overlap '+failures+'/'+cases+' first '+first);
+});
