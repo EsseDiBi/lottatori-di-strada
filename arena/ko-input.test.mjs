@@ -16,11 +16,17 @@ const imports=[
 assert.ok(source.startsWith(imports),'game imports changed: review harness dependencies');
 function fixture(){
   const elements=new Map(), listeners=new Map(), context={};
+  let focused=null; // fake document.activeElement: only buttons take focus here
   const select=id=>{
-    if(!elements.has(id))elements.set(id,{
-      style:{},width:800,height:480,getContext:()=>({}),setPointerCapture:()=>{},
-      getBoundingClientRect:()=>({left:0,top:0,width:800,height:480})
-    });
+    if(!elements.has(id)){
+      const el={
+        style:{},width:800,height:480,getContext:()=>({}),setPointerCapture:()=>{},
+        getBoundingClientRect:()=>({left:0,top:0,width:800,height:480}),
+        focus(){focused=el},blur(){if(focused===el)focused=null},
+        closest:selector=>selector==='button'&&id.startsWith('#')&&!id.startsWith('#pad')?el:null
+      };
+      elements.set(id,el);
+    }
     return elements.get(id);
   };
   let now=0,next;
@@ -44,6 +50,12 @@ function fixture(){
     hidden(value){context.document.hidden=value;listeners.get('visibilitychange')()},
     pointer(id){select(id).onpointerdown({pointerType:'touch',button:0,preventDefault(){}})},
     click(id){select(id).onclick({detail:0})},
+    focus(id){select(id).focus()},
+    focused:()=>focused,
+    // Browser model: Space keydown targets the focused element (else body); on keyup a
+    // focused button gets its native keyboard click (detail 0).
+    space(){const target=focused||{closest:()=>null},button=focused;
+      const prevented=this.down(' ',target);this.up(' ');if(button)button.onclick({detail:0});return prevented},
     elapse(ms){now+=ms},
     step(ms=20){now+=ms;next(now)}
   };
@@ -86,6 +98,20 @@ test('Space on a focused button is not consumed as a gameplay attack',()=>{
   assert.equal(f.down(' ',target),false,'allow native keyboard activation');
   f.step();assert.equal(f.state().p.cd,0,'no gameplay attack while operating button');
   f.up(' ');f.click('#reset');assert.equal(f.state().p.hp,100);
+});
+// A keyboard-activated button must give focus back: otherwise every later Space
+// re-activates it (reset wipes the match, burrow/fly toggle) and attack is lost.
+for(const id of ['#reset','#burrow','#fly'])test('Space on focused '+id+' acts once, then Space attacks again',()=>{
+  const f=fixture();f.focus(id);
+  assert.equal(f.space(),false,'native activation allowed');f.step();
+  assert.equal(f.focused(),null,id+' keeps keyboard focus after activation');
+  const p=f.state().p;assert.equal(p.cd,0,'button activation is not an attack');
+  p.x=300;const z=p.targetZ; // a reset would restore x=180; a toggle would change targetZ
+  assert.equal(f.space(),true,'second Space is gameplay');f.step();
+  const q=f.state().p;
+  assert.ok(q.cd>0,'second Space must attack');
+  assert.ok(q.x>=299,'second Space must not reset the match');
+  assert.equal(q.targetZ,z,'second Space must not toggle the layer');
 });
 test('Space outside a button still attacks without scrolling',()=>{
   const f=fixture();assert.equal(f.down(' ',{closest:()=>null}),true);
