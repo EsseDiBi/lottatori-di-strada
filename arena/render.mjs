@@ -110,7 +110,7 @@ function avoidHudOcclusion(a,b,p,q){
   for(const o of overlays){
     if(!o.locator||!rays.some(r=>overlaps(locatorRect(o),r)))continue;
     const other=o===a?b:a;
-    const blockers=[...rays,barRect(a),barRect(b)];
+    const blockers=[...rays,...heads,barRect(a),barRect(b)];
     if(other.locator)blockers.push({x:other.locatorX-10,y:10,w:20,h:13});
     const origin=o.locatorX,candidates=[8,792];
     for(const k of blockers)candidates.push(bound(Math.floor(k.x-8),8,792),bound(Math.ceil(k.x+k.w+8),8,792));
