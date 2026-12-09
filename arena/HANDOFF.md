@@ -632,3 +632,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 
 ## Prenotazione ChatGPT — P4-P5-CONSOLIDATED-CANDIDATE
 - EVT-20261209-CHATGPT-060-START | 09.12.2026 02:50 Europe/Rome | ChatGPT | P4-P5-CONSOLIDATED-CANDIDATE, ramo isolato arena-p4-p5-consolidated-chatgpt da 14990511e10defed171f2c56b4b229b6305b56e0; acquisizione selettiva game.mjs, ko-input.test.mjs, input-terrain.test.mjs, tools/smoke_input.py, tools/gate_p5.py, tools/test_gate_p5.py dai candidati f0db13a, 9ab43d9, 331a1af; preservare touch-events e ogni modifica Vera. Nessuna integrazione nel ramo condiviso; collaudo statico e nativo ove possibile; autocontrollo. Main 7f5f4c32a79155a77d2a493a7547acaad9a58181.
+
+
+## Prenotazione ChatGPT — P5-GATE-NODEENV
+- EVT-20261209-CHATGPT-NODEENV-START | 09.12.2026 09:00 Europe/Rome | ChatGPT | P5-GATE-NODEENV, branch arena-p5-gate-node-env-chatgpt, base candidato 1e47208caaac7a2ace15cd15f7b753c9f065e229; file arena/tools/gate_p5.py e test_gate_p5.py, verifica isolamento NODE_OPTIONS del gate con fixture native. Indipendente da P4-P5-NATIVE-REMAINING-QA (066 in corso, nessuna duplicazione dei test di gioco). Nessuna integrazione, autocontrollo.
