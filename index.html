@@ -777,10 +777,12 @@ const FORME_MUL={2:[1.10,0.92,1.05],3:[1.22,0.85,1.10]};
 const FORME_LOCK={}; /*SOLOFORME1: le forme vere non vanno sbloccate*/ // la forma vera serve sbloccata; altrimenti livello 3 con la sola correzione colore
 const FORME_GRIGLIA=['maxbiondo','poseidone','criceto','marlav','mecha']; // gli sbloccabili diventano forme: fuori dalla griglia
 function formeGriglia(){ try{ const n=ROSTER.length; ROSTER=ROSTER.filter(r=>!(r&&(FORME_GRIGLIA.includes(r.spriteKey)||r.dio))); if(ROSTER.length!==n){ try{ save(); }catch(e){} if(sel&&sel.picks&&sel.picks.some(i=>i>=ROSTER.length)) sel.picks=[0,1]; } }catch(e){} }
-function formeCan(f){ if(!f||!f.def||(f.def.dark&&f.def.spriteKey!=='separatrice')||f.atk||!f.onGround) return false; const b=(f._fd&&f._fd[0])||f.def; if(FORME_NO.includes(b.spriteKey)) return false; return (f._fd?f._fd.length:1)<FORME_MAX; }
+function formeCan(f){ if(!f||!f.def||f.atk||!f.onGround) return false;
+  const evilPlayer=isEvil(f)&&G&&!f.cpu, b=(f._fd&&f._fd[0])||f.def;
+  if(!evilPlayer&&((f.def.dark&&f.def.spriteKey!=='separatrice')||FORME_NO.includes(b.spriteKey))) return false; return (f._fd?f._fd.length:1)<FORME_MAX; }
 function formeCol(d){ const R=(typeof RUOTA!=='undefined'&&RUOTA[d.spriteKey]); return (R&&R[0])||d.accent||'#ffc933'; }
 function formeUp(f){ if(!formeCan(f)) return false;
-  const forms=f._fd||[f.def], base=forms[0], k=base.spriteKey, lv=forms.length+1, top=lv===FORME_MAX, sw=FORME_MAX===2?FORME_T[k]:(FORME[k]||{})[lv];
+  const forms=f._fd||[f._evB0||f.def], base=forms[0], k=base.spriteKey, lv=forms.length+1, top=lv===FORME_MAX, sw=FORME_MAX===2?FORME_T[k]:(FORME[k]||{})[lv];
   if(sw==='img:biscio_notturno'||sw==='img:'+Frenchie.form){
     const pack=sw.slice(4);
     FORME_LOAD(pack);
@@ -792,6 +794,8 @@ function formeUp(f){ if(!formeCan(f)) return false;
   const prev=f._fd[f._fd.length-1];
   if(!d){ d=Object.create(base); if(sw&&sw.indexOf('img:')===0) d.lvSP=sw.slice(4); else if(sw&&sw.indexOf('rc:')===0) d.lvRC=sw.slice(3); else if(prev.lvSP) d.lvSP=prev.lvSP; }
   const m=FORME_MUL[top?3:lv], spd=swap?(d.speed||4):(base.speed||4)*m[2]; d=Object.create(d); d.dmgMul=(base.dmgMul||1)*m[0]; d.defMul=(base.defMul||1)*m[1]; d.speed=spd; d.lv=lv; d.lvSwap=swap; if(k==='ciuppa'&&d.lvSP==='ciuppa_febbre') d.size=1.19; if(k==='geme') d.size=1.22; if(k==='drste'&&d.lvSP==='drste_andre') d.size=1.48; /*DRSTEALTO1*/ if(k==='ciarli'&&d.lvSP==='ciarli_lama') d.size=(base.size||1.13)*145/128; /*CIARLIALTO1: il costume da lama lo alza, non lo rimpicciolisce*/ /*GEMEALTO1: la forma col cappuccio misura la guardia con la spada sopra la testa*/ /*ALTCIUPPA1: la febbre ha 2 px vuoti sopra e sotto*/ d.lvTint=!swap&&!d.lvSP&&!d.lvRC&&sw!=='rosa'?(top?3:lv):0; /*ROSAPELLE1*/ d.lvTop=top; d.lvCol=FORME_AC[k]||formeCol(base);
+  // Evil SDB conserva le pose e le mosse: l'aura è la sua evoluzione.
+  if(k==='evilsdb'){ f._evB0=null; f._evAT=G.frame; d.evManual=true; d.lvTint=0; d.lvCol='#ac48ff'; }
   if(k==='pappy') Pappy.evolve(d);
   if(k==='pazza') d.superName='Campanile';
   if(k==='ape') Ape.evolve(d);
@@ -860,7 +864,7 @@ function formeAuraImg(col){ if(typeof darkAuraImg==='function') return darkAuraI
   g.drawImage(im,0,0); /* AURATINTA1: la fiamma presa per luminosità e ricolorata (prima moltiplicata: azzurri e gialli chiari uscivano grigi) */ let ID; try{ ID=g.getImageData(0,0,c.width,c.height); }catch(e){ return null; } const D=ID.data, R=parseInt(col.slice(1,3),16), Gc=parseInt(col.slice(3,5),16), B=parseInt(col.slice(5,7),16);
   for(let i=0;i<D.length;i+=4){ if(!D[i+3]) continue; const L=(0.299*D[i]+0.587*D[i+1]+0.114*D[i+2])/255, k=Math.min(1.25,0.25+L*1.15), w=Math.max(0,(L-0.72)/0.28)*0.55; D[i]=Math.min(255,R*k*(1-w)+255*w); D[i+1]=Math.min(255,Gc*k*(1-w)+255*w); D[i+2]=Math.min(255,B*k*(1-w)+255*w); }
   g.putImageData(ID,0,0); return FMAURA.c[col]=c; }
-function formeAura(g,F,ox,oy,sc){ const d=F.def; if(!d||!d.lv||F.state==='ko'||F.wrapT>0) return; const t=(G&&G.frame)||0, since=t-(F._evoT||-999), burst=since>=0&&since<60&&!aurNo(F); /*AURBURST1: niente fiammata per le trasformazioni fisiche*/
+function formeAura(g,F,ox,oy,sc){ const d=F.def; if(!d||!d.lv||d.evManual||F.state==='ko'||F.wrapT>0) return; const t=(G&&G.frame)||0, since=t-(F._evoT||-999), burst=since>=0&&since<60&&!aurNo(F); /*AURBURST1: niente fiammata per le trasformazioni fisiche*/
   if(!burst&&!(d.lvTop&&!aurNo(F))) return; const im=formeAuraImg(d.lvCol); if(!im) return; const k=((t/6)|0)%2, big=burst?1.35-0.35*Math.min(1,since/60):1, hgt=250*sc*(d.size||1)*big*(0.94+0.06*Math.sin(t*0.21)), wid=im.width*hgt/im.height*1.15;
   g.save(); g.imageSmoothingEnabled=false; g.globalAlpha=burst?0.85:(FORME_AK[d.spriteKey]||0.42); g.translate(ox,oy+8*sc); g.scale(k?-1:1,1); g.drawImage(im,-wid/2,-hgt,wid,hgt); g.restore();
   // scia di cuoricini (LaLaura): il cuore disegnato per Ruben (fx_cuore), piccolo, dietro quando corre
@@ -1801,12 +1805,23 @@ function marBurst(g,F,ox,oy,sc){ const d=F.def; if(!d||!d.lv||F.state==='ko'||F.
     const im2=formeAuraImg(col2); if(im2&&since<60){ const h2=h*0.72, w2=im2.width*h2/im2.height; g.save(); g.imageSmoothingEnabled=false; g.globalCompositeOperation='lighter'; g.globalAlpha=(mar?0.55:0.3)*(1-since/60); g.translate(ox,oy+8*sc); g.scale(k?1:-1,1); g.drawImage(im2,-w2/2,-h2,w2,h2); g.restore(); } }
   if(typeof agOk==='function'&&agOk('anello')&&since<44){ const c=agTint('anello',col), rk=(0.6+since/12)*z*(mar?1:0.65), w=c.width*rk, h=c.height*rk; g.save(); g.imageSmoothingEnabled=false; g.globalCompositeOperation='lighter'; g.globalAlpha=Math.max(0,1-since/44); g.drawImage(c,ox-w/2,oy-h*0.45,w,h); g.restore(); }
   if(typeof agOk==='function'&&agOk('boom')&&since<18){ const c=agTint('boom',col2), k2=(0.5+since/18*0.9)*z*(mar?1:0.65), w=c.width*k2, h=c.height*k2; g.save(); g.imageSmoothingEnabled=false; g.globalCompositeOperation='lighter'; g.globalAlpha=(18-since)/18; g.drawImage(c,ox-w/2,oy-150*z-h/2,w,h); g.restore(); } }
-/*EVILBOOST1 (19.11.2026, "Si" dell'Avvocato alle 23:17): Evil SDB non evolve; quando l'avversario e' evoluto prende la stessa spinta dell'evoluzione (danno, difesa, velocita' di FORME_MUL[3]), cosi' resta in pari. Torna normale quando l'avversario regredisce. */
-function evilBoost(f){ if(!isEvil(f)||!G) return; const o=f===G.f1?G.f2:G.f1; const on=!!(o&&o.def&&o.def.lv);
+/* Evil SDB mantiene la spinta reattiva originale, senza sommarla all'evoluzione del giocatore. */
+function evilBoost(f){ if(!isEvil(f)||!G||f.def.evManual) return; const o=f===G.f1?G.f2:G.f1; const on=!!(o&&o.def&&o.def.lv);
   if(on&&!f._evB0){ const b=f.def, m=(typeof FORME_MUL!=='undefined'&&FORME_MUL[3])||[1.22,0.85,1.10], d=Object.create(b); d.dmgMul=(b.dmgMul||1)*m[0]; d.defMul=(b.defMul||1)*m[1]; d.speed=(b.speed||4)*m[2]; d.evBoost=1; f._evB0=b; f.def=d; f._evAT=G.frame; try{ AURFL=Math.max(AURFL,0.22); G.shake=Math.max(G.shake||0,10); }catch(e){} } /*EVILBURST1*/
   else if(!on&&f._evB0){ f.def=f._evB0; f._evB0=null; } }
-/*EVILAURA1 (19.11.2026): Evil SDB non evolve; al posto dell'evoluzione ha sempre un'aura grande con fulmini continui. Grafica: fiamma (FORME_AURA) e colonna di fulmini (aura_fulmine) di ChatGPT gia' nel gioco, tinte. */
-function evilAura(g,F,ox,oy,sc,front){ if(!isEvil(F)||!F._evB0||F.state==='ko'||F.wrapT>0) return; /*EVILAURA2: solo durante la sua evoluzione*/ const t=F.t||((G&&G.frame)||0), z=sc*(F.def.size||1), es=(G&&F._evAT!=null)?G.frame-F._evAT:999, eu=Math.min(1,es/64), eb=es<64?1.5-0.5*Math.pow(eu,0.7):1; /*EVILBURST1*/
+// Tre fotogrammi originali ChatGPT ImageGen: il motore si limita a posizionarli.
+const EVIL_PLAYER_AURA=[0,1,2].map(n=>{ const im=new Image(); im.src='img/evil/aura-chatgpt-'+n+'.webp'; return im; });
+function evilAura(g,F,ox,oy,sc,front){
+  if(!isEvil(F)||F.state==='ko'||F.wrapT>0) return;
+  if(F.def.evManual){
+    if(front) return;
+    const t=Math.max(0,((G&&G.frame)||0)-(F._evAT??0)), i=Math.floor(t/5)%4;
+    const im=EVIL_PLAYER_AURA[i===3?1:i];
+    if(evOk(im)){
+      const s=372*sc*(F.def.size||1)*(1+0.12*Math.max(0,1-t/35));
+      g.save(); g.imageSmoothingEnabled=false; g.drawImage(im,ox-s/2,oy+11*sc-s,s,s); g.restore(); return;
+    }
+  } else if(!F._evB0) return; /*EVILAURA2: solo durante la sua evoluzione*/ const t=F.t||((G&&G.frame)||0), z=sc*(F.def.size||1), es=(G&&F._evAT!=null)?G.frame-F._evAT:999, eu=Math.min(1,es/64), eb=es<64?1.5-0.5*Math.pow(eu,0.7):1; /*EVILBURST1*/
   if(!front&&es<64){ try{ if(agOk('anello')&&es<44){ const c=agTint('anello','#b44cff'), rk=(0.6+es/12)*z*0.65, w=c.width*rk, h=c.height*rk; g.save(); g.imageSmoothingEnabled=false; g.globalCompositeOperation='lighter'; g.globalAlpha=Math.max(0,1-es/44); g.drawImage(c,ox-w/2,oy-h*0.45,w,h); g.restore(); } if(agOk('boom')&&es<18){ const c=agTint('boom','#e0b8ff'), k2=(0.5+es/18*0.9)*z*0.65, w=c.width*k2, h=c.height*k2; g.save(); g.imageSmoothingEnabled=false; g.globalCompositeOperation='lighter'; g.globalAlpha=(18-es)/18; g.drawImage(c,ox-w/2,oy-150*z-h/2,w,h); g.restore(); } }catch(e){} }
   if(!front){ const im=(typeof formeAuraImg==='function')?formeAuraImg('#7a1cff'):null, im2=(typeof formeAuraImg==='function')?formeAuraImg('#ff2a4a'):null;
     if(im&&im2){ const k=((t/6)|0)%2, pul=0.95+0.05*Math.sin(t*0.19);

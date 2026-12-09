@@ -1,6 +1,6 @@
 // Generato da tools/update-offline-manifest.py.
 self.LDS_OFFLINE_MANIFEST = {
-  version: "639c4afd6859687166a1fc489fcc44eec2269f7c8cdcabdaef23eb2b58eef962",
+  version: "8359809506b26185668faf13dc8c4706634937b4e3f5a58e2516b9d18cb647f6",
   assets: {
     "forme_ilpro_metal.js": "4c9b08323c3331f27568b1057859e8840bcca8ab59906c8a25f59132d936e4f3",
     "icona-192.png": "c23fa56702c1026006071870599155c7905dd8dcca5bbcb31c3ef781cbe27706",
@@ -420,6 +420,9 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/divino.js": "583ebd4ca9f6e7e30e03e4af2f65ad37350fe64fd9ae9dc22e585349b6fc60eb",
     "img/drste.js": "d373df1ded800ee973c611a6e3cdd65399829022c375bcc987a5d328ab11a30a",
     "img/evil.js": "1e74f69c093e8e08ba50acd9d9c492592451b07d91fa85aa711aa7b3b8fd1438",
+    "img/evil/aura-chatgpt-0.webp": "6d576b18d29e266cf998ddfed2b66a62a3787e97046ff4481de125eeac7e12e2",
+    "img/evil/aura-chatgpt-1.webp": "1efbae89b52efe903bc1a1a40761914e7c3d9957c1eb6a708c44f13b180e7495",
+    "img/evil/aura-chatgpt-2.webp": "68a06db0e2907893a660f2141ee029cbd5adcf1e691958d2b36182d53312ddd2",
     "img/extra.js": "3cc250ecf729569d845deaf71153f64c388c6a8259f9ef560c2d26ee28c9e402",
     "img/faja/accovacciato.png": "f268e4df0720ed86c2a308018c067db7a8707bad8fc352e7800d4a3ac5c3b9da",
     "img/faja/calcio.png": "9be1eccfed6b7c5e64acb85093ac30f149282639e44ccca8c228d4f38a90aba8",
@@ -1137,7 +1140,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/zeta/tuffo_impatto.png": "749c4c11ee594b3d836057f7d5867b19b907dbda2c3432ea73a46f8c7a83b9d9",
     "img/zeta/tuffo_su.png": "cf657be5564755d2e94ed0f7004b073e98a8ff4dad9d230d7bcd10e3bcdb953c",
     "img/zeta/vittoria.png": "d902a19f7e16b2f20a2f10c80e040096629aee3a0548e928c1697ac5d4bd5492",
-    "index.html": "bca16a968c1f522a46a503c6643617745ea828b7ca85cbbf3dbbe3445633c293",
+    "index.html": "02fcbddd36afc02957afa326c4ff6b1cdda017ab68bee87a0554c1b4dfb792cd",
     "manifest.webmanifest": "4a1eac74e2fc57f3b7a3547e50d975b290ce1b81f980cac68eac9c6b07de8297",
     "metalnerd.png": "69ab5400be3b3ff6d40f42e2bc3d37fe0b6038bae8539cdb5e8c88b031e5bf0f",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
