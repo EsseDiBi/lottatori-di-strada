@@ -36,18 +36,23 @@ def plan(root, out):
     # Keep the existing required suites as a floor: deletion or renaming must
     # be an explicit gate change, not a silently reduced acceptance run.
     required = {f'arena/{n}.test.mjs' for n in
-                ['engine', 'touch', 'touch-events', 'render', 'docs', 'terrain', 'terrain-path', 'terrain-integration']}
+                ['engine', 'touch', 'touch-events', 'render', 'docs', 'terrain', 'terrain-path', 'terrain-integration', 'ko-input', 'input-terrain']}
     tracked = git(root, 'ls-files', '-z', '--', 'arena/*.test.mjs').split('\0')
     tests = sorted({p for p in tracked if p.startswith('arena/') and p.count('/') == 1
                     and p.endswith('.test.mjs')})
     missing = required.difference(tests)
     if missing:
         raise ValueError(f'missing required Node suites: {", ".join(sorted(missing))}')
+    smoke_input = 'arena/tools/smoke_input.py'
+    if smoke_input not in git(root, 'ls-files', '-z', '--', smoke_input).split('\0'):
+        raise ValueError(f'missing required browser smoke: {smoke_input}')
     yield 'node-tests', ['node', '--test', *tests]
     for name in ['bot', 'touch', 'render', 'terrain', 'replay', 'perf']:
         yield f'qa-{name}', ['node', f'arena/tools/qa_{name}.mjs']
     for name in ['browser', 'layout', 'terrain']:
         yield f'smoke-{name}', [sys.executable, f'arena/tools/smoke_{name}.py', str(out / name)]
+    # This smoke has no screenshot-directory argument.
+    yield 'smoke-input', [sys.executable, smoke_input]
 
 
 def execute(root, expected, out, commands, timeout):
