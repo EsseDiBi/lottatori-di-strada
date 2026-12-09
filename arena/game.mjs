@@ -34,7 +34,8 @@ window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k===' '&&e.ta
 window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k===' '&&keys.has(k)&&keyFresh){tap=keyFresh;keyFresh=null}keys.delete(k)});
 // Buttons act on pointerdown: with another finger held on a pad, Chromium sends no click.
 // onclick only serves keyboard/programmatic activation (detail 0), so a real click acts once.
-function button(id,act){const b=document.querySelector(id);b.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();act()};b.onclick=e=>{if(e.detail===0)act()}}
+// After keyboard activation drop focus: otherwise each later Space re-activates the button instead of attacking.
+function button(id,act){const b=document.querySelector(id);b.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();act()};b.onclick=e=>{if(e.detail===0){act();b.blur()}}}
 // Buffer a short button press in simulation time so a delayed frame still consumes it.
 button('#attack',()=>{attackUntil=.12});
 button('#burrow',()=>togglePlayer(-38));button('#fly',()=>togglePlayer(65));button('#reset',()=>{s=newGame({terrain:true});clearInput();last=performance.now();acc=0});
