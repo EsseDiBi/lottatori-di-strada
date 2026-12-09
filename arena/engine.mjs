@@ -3,9 +3,17 @@ import {clearGroundSegment,findGroundPath} from './terrain-path.mjs';
 export const W=800,H=480;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export function unit(x,y){let n=Math.hypot(x,y);return n>0?[x/n,y/n]:[0,0]}
-export function newGame({terrain=false}={}){const s={p:{x:180,y:240,z:0,targetZ:0,hp:100,cd:0,ax:1,ay:0},b:{x:620,y:240,z:0,targetZ:0,hp:100,cd:0,ax:-1,ay:0,observedLayer:0,observeTime:0,layerCd:0,detour:0},objects:[{x:400,y:160,r:24,hp:45},{x:400,y:320,r:24,hp:45}],effects:[],winner:null};if(terrain){s.objects=[];s.terrain=createTerrain(25,15,[[12,4],[13,4],[12,5],[13,5],[12,9],[13,9],[12,10],[13,10],[8,7],[16,7]]);s.terrainInitial=s.terrain.cells.slice();s.terrainVersion=0;}return s}
+// Roster abilities: burrow and flight are not universal. Each one needs a dedicated move.
+// Source: MOVESET in the original index.html (motomoto: Sushi/Placcaggio/Mischia/Meta;
+// ilpro: Formula noiosa/Placcaggio/Teorema/Assolo di contrabbasso), neither digs nor flies.
+// Owner directive 07.12.2026: change these flags only by the owner's decision.
+export const ROSTER={motomoto:{name:'Moto Moto',burrow:false,fly:false},ilpro:{name:'Il Pro',burrow:false,fly:false}};
+const abilitiesOf=a=>({burrow:!!a?.burrow,fly:!!a?.fly});
+export function newGame({terrain=false,abilities}={}){const s={p:{x:180,y:240,z:0,targetZ:0,hp:100,cd:0,ax:1,ay:0,can:abilitiesOf(abilities?.p??ROSTER.motomoto)},b:{x:620,y:240,z:0,targetZ:0,hp:100,cd:0,ax:-1,ay:0,observedLayer:0,observeTime:0,layerCd:0,detour:0,can:abilitiesOf(abilities?.b??ROSTER.ilpro)},objects:[{x:400,y:160,r:24,hp:45},{x:400,y:320,r:24,hp:45}],effects:[],winner:null};if(terrain){s.objects=[];s.terrain=createTerrain(25,15,[[12,4],[13,4],[12,5],[13,5],[12,9],[13,9],[12,10],[13,10],[8,7],[16,7]]);s.terrainInitial=s.terrain.cells.slice();s.terrainVersion=0;}return s}
 export const layer=f=>f.z>12?1:f.z< -12?-1:0;
-export function toggle(f,z){f.targetZ=f.targetZ===z?0:z}
+// A fighter without f.can has no abilities: only the ground layer is reachable.
+export function canReach(f,z){return z<0?!!f.can?.burrow:z>0?!!f.can?.fly:z===0}
+export function toggle(f,z){if(!canReach(f,z))return false;f.targetZ=f.targetZ===z?0:z;return true}
 export function move(s,f,dx,dy,dt){const [ux,uy]=unit(dx,dy);let speed=layer(f)===-1?100:155;let x=clamp(f.x+ux*speed*dt,18,W-18),y=clamp(f.y+uy*speed*dt,18,H-18);if(s.terrain){const q=sweepTerrain(s.terrain,f.x,f.y,x-f.x,y-f.y,15,layer(f));f.x=q.x;f.y=q.y;return}if(layer(f)===0){for(const o of s.objects){if(o.hp<=0)continue;const d=Math.hypot(x-o.x,y-o.y);if(d<o.r+15){const [nx,ny]=unit(x-o.x,y-o.y);x=o.x+(nx||(!ny?1:0))*(o.r+15);y=o.y+ny*(o.r+15)}}}f.x=clamp(x,18,W-18);f.y=clamp(y,18,H-18)}
 export function attack(s,f,t){if(s.winner||f.cd>0||f.hp<=0)return;f.cd=.42;const l=layer(f);const hit=o=>{const dx=o.x-f.x,dy=o.y-f.y,d=Math.hypot(dx,dy);return d<85 && (d<22||(dx*f.ax+dy*f.ay)/d>.42)};if(layer(t)===l&&hit(t)&&(!s.terrain||l!==0||clearGroundSegment(s.terrain,f,t,.01,18)))t.hp=Math.max(0,t.hp-12);if(l===0)for(const o of s.objects)if(o.hp>0&&hit(o)){o.hp=Math.max(0,o.hp-15);s.effects.push({x:o.x,y:o.y,t:.35,kind:'debris'})}if(s.terrain&&l===0){const changes=damageCone(s.terrain,f.x,f.y,f.ax,f.ay,85,15,l);if(changes.length){s.terrainVersion++;for(const c of changes)s.effects.push({x:(c.x+.5)*CELL,y:(c.y+.5)*CELL,t:.35,kind:'debris'})}}s.effects.push({x:f.x+f.ax*48,y:f.y+f.ay*48,z:f.z,t:.18,kind:'attack'});if(t.hp===0)s.winner=f===s.p?'Moto Moto':'Il Pro'}
 // The bot reacts to visible layer changes, not the player's input/intent.
@@ -16,7 +24,8 @@ function updateBotLayer(b,p,dt){
   const observed=layer(p);
   if(observed!==b.observedLayer){b.observedLayer=observed;b.observeTime=0}
   else b.observeTime+=dt;
-  const target=observed===1?65:observed===-1?-38:0;
+  // An unreachable layer is not followed: the bot stays on, or returns to, the ground.
+  let target=observed===1?65:observed===-1?-38:0;if(!canReach(b,target))target=0;
   if(b.observeTime>=BOT_REACTION&&b.layerCd===0&&b.targetZ!==target){
     b.targetZ=target;b.layerCd=BOT_LAYER_COOLDOWN;
   }
@@ -89,4 +98,4 @@ function gridBot(s,b,p,dt){
   }
   if(nearest){[b.ax,b.ay]=unit(nearest.x-b.x,nearest.y-b.y);attack(s,b,p);}
 }
-export function tick(s,input,dt){if(s.winner)return;for(const f of [s.p,s.b]){f.cd=Math.max(0,f.cd-dt);advanceAltitude(s,f,dt)}const p=s.p,b=s.b;move(s,p,input.dx,input.dy,dt);if(input.aim){const [x,y]=unit(input.aim.x-p.x,input.aim.y-p.y);if(x||y){p.ax=x;p.ay=y}}if(input.attack)attack(s,p,b);if(s.winner)return;const [x,y]=unit(p.x-b.x,p.y-b.y);b.ax=x;b.ay=y;updateBotLayer(b,p,dt);if(s.terrain)gridBot(s,b,p,dt);else if(Math.hypot(p.x-b.x,p.y-b.y)>56)move(s,b,...botSteer(s,b,p),dt);else{b.detour=0;move(s,b,0,0,dt);if(layer(b)===layer(p))attack(s,b,p)}for(const e of s.effects)e.t-=dt;s.effects=s.effects.filter(e=>e.t>0)}
+export function tick(s,input,dt){if(s.winner)return;for(const f of [s.p,s.b]){f.cd=Math.max(0,f.cd-dt);if(!canReach(f,f.targetZ))f.targetZ=0;advanceAltitude(s,f,dt)}const p=s.p,b=s.b;move(s,p,input.dx,input.dy,dt);if(input.aim){const [x,y]=unit(input.aim.x-p.x,input.aim.y-p.y);if(x||y){p.ax=x;p.ay=y}}if(input.attack)attack(s,p,b);if(s.winner)return;const [x,y]=unit(p.x-b.x,p.y-b.y);b.ax=x;b.ay=y;updateBotLayer(b,p,dt);if(s.terrain)gridBot(s,b,p,dt);else if(Math.hypot(p.x-b.x,p.y-b.y)>56)move(s,b,...botSteer(s,b,p),dt);else{b.detour=0;move(s,b,0,0,dt);if(layer(b)===layer(p))attack(s,b,p)}for(const e of s.effects)e.t-=dt;s.effects=s.effects.filter(e=>e.t>0)}
