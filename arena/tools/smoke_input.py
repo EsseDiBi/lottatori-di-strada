@@ -1,7 +1,7 @@
 """P4 candidate browser regressions. Run python3 arena/tools/smoke_input.py.
 Real Chromium keyboard/mouse events with Playwright's virtual clock (>=1.45).
 Visibility is simulated in the page; no physical phone or human playtest.
-Run on the integrated KO/input/reset candidate; not yet part of gate_p5.py.
+Run on the integrated KO/input/reset candidate; gate_p5.py runs it as smoke-input.
 """
 import functools
 import http.server
@@ -77,6 +77,22 @@ def run(page):
         require(p['targetZ'] == 65 and p['cd'] == 0,
                 'focused native button must activate once, without attacking')
 
+    def reset_focus_space():
+        # Keyboard focus on Ricomincia: first Space resets, the next must attack, not reset.
+        start = state()['b']
+        page.evaluate("document.querySelector('#reset').focus()")
+        page.keyboard.press('Space')
+        advance()
+        require(state()['p']['cd'] == 0, 'focused reset must not attack')
+        advance(600)
+        moved = state()['b']
+        require((moved['x'], moved['y']) != (start['x'], start['y']), 'CPU did not move before second Space')
+        page.keyboard.press('Space')
+        advance()
+        s = state()
+        require(s['p']['cd'] > 0, 'second Space did not attack (focus stuck on reset?)')
+        require((s['b']['x'], s['b']['y']) != (start['x'], start['y']), 'second Space reset the match')
+
     def delayed_button():
         mouse_at('#attack')
         page.mouse.down()
@@ -121,7 +137,7 @@ def run(page):
         finally:
             page.keyboard.up('d')
 
-    cases = [keyboard_tap, mouse_tap, focus_space, delayed_button, reset_pending, simulated_visibility]
+    cases = [keyboard_tap, mouse_tap, focus_space, reset_focus_space, delayed_button, reset_pending, simulated_visibility]
     results = []
     for case in cases:
         try:
