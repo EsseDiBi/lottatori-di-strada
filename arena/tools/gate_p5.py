@@ -31,13 +31,28 @@ def check_checkout(root, expected):
     return actual
 
 
-def plan(out):
-    tests = ['engine', 'touch', 'render', 'docs', 'terrain', 'terrain-path', 'terrain-integration']
-    yield 'node-tests', ['node', '--test', *[f'arena/{n}.test.mjs' for n in tests]]
+def plan(root, out):
+    # Include every tracked top-level arena test, including future additions.
+    # Keep the existing required suites as a floor: deletion or renaming must
+    # be an explicit gate change, not a silently reduced acceptance run.
+    required = {f'arena/{n}.test.mjs' for n in
+                ['engine', 'touch', 'touch-events', 'render', 'docs', 'terrain', 'terrain-path', 'terrain-integration', 'ko-input', 'input-terrain']}
+    tracked = git(root, 'ls-files', '-z', '--', 'arena/*.test.mjs').split('\0')
+    tests = sorted({p for p in tracked if p.startswith('arena/') and p.count('/') == 1
+                    and p.endswith('.test.mjs')})
+    missing = required.difference(tests)
+    if missing:
+        raise ValueError(f'missing required Node suites: {", ".join(sorted(missing))}')
+    smoke_input = 'arena/tools/smoke_input.py'
+    if smoke_input not in git(root, 'ls-files', '-z', '--', smoke_input).split('\0'):
+        raise ValueError(f'missing required browser smoke: {smoke_input}')
+    yield 'node-tests', ['node', '--test', *tests]
     for name in ['bot', 'touch', 'render', 'terrain', 'replay', 'perf']:
         yield f'qa-{name}', ['node', f'arena/tools/qa_{name}.mjs']
     for name in ['browser', 'layout', 'terrain']:
         yield f'smoke-{name}', [sys.executable, f'arena/tools/smoke_{name}.py', str(out / name)]
+    # This smoke has no screenshot-directory argument.
+    yield 'smoke-input', [sys.executable, smoke_input]
 
 
 def execute(root, expected, out, commands, timeout):
@@ -88,7 +103,7 @@ def main():
     out = Path(tempfile.mkdtemp(prefix='arena-p5-gate-')).resolve()
     if out == root or root in out.parents:
         parser.error('temporary evidence directory must be outside checkout')
-    report = execute(root, args.expect_sha, out, plan(out), args.timeout)
+    report = execute(root, args.expect_sha, out, plan(root, out), args.timeout)
     print(f"{report['status']}: {out / 'report.json'}")
     return 0 if report['status'] == 'PASS' else 1
 
