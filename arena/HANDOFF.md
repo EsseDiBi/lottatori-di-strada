@@ -779,3 +779,5 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 
 ## Prenotazione ChatGPT — P6-LANDING-GUARD-CANDIDATE
 - EVT-20261209-CHATGPT-075-START | 09.12.2026 17:52 Europe/Rome | ChatGPT | P6-LANDING-GUARD-CANDIDATE | base ce2009206e43801da660dc7a2d1fd73eb19d1952 | ramo isolato arena-p6-landing-chatgpt; engine.mjs e nuovo landing-guard.test.mjs; solo recupero da stato anomalo non autorizzato, preservare atterraggio ordinario; nessuna integrazione prima di revisione/gate. Gate NODEENV riservato a Vera; autocontrollo.
+
+- EVT-20261209-CHATGPT-075-SCOPE | ChatGPT | P6-LANDING-GUARD-CANDIDATE | aggiunto solo arena/terrain-integration.test.mjs al ramo isolato: la fixture di atterraggio negato deve avere volo esplicito, per preservare il test ordinario dopo il recupero anomalo. Nessuna modifica condivisa.
