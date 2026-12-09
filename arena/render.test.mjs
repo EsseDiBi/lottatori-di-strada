@@ -120,3 +120,34 @@ test('locator boundaries: 17 px apart are separated, bars touching the 16 px foo
     assert.equal(bars(g).find(v=>v[2]===x-22)[3],16);
   }
 });
+
+test('locator relocation cannot cover the visible head of either fighter',()=>{
+  const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+  const bounds=(f,kind)=>{
+    if(f.z< -12)return null;
+    const g=context();drawFighter(g,f,kind,0,true);
+    const h=g.log.find(v=>v[0]==='rect'&&v[1]==='#26242c'&&v[4]===16&&v[5]===18);
+    assert.ok(h,'head outline not found');
+    return {x:h[2],y:h[3],w:h[4],h:h[5]};
+  };
+  let n=0,failures=0,first;
+  const check=(p,b)=>{
+    const g=context(),s={p,b,objects:[],effects:[]},before=JSON.stringify(s);
+    drawArena(g,s);assert.equal(JSON.stringify(s),before);
+    const bars=g.log.filter(v=>v[0]==='rect'&&v[1]==='#222'&&v[4]===44&&v[5]===5).map(v=>({x:v[2],y:v[3],w:44,h:7}));
+    assert.equal(bars.length,2);
+    const heads=[bounds(p,'moto'),bounds(b,'pro')].filter(Boolean);
+    const locs=g.log.filter(v=>v[0]==='rect'&&v[1]==='#26242c'&&v[3]===18&&v[4]===16&&v[5]===5).map(v=>({x:v[2],y:10,w:16,h:13}));
+    if(bars.some(bar=>heads.some(h=>overlap(bar,h)))){failures++;first??=JSON.stringify({p,b,bars,heads});}
+    for(const bar of bars){assert.ok(bar.y>=2&&bar.y+7<=480);assert.ok(!locs.some(l=>overlap(bar,l)));}
+    assert.ok(!overlap(bars[0],bars[1]));n++;
+  };
+  for(const x of [18,100,400,782])for(const dx of [-20,0,20])for(const y of [48,54,60,63,66,70])for(let i=0;i<8;i++)for(const reverse of [false,true]){
+    const a=fighter({x,y:18,z:65}),b=fighter({x:Math.min(782,Math.max(18,x+dx)),y,ax:Math.cos(i*Math.PI/4),ay:Math.sin(i*Math.PI/4)});
+    check(reverse?b:a,reverse?a:b);
+  }
+  for(const x of [18,400,782])for(const y of [18,35,60,240,462])for(const za of [-38,0,13,35,65])for(const zb of [-38,0,13,35,65])for(const dy of [-20,0,20]){
+    check(fighter({x,y,z:za}),fighter({x,y:Math.min(462,Math.max(18,y+dy)),z:zb,ax:-1}));
+  }
+  assert.equal(n,2277);assert.equal(failures,0,'head overlap '+failures+'/'+n+' first '+first);
+});
