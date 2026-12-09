@@ -87,10 +87,10 @@ export function damageCone(t,x,y,ax,ay,range,damage,layer=0){
 // choose the closest legal candidate (row-major tie break). Return null if
 // none is found: caller must remain in the previous air/underground layer.
 // This is not a continuous nearest-point solver and never damages terrain.
-export function resolveLanding(t,x,y,r,{margin=r,maxShift=2*CELL}={}){
+export function resolveLanding(t,x,y,r,{margin=r,maxShift=2*CELL,avoid=null}={}){
   const w=t.cols*CELL,h=t.rows*CELL;
   if(![x,y,r,margin,maxShift].every(Number.isFinite)||r<=0||margin<r||maxShift<0||2*margin>Math.min(w,h))throw new RangeError('invalid landing');
-  const valid=(a,b)=>a>=margin&&a<=w-margin&&b>=margin&&b<=h-margin&&!hitsTerrain(t,a,b,r);
+  const valid=(a,b)=>a>=margin&&a<=w-margin&&b>=margin&&b<=h-margin&&!hitsTerrain(t,a,b,r)&&(!avoid||Math.hypot(a-avoid.x,b-avoid.y)>=r+avoid.r);
   if(valid(x,y))return {x,y};
   let best=null,bestD=Infinity;
   function consider(a,b){
