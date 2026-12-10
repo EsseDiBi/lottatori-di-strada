@@ -11,13 +11,15 @@ const NONE={burrow:false,fly:false},DIG={burrow:true,fly:false},FLY={burrow:fals
 const KINDS={NONE,DIG,FLY,BOTH};
 const game=(p,b=NONE,terrain=false)=>E.newGame({terrain,abilities:{p,b}});
 
-test('ROSTER: Moto Moto and Il Pro neither dig nor fly (MOVESET of the original game)',()=>{
-  assert.deepEqual(E.ROSTER.motomoto,{name:'Moto Moto',burrow:false,fly:false});
+// Owner order 10.12.2026: Moto Moto digs with the Grillotalpa (see grillotalpa.test.mjs).
+test('ROSTER: Moto Moto digs (Grillotalpa) but does not fly, Il Pro neither digs nor flies',()=>{
+  assert.deepEqual(E.ROSTER.motomoto,{name:'Moto Moto',burrow:true,fly:false,burrowMove:'Grillotalpa'});
   assert.deepEqual(E.ROSTER.ilpro,{name:'Il Pro',burrow:false,fly:false});
 });
 for(const terrain of [false,true])test(`newGame() uses the roster (terrain=${terrain})`,()=>{
   const s=E.newGame({terrain});
-  assert.deepEqual(s.p.can,NONE);assert.deepEqual(s.b.can,NONE);
+  // can keeps the {burrow,fly} schema: the move name stays in ROSTER.
+  assert.deepEqual(s.p.can,DIG);assert.deepEqual(s.b.can,NONE);
 });
 test('canReach: ground always, underground needs burrow, air needs fly, missing can means none',()=>{
   for(const [name,can] of Object.entries(KINDS)){

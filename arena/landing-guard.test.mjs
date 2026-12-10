@@ -9,7 +9,8 @@ function fixture(who,z,able=false,full=false){
   for(let y=0;y<15;y++)for(let x=0;x<25;x++){
     if(full||(x>=3&&x<12&&y>=3&&y<12))cells.push([x,y]);
   }
-  const s=newGame({terrain:true});
+  // No roster abilities: since P6-GRILLOTALPA the default Moto Moto can burrow.
+  const s=newGame({terrain:true,abilities:{p:{},b:{}}});
   s.terrain=createTerrain(25,15,cells);
   const f=s[who];f.x=240;f.y=240;f.z=z;f.targetZ=0;
   if(able)f.can[z>0?'fly':'burrow']=true;
@@ -60,7 +61,8 @@ for(const z of [-13,13])test('local legal landing remains unchanged z='+z,()=>{
 function sparse(free,z){
   const cells=[];
   for(let y=0;y<15;y++)for(let x=0;x<25;x++)if(!free(x,y))cells.push([x,y]);
-  const s=newGame({terrain:true});
+  // No roster abilities: since P6-GRILLOTALPA the default Moto Moto can burrow.
+  const s=newGame({terrain:true,abilities:{p:{},b:{}}});
   s.terrain=createTerrain(25,15,cells);
   const f=s.p;f.x=240;f.y=240;f.z=z;f.targetZ=0;
   s.p.cd=s.b.cd=100;
