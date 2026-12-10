@@ -1,7 +1,7 @@
 import {newGame,tick,toggle} from './engine.mjs';
 import {createTouch} from './touch.mjs';
 import {drawArena} from './render.mjs';
-const c=document.querySelector('canvas'),g=c.getContext('2d'),status=document.querySelector('#status');let s=newGame({terrain:true}),keys=new Set(),aim=null,mouseId=null,fire=false,attackUntil=0,mouseFresh=null,keyFresh=null,tap=null;
+const c=document.querySelector('canvas'),g=c.getContext('2d'),status=document.querySelector('#status');let s=newGame({terrain:true}),keys=new Set(),aim=null,mouseId=null,fire=false,attackUntil=0,mouseFresh=null,keyFresh=null,tap=null,aimFresh=false,touchTap=null;
 const touch=createTouch();
 
 // Hook di collaudo (arena/tools/smoke_browser.py): stato in lettura e input sintetico opzionale.
@@ -16,13 +16,15 @@ const endMouse=(e,release)=>{if(e.pointerId===mouseId){if(release&&mouseFresh)ta
 c.onpointerup=e=>endMouse(e,true);
 c.onpointercancel=c.onlostpointercapture=e=>endMouse(e,false);
 function renderPads(){for(const side of ['move','aim']){const p=touch.state(side),knob=document.querySelector('#pad-'+side+' .knob');knob.style.transform='translate(calc(-50% + '+(p.x*24)+'px),calc(-50% + '+(p.y*24)+'px))'}}
-function clearInput(){keys.clear();touch.clear();aim=null;mouseId=null;fire=false;attackUntil=0;mouseFresh=keyFresh=tap=null;renderPads()}
+function clearInput(){keys.clear();touch.clear();aim=null;mouseId=null;fire=false;attackUntil=0;mouseFresh=keyFresh=tap=touchTap=null;aimFresh=false;renderPads()}
 for(const side of ['move','aim']){
   const pad=document.querySelector('#pad-'+side);
   const local=e=>{const r=pad.getBoundingClientRect();return [e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2,Math.min(r.width,r.height)/2]};
-  pad.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();if(!touch.start(side,e.pointerId,...local(e)))return;aim=null;try{pad.setPointerCapture(e.pointerId)}catch(_){}renderPads()};
-  pad.onpointermove=e=>{if(touch.move(e.pointerId,...local(e)))renderPads()};
-  pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{if(touch.end(e.pointerId))renderPads()};
+  pad.onpointerdown=e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();if(!touch.start(side,e.pointerId,...local(e)))return;aim=null;if(side==='aim'){touchTap=null;aimFresh=touch.input(s.p).attack}try{pad.setPointerCapture(e.pointerId)}catch(_){}renderPads()};
+  pad.onpointermove=e=>{const owned=touch.state('aim').id===e.pointerId,was=owned&&touch.input(s.p).attack;if(touch.move(e.pointerId,...local(e))){if(owned){const active=touch.input(s.p).attack;if(!active)aimFresh=false;else if(!was)aimFresh=true}renderPads()}};
+  const endPad=(e,release)=>{if(touch.state('aim').id===e.pointerId){const t=touch.input(s.p);if(release&&aimFresh&&t.attack)touchTap=t.aim;aimFresh=false}if(touch.end(e.pointerId))renderPads()};
+  pad.onpointerup=e=>endPad(e,true);
+  pad.onpointercancel=pad.onlostpointercapture=e=>endPad(e,false);
 }
 window.addEventListener('blur',clearInput);
 // Offline match pauses while hidden; discard elapsed time on both transitions.
@@ -45,4 +47,4 @@ button('#attack',()=>{attackUntil=.12});
 button('#burrow',()=>togglePlayer(-38));button('#fly',()=>togglePlayer(65));button('#reset',()=>restart());syncAbilities();
 function draw(now){drawArena(g,s,now);status.textContent=s.winner?'Vince '+s.winner:'Moto Moto '+s.p.hp+' PV — Il Pro '+s.b.hp+' PV';}
 let last=performance.now(),acc=0;function frame(now){if(document.hidden){last=null;acc=0;requestAnimationFrame(frame);return}if(last===null)last=now;acc+=Math.min(.1,(now-last)/1000);last=now;let dx=Number(keys.has('d')||keys.has('arrowright'))-Number(keys.has('a')||keys.has('arrowleft')),dy=Number(keys.has('s')||keys.has('arrowdown'))-Number(keys.has('w')||keys.has('arrowup'));while(acc>=1/60){const t=touch.input(s.p),moving=touch.state('move').id!==null;// Only bridge taps wholly between ticks. Held inputs keep their existing repeat/cooldown semantics.
-const input={dx:moving?t.dx:dx,dy:moving?t.dy:dy,aim:t.aim||(tap?tap.aim:aim),attack:t.attack||fire||attackUntil>0||keys.has(' ')||!!tap};tick(s,T.input||input,1/60);mouseFresh=keyFresh=tap=null;attackUntil=Math.max(0,attackUntil-1/60);acc-=1/60}draw(now);requestAnimationFrame(frame)}requestAnimationFrame(frame);
+const input={dx:moving?t.dx:dx,dy:moving?t.dy:dy,aim:t.aim||touchTap||(tap?tap.aim:aim),attack:t.attack||fire||attackUntil>0||keys.has(' ')||!!tap||!!touchTap};tick(s,T.input||input,1/60);mouseFresh=keyFresh=tap=touchTap=null;aimFresh=false;attackUntil=Math.max(0,attackUntil-1/60);acc-=1/60}draw(now);requestAnimationFrame(frame)}requestAnimationFrame(frame);
