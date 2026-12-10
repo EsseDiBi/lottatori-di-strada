@@ -19,17 +19,20 @@ res = []
 def check(name, ok, info=''):
     res.append((name, bool(ok), info)); print(('PASS ' if ok else 'FAIL ') + name + (' - ' + str(info) if info else ''))
 def st(p): return p.evaluate('JSON.parse(JSON.stringify(window.__arena.state))')
-# P6-ROSTER-ABILITA: la build predefinita (Moto Moto contro Il Pro) non scava e non vola.
-# Gli scenari a strati partono da una partita di collaudo con abilità esplicite.
+# P6-GRILLOTALPA (ordine del titolare 10.12.2026): nella build predefinita Moto Moto scava
+# (Grillotalpa) e nessuno vola; Il Pro non scava. Gli scenari a strati completi partono da una
+# partita di collaudo con abilità esplicite.
 LAYERS = "window.__arena.restart({abilities:{p:{burrow:true,fly:true},b:{burrow:true,fly:true}}})"
 def layer_buttons(p):
     return p.evaluate("""()=>['#burrow','#fly'].map(id=>{const b=document.querySelector(id);
         return {id,disabled:b.disabled,aria:b.getAttribute('aria-disabled'),title:b.title}})""")
 def check_default(p, where):
     bs = layer_buttons(p); s = st(p)
-    check(f'{where}: build predefinita senza scavo e volo, Scava/Vola disabilitati',
-          s['p']['can'] == {'burrow': False, 'fly': False} and s['b']['can'] == {'burrow': False, 'fly': False}
-          and all(b['disabled'] and b['aria'] == 'true' and b['title'] == 'Mossa non disponibile per questo lottatore' for b in bs), bs)
+    dig, fly = bs
+    check(f'{where}: build predefinita, Scava abilitato (Grillotalpa), Vola disabilitato',
+          s['p']['can'] == {'burrow': True, 'fly': False} and s['b']['can'] == {'burrow': False, 'fly': False}
+          and not dig['disabled'] and dig['aria'] == 'false' and dig['title'].startswith('Grillotalpa: ')
+          and fly['disabled'] and fly['aria'] == 'true' and fly['title'] == 'Mossa non disponibile per questo lottatore', bs)
 def grounded(p, ms=700):
     out = []
     for _ in range(ms // 100):
@@ -44,12 +47,16 @@ with sync_playwright() as pw:
     p.goto(URL); p.wait_for_timeout(500)
     check('pagina carica e hook di collaudo presente', p.evaluate('!!window.__arena'))
     check_default(p, 'desktop avvio')
-    p.keyboard.press('q'); p.keyboard.press('e'); ok, last = grounded(p)
-    check('desktop predefinita: Q ed E rifiutati, giocatore e CPU restano a terra', ok, last)
-    for sel in ('#burrow', '#fly'):
-        bb = p.locator(sel).bounding_box(); p.mouse.click(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2)
+    p.keyboard.press('e'); ok, last = grounded(p)
+    check('desktop predefinita: E rifiutato, giocatore e CPU restano a terra', ok, last)
+    bb = p.locator('#fly').bounding_box(); p.mouse.click(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2)
     ok, last = grounded(p)
-    check('desktop predefinita: click mouse su Scava e Vola disabilitati non cambia strato', ok, last)
+    check('desktop predefinita: click mouse su Vola disabilitato non cambia strato', ok, last)
+    p.click('#burrow'); p.wait_for_timeout(700); g1 = st(p)
+    check('desktop predefinita: click su Scava, Moto Moto va sotto (Grillotalpa), Il Pro resta a terra',
+          g1['p']['z'] < -12 and g1['b']['z'] == 0, f"p.z={g1['p']['z']:.0f} b.z={g1['b']['z']}")
+    p.click('#burrow'); p.wait_for_timeout(500); g2 = st(p)
+    check('desktop predefinita: secondo click su Scava, Moto Moto riemerge', g2['p']['targetZ'] == 0 and g2['p']['z'] == 0, g2['p']['z'])
     p.screenshot(path=os.path.join(OUT, 'desktop_predefinita_1280x800.png'))
     p.evaluate(LAYERS); p.wait_for_timeout(100)
     s0 = st(p); p.keyboard.down('d'); p.wait_for_timeout(400); p.keyboard.up('d'); s1 = st(p)
@@ -111,12 +118,14 @@ with sync_playwright() as pw:
     m.wait_for_timeout(120); t2 = st(m); m.wait_for_timeout(500); t3 = st(m)
     check('annullamento touch arresta movimento e attacco', abs(t3['p']['x']-t2['p']['x']) < 1 and t3['p']['cd'] == 0)
     m.click('#reset'); m.wait_for_timeout(100); check_default(m, 'mobile dopo Ricomincia')
-    for i, sel in enumerate(('#burrow', '#fly')):
-        bb = m.locator(sel).bounding_box(); tp = {'x': bb['x'] + bb['width'] / 2, 'y': bb['y'] + bb['height'] / 2, 'id': 70 + i}
-        cdp.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [tp]})
-        cdp.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+    bb = m.locator('#fly').bounding_box(); tp = {'x': bb['x'] + bb['width'] / 2, 'y': bb['y'] + bb['height'] / 2, 'id': 71}
+    cdp.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [tp]})
+    cdp.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
     ok, last = grounded(m)
-    check('mobile predefinita: tap touch su Scava e Vola disabilitati non cambia strato', ok, last)
+    check('mobile predefinita: tap touch su Vola disabilitato non cambia strato', ok, last)
+    m.tap('#burrow'); m.wait_for_timeout(700); g3 = st(m)
+    check('mobile predefinita: tap su Scava, Moto Moto va sotto (Grillotalpa)', g3['p']['z'] < -12 and g3['b']['z'] == 0, f"p.z={g3['p']['z']:.0f}")
+    m.tap('#burrow'); m.wait_for_timeout(500)
     m.screenshot(path=os.path.join(OUT, 'mobile_predefinita_390x844.png'))
     m.evaluate(LAYERS); m.wait_for_timeout(100)
     m.tap('#burrow'); m.wait_for_timeout(700); check('pulsante Scava su mobile (abilità esplicite)', st(m)['p']['z'] < -12)

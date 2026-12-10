@@ -141,20 +141,30 @@ def run(page):
             page.keyboard.up('d')
 
     def default_layers_refused():
-        # Default build: Moto Moto neither digs nor flies. Keys, mouse and focus must not change layer.
+        # Default build (P6-GRILLOTALPA, owner order 10.12.2026): Moto Moto digs (Grillotalpa), nobody flies.
+        # Vola: key, mouse and focus must not change layer. Scava: Q digs and returns; Il Pro stays on the ground.
         info = page.evaluate("""()=>['#burrow','#fly'].map(id=>{const b=document.querySelector(id);
-            b.focus();return [b.disabled,b.getAttribute('aria-disabled'),document.activeElement===b]})""")
-        require(all(d and a == 'true' and not f for d, a, f in info), f'layer buttons not disabled: {info}')
-        page.keyboard.press('q')
+            b.focus();const f=document.activeElement===b;b.blur();return [b.disabled,b.getAttribute('aria-disabled'),f]})""")
+        (dd, da, _), (fd, fa, ff) = info
+        require(not dd and da == 'false' and fd and fa == 'true' and not ff, f'layer buttons: {info}')
         page.keyboard.press('e')
-        for sel in ('#burrow', '#fly'):
-            mouse_at(sel)
-            page.mouse.down()
-            page.mouse.up()
+        mouse_at('#fly')
+        page.mouse.down()
+        page.mouse.up()
         for _ in range(15):
             advance()
             s = state()
             require((s['p']['targetZ'], s['p']['z'], s['b']['z']) == (0, 0, 0), f"left the ground: {s['p']['targetZ']} {s['p']['z']} {s['b']['z']}")
+        page.keyboard.press('q')
+        for _ in range(40):
+            advance()
+        s = state()
+        require(s['p']['z'] < -12 and s['b']['z'] == 0, f"Q did not dig: {s['p']['z']} {s['b']['z']}")
+        page.keyboard.press('q')
+        for _ in range(40):
+            advance()
+        require(state()['p']['z'] == 0, f"did not surface: {state()['p']['z']}")
+        page.evaluate('window.__arena.restart()')
 
     cases = [default_layers_refused, keyboard_tap, mouse_tap, focus_space, reset_focus_space, delayed_button, reset_pending, simulated_visibility]
     results = []
