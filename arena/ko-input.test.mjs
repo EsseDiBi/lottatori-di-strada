@@ -218,14 +218,18 @@ test('reset discards old held input and elapsed time',()=>{
   f.down('d');f.step(20);assert.ok(f.state().p.x>180);assert.equal(f.state().p.cd,0);
 });
 
-// P6-ROSTER-ABILITA: default roster (Moto Moto) neither digs nor flies; reset keeps it so.
-test('default roster: layer buttons disabled and every layer input refused, also after reset',()=>{
+// P6-GRILLOTALPA (owner order 10.12.2026): default Moto Moto digs, never flies; reset keeps the roster.
+test('default roster: Vola disabled and refused, Scava (Grillotalpa) enabled and working, also after reset',()=>{
   const f=fixture();
   for(const round of ['start','reset']){
-    for(const id of ['#burrow','#fly']){const b=f.el(id);assert.equal(b.disabled,true,round+id);assert.equal(b.attrs['aria-disabled'],'true',round+id);assert.equal(b.title,'Mossa non disponibile per questo lottatore',round+id)}
-    for(const key of ['q','e'])f.key(key);
-    for(const id of ['#burrow','#fly']){f.pointer(id);f.click(id)}
+    const fly=f.el('#fly');assert.equal(fly.disabled,true,round);assert.equal(fly.attrs['aria-disabled'],'true',round);assert.equal(fly.title,'Mossa non disponibile per questo lottatore',round);
+    const dig=f.el('#burrow');assert.equal(dig.disabled,false,round);assert.equal(dig.attrs['aria-disabled'],'false',round);assert.ok(dig.title.startsWith('Grillotalpa: '),round+dig.title);
+    f.key('e');f.pointer('#fly');f.click('#fly');
     for(let i=0;i<40;i++){f.step();assert.equal(f.state().p.targetZ,0,round);assert.equal(f.state().p.z,0,round)}
+    f.key('q');for(let i=0;i<40;i++)f.step();
+    assert.ok(f.state().p.z<-12,round+': Q did not dig');assert.equal(f.state().b.z,0,round);
+    f.key('q');for(let i=0;i<40;i++)f.step();
+    assert.equal(f.state().p.z,0,round+': Q did not return');
     f.pointer('#reset');
   }
 });

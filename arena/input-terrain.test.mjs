@@ -89,9 +89,17 @@ test('hidden and visible transitions without RAF discard elapsed time',()=>{
   f.step(20);assert.ok(JSON.stringify(f.state())!==before,'simulation did not resume');
 });
 
-test('default roster: Q/E and Scava/Vola leave the player on the ground; buttons disabled',()=>{
+// P6-GRILLOTALPA (owner order 10.12.2026): default Moto Moto digs (Grillotalpa), never flies; Il Pro neither.
+test('default roster: E/Vola refused and disabled; Q digs (Grillotalpa) and returns; Il Pro stays on the ground',()=>{
   const f=fixture();
-  for(const id of ['#burrow','#fly']){const b=f.el(id);assert.equal(b.disabled,true,id);assert.equal(b.attrs['aria-disabled'],'true',id);assert.equal(b.title,'Mossa non disponibile per questo lottatore',id)}
-  f.key('q');f.key('e');f.pointer('#burrow');f.pointer('#fly');
+  const fly=f.el('#fly');assert.equal(fly.disabled,true);assert.equal(fly.attrs['aria-disabled'],'true');assert.equal(fly.title,'Mossa non disponibile per questo lottatore');
+  const dig=f.el('#burrow');assert.equal(dig.disabled,false);assert.equal(dig.attrs['aria-disabled'],'false');assert.ok(dig.title.startsWith('Grillotalpa: '),dig.title);
+  f.key('e');f.pointer('#fly');
   for(let i=0;i<40;i++){f.step();assert.equal(f.state().p.targetZ,0);assert.equal(f.state().p.z,0);assert.equal(f.state().b.z,0)}
+  f.key('q');assert.equal(f.state().p.targetZ,-38);
+  for(let i=0;i<40;i++){f.step();assert.equal(f.state().b.z,0)}
+  assert.ok(f.state().p.z<-12,'Q did not dig');
+  f.key('q');assert.equal(f.state().p.targetZ,0);
+  for(let i=0;i<40;i++){f.step();assert.equal(f.state().b.z,0)}
+  assert.equal(f.state().p.z,0,'second Q did not return to the ground');
 });

@@ -32,7 +32,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput(
 matchMedia('(orientation: portrait)').addEventListener('change',clearInput);
 function togglePlayer(z){if(!s.winner)toggle(s.p,z)}
 // Scava/Vola follow the fighter's moves (engine f.can); the engine refuses anyway.
-function syncAbilities(){for(const [id,ok] of [['#burrow',!!s.p.can?.burrow],['#fly',!!s.p.can?.fly]]){const b=document.querySelector(id);b.disabled=!ok;b.setAttribute('aria-disabled',String(!ok));b.title=ok?'':'Mossa non disponibile per questo lottatore'}}
+// The dig title names the move from the state (default Moto Moto: Grillotalpa); unnamed abilities get none.
+const moveTitle=id=>id==='#burrow'&&s.p.burrowMove?s.p.burrowMove+": scava, poi riemergi sotto l'avversario":'';
+function syncAbilities(){for(const [id,ok] of [['#burrow',!!s.p.can?.burrow],['#fly',!!s.p.can?.fly]]){const b=document.querySelector(id);b.disabled=!ok;b.setAttribute('aria-disabled',String(!ok));b.title=ok?moveTitle(id):'Mossa non disponibile per questo lottatore'}}
 function restart(opts){s=newGame({terrain:true,...opts});clearInput();syncAbilities();last=performance.now();acc=0}
 window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k===' '&&e.target?.closest?.('button'))return;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(k===' '&&!e.repeat&&!keys.has(k))keyFresh={aim};keys.add(k);if(!e.repeat&&k==='q')togglePlayer(-38);if(!e.repeat&&k==='e')togglePlayer(65)});
 window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k===' '&&keys.has(k)&&keyFresh){tap=keyFresh;keyFresh=null}keys.delete(k)});
