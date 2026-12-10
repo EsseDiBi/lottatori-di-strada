@@ -29,3 +29,9 @@ Ogni lottatore giocabile deve avere pugno, calcio, pugno basso, sgambetto, attac
 - Nella scelta lottatore, mezzibusti con un'unica inquadratura. In Sala Trofei, figure intere ben ancorate al podio, con proporzioni relative leggibili; storie brevi e coerenti con il personaggio.
 - Gli aggiornamenti del gioco devono poter essere applicati dalla schermata iniziale tramite «Aggiorna» senza un nuovo download APK per gli aggiornamenti di contenuto. Non interrompere un round, scartare salvataggi, attivare pacchetti parziali o spacciare per aggiornamento del binario un refresh del gioco. Documenta a parte quando serve un nuovo APK per funzioni native.
 - Prima della pubblicazione: collauda le due forme e i due lati, la selezione e i trofei a schermo piccolo, un profilo esistente e uno nuovo, il percorso con e senza rete, e verifica sito e APK pubblicati. Distingui sempre emulazione da telefono reale.
+
+## Regole di gioco e audit
+
+- Le regole di gioco decise dal proprietario (equilibrio, evoluzione, modalità, scritte vietate, mappa) sono in `docs/REGOLE_DI_GIOCO.md`. Leggile prima di cambiare il gioco e annota lì ogni nuova decisione, con la data.
+- Claude (Vera) è supplente e auditor del progetto. Per permetterle il controllo: commit chiari in italiano, una nota di rilascio in `prove/` per ogni rilascio (cosa cambia, file, prove fatte, cosa non è provato), una sola sessione alla volta che pubblica.
+- Personaggi, consensi delle persone reali e stato dei lavori stanno su Dropbox, fuori dal repository, in `/Lottatori-di-Strada/00_Passaggio-a-ChatGPT/`.
