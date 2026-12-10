@@ -148,3 +148,59 @@ test('determinism: same inputs give identical JSON state, with eruptions',()=>{
   assert.equal(a.json,b.json);
   assert.equal(JSON.stringify(JSON.parse(a.json)),a.json);
 });
+
+// Review P6-GRILLOTALPA: blocked flee, flip-flop on the flee border, surviving mutants.
+// Player digs and stays until the forced surfacing; CPU unpinned, no attacks.
+function underRun(s,max=400){
+  assert.equal(E.toggle(s.p,-38),true);
+  let wasU=false,t=0,inv=0,last=0,pd=dist(s),still=0,maxStill=0,exit=-1;
+  while(t<max){
+    const ox=s.b.x,oy=s.b.y;E.tick(s,idle,dt);t++;
+    const d=dist(s),sg=Math.abs(d-pd)<1e-9?0:Math.sign(d-pd);pd=d;
+    if(sg&&last&&sg!==last)inv++;if(sg)last=sg;
+    const reacted=s.b.observedLayer===-1&&s.b.observeTime>=E.BOT_REACTION;
+    if(reacted&&d<E.BOT_FLEE.radius&&Math.hypot(s.b.x-ox,s.b.y-oy)<.01)still++;else still=0;
+    maxStill=Math.max(maxStill,still);
+    if(exit<0&&reacted&&d>E.GRILLOTALPA.radius)exit=t;
+    if(E.layer(s.p)===-1)wasU=true;else if(wasU)break;
+  }
+  return {t,inv,maxStill,exit};
+}
+const place=(terrain,px,py,bx,by,abilities)=>{const s=E.newGame({terrain,abilities});s.p.x=px;s.p.y=py;s.b.x=bx;s.b.y=by;s.b.cd=1e3;return s};
+// (416,208) touches block (12-13,5) from below; (416,200) would overlap it, an invalid position.
+for(const [terrain,px,py,bx,by] of [[true,416,240,416,208],[false,60,60,40,40],[false,740,420,770,450],[true,60,60,40,40],[true,740,420,770,450]])
+  test(`blocked CPU slides out of the eruption radius (terrain=${terrain}, player ${px},${py}, CPU ${bx},${by})`,()=>{
+    const s=place(terrain,px,py,bx,by),r=underRun(s);
+    assert.ok(r.exit>0&&r.exit*dt<E.GRILLOTALPA.maxUnder,'left the radius at tick '+r.exit);
+    assert.ok(r.maxStill<10,'stuck for '+r.maxStill+' ticks');
+    assert.equal(s.b.hp,100,'hit by the forced eruption');
+  });
+for(const terrain of [false,true])test(`flee border: no flip-flop, the CPU holds between radius and hold (terrain=${terrain})`,()=>{
+  const y=terrain?100:240,s=place(terrain,400,y,450,y),r=underRun(s,150);
+  assert.ok(r.inv<=2,'direction reversals '+r.inv);
+  const d=dist(s);assert.ok(d>=E.BOT_FLEE.radius&&d<=E.BOT_FLEE.hold,'distance '+d);
+});
+for(const terrain of [false,true])test(`mutant: a CPU 200 px from an underground player keeps approaching (terrain=${terrain})`,()=>{
+  // 320 px at the dig: about 200 px when the CPU reacts (it chases during BOT_REACTION).
+  const s=place(terrain,150,100,470,100);assert.equal(E.toggle(s.p,-38),true);
+  let pd=dist(s),atReaction=-1;
+  for(let i=0;i<150;i++){E.tick(s,idle,dt);const d=dist(s);assert.ok(d<=pd+1e-9,`moved away at tick ${i}: ${pd} -> ${d}`);pd=d;
+    if(atReaction<0&&s.b.observedLayer===-1&&s.b.observeTime>=E.BOT_REACTION)atReaction=d}
+  assert.ok(atReaction>180,'distance at reaction '+atReaction);
+  assert.ok(pd<=E.BOT_FLEE.hold&&pd>=E.BOT_FLEE.hold-5,'final distance '+pd);
+});
+for(const terrain of [false,true])test(`mutant: a fighter without dig written at z=-13 surfaces without eruption (terrain=${terrain})`,()=>{
+  for(const who of ['p','b']){
+    const s=place(terrain,150,100,175,100,{p:{},b:{}}),f=s[who],o=who==='p'?s.b:s.p;s.p.cd=1e3;
+    f.z=-13;f.targetZ=0;
+    for(let i=0;i<5;i++)E.tick(s,idle,dt);
+    assert.equal(E.layer(f),0,who);assert.equal(o.hp,100,who+' erupted without dig');
+    assert.equal(eruptions(s).length,0,who);assert.equal(f.digCd,0,who);
+  }
+});
+for(const terrain of [false,true])test(`mutant: a dig-able CPU in recharge does not follow the player underground (terrain=${terrain})`,()=>{
+  const s=place(terrain,150,100,600,100,{p:DIG,b:DIG});s.b.digCd=E.GRILLOTALPA.recharge;
+  assert.equal(E.toggle(s.p,-38),true);
+  for(let i=0;i<120;i++){E.tick(s,idle,dt);assert.equal(s.b.targetZ,0,'tick '+i);assert.equal(s.b.z,0,'tick '+i)}
+  assert.ok(s.b.observedLayer===-1&&s.b.observeTime>=E.BOT_REACTION,'the CPU saw the player underground');
+});

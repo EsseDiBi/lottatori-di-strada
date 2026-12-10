@@ -14,7 +14,7 @@ export const GRILLOTALPA={damage:17,radius:60,maxUnder:2.5,recharge:3};
 const abilitiesOf=a=>({burrow:!!a?.burrow,fly:!!a?.fly});
 // The dig move name travels in the state (for the UI title); null when unnamed or unable.
 const burrowMoveOf=a=>a?.burrow&&a.burrowMove?String(a.burrowMove):null;
-export function newGame({terrain=false,abilities}={}){const s={p:{x:180,y:240,z:0,targetZ:0,hp:100,cd:0,digCd:0,underTime:0,ax:1,ay:0,can:abilitiesOf(abilities?.p??ROSTER.motomoto),burrowMove:burrowMoveOf(abilities?.p??ROSTER.motomoto)},b:{x:620,y:240,z:0,targetZ:0,hp:100,cd:0,digCd:0,underTime:0,ax:-1,ay:0,observedLayer:0,observeTime:0,layerCd:0,detour:0,can:abilitiesOf(abilities?.b??ROSTER.ilpro),burrowMove:burrowMoveOf(abilities?.b??ROSTER.ilpro)},objects:[{x:400,y:160,r:24,hp:45},{x:400,y:320,r:24,hp:45}],effects:[],winner:null};if(terrain){s.objects=[];s.terrain=createTerrain(25,15,[[12,4],[13,4],[12,5],[13,5],[12,9],[13,9],[12,10],[13,10],[8,7],[16,7]]);s.terrainInitial=s.terrain.cells.slice();s.terrainVersion=0;}return s}
+export function newGame({terrain=false,abilities}={}){const s={p:{x:180,y:240,z:0,targetZ:0,hp:100,cd:0,digCd:0,underTime:0,ax:1,ay:0,can:abilitiesOf(abilities?.p??ROSTER.motomoto),burrowMove:burrowMoveOf(abilities?.p??ROSTER.motomoto)},b:{x:620,y:240,z:0,targetZ:0,hp:100,cd:0,digCd:0,underTime:0,ax:-1,ay:0,observedLayer:0,observeTime:0,layerCd:0,detour:0,fleeT:0,fleeX:0,fleeY:0,can:abilitiesOf(abilities?.b??ROSTER.ilpro),burrowMove:burrowMoveOf(abilities?.b??ROSTER.ilpro)},objects:[{x:400,y:160,r:24,hp:45},{x:400,y:320,r:24,hp:45}],effects:[],winner:null};if(terrain){s.objects=[];s.terrain=createTerrain(25,15,[[12,4],[13,4],[12,5],[13,5],[12,9],[13,9],[12,10],[13,10],[8,7],[16,7]]);s.terrainInitial=s.terrain.cells.slice();s.terrainVersion=0;}return s}
 export const layer=f=>f.z>12?1:f.z< -12?-1:0;
 // A fighter without f.can has no abilities: only the ground layer is reachable.
 export function canReach(f,z){return z<0?!!f.can?.burrow:z>0?!!f.can?.fly:z===0}
@@ -96,11 +96,24 @@ function grillotalpa(s,f,dt){
   t.hp=Math.max(0,t.hp-GRILLOTALPA.damage);if(t.hp===0)s.winner=f===s.p?'Moto Moto':'Il Pro';
 }
 // The CPU feels the ground shake: once it has seen the player underground for BOT_REACTION,
-// a grounded CPU within 110 px backs away from the player's position instead of chasing.
+// a grounded CPU backs away below BOT_FLEE.radius, holds still up to BOT_FLEE.hold (hysteresis:
+// no flip-flop on the border) and chases as before beyond it.
+// Blocked (wall, corner, obstacle): it tries both perpendiculars of the flee direction, keeps the
+// one that ends farther from the player (exact ties -> the first) and holds it for BOT_FLEE.slide s.
+export const BOT_FLEE={radius:110,hold:140,slide:.5};
 function botFlee(s,b,p,dt){
-  if(layer(b)!==0||b.observedLayer!==-1||b.observeTime<BOT_REACTION||layer(p)!==-1)return false;
-  if(Math.hypot(p.x-b.x,p.y-b.y)>=110)return false;
-  b.route=null;b.detour=0;move(s,b,b.x-p.x,b.y-p.y,dt);return true;
+  if(layer(b)!==0||b.observedLayer!==-1||b.observeTime<BOT_REACTION||layer(p)!==-1){b.fleeT=0;return false}
+  const d=Math.hypot(p.x-b.x,p.y-b.y);
+  if(d>=BOT_FLEE.hold){b.fleeT=0;return false}
+  b.route=null;b.detour=0;
+  if(d>=BOT_FLEE.radius){b.fleeT=0;return true}
+  const x0=b.x,y0=b.y,want=.5*155*dt,moved=()=>Math.hypot(b.x-x0,b.y-y0);
+  if(b.fleeT>0){b.fleeT=Math.max(0,b.fleeT-dt);move(s,b,b.fleeX,b.fleeY,dt);if(moved()<want)b.fleeT=0;return true}
+  let [ux,uy]=unit(x0-p.x,y0-p.y);if(!ux&&!uy)ux=1;
+  move(s,b,ux,uy,dt);if(moved()>=want)return true;
+  let best=null;
+  for(const [dx,dy] of [[-uy,ux],[uy,-ux]]){b.x=x0;b.y=y0;move(s,b,dx,dy,dt);const n=Math.hypot(b.x-p.x,b.y-p.y);if(!best||n>best.n)best={n,x:b.x,y:b.y,dx,dy}}
+  b.x=best.x;b.y=best.y;b.fleeX=best.dx;b.fleeY=best.dy;b.fleeT=BOT_FLEE.slide;return true;
 }
 function gridBot(s,b,p,dt){
   const t=s.terrain,d=Math.hypot(p.x-b.x,p.y-b.y);
