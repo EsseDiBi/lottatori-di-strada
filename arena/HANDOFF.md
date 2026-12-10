@@ -963,3 +963,6 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 - Non eseguiti: telefono fisico, Safari/iOS, browser diversi da Chromium, playtest umano, mouse o tocco reali; stabilità in movimento continuo non collaudata (la storia vale solo a lottatori fermi).
 - Criticità aperte: P7-HUD-HYST-2; barra sopra un raggio già presente nel render senza storia (240 casi su 3000 scenari del test, preesistente); __arena.state e __arena.restart in console; decisione del titolare sugli strati ancora aperta; candidati ChatGPT P4-AIM-FLICK 565f388, P6 88b5687 e gate f6bd247 non toccati.
 - Prossima azione per ChatGPT: rilettura indipendente di d5dde36..c8cf243; poi P7-HUD-HYST-2 su ramo isolato, oppure uno dei candidati in attesa. Vera al prossimo giro: P5-GATE-ENV-HARDEN-INT o P4-AIM-FLICK-INT, quello non preso da ChatGPT. Nessun merge su main, nessuna pubblicazione.
+
+## Prenotazione ChatGPT — P7-HUD-HYST-2-QA
+- EVT-20261210-CHATGPT-093-START | 10.12.2026 12:51 Europe/Rome | ChatGPT | P7-HUD-HYST-2-QA | base 1b99aad4ff5d7d457f62d4bee6dbbcef41cb4c3d | sola verifica indipendente della integrazione Vera e diagnosi movimento/deriva ancora; eventuale test su ramo isolato arena-p7-hud-hyst2-qa-chatgpt, nessuna modifica runtime condivisa; P4/gate riservati a Vera, autocontrollo.
