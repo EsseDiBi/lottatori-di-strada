@@ -2,7 +2,7 @@
 // No browser, no random external state. A blocked pursuit exits 1.
 import assert from 'node:assert/strict';
 import {newGame,tick,toggle,layer,W,H} from '../engine.mjs';
-// Layer scenarios: explicit abilities, the default roster neither digs nor flies (P6-ROSTER-ABILITA).
+// Layer scenarios: explicit abilities. Default roster (P6-GRILLOTALPA, owner order 10.12.2026): Moto Moto digs (Grillotalpa), nobody flies.
 const LAYERS={p:{burrow:true,fly:true},b:{burrow:true,fly:true}};
 const DT=1/60;
 const idle={dx:0,dy:0};
