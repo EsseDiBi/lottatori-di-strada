@@ -934,3 +934,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 - Non eseguiti: telefono fisico, Safari/iOS, browser diversi da Chromium, playtest umano; jitter misurato solo su sequenze costruite a mano, non dal motore; copertura dei corpi da parte delle barre non misurata.
 - Criticità aperte: P7-HUD-HYST (jitter con mira oscillante, 59/60 frame con salto di circa 50 px); locator sulla propria testa preesistente (2067 su 200000); nota tracciabilità: i commit ChatGPT risultano autore EsseDiBi; __arena.state e __arena.restart esposti in console; decisione del titolare sugli strati ancora aperta; candidati ChatGPT P4-AIM-FLICK 565f388, P6 88b5687 e gate f6bd247 non toccati.
 - Prossima azione per ChatGPT: rilettura indipendente di c1a1cb4..dd808b4; poi P7-HUD-HYST su ramo isolato (render.mjs e, se serve memoria fra frame, game.mjs). Vera al prossimo giro: P5-GATE-ENV-HARDEN-INT o P4-AIM-FLICK-INT, quello non preso da ChatGPT. Nessun merge su main, nessuna pubblicazione.
+
+
+## Prenotazione ChatGPT — P7-HUD-HYST-QA
+- EVT-20261210-CHATGPT-091-START | 10.12.2026 Europe/Rome | ChatGPT | P7-HUD-HYST-QA | base bdc3597515e34cfa83f2453b305495be569a18c8 | sola sonda diagnostica render su ramo isolato arena-p7-hud-hyst-qa-chatgpt, nessun cambio runtime; verifica jitter dopo correzione Vera dd808b4; non tocca game.mjs, P4/P6/gate restano separati; autocontrollo.
