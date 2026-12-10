@@ -256,8 +256,8 @@ test('stationary stacked fighters: 60 alternating aim frames do not oscillate HP
     }
   }
 });
-test('HUD history is match-local, expires on movement or a sustained turn',()=>{
-  for(const change of [s=>{s.p.x+=1},s=>setAim(s.p,153),s=>{s.b.z=-37}]){
+test('HUD history is match-local, expires on abrupt movement or a sustained turn',()=>{
+  for(const change of [s=>{s.p.x+=9},s=>setAim(s.p,153),s=>{s.b.z=-37}]){
     const s=jitterState();setAim(s.p,149.4);frameBars(s);setAim(s.p,150.6);frameBars(s);
     // New state has no inherited history; when anchor changes, both must agree.
     change(s);
@@ -327,4 +327,54 @@ test('HUD history on staggered fighters never adds aim-ray or body occlusion vs 
     }
   }
   assert.ok(retained>0,'history was never exercised');
+});
+
+test('small moving-fighter steps retain safe HUD slots without repeating large jumps',()=>{
+  const s={p:fighter({x:18,y:48,z:0}),b:fighter({x:28,y:68,z:-38}),objects:[],effects:[]};
+  setAim(s.b,120);
+  let prev,large=0;
+  for(let i=0;i<6;i++){
+    s.p.x=18+i;setAim(s.p,30+(i%2?.6:-.6));
+    const bars=frameBars(s);
+    if(prev&&bars.some((bar,j)=>Math.abs(bar.y-prev[j].y)>12))large++;
+    prev=bars;
+  }
+  assert.ok(large<=1,'repeated jumps '+large);
+});
+test('moving HUD history adds no new occlusion compared to a fresh frame',()=>{
+  const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+  const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
+  const rnd=prng(20261210);let retained=0;
+  for(let n=0;n<4000;n++){
+    const s=nearState(rnd),base=Math.atan2(s.p.ay,s.p.ax)*180/Math.PI;
+    const steps=[s.p,s.b].map(()=>[Math.floor(rnd()*5)-2,Math.floor(rnd()*5)-2]);
+    for(let i=0;i<6;i++){
+      for(const [j,f] of [s.p,s.b].entries()){
+        f.x=clamp(f.x+steps[j][0],18,782);f.y=clamp(f.y+steps[j][1],18,462);
+      }
+      setAim(s.p,base+(i%2?.6:-.6));
+      const g=context(),fresh=context();drawArena(g,s);drawArena(fresh,JSON.parse(JSON.stringify(s)));
+      const bars=hpBars(g),normal=hpBars(fresh);
+      if(JSON.stringify(bars)===JSON.stringify(normal))continue;
+      retained++;
+      const blockers=[];
+      for(const f of [s.p,s.b]){
+        const ground=Math.round(f.y),yy=Math.round(ground-Math.max(0,f.z)),x=Math.round(f.x);
+        if(f.z>=-12)blockers.push({x:x-12,y:yy-36,w:24,h:18},{x:x-16,y:yy-36,w:32,h:42});
+        else blockers.push({x:x-18,y:ground-18,w:36,h:28});
+      }
+      for(let j=0;j<g.log.length-1;j++){
+        const m=g.log[j],l=g.log[j+1];
+        if(m[0]==='move'&&l[0]==='line'&&Math.abs(Math.hypot(l[1]-m[1],l[2]-m[2])-9)<1e-6)
+          blockers.push({x:Math.min(m[1],l[1])-1,y:Math.min(m[2],l[2])-1,w:Math.abs(l[1]-m[1])+2,h:Math.abs(l[2]-m[2])+2});
+      }
+      for(const v of g.log)if(v[0]==='rect'&&v[1]==='#26242c'&&v[3]===18&&v[4]===16&&v[5]===5)blockers.push({x:v[2],y:10,w:16,h:13});
+      for(let j=0;j<2;j++){
+        const zone=barZone([s.p,s.b][j]);assert.ok(bars[j].y>=zone.lo&&bars[j].y<=zone.hi);
+        for(const k of blockers)assert.ok(!overlap(bars[j],k)||overlap(normal[j],k),'new moving occlusion');
+      }
+      assert.ok(!overlap(bars[0],bars[1])||overlap(normal[0],normal[1]));
+    }
+  }
+  assert.ok(retained>0,'moving history was never exercised');
 });
