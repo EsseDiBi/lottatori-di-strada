@@ -204,3 +204,32 @@ for(const terrain of [false,true])test(`mutant: a dig-able CPU in recharge does 
   for(let i=0;i<120;i++){E.tick(s,idle,dt);assert.equal(s.b.targetZ,0,'tick '+i);assert.equal(s.b.z,0,'tick '+i)}
   assert.ok(s.b.observedLayer===-1&&s.b.observeTime>=E.BOT_REACTION,'the CPU saw the player underground');
 });
+
+// QA: a lethal eruption ends the tick before any further movement or aiming.
+for(const terrain of [false,true])for(const who of ['p','b'])
+  test(`lethal eruption freezes movement and aim in the same tick (terrain=${terrain}, fighter=${who})`,()=>{
+    const s=place(terrain,150,100,180,100,{p:E.ROSTER.motomoto,b:DIG});
+    const f=s[who],victim=who==='p'?s.b:s.p;
+    assert.equal(E.toggle(f,-38),true);
+    for(let i=0;i<6;i++)E.tick(s,idle,dt);
+    assert.equal(E.layer(f),-1);
+    // Keep the CPU at a valid, nearby point while arranging the lethal return.
+    s.p.x=150;s.p.y=100;s.b.x=180;s.b.y=100;s.b.cd=1e3;
+    victim.hp=10;
+    assert.equal(E.toggle(f,0),true);
+    let lethal=false;
+    for(let i=0;i<30;i++){
+      s.p.x=150;s.p.y=100;s.b.x=180;s.b.y=100;
+      const before={x:s.p.x,y:s.p.y,ax:s.p.ax,ay:s.p.ay};
+      E.tick(s,{dx:1,dy:0,aim:{x:150,y:0},attack:false},dt);
+      if(!s.winner)continue;
+      assert.equal(s.winner,who==='p'?'Moto Moto':'Il Pro');
+      assert.equal(victim.hp,0);
+      assert.deepEqual({x:s.p.x,y:s.p.y,ax:s.p.ax,ay:s.p.ay},before);
+      const frozen=JSON.stringify(s);
+      E.tick(s,{dx:1,dy:1,attack:true},dt);
+      assert.equal(JSON.stringify(s),frozen);
+      lethal=true;break;
+    }
+    assert.ok(lethal,'no lethal surfacing');
+  });
