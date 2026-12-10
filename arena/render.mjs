@@ -85,7 +85,7 @@ function separateOverlays(a,b){
 }
 // Keep locator/bar separation and repair HUD collisions with heads and aim rays.
 // Bars move vertically; locators move horizontally only when obstructing aim.
-function avoidHudOcclusion(a,b,p,q){
+function avoidHudOcclusion(a,b,p,q,previous){
   const overlays=[a,b],fighters=[p,q];
   const overlaps=(u,v)=>u.x<v.x+v.w&&u.x+u.w>v.x&&u.y<v.y+v.h&&u.y+u.h>v.y;
   const barRect=o=>({x:o.barX,y:o.barY,w:44,h:7});
@@ -139,6 +139,19 @@ function avoidHudOcclusion(a,b,p,q){
     const safe=free(blockers)??free(blockers.filter(k=>!bodies.includes(k)));
     if(safe!==undefined)o.barY=safe;
   }
+  // A prior slot may be kept during tiny aim changes, but never at the expense
+  // of current visibility or the own-fighter zone. Compare with the fully
+  // resolved current frame; do not make a blocked prior slot a fallback.
+  if(previous)for(let i=0;i<2;i++){
+    const o=overlays[i],y=previous[i],current=barRect(o),prior={...current,y};
+    if(Math.abs(y-current.y)<=12)continue;
+    const own=bodies[i],lo=bound(own.y-21,2,473),
+      hi=bound(Math.max(own.y+own.h,o.locator?23:-Infinity)+14,2,473);
+    if(y<lo||y>hi)continue;
+    if([...heads,...rays,...locators,barRect(overlays[1-i])].some(k=>overlaps(prior,k)))continue;
+    if(bodies.some(k=>overlaps(prior,k)&&!overlaps(current,k)))continue;
+    o.barY=y;
+  }
 }
 function drawObject(g,o){
   const x=Math.round(o.x),y=Math.round(o.y);
@@ -155,6 +168,16 @@ function drawCell(g,x,y,hp){
   rect(g,x,y,32,32,'#504f48');rect(g,x+2,y+2,28,21,hp<30?'#997e63':'#a7a096');rect(g,x+2,y+24,28,6,'#716c5f');rect(g,x+3,y+3,26,2,'#d0c8b7');
   if(hp<30){rect(g,x+13,y+4,3,13,'#55483f');rect(g,x+7,y+15,12,3,'#55483f')}
 }
+// Presentation-only history per match state. A restart creates a new state;
+// unrelated states and snapshots never share slots, and no engine fields change.
+const hudHistory=new WeakMap();
+function hudAnchor(p,b){
+  return [p,b].map(f=>[Math.round(f.x),Math.round(f.y),f.z,f.ax,f.ay]);
+}
+function sameHudAnchor(a,b){
+  return a.every((f,i)=>f.slice(0,3).every((v,j)=>v===b[i][j])&&
+    Math.hypot(f[3]-b[i][3],f[4]-b[i][4])<=2*Math.sin(Math.PI/180));
+}
 export function drawArena(g,s,now=0){
   g.fillStyle='#527d46';g.fillRect(0,0,800,480);g.strokeStyle='#d6dec1';g.lineWidth=2;g.strokeRect(25,25,750,430);g.beginPath();g.moveTo(400,25);g.lineTo(400,455);g.stroke();
   // Depth-sort scenery and fighters by ground contact, not sprite height.
@@ -168,6 +191,10 @@ export function drawArena(g,s,now=0){
   items.sort((a,b)=>a.y-b.y).forEach(item=>item.draw());
   for(const e of s.effects)ellipse(g,e.x,e.y-Math.max(0,e.z||0),e.kind==='attack'?22:12,9,e.kind==='attack'?'#ffe98c99':'#c5a277');
   // HUD after scenery/effects, so later depth-sorted objects cannot erase earlier HP.
-  const a=overlayPosition(s.p),b=overlayPosition(s.b);separateOverlays(a,b);avoidHudOcclusion(a,b,s.p,s.b);
+  const a=overlayPosition(s.p),b=overlayPosition(s.b);separateOverlays(a,b);
+  const anchor=hudAnchor(s.p,s.b),last=hudHistory.get(s);
+  const stable=last&&sameHudAnchor(anchor,last.anchor);
+  avoidHudOcclusion(a,b,s.p,s.b,stable?last.bars:null);
+  hudHistory.set(s,{anchor:stable?last.anchor:anchor,bars:[a.barY,b.barY]});
   drawOverlay(g,s.p,'moto',a);drawOverlay(g,s.b,'pro',b);
 }
