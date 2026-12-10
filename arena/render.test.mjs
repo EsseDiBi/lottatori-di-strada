@@ -328,3 +328,15 @@ test('HUD history on staggered fighters never adds aim-ray or body occlusion vs 
   }
   assert.ok(retained>0,'history was never exercised');
 });
+
+test('small successive aim changes cannot drift the fixed HUD history anchor',()=>{
+  const s={p:fighter({x:18,y:48,z:-38}),b:fighter({x:18,y:28,z:-38}),objects:[],effects:[]};
+  setAim(s.b,410);
+  // All consecutive changes are under 2 degrees; cumulative turns cross the
+  // fixed anchor threshold. A rolling anchor wrongly retains the old slot.
+  for(const deg of [319.4,320.6,320.05,321.9,321.35,323.2,322.65]) {
+    setAim(s.p,deg);frameBars(s);
+  }
+  setAim(s.p,324.5);
+  assert.deepEqual(frameBars(s),frameBars(JSON.parse(JSON.stringify(s))));
+});
