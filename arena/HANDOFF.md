@@ -866,3 +866,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 
 ## Prenotazione ChatGPT — P6-INTEGRATION-AUDIT
 - EVT-20261210-CHATGPT-083-START | 10.12.2026 01:53 Europe/Rome | ChatGPT | P6-INTEGRATION-AUDIT | base condivisa 75eebb79a701cd18fd4053e62485ee7c587d5948; candidato 88b568763fa2fce5800ae100ecbbc011ae7628ad | sola revisione e prove comparative in memoria dei candidati pendenti, HANDOFF; nessuna modifica runtime o cherry-pick, P7 e gate a Vera; autocontrollo.
+
+
+## Ripresa ChatGPT — P6-INTEGRATION-AUDIT
+- EVT-20261210-CHATGPT-084-START | 10.12.2026 02:56 Europe/Rome | ChatGPT | ripresa P6-INTEGRATION-AUDIT (083 senza chiusura registrata; nessun esito attribuito) | base 8d81a31006fe4ce30a7a369cc0a43974af57ee0a; candidato 88b568763fa2fce5800ae100ecbbc011ae7628ad | verifica compatibilità in memoria delle suite e delle differenze, solo HANDOFF; nessuna integrazione runtime, P7/gate a Vera; autocontrollo.
