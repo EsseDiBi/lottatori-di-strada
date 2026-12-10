@@ -103,3 +103,34 @@ test('aim knob leaves neutral while the finger is held',()=>{const f=fixture();b
 test('mouse aim is scaled from CSS size to the 800x480 canvas',()=>{const f=fixture(800,480,400,240);f.event('canvas','pointermove',21,10,90,'mouse');const i=f.step();assert.equal(i.aim.x,20);assert.equal(i.aim.y,180)});
 test('window blur and orientation change release held pads',()=>{for(const ev of ['blur','change']){const f=fixture();both(f);f.fire(ev);const i=f.step();assert.equal(i.attack,false);assert.equal(i.dx,0)}});
 test('touch on a pad clears a stale mouse aim',()=>{const f=fixture();f.event('canvas','pointermove',21,10,90,'mouse');f.event(aim,'pointerdown',2,50,50);assert.equal(f.step().aim,null)});
+
+test('directional touch flick wholly between ticks attacks once in the released direction',()=>{
+  const f=fixture();f.event(move,'pointerdown',1);f.event(aim,'pointerdown',2,50,80);f.event(aim,'pointerup',2);f.event(aim,'lostpointercapture',2);
+  const i=f.step();assert.equal(i.attack,true);assert.ok(i.aim.y>240);assert.equal(i.dx,1);
+  assert.equal(f.step().attack,false);
+});
+test('neutral to directional touch flick preserves the final vector',()=>{
+  const f=fixture();f.event(aim,'pointerdown',2,50,50);f.event(aim,'pointermove',2,20,50);f.event(aim,'pointerup',2);
+  const i=f.step();assert.equal(i.attack,true);assert.ok(i.aim.x<180);assert.equal(f.step().attack,false);
+});
+for(const event of ['pointercancel','lostpointercapture'])test('unconsumed aim '+event+' does not attack',()=>{
+  const f=fixture();f.event(aim,'pointerdown',2,80,50);f.event(aim,event,2);assert.equal(f.step().attack,false);
+});
+test('neutral return before release does not attack',()=>{
+  const f=fixture();f.event(aim,'pointerdown',2,80,50);f.event(aim,'pointermove',2,50,50);f.event(aim,'pointerup',2);assert.equal(f.step().attack,false);
+});
+test('previously consumed aim moved and released before next tick does not attack again',()=>{
+  const f=fixture();f.event(aim,'pointerdown',2,80,50);assert.equal(f.step().attack,true);f.event(aim,'pointermove',2,20,50);f.event(aim,'pointerup',2);assert.equal(f.step().attack,false);
+});
+for(const event of ['blur','change'])test(event+' discards queued aim flick',()=>{
+  const f=fixture();f.event(aim,'pointerdown',2,80,50);f.event(aim,'pointerup',2);f.fire(event);assert.equal(f.step().attack,false);
+});
+test('new aim owner supersedes queued flick and stale cancellation cannot consume new owner',()=>{
+  const f=fixture();f.event(aim,'pointerdown',2,80,50);f.event(aim,'pointerup',2);f.event(aim,'pointerdown',3,20,50);f.event(aim,'pointercancel',2);
+  const i=f.step();assert.equal(i.attack,true);assert.ok(i.aim.x<180);f.event(aim,'pointerup',3);assert.equal(f.step().attack,false);
+});
+test('center tap does not attack',()=>{const f=fixture();f.event(aim,'pointerdown',2,50,50);f.event(aim,'pointerup',2);assert.equal(f.step().attack,false)});
+test('neutral then reactivation after a held tick buffers one new flick',()=>{
+  const f=fixture();f.event(aim,'pointerdown',2,80,50);assert.equal(f.step().attack,true);f.event(aim,'pointermove',2,50,50);f.event(aim,'pointermove',2,20,50);f.event(aim,'pointerup',2);
+  const i=f.step();assert.equal(i.attack,true);assert.ok(i.aim.x<180);assert.equal(f.step().attack,false);
+});
