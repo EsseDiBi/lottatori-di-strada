@@ -174,8 +174,9 @@ const hudHistory=new WeakMap();
 function hudAnchor(p,b){
   return [p,b].map(f=>[Math.round(f.x),Math.round(f.y),f.z,f.ax,f.ay]);
 }
-function sameHudAnchor(a,b){
-  return a.every((f,i)=>f.slice(0,3).every((v,j)=>v===b[i][j])&&
+function sameHudAnchor(a,b,previous){
+  return a.every((f,i)=>f[2]===previous[i][2]&&
+    Math.hypot(f[0]-previous[i][0],f[1]-previous[i][1])<=8&&
     Math.hypot(f[3]-b[i][3],f[4]-b[i][4])<=2*Math.sin(Math.PI/180));
 }
 export function drawArena(g,s,now=0){
@@ -193,8 +194,11 @@ export function drawArena(g,s,now=0){
   // HUD after scenery/effects, so later depth-sorted objects cannot erase earlier HP.
   const a=overlayPosition(s.p),b=overlayPosition(s.b);separateOverlays(a,b);
   const anchor=hudAnchor(s.p,s.b),last=hudHistory.get(s);
-  const stable=last&&sameHudAnchor(anchor,last.anchor);
-  avoidHudOcclusion(a,b,s.p,s.b,stable?last.bars:null);
-  hudHistory.set(s,{anchor:stable?last.anchor:anchor,bars:[a.barY,b.barY]});
+  const stable=last&&sameHudAnchor(anchor,last.anchor,last.frame);
+  // Translate prior slots with their own fighter's ground movement. The current
+  // frame still validates every retained slot against the current blockers.
+  const previous=stable?last.bars.map((y,i)=>y+anchor[i][1]-last.frame[i][1]):null;
+  avoidHudOcclusion(a,b,s.p,s.b,previous);
+  hudHistory.set(s,{anchor:stable?last.anchor:anchor,frame:anchor,bars:[a.barY,b.barY]});
   drawOverlay(g,s.p,'moto',a);drawOverlay(g,s.b,'pro',b);
 }
