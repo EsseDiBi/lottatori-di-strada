@@ -120,15 +120,23 @@ function avoidHudOcclusion(a,b,p,q){
   }
   locators.length=0;
   for(const o of overlays)if(o.locator)locators.push(locatorRect(o));
-  for(const o of overlays){
-    const original=barRect(o);
+  for(let i=0;i<2;i++){
+    const o=overlays[i],original=barRect(o);
     if(![...heads,...rays].some(h=>overlaps(original,h)))continue;
     const blockers=[...heads,...bodies,...rays,...locators,barRect(o===a?b:a)];
-    // A nearest free interval begins at an obstacle boundary or at the canvas edge.
-    const candidates=[2,473];
-    for(const k of blockers)candidates.push(bound(Math.floor(k.y-7),2,473),bound(Math.ceil(k.y+k.h),2,473));
-    candidates.sort((u,v)=>Math.abs(u-original.y)-Math.abs(v-original.y)||u-v);
-    const safe=candidates.find(y=>!blockers.some(k=>overlaps({...original,y},k)));
+    // The bar stays in its own fighter's zone: from 14px above a bar resting on the
+    // body top to 14px below the body bottom. If nothing there is free, keep the original.
+    // A flyer above the top edge is shown by its locator (y=10..23): the zone extends 14px below it.
+    const own=bodies[i],mid=own.y+own.h/2;
+    const lo=bound(own.y-7-14,2,473),hi=bound(Math.max(own.y+own.h,o.locator?23:-Infinity)+14,2,473);
+    // A nearest free interval begins at an obstacle boundary or at the zone edge.
+    const candidates=[lo,hi];
+    for(const k of blockers)candidates.push(Math.floor(k.y-7),Math.ceil(k.y+k.h));
+    const inZone=candidates.filter(y=>y>=lo&&y<=hi);
+    inZone.sort((u,v)=>Math.abs(u-original.y)-Math.abs(v-original.y)||Math.abs(u+3.5-mid)-Math.abs(v+3.5-mid)||u-v);
+    // Prefer a slot clear of bodies too; otherwise only heads, rays, locators and the other bar must stay clear.
+    const free=list=>inZone.find(y=>!list.some(k=>overlaps({...original,y},k)));
+    const safe=free(blockers)??free(blockers.filter(k=>!bodies.includes(k)));
     if(safe!==undefined)o.barY=safe;
   }
 }
