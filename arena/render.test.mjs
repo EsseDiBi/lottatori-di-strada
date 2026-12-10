@@ -298,3 +298,33 @@ test('retained slots do not introduce new head, body, aim, locator or bar collis
   }
   assert.ok(retained>0,'history was never exercised');
 });
+test('HUD history on staggered fighters never adds aim-ray or body occlusion vs a fresh render',()=>{
+  // Same state object across frames (as in game.mjs); fresh = new object, same values, no history.
+  const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+  const rays=g=>{const r=[];for(let j=0;j<g.log.length-1;j++){const m=g.log[j],l=g.log[j+1];
+    if(m[0]==='move'&&l[0]==='line'&&Math.abs(Math.hypot(l[1]-m[1],l[2]-m[2])-9)<1e-6)
+      r.push({x:Math.min(m[1],l[1])-1,y:Math.min(m[2],l[2])-1,w:Math.abs(l[1]-m[1])+2,h:Math.abs(l[2]-m[2])+2})}return r};
+  const bodies=s=>[s.p,s.b].map(f=>{const ground=Math.round(f.y),yy=Math.round(ground-Math.max(0,f.z)),x=Math.round(f.x);
+    return f.z>=-12?{x:x-16,y:yy-36,w:32,h:42}:{x:x-18,y:ground-18,w:36,h:28}});
+  let seed=11;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648,pick=a=>a[Math.floor(rnd()*a.length)];
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  let retained=0;
+  for(let n=0;n<3000;n++){
+    const x=pick([18,100,400,700,782]),y=pick([18,48,78,120,240,462]);
+    const s={p:fighter({x,y,z:pick([-38,0,30,65])}),
+      b:fighter({x:clamp(x+pick([5,-10,20,-30,44]),18,782),y:clamp(y+pick([3,-8,15,30,-30]),18,462),z:pick([-38,0,30,65])}),objects:[],effects:[]};
+    const base=rnd()*360;setAim(s.b,rnd()*360);
+    for(let i=0;i<6;i++){
+      setAim(s.p,base+(i%2?.6:-.6)*(i>3?.5:1));
+      const g=context(),fresh=context();drawArena(g,s);drawArena(fresh,JSON.parse(JSON.stringify(s)));
+      const bars=hpBars(g),normal=hpBars(fresh);
+      if(JSON.stringify(bars)!==JSON.stringify(normal))retained++;
+      const tag=JSON.stringify({p:s.p,b:s.b,i});
+      for(let j=0;j<2;j++){
+        for(const r of rays(g))assert.ok(!overlap(bars[j],r)||overlap(normal[j],r),'retained bar over aim ray '+tag);
+        for(const k of bodies(s))assert.ok(!overlap(bars[j],k)||overlap(normal[j],k),'retained bar over body '+tag);
+      }
+    }
+  }
+  assert.ok(retained>0,'history was never exercised');
+});
