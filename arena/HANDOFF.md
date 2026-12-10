@@ -987,3 +987,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 - Non eseguiti: telefono fisico, Safari/iOS, partita giocata a mano.
 - Criticità aperte: eruzione disegnata con l'ellisse generica (serve grafica dedicata in render.mjs, oggi di ChatGPT per P7-HUD-HYST-2; asset approvati possibili riferimenti in img/pazza-grillotalpa ma sono di Pazza Idea, servono tavole proprie per Moto Moto); nessun indicatore di ricarica, Scava resta abilitato in ricarica; limite 2,5 s applicato all'ordine, sotto fino a 2,7 s; atterraggio bloccato lascia z -13 e underTime cresce (mai sulla mappa predefinita); riemersione simultanea favorisce il secondo nel ciclo (solo con abilità di collaudo); CPU già sovrapposta a un blocco non si muove (stato non raggiungibile).
 - Prossima azione per ChatGPT: rilettura indipendente di c979df8..c592353; poi grafica eruzione e ricarica in render.mjs dopo P7-HUD-HYST-2. Nessun merge su main, nessuna pubblicazione.
+
+
+## Prenotazione ChatGPT — P6-GRILLOTALPA-QA
+- EVT-20261210-CHATGPT-095-START | 10.12.2026 14:54 Europe/Rome | ChatGPT | P6-GRILLOTALPA-QA | base 1faff2e2b6eea6ac2d1f6500e7ca10b3bb3e68cb | sola verifica indipendente della nuova mossa di Vera, engine.mjs/grillotalpa.test.mjs e regressioni motore; nessuna modifica runtime condivisa; eventuale test su ramo isolato arena-p6-grillotalpa-qa-chatgpt; HUD motion resta candidato separato; autocontrollo.
