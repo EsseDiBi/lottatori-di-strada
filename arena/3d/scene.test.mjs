@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {project,ground,groundVector,buildScene} from './scene.mjs';
+import {newGame,tick} from '../engine.mjs';
+test('ground projection inverse',()=>{for(const x of [0,400,800])for(const y of [0,240,480]){const p=project(x,y);const q=ground(p.x,p.y);assert.ok(Math.abs(q.x-x)<1e-8&&Math.abs(q.y-y)<1e-8)}});
+test('height and depth',()=>{const a=project(400,200),b=project(400,200,40),c=project(400,240);assert.ok(b.y<a.y&&b.depth<a.depth&&c.depth<a.depth&&c.y>a.y)});
+test('360 screen directions normalized and inverse camera aligned',()=>{for(let i=0;i<360;i+=5){const a=i*Math.PI/180,x=Math.cos(a),y=Math.sin(a),v=groundVector(x,y);assert.ok(Math.abs(Math.hypot(v.x,v.y)-1)<1e-9);const p=project(400,240),q=project(400+v.x,240+v.y),dx=q.x-p.x,dy=q.y-p.y;assert.ok(Math.abs(dx*y-dy*x)<1e-8&&dx*x+dy*y>0)}assert.deepEqual(groundVector(0,0),{x:0,y:0})});
+test('mesh finite, bounded, and read-only',()=>{const s=newGame({terrain:true}),before=JSON.stringify(s),mesh=buildScene(s);assert.equal(JSON.stringify(s),before);assert.equal(mesh.length%18,0);assert.ok(mesh.length>0&&mesh.length<30000);for(const n of mesh)assert.ok(Number.isFinite(n))});
+test('terrain damage state changes geometry',()=>{const s=newGame({terrain:true}),a=buildScene(s);const k=s.terrain.cells.findIndex(x=>x>0);s.terrain.cells[k]=0;const b=buildScene(s);assert.equal(a.length-b.length,180)});
+test('scripted engine duel reaches KO and restart resets',()=>{const s=newGame({terrain:true});let i=0;for(;i<3600&&!s.winner;i++){tick(s,{dx:s.b.x-s.p.x,dy:s.b.y-s.p.y,aim:{x:s.b.x,y:s.b.y},attack:true},1/60);if(i%60===0)assert.ok(buildScene(s).every(Number.isFinite))}assert.ok(s.winner);assert.ok(s.p.hp===0||s.b.hp===0);const next=newGame({terrain:true});assert.equal(next.winner,null);assert.equal(next.p.hp,100);assert.equal(next.b.hp,100);assert.equal(next.p.can.fly,false);assert.equal(next.b.can.fly,false);assert.equal(next.b.can.burrow,false);assert.equal(next.p.can.burrow,true)});

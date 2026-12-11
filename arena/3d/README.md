@@ -1,0 +1,13 @@
+# Arena Due 3D — P3D-BASE (11 dicembre 2026)
+
+Base 2D b66c8a10f7584898d5d543261b73ce02733f1dde. Aprire arena/3d/index.html da server HTTP locale su checkout del ramo; nessun build, CDN, pacchetto o costo. Non usare il ramo per pubblicazione. Camera ortografica obliqua, mondo XY e altezza Z, mesh a facce piatte, WebGL 1 con depth buffer e risoluzione interna 640×320. Riusa engine.mjs, touch.mjs e dati originali; nomi e colori delle divise coerenti con il prototipo 2D. Geometrie provvisorie, non asset definitivi. Solo 1v1 a terra; nessun nuovo scavo, volo, roster o rete. Distruzione e collisioni già presenti nel motore ereditate, non riscritte. Il candidato KO resta escluso dalla base.
+
+## Scelta e fonti
+- [Intervista al creatore di Italian Brawls (2/11/2026)](https://www.absolutegamer.it/italian-brawl-il-roboante-rullacartoni-del-parlamento-italiano/): pipeline dichiarata con reference multivista, Hunyuan3D, Blender, Mixamo; modelli da circa 40k a 8k triangoli e da 5 MB a 250 KB, sfondi esterni 2D. Dati dichiarati, non misure indipendenti. Lezione: limitare geometria e costo degli elementi non interattivi, usare solo due combattenti per la prima prova.
+- [Tom's Hardware (5/11/2026)](https://www.tomshw.it/videogioco/un-picchiaduro-3d-italiano-fatto-con-lia-ha-gia-3000-giocatori-17b4c83) e [GDR-online (1/12/2026)](https://www.gdr-online.com/italian-brawls.asp): descrizioni di combattimento browser/mobile e onboarding. Lezioni da verificare: ingresso rapido, comandi leggibili e identità dei personaggi.
+- [Sito](https://italianbrawls.it/) non accessibile tramite lettura web; [pagina con clip](https://createmotion.io/motions/x-2118275557485908100/) indicizzata e descrizione testuale letta, nessuna riproduzione video né partita. Nessun asset copiato.
+- [Three.js MIT](https://threejs.org/license/) / [WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer): WebGL 2 per versione corrente; adatto a mesh/animazioni dopo verifica device. [Babylon.js Apache 2.0](https://github.com/BabylonJS/Babylon.js/blob/master/license.md?plain=1): alternativa più ricca. Per questo spike si usa WebGL nativo, nessuna dipendenza o licenza terza aggiunta; valutare libreria solo dopo gate e confronto.
+- Poke2D/Supercell: rettifiche documentali già presenti in arena/docs/benchmark.md; non duplicate.
+
+## Verifiche
+`node --test arena/3d/scene.test.mjs` per geometria, proiezione, direzioni, stato, terreno e duello scriptato. Il gate 2D resta obbligatorio e non è sostituito da questo test. Browser desktop/mobile, FPS, leggibilità reale, touch fisico, divertimento, confronto 2D e 3D e regressioni integrali ancora da verificare. Test nativo e browser non dichiarati finché non eseguiti. Nessun aggiornamento Android/main, nessuna spesa.
