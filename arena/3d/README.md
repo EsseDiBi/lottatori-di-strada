@@ -11,3 +11,7 @@ Base 2D b66c8a10f7584898d5d543261b73ce02733f1dde. Aprire arena/3d/index.html da 
 
 ## Verifiche
 `node --test arena/3d/scene.test.mjs` per geometria, proiezione, direzioni, stato, terreno e duello scriptato. Il gate 2D resta obbligatorio e non è sostituito da questo test. Browser desktop/mobile, FPS, leggibilità reale, touch fisico, divertimento, confronto 2D e 3D e regressioni integrali ancora da verificare. Test nativo e browser non dichiarati finché non eseguiti. Nessun aggiornamento Android/main, nessuna spesa.
+
+### Esito parziale del primo ciclo
+- `node --test arena/3d/projection.test.mjs`: 5/5 PASS nativi (fixture geometrica separata dal motore, hash file verificati); `node arena/3d/perf.mjs`: microbenchmark CPU, 422 triangoli, 30384 byte, mediana 0,258 ms e p95 0,520 ms in 2000 iterazioni sul container, non FPS reali. Lo script perf è la stessa procedura del benchmark locale.
+- `scene.test.mjs`: 6/6 PASS in adattatore V8, non Node nativo; duello scriptato 300 tick, Il Pro 4 PV, Moto Moto 0. 210/210 test 2D in nove suite con lo stesso adattatore; gate completo bloccato. Nessuna prova browser del gioco o fisica, nessun confronto empirico di fluidità/divertimento. Il prototipo non è ancora validato.

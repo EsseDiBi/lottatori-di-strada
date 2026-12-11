@@ -1,0 +1,3 @@
+import {buildScene} from './scene.mjs';
+// CPU mesh construction only, not GPU draw or device frame-rate.
+const p={x:180,y:240,z:0,ax:1,ay:0,cd:0},b={x:620,y:240,z:0,ax:-1,ay:0,cd:0};const cells=new Uint8Array(375);for(const [x,y] of [[12,4],[13,4],[12,5],[13,5],[12,9],[13,9],[12,10],[13,10],[8,7],[16,7]])cells[y*25+x]=45;const s={p,b,terrain:{cols:25,rows:15,cells}};for(let i=0;i<300;i++)buildScene(s);let times=[];for(let i=0;i<2000;i++){p.ax=Math.cos(i);p.ay=Math.sin(i);let t=performance.now();buildScene(s);times.push(performance.now()-t)}times.sort((a,b)=>a-b);console.log(JSON.stringify({iterations:times.length,median_ms:times[1000],p95_ms:times[1900],max_ms:times.at(-1),triangles:buildScene(s).length/18,mesh_bytes:buildScene(s).byteLength}));
