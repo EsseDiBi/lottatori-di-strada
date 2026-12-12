@@ -53,7 +53,8 @@ window.crioTest={
   o.x=f.x+f.facing*64;
   const fe=f.hp,oe=o.hp,initial=crioTest.setupCommand(s,'special');
   const seek=e?4:5;
-  for(let n=0;n<(mode==='late'?18:seek);n++)step();
+  for(let n=0;n<(mode==='late'?20:seek);n++)step();
+  const beforeIncoming=o.hp; // a late attack may arrive after the ordinary palm already landed
   if(mode==='throw'){
     startAtk(o,'throw'); o.atk.f=4;
   } else if(mode==='empty'){
@@ -64,7 +65,7 @@ window.crioTest={
     hit(o,f,9,3,16,{proj:true});
   } else {startAtk(o,'punch');o.atk.f=3;}
   let art=new Set();for(let n=0;n<88;n++){step();for(const p of P)if(p.art)art.add(p.art);}
-  return {initial,fd:fe-f.hp,od:oe-o.hp,recovered:!f.atk,art:[...art]};
+  return {initial,fd:fe-f.hp,od:oe-o.hp,afterIncoming:beforeIncoming-o.hp,recovered:!f.atk,art:[...art]};
  },
  evade:(side,mode)=>{
   crioTest.setup(side,false);const [f,o]=crioTest.pair(side);o.x=f.x+f.facing*155;
@@ -85,11 +86,18 @@ window.crioTest={
  },
  render:()=>{if(scr==='select'){drawCards();drawBigSel();}else render();},
  raw:()=>G,
- testSuper:(s,e)=>{
+ testSuper:(s,e,dist,mode)=>{
    crioTest.setup(s,e);
-   const [f,o]=crioTest.pair(s);o.x=f.x+f.facing*200;
-   const hp=o.hp;crioTest.setupCommand(s,'super');crioTest.ticks(140);
-   return hp===o.hp&&!f.atk;
+   const [f,o]=crioTest.pair(s); f.x=s?860:100;o.x=f.x+f.facing*dist;
+   const hp=o.hp;const initial=crioTest.setupCommand(s,'super'),afterStart=f.meter;
+   const art=new Set();let damageFrames=0,last=hp;
+   for(let i=0;i<145;i++){
+     if(mode==='block'){held[1-s]={[o.facing===1?'left':'right']:true};}
+     if(mode==='air'){o.state='jump';o.onGround=false;o.y=GROUND-230;o.vy=0;}
+     step(); for(const p of P)if(p.art)art.add(p.art);
+     if(o.hp<last-0.01){damageFrames++;last=o.hp;}
+   }
+   return {initial,afterStart,damage:hp-o.hp,damageFrames,art:[...art],recovered:!f.atk};
  },
  testGuard:(s,e)=>{
    crioTest.setup(s,e);
@@ -150,13 +158,16 @@ async function main(){
    }
    for(const mode of ['ontime','late','empty','projectile','throw']){
     const o=await page.evaluate(([s,e,m])=>crioTest.counter(s,e,m),[s,e,mode]);
-    const good=mode==='ontime'?o.fd===0&&o.od>0:mode==='empty'?o.fd===0&&o.od===0:o.fd>0&&o.od===0;
+    const good=mode==='ontime'?o.fd===0&&o.od>0:mode==='empty'?o.fd===0&&o.od===0:mode==='late'?o.fd>0&&o.afterIncoming===0:o.fd>0&&o.od===0;
     check('side '+s+' evolved '+e+' counter '+mode,good&&o.recovered,o);
    }
    const ko=await page.evaluate(([s,e])=>{crioTest.setup(s,e); const [f,o]=crioTest.pair(s);o.hp=1;crioTest.setupCommand(s,'super');crioTest.ticks(100);return crioTest.snap(s);},[s,e]);
    check('side '+s+' evolved '+e+' KO via super',ko.win===s,ko);
-   const whiff=await page.evaluate(([s,e])=>crioTest.testSuper(s,e),[s,e]);
-   check('side '+s+' evolved '+e+' super whiff recoils',whiff);
+   for(const [dist,mode] of [[75,'hit'],[176,'hit'],[420,'hit'],[700,'hit'],[720,'block'],[420,'air']]){
+     const q=await page.evaluate(x=>crioTest.testSuper(...x),[s,e,dist,mode]);
+     check('side '+s+' evolved '+e+' super '+dist+' '+mode,q.initial==='sup'&&q.afterStart===0&&q.recovered&&
+       (mode==='hit'?q.damageFrames===1&&q.damage>0&&q.art.includes(e?'punto-fermo':'clac'):q.damageFrames===0&&q.damage===0),q);
+   }
    const block=await page.evaluate(([s,e])=>crioTest.testGuard(s,e),[s,e]);
    check('side '+s+' evolved '+e+' guarded super only chips',block>0&&block<8,block);
   }

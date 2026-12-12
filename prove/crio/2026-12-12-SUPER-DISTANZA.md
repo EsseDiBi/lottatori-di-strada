@@ -1,0 +1,5 @@
+# CRIO: super da lontano, 12 dicembre 2026
+
+Decisione: entrambe le super devono raggiungere anche un avversario lontano. Da vicino resta il colpo diretto, a distanza parte una sola onda visibile e parabile: lastra di Ti sento storto, fenditura bianca di Punto fermo. L'onda muove verso il rivale, non lo segue, fa meno danni del colpo diretto e si può evitare col salto. Lo stile e le tavole già disegnate sono invariati. SPEC risponde a barra scarica anche a leva inclinata per CRIO; la speciale resta parata a tempo e, su bersaglio fermo vicino, si chiude con un colpo breve. Le altre schede dei lottatori non cambiano.
+
+Gate: 103/103 casi del motore; super in entrambe le forme e posizioni, a distanza 75, 176, 420 e 700, con singolo consumo e singolo danno; guardia a 720 e bersaglio fuori traiettoria a 420 senza danno. 22 prove con coordinate touch in Chromium orizzontale, inclusi leva + SPEC in contemporanea, a barra scarica e super a 470/715. Taratura separata su 1.536 round CPU (51,0% globale), non prova di esperienza umana. 16 test del bootstrap Android. Nessuna prova dichiarata su telefono fisico, emulatore Android o trasferimento di salvataggi fra app e sito.

@@ -50,21 +50,21 @@
   function tune(f,t,m){
     const e=evolved(f);
     if(t==='ranged')Object.assign(m,{s:e?13:14,a:1,r:e?20:23});
-    if(t==='sbuff')Object.assign(m,{s:e?4:5,a:e?7:6,r:e?24:23});
+    if(t==='sbuff')Object.assign(m,{s:3,a:12,r:e?25:26,dmg:e?8:7,reach:e?106:99,hy:-104,hh:68,kb:4,stun:15});
     if(t==='rise')Object.assign(m,e?{s:6,a:13,r:4,dmg:10,reach:94,hy:-163,hh:124}:{s:4,a:14,r:2,dmg:10,reach:74});
-    if(t==='sup')Object.assign(m,{s:e?19:17,a:e?5:7,r:e?27:26,dmg:e?24:23,reach:e?120:110,hy:-92,hh:e?126:138,kb:11,stun:39,heavy:1,knock:1});
+    if(t==='sup')Object.assign(m,{s:e?19:17,a:e?5:7,r:e?27:26,dmg:e?24:23,reach:e?129:124,hy:-92,hh:e?126:138,kb:11,stun:39,heavy:1,knock:1});
   }
   const active=a=>a.f>a.m.s&&a.f<=a.m.s+a.m.a;
   const counters=new Set(['punch','kick','cpunch','sweep','air','rise','sfonda','padella','sbuff','filettatura','obiezione']);
   function counterWindow(f,a,dist){
     const t=a.atk;
     if(!f.onGround||!t||!counters.has(t.type)||dist>(evolved(f)?113:94)||t.f>t.m.s||t.hit)return false;
-    const remaining=t.m.s+1-t.f, start=evolved(f)?4:5;
+    const remaining=t.m.s+1-t.f, start=3;
     return remaining>=start&&remaining<=start+5;
   }
   function parry(f,a,o,P,hit,SFX){
     const t=f.atk;
-    if(o.proj||o.sup||o.counter||!f.onGround||!t||t.type!=='sbuff'||t.countered||!active(t)||
+    if(o.proj||o.sup||o.counter||!f.onGround||!t||t.type!=='sbuff'||t.countered||t.hit||!active(t)||
        !counters.has(a.atk?.type)||Math.abs(a.x-f.x)>(evolved(f)?113:94)||
        (a.x-f.x)*f.facing<=0)return false;
     t.countered=true;t.hit=true;f.vx=0;
@@ -77,25 +77,58 @@
   function fx(P,f,art,x,y,life,w,h,mirror=true){
     P.push({o:f,crio:true,noHit:true,art,life,maxLife:life,age:0,x,y,w,h,dir:mirror?f.facing:1});
   }
-  function motion(f,a){
-    if(a.type==='sbuff'||a.type==='sup'){f.vx=0;return true;}
-    return false;
+  function motion(f,a,o,P){
+    if(a.type!=='sbuff'&&a.type!=='sup')return false;
+    f.vx=0;
+    const e=evolved(f), sup=a.type==='sup', ahead=(o.x-f.x)*f.facing;
+    if(a.f===2)title(P,f,sup?(e?'punto-lettering':'title-ti-sento-storto'):(e?'title-mai-una-piega':'title-in-asse'),f.x,f.y-(sup?237:208),sup?171:130);
+    if(f.onGround&&!a.countered&&!a.hit&&(!sup||a.f<=a.m.s+1)){
+      const range=sup?190:130, target=sup?105:82;
+      const start=sup?Math.max(4,a.m.s-8):a.m.s+6, end=sup?a.m.s:a.m.s+a.m.a-2;
+      if(a.f>=start&&a.f<=end&&ahead>target&&ahead<=range)f.vx=f.facing*Math.min(sup?7:4,ahead-target);
+    }
+    return true;
   }
   function ranged(f,P){
     if(P.some(p=>p.crioShot&&!p.dead&&p.o===f))return;
     const e=evolved(f);
     P.push({o:f,crio:true,crioShot:true,art:e?'mezzaluna':'panca',age:0,life:e?30:48,maxLife:e?30:48,
-      x:f.x+f.facing*50,y:f.y-(e?134:25),vx:f.facing*(e?9.2:8.6),vy:e?-2.25:0,
+      x:f.x+f.facing*50,y:f.y-(e?101:25),vx:f.facing*(e?9.2:8.6),vy:e?-.22:0,
       dir:f.facing,dmg:9,w:e?130:124,h:e?127:51,low:!e});
     title(P,f,e?'title-falce':'title-panca',f.x,f.y-218);
   }
-  function stepProjectile(p,d,{hit,hurt,ov,underground,W}){
+  function superWave(f,P,e){
+    if(P.some(p=>p.crioSuper&&!p.dead&&p.o===f))return;
+    const dir=f.facing;
+    P.push({o:f,crio:true,crioShot:true,crioSuper:true,e,art:e?'punto-fermo':'xray',
+      age:0,life:46,maxLife:46,x:f.x+dir*56,y:f.y-99,vx:dir*(e?29:25),vy:0,
+      dir,dmg:e?17:15,w:e?182:136,h:e?152:148,low:false});
+  }
+  function superImpact(P,f,d,e){
+    if(e)fx(P,f,'punto-fermo',d.x,d.y-110,20,225,199);
+    else{
+      fx(P,f,'xray',d.x,d.y-112,23,186,230,false);
+      fx(P,f,'clac',d.x,d.y-185,28,165,83,false);
+    }
+  }
+  function stepProjectile(p,d,{hit,hurt,ov,underground,W,P,blocking}){
     p.age++;
     if(--p.life<=0){p.dead=true;return;}
     if(!p.crioShot)return;
     p.x+=p.vx;p.y+=p.vy;
     if(p.x<-100||p.x>W+100){p.dead=true;return;}
     if(!d||['ko','down'].includes(d.state)||d.motoSwallowed||d.motoGhost||underground(d))return;
+    if(p.crioSuper){
+      const prev=p.x-p.vx;
+      if(!ov({x0:Math.min(prev,p.x)-35,x1:Math.max(prev,p.x)+35,y0:p.y-55,y1:p.y+55},hurt(d)))return;
+      const opts={proj:true,sup:true,heavy:true,knock:true,drawnImpact:true,dirx:p.dir,y:p.y};
+      const guard=blocking(d,opts),hp=d.hp;
+      p.dead=true;
+      hit(p.o,d,p.dmg,9,30,opts);
+      if(!guard&&d.hp<hp)superImpact(P,p.o,d,p.e);
+      else if(guard)fx(P,p.o,p.e?'mai-una-piega':'in-asse',d.x,p.y,11,91,92);
+      return;
+    }
     const box=p.low?{x0:p.x-30,x1:p.x+30,y0:p.y-20,y1:p.y+20}:{x0:p.x-30,x1:p.x+30,y0:p.y-22,y1:p.y+22};
     if(!ov(box,hurt(d)))return;
     hit(p.o,d,p.dmg,5,21,{proj:true,low:p.low,drawnImpact:true,dirx:p.dir,y:p.y});
@@ -104,24 +137,23 @@
   function moveBox(f,m){return {x0:f.facing>0?f.x-3:f.x-m.reach,x1:f.facing>0?f.x+m.reach:f.x+3,y0:f.y+m.hy-m.hh/2,y1:f.y+m.hy+m.hh/2};}
   function specialHit(f,d,{hit,hurt,ov,P,blocking}){
     const a=f.atk;
-    if(['ranged','sbuff','throw'].includes(a.type))return true;
+    if(['ranged','throw'].includes(a.type))return true;
     if(a.hit||!active(a)||['ko','down'].includes(d.state))return true;
+    if(a.type==='sbuff'&&a.f<a.m.s+a.m.a-3)return true; // prima la parata, poi il colpo breve
     const m=a.m;
-    if(!ov(moveBox(f,m),hurt(d)))return true;
-    a.hit=true;
     const e=evolved(f),sup=a.type==='sup';
+    if(!ov(moveBox(f,m),hurt(d))){
+      if(sup&&a.f===m.s+1){a.hit=true;superWave(f,P,e);}
+      return true;
+    }
+    a.hit=true;
     const opts={sup,low:!!m.low,air:a.type==='air',heavy:!!m.heavy||a.chain===3,knock:!!m.knock||(a.type==='air'&&!d.onGround),launch:a.chain===3,drawnImpact:true,dirx:f.facing,y:f.y+m.hy};
     const guarded=blocking(d,opts);
     const dmg=a.type==='rise'&&e?(d.onGround?8:12):m.dmg;
     hit(f,d,dmg,m.kb,m.stun,opts);
     a.landed=!guarded&&d.state==='hit';
-    if(sup&&a.landed&&!e){
-      fx(P,f,'xray',d.x,d.y-112,23,186,230,false);
-      fx(P,f,'clac',d.x,d.y-185,28,165,83,false);
-      title(P,f,'title-ti-sento-storto',f.x,f.y-270,207);
-    }else if(sup&&a.landed){
-      fx(P,f,'punto-fermo',d.x,d.y-110,20,225,199);
-      fx(P,f,'punto-lettering',d.x,d.y-222,25,156,83,false);
+    if(sup&&a.landed){
+      superImpact(P,f,d,e);
     }else if(a.type==='rise'&&e&&a.landed){
       title(P,f,'title-mezzaluna',f.x,f.y-232);
     }else if(a.type!=='rise'){
@@ -137,7 +169,7 @@
   function pose(f,sp){
     const a=f.atk;
     if(!a)return null;
-    if(a.type==='sbuff')return a.countered?sp.contrattacco:sp.parata;
+    if(a.type==='sbuff')return a.countered?sp.contrattacco:a.f>=a.m.s+a.m.a-3?(evolved(f)?sp.pugno:sp.speciale):sp.parata;
     if(a.f<=a.m.s)return a.type==='sup'?sp.super1:a.type==='ranged'?sp.caricamentoLancio:sp.guardia;
     if(a.type==='rise'&&evolved(f))return sp.calcio;
     return ({punch:sp.pugno,cpunch:sp.pugnobasso,kick:sp.calcio,sweep:sp.sgambetto,air:sp.attaccoaereo,throw:sp.presa,rise:sp.montante,ranged:sp.lancio,sup:sp.super2})[a.type];
