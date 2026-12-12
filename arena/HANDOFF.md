@@ -1023,3 +1023,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 
 ## Prenotazione Doc — P3D-BASE accettazione (11 dicembre 2026, 16:03 Europe/Rome)
 - EVT-20261211-DOC-P3D-ACCEPT-START | Doc, autocontrollo | base 3D 031a90f633f7c886ccefe7313841d9678ecf619b, runtime c009043a4c0fb5c0f1cbbae26d6d37c5419ec3bc; base 2D b66c8a10f7584898d5d543261b73ce02733f1dde | solo verifiche, HANDOFF sul ramo 3D, nessuna modifica runtime. 17/17 righe Vera chiuse; Paper rev 243 con link pubblici view/edit, sola lettura. Gate 2D prima del confronto; un solo duello per versione se browser autorizzato; nessun deploy o installazione.
+
+
+## Avvio Doc — P3D-BASE accettazione (12 dicembre 2026)
+- EVT-20261212-DOC-P3D-ACCEPT-START | Doc, autocontrollo | HEAD 3D 27b6889cb42e87d35f282d4d94bcf130449d30f6; runtime c009043a4c0fb5c0f1cbbae26d6d37c5419ec3bc; HEAD 2D b66c8a10f7584898d5d543261b73ce02733f1dde; solo test e HANDOFF 3D. 17/17 righe Vera chiuse, P1 storico d23bf397; Paper rev 243 letto, non scrivere per link pubblici già accertati. P2 fonti già recepite. Preflight: DNS git remoto fallito; Chromium loopback ERR_BLOCKED_BY_ADMINISTRATOR, bundled Chromium/Firefox/WebKit assenti. Verifica gate unitario e regressioni disponibili senza installazioni; nessuna integrazione/promozione, deploy o spesa.
