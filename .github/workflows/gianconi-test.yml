@@ -1,0 +1,54 @@
+name: GIANCONI — test candidato (nessun rilascio)
+on:
+  push:
+    branches: [gianconi-candidato-20261213]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engine-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Fixture temporanee solo per prove meccaniche
+        shell: bash
+        run: |
+          mkdir -p img/gianconi
+          for p in guard punch kick crouch sweep air rise grab block hit down win ranged special super; do
+            cp "img/buddy/base-$p.png" "img/gianconi/base-$p.png"
+            cp "img/buddy/gold-$p.png" "img/gianconi/marble-$p.png"
+          done
+          cp img/buddy/base-guard.png img/gianconi/base-portrait.png
+          cp img/buddy/gold-guard.png img/gianconi/marble-portrait.png
+          for p in roll giant-roll fire-hair fire-trail stone-impact impact sunnyday target; do
+            cp img/buddy/ball.png "img/gianconi/$p.png"
+          done
+          node tools/gianconi-integrate.cjs --check
+          node tools/gianconi-integrate.cjs
+          python tools/update-offline-manifest.py
+          python tools/update-offline-manifest.py --check
+      - name: Test prototipo e motore
+        env:
+          GIAN_FIXTURE: '1'
+        run: |
+          node tools/gianconi-prototype.cjs
+          node tools/gianconi-smoke.cjs
+      - name: Campione di bilanciamento sul roster (fixture, nessun rilascio)
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p prove/gianconi
+          export BALANCE_CHROMIUM="$(node -p "require('playwright').chromium.executablePath()")"
+          BALANCE_KEY=gianconi BALANCE_REPEATS=2 BALANCE_WORKERS=2 BALANCE_OUT=prove/gianconi/balance-fixture.json node tools/cafoni-balance.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gianconi-fixture-results-NON-RELEASE
+          path: prove/gianconi/
