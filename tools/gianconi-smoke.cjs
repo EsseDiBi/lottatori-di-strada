@@ -59,7 +59,7 @@ async function main(){
   await page.goto('http://127.0.0.1:'+server.address().port+'/index.html',{waitUntil:'load',timeout:120000});
   await page.waitForFunction(()=>window.gianTest,null,{timeout:20000,polling:50});
   const roster=await page.evaluate(()=>gianTest.roster());check('roster-once',roster.filter(x=>x.key==='gianconi').length===1,roster.filter(x=>['gianconi','buddy'].includes(x.key)));
-  check('height-reference',roster.find(x=>x.key==='gianconi')?.size===roster.find(x=>x.key==='buddy')?.size);
+  check('height-reference',roster.find(x=>x.key==='gianconi')?.size===.99 && roster.find(x=>x.key==='buddy')?.size===.95);
   for(const e of [false,true])for(const side of [0,1])for(const type of ['punch','kick','cpunch','sweep','air','throw','rise','ranged','special','sup']){
    const got=await page.evaluate(({side,e,type})=>{gianTest.setup(side,e);return gianTest.move(side,type);},{side,e,type});check([e?'marble':'base',side,type].join('/'),got.damage>0&&got.recovered,got);
   }

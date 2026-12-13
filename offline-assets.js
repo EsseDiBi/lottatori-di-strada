@@ -1,6 +1,6 @@
 // Generato da tools/update-offline-manifest.py.
 self.LDS_OFFLINE_MANIFEST = {
-  version: "615ac580af7c0e9ea6c511f46d6776763f1cb0a82026d7fcc5a936dc4c229d0d",
+  version: "c6168541c28237371a0f50b3aa169a0dd9e83a3d1e313cbd6fc278b22b02aa78",
   assets: {
     "forme_ilpro_metal.js": "4c9b08323c3331f27568b1057859e8840bcca8ab59906c8a25f59132d936e4f3",
     "icona-192.png": "c23fa56702c1026006071870599155c7905dd8dcca5bbcb31c3ef781cbe27706",
@@ -711,7 +711,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/fx/zeta_polvere.png": "c9caf924b8ec1db524f67f241342fb9be84d3539b59d743005951d20944220eb",
     "img/gale.js": "2a14576e392a8df454f6b11e995a4a364b5936bd289123761cad97b688a41cbf",
     "img/geme.js": "65476a72a70422838ccda415bebe0f2ee15735578d5b15458e33a7f9604e29c0",
-    "img/gianconi.js": "666e492c79372f43cbbeb1fcce27ed8decc948b04021b8ccd4787c53b42f7412",
+    "img/gianconi.js": "b5bcf0629f83efc6c9a2fb158e98eea23b15c0ab89d1cef193d19cb3847d9ab5",
     "img/gianconi/base-air.png": "270fac66cabf42f26ae46c473d2a9da220935a21bdec53e198ef10e25c627fc2",
     "img/gianconi/base-block.png": "0db537513069ef2c499421b27c95c9faeaf53aef614156ce3e97747fa35dc8aa",
     "img/gianconi/base-crouch.png": "1d5b06a472b369ea71d3a875488049452dd380a3dabd57b7f8841ccdb49f1f10",
@@ -747,6 +747,10 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/gianconi/marble-special.png": "c2e632fc89a52d1c312ab7b9db9541e3ec36750aa0cbf689b678c2095588be87",
     "img/gianconi/marble-super.png": "c0179730632e6f4aaafb6c2ac7166949001b9d5531e610e6a2934ab4af61a792",
     "img/gianconi/marble-sweep.png": "d9850e5f6ed181697b8665b345897b688441652518dcfdab76234182de60c5ce",
+    "img/gianconi/marble-walk-1.png": "f54d8911dec818fab1b0c9cedfe33d65f8e7c179f61cc7e6236cea3dd11706d1",
+    "img/gianconi/marble-walk-2.png": "b5f9d809891e6fe869d341544aee0a7d1a98d6135d5a669beb138eeece4bcf44",
+    "img/gianconi/marble-walk-3.png": "786a75392e67e6b0f1e9ae4fb19157ab4adbc687a4e1852a9c0da618a15cd3bc",
+    "img/gianconi/marble-walk-4.png": "ed63217899c357a6437c377830c2a701fcf56d727b63e23c3e974d541bfd4729",
     "img/gianconi/marble-win.png": "c068aa30485522b3220e3b2c03bf3f52e4900004fe076f9cc1a7e21384e5d6f9",
     "img/gianconi/roll.png": "292f76af3a658881dcbc3d9928b4530f295089f5dcb7cf263ec8670254a5e4b2",
     "img/gianconi/stone-impact.png": "22eac88a249bf006ffeefcfba89c297eb977b54d9b3109e2db9f0905fddd31ac",
@@ -1244,7 +1248,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/zeta/tuffo_impatto.png": "749c4c11ee594b3d836057f7d5867b19b907dbda2c3432ea73a46f8c7a83b9d9",
     "img/zeta/tuffo_su.png": "cf657be5564755d2e94ed0f7004b073e98a8ff4dad9d230d7bcd10e3bcdb953c",
     "img/zeta/vittoria.png": "d902a19f7e16b2f20a2f10c80e040096629aee3a0548e928c1697ac5d4bd5492",
-    "index.html": "198c1a86d21b060bc80c55f25266df77c3ad467a51ef5f3cb93877c6e8681104",
+    "index.html": "96fa0ff99d160a77dbde015d3cbc844ed8e3a6bf4f8c44f66dd8e0e8c140b907",
     "manifest.webmanifest": "4a1eac74e2fc57f3b7a3547e50d975b290ce1b81f980cac68eac9c6b07de8297",
     "metalnerd.png": "69ab5400be3b3ff6d40f42e2bc3d37fe0b6038bae8539cdb5e8c88b031e5bf0f",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",

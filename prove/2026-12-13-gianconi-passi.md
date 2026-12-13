@@ -1,0 +1,5 @@
+# GIANCONI: passo del Colosso e statura
+- Solo GIANCONI e COLOSSO GIANCONI. Statura base 0,95 → 0,99; marmo 1,55 → 1,62. I salvataggi esistenti adottano la statura base quando ricaricano il roster. BUDDY e BUDDHA BUDDY invariati.
+- Marmo (evoluzione normale, miniboss e personaggio indipendente): quattro pose originali PNG del passo, inversione della sequenza in ritirata e specchio tra i lati. Passi molto lenti: velocità a terra alterna 0,83/0,56 della precedente, senza toccare danni, velocità del salto o distinzione delle aure.
+- Campione CPU a parità di abbinamenti: COLOSSO 1.608 incontri per versione, 61,38% → 60,32% complessivo; a Normale contro avversari evoluti 57,84% → 52,61%. GIANCONI base a Normale 49,25% → 50,00%, a Difficile 48,88% invariato. Marmo a Difficile 47,01% invariato; calo a Normale non replicato nelle altre difficoltà, nessun bonus automatico di danno. Sono simulazioni, non partite umane.
+- Regressione GIANCONI 47 test del motore; regressione indipendente BUDDHA BUDDY. Il collaudo browser è separato da qualsiasi prova su telefono fisico, non effettuata.

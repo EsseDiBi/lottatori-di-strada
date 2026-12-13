@@ -1,9 +1,10 @@
 (function(root){
 'use strict';
 const key='gianconi',colKey='gianconi_colosso',form='gianconi_marmo';
+const baseSize=.99, marbleSize=1.62;
 const stats={forza:6,resistenza:6,velocita:8,agilita:4};
 const moves={ranged:'gianconiRoll',sp:'sbuff',rName:'Onda di rotoli',sName:"Carica dell'ariete",uName:'Montante furioso',supName:'SUNNYDAY'};
-const preset={base:'GIANCONI',spriteKey:key,kind:'sport',size:.95,suit:'#f4f1ed',top:'#f4f1ed',legs:'#29344b',shoes:'#6a402b',skin:'#d79a72',hair:'#392822',accent:'#e65328',proj:moves.ranged,special:moves.sName,superName:moves.supName,bio:'GIANCONI discute anche con le statue. In Grecia gli nascondono i mocassini da barca e parte a testa bassa come un ariete. Da colosso di marmo non si sbriga più: ha tutto il tempo per farti cadere addosso un rotolo grande come un tempio.'};
+const preset={base:'GIANCONI',spriteKey:key,kind:'sport',size:baseSize,suit:'#f4f1ed',top:'#f4f1ed',legs:'#29344b',shoes:'#6a402b',skin:'#d79a72',hair:'#392822',accent:'#e65328',proj:moves.ranged,special:moves.sName,superName:moves.supName,bio:'GIANCONI discute anche con le statue. In Grecia gli nascondono i mocassini da barca e parte a testa bassa come un ariete. Da colosso di marmo non si sbriga più: ha tutto il tempo per farti cadere addosso un rotolo grande come un tempio.'};
 const colPreset={...preset,base:'COLOSSO GIANCONI',spriteKey:colKey,
  bio:"I turisti in Grecia giurano che il colosso non si muove. In effetti ha solo aspettato l'orario di chiusura. Adesso rivuole i suoi mocassini; con il marmo non si discute e la sua calma dura fino alla prima campana."};
 const is=d=>d?.spriteKey===key||d?.spriteKey===colKey;
@@ -13,10 +14,19 @@ function finishColosso(r,mul){
  r.name=colPreset.base;r.base=colPreset.base;r.bio=colPreset.bio;
 }
 const poses={guard:'guardia guardia2 entrata camminata camminata1 camminata2 caricapugno caricacalcio caricamentoLancio caricamentoSpeciale super1',portrait:'ritratto',punch:'pugno rovescio',kick:'calcio',crouch:'accovacciato rialzo pugnobasso',sweep:'sgambetto',air:'salto attaccoaereo',rise:'montante',grab:'presa',block:'parata paratabassa',hit:'colpito colpitobasso stordito sconfitta',down:'aterra ko',win:'vittoria vittoria2 provocazione',ranged:'lancio',special:'speciale sfondamento',super:'super2'};
-function pack(e){const out={},ax={};for(const [file,names] of Object.entries(poses))for(const name of names.split(' ')){out[name]='img/gianconi/'+(e?'marble-':'base-')+file+'.png';ax[name]=.5;}out.__ax=ax;return out;}
+function pack(e){const out={},ax={};for(const [file,names] of Object.entries(poses))for(const name of names.split(' ')){out[name]='img/gianconi/'+(e?'marble-':'base-')+file+'.png';ax[name]=.5;}
+ if(e){for(let i=1;i<=4;i++){const k='marbleWalk'+i;out[k]='img/gianconi/marble-walk-'+i+'.png';ax[k]=.5;}}
+ out.__ax=ax;return out;}
 const marble=f=>f.def.lv>=2;
+const footPhase=f=>Math.floor((f.t||0)/14)%4;
+function groundStride(f){return is(f.def)&&marble(f)?[.83,.56,.83,.56][footPhase(f)]:1;}
+function drawnWalk(f,sp){
+ if(!is(f.def)||!marble(f)||!f.onGround||f.guard||Math.abs(f.vx)<.05)return null;
+ const seq=f.state==='walkb'?[4,3,2,1]:[1,2,3,4], im=sp['marbleWalk'+seq[footPhase(f)]];
+ return im?.complete&&im.naturalWidth?im:null;
+}
 const active=a=>a.f>a.m.s&&a.f<=a.m.s+a.m.a;
-function evolve(d,f){Object.assign(d,{speed:(d.speed||4)*.67,jumpV:-12.5,quick:0,size:1.55,defMul:(d.defMul||1)*.79,dmgMul:(d.dmgMul||1)*1.12,hot:false,spName:'Schiacciata di marmo',special:'Schiacciata di marmo',rangedName:'Rotoli monumentali',upName:'Montante scolpito',lvCol:'transparent'});f.gianHits=0;f.burn=0;}
+function evolve(d,f){Object.assign(d,{speed:(d.speed||4)*.67,jumpV:-12.5,quick:0,size:marbleSize,defMul:(d.defMul||1)*.79,dmgMul:(d.dmgMul||1)*1.12,hot:false,spName:'Schiacciata di marmo',special:'Schiacciata di marmo',rangedName:'Rotoli monumentali',upName:'Montante scolpito',lvCol:'transparent'});f.gianHits=0;f.burn=0;}
 const timing={
  base:{punch:[4,4,9,8,100],kick:[6,4,11,10,116],cpunch:[4,4,8,7,90],sweep:[7,5,12,9,110],air:[6,5,13,11,110],throw:[6,3,18,12,80],rise:[6,5,15,13,110],ranged:[11,1,17,12,0],sbuff:[10,14,23,17,128],sup:[28,1,36,32,0]},
  marble:{punch:[8,5,14,13,139],kick:[11,5,17,16,155],cpunch:[8,5,13,11,130],sweep:[12,6,20,15,150],air:[12,6,22,17,150],throw:[10,4,24,19,108],rise:[13,6,23,20,150],ranged:[16,1,25,17,0],sbuff:[20,8,31,24,175],sup:[36,1,45,40,0]}};
@@ -41,5 +51,5 @@ function image(g,name,x,y,w,h,dir=1,opacity=1){const im=art[name];if(!im?.comple
 function drawProjectile(g,p){if(!p.gian)return false;if(p.kind==='gianImpact'){image(g,p.marble?'stone-impact':'impact',p.x,p.y,95,95,1,p.life/14);return true;}if(p.kind==='gianRoll'){if(p.age>p.delay)image(g,'roll',p.x,p.y,52,48,p.dir,p.spent?p.life/13:1);return true;}if(p.age<=20)image(g,'target',p.x,p.ground-8,205,20);image(g,'giant-roll',p.x,p.y,240,190,1,p.spent?p.life/13:1);if(p.age<50)image(g,'sunnyday',p.x,100,285,70);return true;}
 function drawAssist(g,f,x,y,sc){if(marble(f)||['ko','down'].includes(f.state))return;const charging=f.atk?.type==='sbuff';if((f.gianHits||0)>=5&&!charging)image(g,'fire-hair',x+f.facing*5*sc,y-190*sc,86*sc,72*sc,f.facing);if(charging&&active(f.atk))image(g,'fire-trail',x-f.facing*55*sc,y-108*sc,120*sc,80*sc,f.facing);}
 function pose(f,sp){const a=f.atk;if(!a)return null;if(a.f<=a.m.s)return sp.guardia;return ({punch:sp.pugno,kick:sp.calcio,cpunch:sp.pugnobasso,sweep:sp.sgambetto,air:sp.attaccoaereo,throw:sp.presa,rise:sp.montante,ranged:sp.lancio,sbuff:sp.speciale,sup:sp.super2})[a.type];}
-root.Gianconi={key,colKey,colPreset,is,finishColosso,form,stats,moves,preset,poses,assets,pack,marble,evolve,tune,begin,motion,received,resetRage,melee,ranged,superMove,stepProjectile,drawProjectile,drawAssist,pose};
+root.Gianconi={key,colKey,colPreset,is,finishColosso,baseSize,marbleSize,groundStride,drawnWalk,form,stats,moves,preset,poses,assets,pack,marble,evolve,tune,begin,motion,received,resetRage,melee,ranged,superMove,stepProjectile,drawProjectile,drawAssist,pose};
 })(typeof window==='undefined'?globalThis:window);
