@@ -7,6 +7,7 @@ const G=globalThis.Gianconi;
 const needed=[...Object.values(G.pack(false)),...Object.values(G.pack(true)),...G.assets.map(x=>'img/gianconi/'+x+'.png')].filter(x=>typeof x==='string');
 const absent=[...new Set(needed)].filter(p=>!fs.existsSync(path.join(repo,p)));
 const swaps=[
+["TOR.home.buddy=Buddy.arena; TOR.riv.buddy='baracus'; TPOS.buddy={it:[8.85,45.61,'Busto Arsizio']};","TOR.home.buddy=Buddy.arena; TOR.riv.buddy='baracus'; TPOS.buddy={it:[8.85,45.61,'Busto Arsizio']};\n TOR.home.gianconi='grecia'; TPOS.gianconi={w:[561,182],n:'Grecia'};"],
 ['<script src="img/buddy.js?v=2"></script>','<script src="img/buddy.js?v=2"></script><script src="img/gianconi.js?v=1"></script>'],
 ['(window.__formeLoaded||={})[Buddy.form]=1;','(window.__formeLoaded||={})[Buddy.form]=1;\n const gianconiPack=Gianconi.pack(false),gianconiAnchors=gianconiPack.__ax;delete gianconiPack.__ax;SPRITE_DATA.gianconi=gianconiPack;(window.FORME_IMG||={})[Gianconi.form]=Gianconi.pack(true);(window.__formeLoaded||={})[Gianconi.form]=1;'],
 ['ANCHOR.buddy=buddyBaseAnchors;','ANCHOR.buddy=buddyBaseAnchors;ANCHOR.gianconi=gianconiAnchors;'],
