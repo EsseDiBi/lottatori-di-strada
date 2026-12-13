@@ -1,12 +1,19 @@
 (function(root){
   'use strict';
-  const key='buddy', form='buddy_dorato', arena='bustoarsizio';
+  const key='buddy', buddhaKey='buddhabuddy', form='buddy_dorato', arena='bustoarsizio';
   const stats={forza:7,resistenza:7,velocita:5,agilita:5};
   const moves={ranged:'buddyBeer',sp:'sbuff',rName:'Birra del terzo tempo',sName:'Placcaggio del cuore',uName:'Hand-off',supName:'Ovale gigante'};
   const preset={base:'BUDDY',spriteKey:key,group:'Rugbysti',kind:'sport',size:.95,
     suit:'#b72d35',top:'#20385c',legs:'#f5f0e5',shoes:'#181b23',skin:'#d79a72',hair:'#443832',accent:'#e33b44',
     proj:moves.ranged,special:moves.sName,superName:moves.supName,
     bio:'Minuto di statura, enorme di cuore e di muscoli. Rugbysta in rosso e blu: placca, offre una birra e calcia un ovale gigantesco. Quando evolve diventa dorato, chiude gli occhi e trova la calma sopra un loto.'};
+  const buddhaPreset={...preset,base:'BUDDHA BUDDY',spriteKey:buddhaKey,
+    bio:'BUDDY ha seguito il vento fino all’Himalaya, dove si è fermato a meditare ed è diventato dorato. Quando l’incappucciato gli ha rubato il cuscino, ha contato fino a dieci. Poi è partito con la Ruota del Dharma, il Palmo della quiete e un loto gigante.'};
+  const is=d=>d?.spriteKey===key||d?.spriteKey===buddhaKey;
+  function finishBuddha(r,mul){
+    evolve(r); r.name=buddhaPreset.base; r.base=buddhaPreset.base; r.bio=buddhaPreset.bio;
+    r.lv=2; r.lvSP=form; r.dmgMul*=mul[0]; r.defMul*=mul[1]; r.speed*=mul[2];
+  }
   const poses={guard:'guardia guardia2 entrata camminata camminata1 camminata2 ritratto caricapugno caricacalcio caricamentoLancio caricamentoSpeciale super1',
     punch:'pugno rovescio',kick:'calcio',crouch:'accovacciato rialzo pugnobasso',sweep:'sgambetto',air:'salto attaccoaereo',rise:'montante',
     grab:'presa',block:'parata paratabassa',hit:'colpito colpitobasso stordito sconfitta',down:'aterra ko',win:'vittoria vittoria2 provocazione',
@@ -148,7 +155,7 @@
   }
   function drawAssist(g,f,ox,oy,sc){
     const gold=evolved(f),a=f.atk,alive=!['ko','down'].includes(f.state);
-    if(gold&&alive){
+    if(gold&&alive&&f.def.subKey!=='mb_buddy'&&f.def.spriteKey!==buddhaKey){
       ring(g,ox,oy+31*sc,44*sc,9*sc,'#ffda80',.17+.08*Math.sin(f.t*.055),2*sc);
       image(g,'aura',ox,oy-130*sc,215*sc,240*sc,1,.28+.06*Math.sin(f.t*.04));
     }
@@ -179,5 +186,5 @@
   }
   // Drawn pose is lifted independently of physics: ground commands and low guard stay usable.
   function lift(f){return evolved(f)&&!['ko','down'].includes(f.state)?34+Math.sin(f.t*.045)*3:0;}
-  root.Buddy={key,form,arena,stats,moves,preset,poses,pack,evolve,tune,begin,ranged,superMove,motion,meleeBox,specialHit,stepProjectile,pose,drawProjectile,drawAssist,lift};
+  root.Buddy={key,buddhaKey,buddhaPreset,is,finishBuddha,form,arena,stats,moves,preset,poses,pack,evolve,tune,begin,ranged,superMove,motion,meleeBox,specialHit,stepProjectile,pose,drawProjectile,drawAssist,lift};
 })(typeof window==='undefined'?globalThis:window);
