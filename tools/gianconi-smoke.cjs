@@ -27,6 +27,22 @@ window.gianTest={
   for(let n=0;n<320;n++){if(miss)o.x=side?20:940;step();maxDamage=Math.max(maxDamage,before-o.hp);if(!f.atk&&f.onGround&&!['hit','down','ko'].includes(f.state))recovered=true;if(G.phase==='end')break;}
   return {actual,damage:maxDamage,recovered,level:f.def.lv||0,meter:f.meter};
  },
+ arcade:()=>{
+  const saved=ARC.v2; ARC.v2=true;
+  const auraCalls=f=>{let n=0;const old=formeAuraImg;formeAuraImg=()=>{n++;return null;};try{formeAura(ctx,f,480,GROUND,1);}finally{formeAuraImg=old;}return n;};
+  try{
+   gianTest.setup(1,true);const free=G.f2;const outside=auraCalls(free);
+   G.arc={i:0,n:12,boss:false};G.d2=torSub('mb_gianconi');G.mode='cpu';resetRound();
+   G.phase='fight';G.hitstop=G.superFreeze=G.slow=0;G.phaseT=0;
+   const f=G.f2;f.cpu=G.f1.cpu=false;
+   const start={level:f.def.lv||0,mb:!!f.mb,aura:!!f.mbAuraOn,visual:auraCalls(f),damage:f.def.dmgMul||1,defense:f.def.defMul||1,speed:f.def.speed,size:f.def.size,form:f.def.lvSP,home:G.d2.mbHome};
+   f.meter=100;for(let i=0;i<300&&!f.mbAuraOn;i++){f.state='idle';f.atk=null;step();}
+   const boosted={level:f.def.lv||0,aura:!!f.mbAuraOn,visual:auraCalls(f),damage:f.def.dmgMul||1,defense:f.def.defMul||1,speed:f.def.speed,size:f.def.size,form:f.def.lvSP};
+   const unchanged=f.def;f.meter=100;for(let i=0;i<25;i++)step();const noStack=f.def===unchanged;
+   resetRound();const reset={level:G.f2.def.lv||0,aura:!!G.f2.mbAuraOn,visual:auraCalls(G.f2)};
+   return {outside,start,boosted,noStack,reset};
+  }finally{ARC.v2=saved;G.arc=null;}
+ },
  rules:side=>{const f=side?G.f2:G.f1;const a=side?G.f1:G.f2;let out={};for(let n=0;n<5;n++){f.state='idle';f.stun=0;f.back=false;hit(a,f,1,0,1,{drawnImpact:true});}out.hits=f.gianHits;f.atk=null;f.state='idle';f.onGround=true;f.meter=100;out.evolved=formeUp(f);out.auraSuppressed=aurNo(f);out.rageReset=f.gianHits===0&&!f.burn;formeDown(f);out.reverted=!f.def.lv;return out;}
 };
 `;
@@ -48,6 +64,10 @@ async function main(){
    const got=await page.evaluate(({side,e,type})=>{gianTest.setup(side,e);return gianTest.move(side,type);},{side,e,type});check([e?'marble':'base',side,type].join('/'),got.damage>0&&got.recovered,got);
   }
   for(const side of [0,1]){const r=await page.evaluate(side=>{gianTest.setup(side,false);return gianTest.rules(side);},side);check('rules/'+side,r.hits===5&&r.evolved&&r.auraSuppressed&&r.rageReset&&r.reverted,r);}
+  const a=await page.evaluate(()=>gianTest.arcade());
+  check('arcade/starts-marble-no-aura',a.start.level===2&&a.start.mb&&!a.start.aura&&a.start.visual===0&&a.start.home==='grecia',a.start);
+  check('arcade/boost-no-third-form',a.boosted.aura&&a.boosted.visual>0&&a.boosted.level===a.start.level&&a.boosted.form===a.start.form&&a.boosted.damage>a.start.damage&&a.boosted.defense<a.start.defense&&a.boosted.speed===a.start.speed&&a.boosted.size===a.start.size,a.boosted);
+  check('arcade/no-stacking-reset-isolation',a.noStack&&a.reset.level===2&&!a.reset.aura&&a.reset.visual===0&&a.outside===0,a);
  }finally{await browser.close();server.close();await fs.mkdir(path.join(root,'prove/gianconi'),{recursive:true});await fs.writeFile(path.join(root,'prove/gianconi/smoke.json'),JSON.stringify({fixture:process.env.GIAN_FIXTURE==='1',checks,errors},null,2));}
  console.log(JSON.stringify({passed:checks.filter(c=>c.ok).length,failed:checks.filter(c=>!c.ok),errors},null,2));if(errors.length||checks.some(c=>!c.ok))process.exitCode=1;
 }
