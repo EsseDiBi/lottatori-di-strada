@@ -1086,3 +1086,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | KO/reset | Suite engine/input e nuova sonda PASS per overlay; UI reale non provata | Scene/engine PASS; UI reale non provata |
 
 - Mancanti nel giro: esecuzione nativa Node delle 13 suite e 6 QA; test Python di orchestrazione (19/19 12.12 mattina, non ripetuti); quattro smoke browser/layout/terrain/input; gate 11 fasi da checkout pulito a SHA, WebGL reale, duello 60–90 s e rivincita, flick/distruzione cella/restart UI nel browser, rotazione/sospensione, console gioco, mediana/p95 frame time sullo stesso hardware, percezione umana, telefono fisico, Safari/iOS. Scavo non attivato in UI 3D; nessuna estensione. Decisione: due candidati compatibili nei test parziali, tenerli separati finché manca gate; priorità candidato KO, poi flick, non promuovere 3D. Nessun merge, installazione, spesa, aggiornamento Android, pubblicazione o modifica runtime. Nessun pacchetto Vera riaperto.
+
+
+## Avvio Doc — P3D-BASE accettazione (13 dicembre 2026, pomeriggio)
+- EVT-20261213-DOC-P3D-ACCEPT-PM-START | Doc, autocontrollo | base 3D a78ee219a26d492a93db657ba756109ca105f26c; 2D b66c8a10f7584898d5d543261b73ce02733f1dde; P1 storico d23bf39760e77aab2df0d7391ff7db4e17ec089c. Letti AGENTS, README, HANDOFF e checkpoint mattina. Paper rev 243, due link pubblici view/edit: nessuna scrittura. Un solo pacchetto di accettazione: gate 2D e prove native possibili, candidati esistenti, HANDOFF soltanto. Nessun concorrente, modifica runtime o integrazione prima del gate.
