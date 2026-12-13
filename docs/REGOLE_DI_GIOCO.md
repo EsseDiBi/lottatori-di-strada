@@ -63,6 +63,7 @@ Arcade "Insegui la coppa"
 - Il figuro incappucciato non mostra mai il viso: volto nero e occhi rossi, sempre lo stesso disegno.
 - Fra un incontro e l'altro una vignetta a rotazione casuale (fughe ridicole del figuro, Boogie e Mocambo che lo inseguono). Si va avanti solo con un tocco.
 - Miniboss già trasformati nella presentazione; invece di evolvere sprigionano un'aura enorme dei loro colori.
+- GIANCONI (decisione del 13.12.2026): esclusivamente in Arcade, quando è già nella forma del colosso di marmo, l'attivazione dell'evoluzione è sostituita da un potenziamento con aura disegnata, senza ulteriore trasformazione fisica. Aumenta la potenza mantenendo la lentezza e la pesantezza marmorea; valori da bilanciare in collaudo. Nelle altre modalità il colosso resta senza aura. Nessuna modifica alle normali regole di evoluzione degli altri lottatori.
 - Niente rivincite. Difficoltà scelta insieme al personaggio. Salvataggio della partita.
 - A Difficile si sbloccano Marouges ostetrica, Conte Biscio, Marico Frankenstein, Mecha-gatto, Dr. Ste e Mr Andre.
 - Finale: Evil SDB sconfitto dice "MI VENDICHERÒ!", poi vignette del lottatore, poi, dopo un tocco, i titoli di coda.
