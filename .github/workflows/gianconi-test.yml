@@ -30,6 +30,9 @@ jobs:
           for p in roll giant-roll fire-hair fire-trail stone-impact impact sunnyday target; do
             cp img/buddy/ball.png "img/gianconi/$p.png"
           done
+          mkdir -p img/vignette img/finali
+          cp img/vignette/inc_max.jpg img/vignette/inc_gianconi.jpg
+          cp img/buddy/base-guard.png img/finali/gianconi.png
           node tools/gianconi-integrate.cjs --check
           node tools/gianconi-integrate.cjs
           python tools/update-offline-manifest.py
