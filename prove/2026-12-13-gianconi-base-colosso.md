@@ -1,0 +1,6 @@
+# GIANCONI base e COLOSSO GIANCONI
+- GIANCONI base è disponibile con un profilo nuovo ed esistente. Nel Mondiale compare da subito e conserva l’evoluzione normale in marmo senza aura.
+- Il miniboss in Grecia usa la vignetta dei mocassini, parte già marmoreo e ha il potenziamento bianco nativo, non una terza forma. Il personaggio COLOSSO GIANCONI ha un suo slot, ritratto, podio, storia e finale. Per sbloccarlo conta soltanto la vittoria contro quel miniboss in Arcade a Difficile, con salvataggio preesistente conservato.
+- Giocando con il Colosso in Arcade, comando evoluzione a barra piena = potenziamento bianco. Mantiene posa, velocità e livello; niente accumulo, riparte senza aura al round successivo. Fuori dall’Arcade mantiene la forma marmorea senza aura. Può incontrarlo GIANCONI base; il Colosso già sbloccato non incontra il proprio miniboss.
+- La Sala dei Trofei distingue le due immagini e i due racconti. Il finale del Colosso usa img/finali/gianconi_colosso.png; la didascalia indica Arcade. Gli sbloccabili non alzano i requisiti del premio collettivo.
+- Regressione GIANCONI: 47 prove Chromium. BUDDHA BUDDY: stesse meccaniche e sblocco; suite separata Chromium. Bootstrap app: 16 prove. Verifiche browser automatizzate, non un test su telefono fisico o online tra due utenti.

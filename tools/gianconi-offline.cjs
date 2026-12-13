@@ -35,7 +35,7 @@ const types={'.html':'text/html','.js':'application/javascript','.png':'image/pn
   await c.setOffline(true);await pg.reload({waitUntil:'load',timeout:90000});
   const offline=await pg.evaluate(async()=>{
     const models=[...new Set([...Object.values(Gianconi.pack(false)),...Object.values(Gianconi.pack(true))].filter(x=>typeof x==='string'))];
-    models.push('img/gianconi/roll.png','img/gianconi/giant-roll.png','img/gianconi/sunnyday.png','img/finali/gianconi.png','img/vignette/inc_gianconi.jpg','img/vignette/inc_buddy.jpg','img/finali/buddhabuddy.png','img/buddy/gold-guard.png');
+    models.push('img/gianconi/roll.png','img/gianconi/giant-roll.png','img/gianconi/sunnyday.png','img/finali/gianconi.png','img/vignette/inc_gianconi.jpg','img/vignette/inc_buddy.jpg','img/finali/buddhabuddy.png','img/finali/gianconi_colosso.png','img/buddy/gold-guard.png');
     return await Promise.all(models.map(src=>new Promise(r=>{const i=new Image();i.onload=()=>r([src,i.naturalWidth]);i.onerror=()=>r([src,0]);i.src=src;})));
   });
   assert(offline.every(x=>x[1]));const result={inventory,offline,success:true};
