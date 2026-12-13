@@ -19,8 +19,8 @@ const bs={
   return {sprite:f.def.spriteKey,name:f.def.name,size:f.def.size,level:f.def.lv||0,form:f.def.lvSP||null};
  },
  ready:async side=>{
-  const f=side?G.f2:G.f1;if(!Gianconi.marble(f))return;
-  for(let n=0;n<100;n++){const sp=rosaSP(f);if(sp&&[1,2,3,4].every(i=>sp['marbleWalk'+i]?.complete&&sp['marbleWalk'+i]?.naturalWidth))return;await new Promise(r=>setTimeout(r,25));}
+  const f=side?G.f2:G.f1, prefix=Gianconi.marble(f)?'marbleWalk':'baseWalk';
+  for(let n=0;n<100;n++){const sp=rosaSP(f);if(sp&&[1,2,3,4].every(i=>sp[prefix+i]?.complete&&sp[prefix+i]?.naturalWidth))return;await new Promise(r=>setTimeout(r,25));}
   throw Error('Marble walk sprites did not load from equipped pack');
  },
  take:(side,mode)=>{
@@ -33,7 +33,7 @@ const bs={
    const sp=rosaSP(f);const im=Gianconi.drawnWalk(f,sp); const out=[];
    const c={save(){},restore(){},translate(){},scale(x){flip.push(x)},rotate(){},drawImage(img,x,y,w,h){out.push({src:img.src||im?.src||'',y,h})}};
    try{drawSprite(c,f,0,GROUND,1,sp)}catch(e){if(!out.length)throw e;}
-   if(im&&out.length){const at=[1,2,3,4].find(i=>im===sp['marbleWalk'+i]);if(at)frames.push(at);grounded.push(f.onGround&&f.state===(mode==='forward'?'walk':'walkb')&&Math.abs(out[0].y+out[0].h)<0.001);}
+   if(im&&out.length){const at=[1,2,3,4].find(i=>im===sp[(Gianconi.marble(f)?'marbleWalk':'baseWalk')+i]);if(at)frames.push(at);grounded.push(f.onGround&&f.state===(mode==='forward'?'walk':'walkb')&&Math.abs(out[0].y+out[0].h)<0.001);}
   }
   held[side]={};
   return {dx:f.x-start,frames:frames.filter((v,i)=>!i||v!==frames[i-1]),grounded:grounded.every(Boolean),flip:flip[0],x:f.x};
@@ -59,11 +59,11 @@ const bs={
   pg.on('pageerror',e=>errors.push(String(e)));await pg.goto(origin+'/index.html',{waitUntil:'load',timeout:65000});await pg.waitForFunction(()=>!!window.gianconiWalkSmoke);
   await pg.evaluate(async()=>{for(const n of [1,2,3,4]){const i=new Image();i.src='img/gianconi/marble-walk-'+n+'.png';await i.decode();}});
   const samples=[];
-  for(const [who,variant,side] of [['gianconi','base',0],['gianconi','evolved',0],['gianconi_colosso','marble',0],['gianconi_colosso','marble',1],['gianconi','miniboss',1]]){
+  for(const [who,variant,side] of [['gianconi','base',0],['gianconi','base',1],['gianconi','evolved',0],['gianconi_colosso','marble',0],['gianconi_colosso','marble',1],['gianconi','miniboss',1]]){
    for(const mode of ['forward','reverse']){
     const get=await pg.evaluate(async ([a,b,c,mode])=>{ const state=gianconiWalkSmoke.setup(a,b,c); await gianconiWalkSmoke.ready(c); return {state,move:gianconiWalkSmoke.take(c,mode)};},[who,variant,side,mode]);
     assert.equal(get.state.size,variant==='base'?.99:1.62); assert.equal(Math.sign(get.move.dx),(side?-1:1)*(mode==='forward'?1:-1));
-    if(variant==='base'){assert.equal(get.move.frames.length,0); assert(Math.abs(get.move.dx)>140);}
+    if(variant==='base'){assert.equal(new Set(get.move.frames).size,4);assert(get.move.grounded);assert.equal(get.move.flip,side?-1:1);assert(Math.abs(Math.abs(get.move.dx)-(mode==='forward'?246.78:185.085))<.05);}
     else{assert.equal(get.state.form,'gianconi_marmo');assert.equal(new Set(get.move.frames).size,4);assert(get.move.grounded);assert.equal(get.move.flip,side?-1:1);assert(Math.abs(get.move.dx)>40&&Math.abs(get.move.dx)<140);}
     samples.push({who,variant,side,mode,...get});
    }

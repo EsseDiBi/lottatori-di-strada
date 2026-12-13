@@ -15,14 +15,15 @@ function finishColosso(r,mul){
 }
 const poses={guard:'guardia guardia2 entrata camminata camminata1 camminata2 caricapugno caricacalcio caricamentoLancio caricamentoSpeciale super1',portrait:'ritratto',punch:'pugno rovescio',kick:'calcio',crouch:'accovacciato rialzo pugnobasso',sweep:'sgambetto',air:'salto attaccoaereo',rise:'montante',grab:'presa',block:'parata paratabassa',hit:'colpito colpitobasso stordito sconfitta',down:'aterra ko',win:'vittoria vittoria2 provocazione',ranged:'lancio',special:'speciale sfondamento',super:'super2'};
 function pack(e){const out={},ax={};for(const [file,names] of Object.entries(poses))for(const name of names.split(' ')){out[name]='img/gianconi/'+(e?'marble-':'base-')+file+'.png';ax[name]=.5;}
- if(e){for(let i=1;i<=4;i++){const k='marbleWalk'+i;out[k]='img/gianconi/marble-walk-'+i+'.png';ax[k]=.5;}}
+ for(let i=1;i<=4;i++){const k=(e?'marbleWalk':'baseWalk')+i;out[k]='img/gianconi/'+(e?'marble':'base')+'-walk-'+i+'.png';ax[k]=.5;}
  out.__ax=ax;return out;}
 const marble=f=>f.def.lv>=2;
 const footPhase=f=>Math.floor((f.t||0)/14)%4;
 function groundStride(f){return is(f.def)&&marble(f)?[.83,.56,.83,.56][footPhase(f)]:1;}
 function drawnWalk(f,sp){
- if(!is(f.def)||!marble(f)||!f.onGround||f.guard||Math.abs(f.vx)<.05)return null;
- const seq=f.state==='walkb'?[4,3,2,1]:[1,2,3,4], im=sp['marbleWalk'+seq[footPhase(f)]];
+ if(!is(f.def)||!f.onGround||f.guard||Math.abs(f.vx)<.05)return null;
+ const stone=marble(f), phase=stone?footPhase(f):Math.floor((f.t||0)/8)%4;
+ const seq=f.state==='walkb'?[4,3,2,1]:[1,2,3,4], im=sp[(stone?'marbleWalk':'baseWalk')+seq[phase]];
  return im?.complete&&im.naturalWidth?im:null;
 }
 const active=a=>a.f>a.m.s&&a.f<=a.m.s+a.m.a;

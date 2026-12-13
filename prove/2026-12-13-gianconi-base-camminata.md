@@ -1,0 +1,3 @@
+# Passi di GIANCONI base
+Corretto il riuso della posa di guardia durante la camminata: quattro pose originali, specchiate per lato e riprodotte all’inverso in ritirata. Contatti a terra e anatomia a confronto con la guardia; invariati velocità, statura, danni, evoluzione e BUDDY.
+In Chromium desktop e touch emulato: verifica dei passi di GIANCONI base a destra e sinistra, dei due sensi di spostamento e della velocità identica alla 1.265 (246,78 unità in avanzata e 185,085 in ritirata su 54 aggiornamenti). Roccia: nessuna regressione nel Colosso giocabile, evoluto e miniboss. Suite mosse 47/47. Non provato su dispositivo fisico.
