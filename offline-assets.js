@@ -1,6 +1,6 @@
 // Generato da tools/update-offline-manifest.py.
 self.LDS_OFFLINE_MANIFEST = {
-  version: "1289cbd67a51cca6764d46c540429f3a0acbf72b03c3472ddd59ce1e8fca7705",
+  version: "615ac580af7c0e9ea6c511f46d6776763f1cb0a82026d7fcc5a936dc4c229d0d",
   assets: {
     "forme_ilpro_metal.js": "4c9b08323c3331f27568b1057859e8840bcca8ab59906c8a25f59132d936e4f3",
     "icona-192.png": "c23fa56702c1026006071870599155c7905dd8dcca5bbcb31c3ef781cbe27706",
@@ -1145,7 +1145,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/vignette/gag8.jpg": "cef778f2732a9d904bd5c1e4379306b6fafcbb062141a1f192a9b7956efc1908",
     "img/vignette/gag9.jpg": "74f80303446c85ec32874d6eecbc4f849a6528fb463684df2a52d474ca09a3d5",
     "img/vignette/inc_biscio.jpg": "788d1faadedeec1421cd3e76d30027c4b059d0f39f8922500f8c775b5aa400b3",
-    "img/vignette/inc_buddy.jpg": "0c9b03a1909cecddbbb818373fdc0a8d54d9a9fc5f4bf6c89e79c53f9944aae9",
+    "img/vignette/inc_buddy.jpg": "a4fb3897c1fb4ca6985eac222fc5c00abec1cb5ecb295f2286ff0dc504e53895",
     "img/vignette/inc_drste.jpg": "6db6090afe4a924a588cc37aaab36d1b0ac4f2ace33672cdc45598f83fa73b58",
     "img/vignette/inc_faja.jpg": "b35848e294f25c709cd92308030e3f01bcef05ad08c13111b495bbb654ccb9bd",
     "img/vignette/inc_faja_pesce.jpg": "55362943f0024cbc798abd426a1094d502bc5ae3e49b038d2da916b867a00247",
