@@ -1065,3 +1065,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | KO/reset | Suite engine/input PASS; KO Grillotalpa candidato separato | Scene/engine PASS; UI reale non provata |
 
 - Mancanti nel giro: suite Node native, test Python di orchestrazione (19/19 nel checkpoint mattina, non ripetuti qui), sei QA nativi, quattro smoke browser/layout/terrain/input, gate integrale da checkout pulito; avvio WebGL reale, duello 60–90 s e rivincita comparativa, distruzione cella e restart via interfaccia reale, rotazione/sospensione, console e mediana/p95 frame time su stesso hardware, percezione umana, telefono fisico, Safari/iOS. Scavo non attivato in UI 3D, nessuna estensione. Diario personale Dropbox non aggiornato; registro tecnico solo GitHub. Decisione: mantenere candidati separati; priorità gate integrale 2D e KO, poi verificare P4-AIM-FLICK già presente e duello comparativo nell'ambiente autorizzato. Nessun pacchetto Vera riaperto.
+
+
+## Avvio Doc — P3D-BASE accettazione (13 dicembre 2026, mattino)
+- EVT-20261213-DOC-P3D-ACCEPT-AM-START | Doc, autocontrollo | base 3D a15719c16fa44b6327058c00723ba052f706f33c, runtime c009043a4c0fb5c0f1cbbae26d6d37c5419ec3bc; 2D b66c8a10f7584898d5d543261b73ce02733f1dde; P1 storico d23bf39760e77aab2df0d7391ff7db4e17ec089c. 17/17 righe Vera chiuse; Paper rev 243, due link pubblici ancora presenti (view/edit), non scrivere. Un solo pacchetto di accettazione: gate 2D nei limiti ambiente, verifica candidati esistenti, HANDOFF soltanto; nessun concorrente o integrazione prima del gate. P2-REV già recepita.
