@@ -1,0 +1,37 @@
+(function(root){
+'use strict';
+const key='gianconi',form='gianconi_marmo';
+const stats={forza:5,resistenza:4,velocita:8,agilita:7};
+const moves={ranged:'gianconiRoll',sp:'sbuff',rName:'Onda di rotoli',sName:"Carica dell'ariete",uName:'Montante furioso',supName:'SUNNYDAY'};
+const preset={base:'GIANCONI',spriteKey:key,kind:'sport',size:.95,suit:'#f4f1ed',top:'#f4f1ed',legs:'#29344b',shoes:'#6a402b',skin:'#d79a72',hair:'#392822',accent:'#e65328',proj:moves.ranged,special:moves.sName,superName:moves.supName,bio:'Testardo e iracondo, non arretra di un millimetro. Quando perde la pazienza carica come un ariete. Poi diventa un monumento alla calma: un colosso di marmo.'};
+const poses={guard:'guardia guardia2 entrata camminata camminata1 camminata2 caricapugno caricacalcio caricamentoLancio caricamentoSpeciale super1',portrait:'ritratto',punch:'pugno rovescio',kick:'calcio',crouch:'accovacciato rialzo pugnobasso',sweep:'sgambetto',air:'salto attaccoaereo',rise:'montante',grab:'presa',block:'parata paratabassa',hit:'colpito colpitobasso stordito sconfitta',down:'aterra ko',win:'vittoria vittoria2 provocazione',ranged:'lancio',special:'speciale sfondamento',super:'super2'};
+function pack(e){const out={},ax={};for(const [file,names] of Object.entries(poses))for(const name of names.split(' ')){out[name]='img/gianconi/'+(e?'marble-':'base-')+file+'.png';ax[name]=.5;}out.__ax=ax;return out;}
+const marble=f=>f.def.lv>=2;
+const active=a=>a.f>a.m.s&&a.f<=a.m.s+a.m.a;
+function evolve(d,f){Object.assign(d,{speed:(d.speed||4)*.58,jumpV:-12.5,quick:0,size:1.55,defMul:.88,dmgMul:1.12,hot:false,spName:'Schiacciata di marmo',special:'Schiacciata di marmo',rangedName:'Rotoli monumentali',upName:'Montante scolpito',lvCol:'transparent'});f.gianHits=0;f.burn=0;}
+const timing={
+ base:{punch:[5,3,10,5,75],kick:[7,3,13,7,91],cpunch:[5,3,9,4,65],sweep:[8,4,15,6,85],air:[8,4,16,8,85],throw:[7,2,20,9,60],rise:[8,4,20,10,85],ranged:[14,1,24,9,0],sbuff:[13,12,30,13,108],sup:[36,1,45,26,0]},
+ marble:{punch:[11,4,16,8,100],kick:[15,4,21,10,115],cpunch:[10,4,15,6,90],sweep:[15,5,25,9,120],air:[16,5,28,12,110],throw:[13,3,29,14,85],rise:[17,5,29,15,115],ranged:[22,1,35,12,0],sbuff:[27,6,40,19,130],sup:[45,1,55,30,0]}};
+function tune(f,type,m){const v=timing[marble(f)?'marble':'base'][type];if(!v)return;const [s,a,r,dmg,reach]=v;Object.assign(m,{s,a,r,dmg,reach});if(type==='sbuff')Object.assign(m,{hy:-100,hh:145,kb:10,stun:30,heavy:1,knock:1});}
+function begin(f,type,target,W){if(type==='sup')f.atk.gianTarget=Math.max(95,Math.min(W-95,target.x));}
+function motion(f,a){if(a.type==='sbuff'){f.vx=marble(f)?0:active(a)?9.5*f.facing:0;return true;}if(a.type==='sup'){f.vx=0;return true;}return false;}
+function received(f){if(!marble(f)&&f.hp>0)f.gianHits=(f.gianHits||0)+1;}
+function resetRage(f){f.gianHits=0;f.burn=0;}
+function melee(f,o,{hit,hurt,ov,P,blocking}){const a=f.atk;if(!a||['ranged','sup'].includes(a.type)||a.hit||!active(a)||['ko','down'].includes(o.state))return true;
+const m=a.m;if(a.type==='throw'){if(Math.abs(o.x-f.x)>m.reach+16||!o.onGround||o.state==='hit')return true;a.hit=true;hit(f,o,m.dmg,8,30,{low:true,air:true,heavy:true,launch:true,drawnImpact:true,dirx:f.facing,y:o.y-100});impact(P,f,o.x,o.y-100);return true;}
+const box={x0:f.facing>0?f.x-8:f.x-m.reach,x1:f.facing>0?f.x+m.reach:f.x+8,y0:f.y+(m.hy??-100)-(m.hh??120)/2,y1:f.y+(m.hy??-100)+(m.hh??120)/2};if(!ov(box,hurt(o)))return true;
+a.hit=true;const opts={low:!!m.low,air:a.type==='air',heavy:!!m.heavy||a.chain===3,knock:!!m.knock,launch:a.chain===3,drawnImpact:true,dirx:f.facing,y:f.y+(m.hy??-100)};const guard=blocking(o,opts);hit(f,o,m.dmg,m.kb||4,m.stun||20,opts);a.landed=!guard&&o.state==='hit';impact(P,f,o.x,opts.y);return true;}
+function ranged(f,P){const salvo={hit:false};const evolved=marble(f);for(let n=0;n<3;n++)P.push({gian:true,kind:'gianRoll',o:f,dir:f.facing,x:f.x+f.facing*(52-n*36),y:f.y-110+(n%2)*12,vx:f.facing*(evolved?7.5:9.5),age:0,delay:n*3,life:80,dmg:evolved?12:9,salvo});}
+function superMove(f,o,{P,GROUND}){P.push({gian:true,kind:'gianSuper',o:f,dir:f.facing,x:f.atk.gianTarget,y:GROUND-520,ground:GROUND,age:0,life:110,dmg:marble(f)?30:26,vy:0,marble:marble(f)});}
+function impact(P,f,x,y){P.push({gian:true,kind:'gianImpact',o:f,x,y,age:0,life:14,marble:marble(f)});}
+function stepProjectile(p,o,{hit,hurt,ov,underground,GROUND,W,P,G}){if(!p.gian)return false;p.age++;if(--p.life<=0){p.dead=true;return true;}if(p.kind==='gianImpact'||p.spent)return true;if(p.kind==='gianRoll'){if(p.age<=p.delay)return true;p.x+=p.vx;if(p.x<-100||p.x>W+100){p.dead=true;return true;}if(p.salvo.hit)return true;}else if(p.age>20){p.vy+=.72;p.y+=p.vy;}
+const giant=p.kind==='gianSuper';const box=giant?{x0:p.x-100,x1:p.x+100,y0:p.y-90,y1:p.y+90}:{x0:p.x-23,x1:p.x+23,y0:p.y-22,y1:p.y+22};const landed=giant&&p.y>=GROUND-85;
+if(!['ko','down'].includes(o.state)&&!o.motoSwallowed&&!o.motoGhost&&!underground(o)&&ov(box,hurt(o))&&(!giant||p.age>20)){hit(p.o,o,p.dmg,giant?12:4,giant?38:20,{proj:true,sup:giant,heavy:giant,knock:giant,drawnImpact:true,dirx:p.dir,y:p.y});if(p.salvo)p.salvo.hit=true;p.spent=true;p.life=13;impact(P,p.o,o.x,p.y);if(giant)G.shake=Math.max(G.shake||0,15);}
+if(landed&&!p.spent){p.y=GROUND-85;p.spent=true;p.life=13;impact(P,p.o,p.x,GROUND-30);}return true;}
+const assets=['roll','giant-roll','fire-hair','fire-trail','stone-impact','impact','sunnyday','target'];const art={};if(root.Image)for(const name of assets){let im=new root.Image();im.src='img/gianconi/'+name+'.png';art[name]=im;}
+function image(g,name,x,y,w,h,dir=1,opacity=1){const im=art[name];if(!im?.complete||!im.naturalWidth)return;g.save();g.imageSmoothingEnabled=false;g.globalAlpha*=opacity;g.translate(x,y);g.scale(dir,1);g.drawImage(im,-w/2,-h/2,w,h);g.restore();}
+function drawProjectile(g,p){if(!p.gian)return false;if(p.kind==='gianImpact'){image(g,p.marble?'stone-impact':'impact',p.x,p.y,95,95,1,p.life/14);return true;}if(p.kind==='gianRoll'){if(p.age>p.delay)image(g,'roll',p.x,p.y,52,48,p.dir,p.spent?p.life/13:1);return true;}if(p.age<=20)image(g,'target',p.x,p.ground-8,205,20);image(g,'giant-roll',p.x,p.y,240,190,1,p.spent?p.life/13:1);if(p.age<50)image(g,'sunnyday',p.x,100,285,70);return true;}
+function drawAssist(g,f,x,y,sc){if(marble(f)||['ko','down'].includes(f.state))return;const charging=f.atk?.type==='sbuff';if((f.gianHits||0)>=5&&!charging)image(g,'fire-hair',x+f.facing*5*sc,y-190*sc,86*sc,72*sc,f.facing);if(charging&&active(f.atk))image(g,'fire-trail',x-f.facing*55*sc,y-108*sc,120*sc,80*sc,f.facing);}
+function pose(f,sp){const a=f.atk;if(!a)return null;if(a.f<=a.m.s)return sp.guardia;return ({punch:sp.pugno,kick:sp.calcio,cpunch:sp.pugnobasso,sweep:sp.sgambetto,air:sp.attaccoaereo,throw:sp.presa,rise:sp.montante,ranged:sp.lancio,sbuff:sp.speciale,sup:sp.super2})[a.type];}
+root.Gianconi={key,form,stats,moves,preset,poses,assets,pack,marble,evolve,tune,begin,motion,received,resetRage,melee,ranged,superMove,stepProjectile,drawProjectile,drawAssist,pose};
+})(typeof window==='undefined'?globalThis:window);
