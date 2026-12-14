@@ -1,0 +1,6 @@
+# GIANCONI: ricci e Carica dell’ariete
+- Riprodotto nella 1.267: la tavola intera aggiungeva una seconda capigliatura sopra quella vera; la carica mostrava fuoco anche prima del quinto colpo.
+- La fiamma compatta usa un ritaglio della tavola disegnata e una base fissa sui ricci della posa. Le punte pulsano; volto e capelli restano leggibili. La carica normale usa una posa disegnata separata, con corna e ricci scuri; quella dopo il quinto colpo conserva il disegno infuocato e la sua scia, senza sovrapposizioni.
+- Verificati in Chromium, con il renderer di partita e il percorso effettivo dei colpi, l’innesco 1–5, entrambi i lati, guardia, incassato, camminata, arretramento, salto, pose basse, attacco, carica prima/dopo, KO, vittoria e reset. Test automatici delle 16 pose e 9 esclusioni. 24 campioni di movimento e 47 prove di combattimento senza regressioni; verifica del manifesto offline.
+- Su touch emulato (640×320), passaggio dalla cache 1.267 tramite Aggiorna; sblocchi conservati, nuovo modulo e sprite leggibili con rete spenta. Non verificati telefono fisico, sessioni online e Arcade interamente giocato.
+- Danni, comandi, movimenti, evoluzione e aura bianca del Colosso invariati. Nessun altro personaggio toccato.

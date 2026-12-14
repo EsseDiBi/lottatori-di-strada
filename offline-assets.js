@@ -1,6 +1,6 @@
 // Generato da tools/update-offline-manifest.py.
 self.LDS_OFFLINE_MANIFEST = {
-  version: "8a22bb78f560268032f0de2eaa67a3296a97efe4452a4fadce37e2affd946115",
+  version: "3d90f5f537c07bd6829c1973b2b02de21c8d97eb92c3239e2000d77de3d5250b",
   assets: {
     "forme_ilpro_metal.js": "4c9b08323c3331f27568b1057859e8840bcca8ab59906c8a25f59132d936e4f3",
     "icona-192.png": "c23fa56702c1026006071870599155c7905dd8dcca5bbcb31c3ef781cbe27706",
@@ -711,7 +711,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/fx/zeta_polvere.png": "c9caf924b8ec1db524f67f241342fb9be84d3539b59d743005951d20944220eb",
     "img/gale.js": "2a14576e392a8df454f6b11e995a4a364b5936bd289123761cad97b688a41cbf",
     "img/geme.js": "65476a72a70422838ccda415bebe0f2ee15735578d5b15458e33a7f9604e29c0",
-    "img/gianconi.js": "2945bd78a3822421d3f012129ebf7335935b806c790190134e22e1447804f4f1",
+    "img/gianconi.js": "df4e2bf8b29056faaac5424a1b8a2b2d4fa40f63c838e1f137d567464bb7fdf1",
     "img/gianconi/base-air.png": "270fac66cabf42f26ae46c473d2a9da220935a21bdec53e198ef10e25c627fc2",
     "img/gianconi/base-block.png": "0db537513069ef2c499421b27c95c9faeaf53aef614156ce3e97747fa35dc8aa",
     "img/gianconi/base-crouch.png": "1d5b06a472b369ea71d3a875488049452dd380a3dabd57b7f8841ccdb49f1f10",
@@ -724,6 +724,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/gianconi/base-punch.png": "dda9e77df6055598831dd88698f6f43a315a7f1919f0b7c76dd764623b217b0d",
     "img/gianconi/base-ranged.png": "bfc93928ccb2370aab38814043a64efcf2c58862caa25bd5ffda6add80cf0e1d",
     "img/gianconi/base-rise.png": "7b7629817baabef9f4a052f47b7d7fc7667265681f2eb21afd6a7d1d622ddf29",
+    "img/gianconi/base-special-calm.png": "16e11d1583f4712cac69758186f5796b858bad778a708bd799fb36c5a6cc1a91",
     "img/gianconi/base-special.png": "5d72543871e74e0a5b11ff078d574f1cfd7802082cfed195285a2e1e5d6b053c",
     "img/gianconi/base-super.png": "b7fdf424980745df205be598cce2f18370fc822bbd0295b44a1e6ad9b696426f",
     "img/gianconi/base-sweep.png": "f545affce28c77c665f949d6397559ead5045199c7914cf1445af936f918ce20",
@@ -1252,7 +1253,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/zeta/tuffo_impatto.png": "749c4c11ee594b3d836057f7d5867b19b907dbda2c3432ea73a46f8c7a83b9d9",
     "img/zeta/tuffo_su.png": "cf657be5564755d2e94ed0f7004b073e98a8ff4dad9d230d7bcd10e3bcdb953c",
     "img/zeta/vittoria.png": "d902a19f7e16b2f20a2f10c80e040096629aee3a0548e928c1697ac5d4bd5492",
-    "index.html": "1af6c7248516e3bc732d07b0ff9819010ccd176d61758cb9947617558db64cd9",
+    "index.html": "6faceda069e7cd40c01f917130a7f295d1b305734c89595c50e178c7a3d168e9",
     "manifest.webmanifest": "4a1eac74e2fc57f3b7a3547e50d975b290ce1b81f980cac68eac9c6b07de8297",
     "metalnerd.png": "69ab5400be3b3ff6d40f42e2bc3d37fe0b6038bae8539cdb5e8c88b031e5bf0f",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",

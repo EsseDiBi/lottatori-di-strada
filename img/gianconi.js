@@ -16,6 +16,7 @@ function finishColosso(r,mul){
 const poses={guard:'guardia guardia2 entrata camminata camminata1 camminata2 caricapugno caricacalcio caricamentoLancio caricamentoSpeciale super1',portrait:'ritratto',punch:'pugno rovescio',kick:'calcio',crouch:'accovacciato rialzo pugnobasso',sweep:'sgambetto',air:'salto attaccoaereo',rise:'montante',grab:'presa',block:'parata paratabassa',hit:'colpito colpitobasso stordito sconfitta',down:'aterra ko',win:'vittoria vittoria2 provocazione',ranged:'lancio',special:'speciale sfondamento',super:'super2'};
 function pack(e){const out={},ax={};for(const [file,names] of Object.entries(poses))for(const name of names.split(' ')){out[name]='img/gianconi/'+(e?'marble-':'base-')+file+'.png';ax[name]=.5;}
  for(let i=1;i<=4;i++){const k=(e?'marbleWalk':'baseWalk')+i;out[k]='img/gianconi/'+(e?'marble':'base')+'-walk-'+i+'.png';ax[k]=.5;}
+ if(!e){out.specialeCalmo='img/gianconi/base-special-calm.png';ax.specialeCalmo=.5;}
  out.__ax=ax;return out;}
 const marble=f=>f.def.lv>=2;
 const footPhase=f=>Math.floor((f.t||0)/14)%4;
@@ -50,25 +51,32 @@ if(landed&&!p.spent){p.y=GROUND-85;p.spent=true;p.life=13;impact(P,p.o,p.x,GROUN
 const assets=['roll','giant-roll','fire-hair','fire-trail','stone-impact','impact','sunnyday','target'];const art={};if(root.Image)for(const name of assets){let im=new root.Image();im.src='img/gianconi/'+name+'.png';art[name]=im;}
 function image(g,name,x,y,w,h,dir=1,opacity=1){const im=art[name];if(!im?.complete||!im.naturalWidth)return;g.save();g.imageSmoothingEnabled=false;g.globalAlpha*=opacity;g.translate(x,y);g.scale(dir,1);g.drawImage(im,-w/2,-h/2,w,h);g.restore();}
 function drawProjectile(g,p){if(!p.gian)return false;if(p.kind==='gianImpact'){image(g,p.marble?'stone-impact':'impact',p.x,p.y,95,95,1,p.life/14);return true;}if(p.kind==='gianRoll'){if(p.age>p.delay)image(g,'roll',p.x,p.y,52,48,p.dir,p.spent?p.life/13:1);return true;}if(p.age<=20)image(g,'target',p.x,p.ground-8,205,20);image(g,'giant-roll',p.x,p.y,240,190,1,p.spent?p.life/13:1);if(p.age<50)image(g,'sunnyday',p.x,100,285,70);return true;}
-// Attacco del PNG disegnato alla sommità dei ricci della posa realmente in uso.
+// Coordinate della sommità dei ricci sulle singole pose base (pixel dello sprite).
 const crowns={
  guard:[81,32],block:[74,36],crouch:[84,54],air:[87,48],grab:[72,33],
  hit:[48,32],kick:[60,29],punch:[72,32],ranged:[75,39],rise:[64,35],
- super:[77,46],sweep:[55,54],win:[75,37],
+ super:[77,46],sweep:[55,54],
  'walk-1':[78,32],'walk-2':[75,34],'walk-3':[77,32],'walk-4':[77,34]
 };
+function hairRage(f){return f.def.spriteKey===key&&!marble(f)&&(f.gianHits||0)>=5&&(f.hp??1)>0&&!['ko','down','win'].includes(f.state);}
 function drawHair(g,f,im,x0,y0,S){
- if(f.def.spriteKey!==key||marble(f)||(f.gianHits||0)<5||['ko','down','win'].includes(f.state))return;
+ if(!hairRage(f))return;
  const pose=/(?:^|\/)gianconi\/base-([\w-]+)\.png(?:[?#].*)?$/.exec(im.src||'')?.[1];
- // La posa speciale ha già i ricci infuocati dipinti: mai sovrapporre una seconda fiamma.
- const crown=crowns[pose];
- if(!crown)return;
- const beat=[0,2,4,1][Math.floor((f.t||0)/5)%4];
- g.save();g.filter='none';
- image(g,'fire-hair',x0+(crown[0]-3)*S,y0+(crown[1]-11-beat/2)*S,(60+beat)*S,(47+beat)*S);
+ // Carica dell'ariete: l'effetto già disegnato nella posa è separato dalla rabbia.
+ const crown=crowns[pose], flame=art['fire-hair'];
+ if(!crown||!flame?.complete||!flame.naturalWidth)return;
+ const beat=[0,1,3,1][Math.floor((f.t||0)/5)%4];
+ const w=38+beat,h=31+beat,foot=crown[1]+12;
+ // Usa solo le lingue alte della tavola disegnata, non la sagoma intera dei
+ // capelli. La base resta fissa sui ricci mentre cambia solo la punta.
+ g.save();g.filter='none';g.imageSmoothingEnabled=false;
+ const left=crown[0]-w/2-2;
+ g.drawImage(flame,0,0,flame.naturalWidth,120,x0+left*S,y0+(foot-h)*S,w*S,h*S);
  g.restore();
 }
-function drawAssist(g,f,x,y,sc){if(marble(f)||['ko','down'].includes(f.state))return;const charging=f.atk?.type==='sbuff';if(charging&&active(f.atk))image(g,'fire-trail',x-f.facing*55*sc,y-108*sc,120*sc,80*sc,f.facing);}
-function pose(f,sp){const a=f.atk;if(!a)return null;if(a.f<=a.m.s)return sp.guardia;return ({punch:sp.pugno,kick:sp.calcio,cpunch:sp.pugnobasso,sweep:sp.sgambetto,air:sp.attaccoaereo,throw:sp.presa,rise:sp.montante,ranged:sp.lancio,sbuff:sp.speciale,sup:sp.super2})[a.type];}
+function drawAssist(g,f,x,y,sc){if(marble(f)||['ko','down'].includes(f.state))return;const charging=f.atk?.type==='sbuff';if(charging&&hairRage(f)&&active(f.atk))image(g,'fire-trail',x-f.facing*55*sc,y-108*sc,120*sc,80*sc,f.facing);}
+function pose(f,sp){const a=f.atk;if(!a)return null;if(a.f<=a.m.s)return sp.guardia;
+ if(a.type==='sbuff'&&!marble(f)&&!hairRage(f))return sp.specialeCalmo?.complete&&sp.specialeCalmo.naturalWidth?sp.specialeCalmo:(sp.salto||sp.guardia);
+ return ({punch:sp.pugno,kick:sp.calcio,cpunch:sp.pugnobasso,sweep:sp.sgambetto,air:sp.attaccoaereo,throw:sp.presa,rise:sp.montante,ranged:sp.lancio,sbuff:sp.speciale,sup:sp.super2})[a.type];}
 root.Gianconi={key,colKey,colPreset,is,finishColosso,baseSize,marbleSize,groundStride,drawnWalk,form,stats,moves,preset,poses,assets,pack,marble,evolve,tune,begin,motion,received,resetRage,melee,ranged,superMove,stepProjectile,drawProjectile,drawHair,drawAssist,pose};
 })(typeof window==='undefined'?globalThis:window);
