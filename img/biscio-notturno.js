@@ -1,6 +1,6 @@
 /* Biscio notturno: graphic assets are authored sprites. Gameplay remains in the engine. */
 window.BiscioNotturno=(()=>{
-  const files={lampo:[96,128],mantello:[112,74],disco:[64,48],segnale:[120,62],impatto:[76,72],scia:[132,66]};
+  const files={lampo:[96,128],disco:[64,48],segnale:[120,62],impatto:[76,72],scia:[132,66]};
   const art=Object.fromEntries(Object.keys(files).map(name=>{
     const im=new Image();
     im.src='img/biscio-notturno/'+name+'.svg';
@@ -22,6 +22,15 @@ window.BiscioNotturno=(()=>{
     g.drawImage(im,-width/2,-h/2,width,h);
     g.restore();
   }
+  // Lo speciale mostra una silhouette diversa nelle tre fasi; usa il
+  // tempismo del motore, senza cambiare spostamento, danno o collisioni.
+  function specialPose(f,sp){
+    if(!enabled(f)||f.atk?.type!=='sfonda')return null;
+    const {m,f:t}=f.atk;
+    if(t<=m.s)return sp.mantelloCarica||sp.caricapugno||sp.guardia;
+    if(t<=m.s+m.a)return (t-m.s<=4?sp.mantelloApre:sp.mantelloScatto)||sp.sfondamento||sp.guardia;
+    return sp.guardia;
+  }
   function drawAssist(g,f,x,y,sc){
     if(!enabled(f)||!f.atk)return;
     const {type,m,f:t}=f.atk,dir=f.facing||1,phase=t-m.s;
@@ -29,10 +38,7 @@ window.BiscioNotturno=(()=>{
       const on=phase>0;
       put(g,'lampo',x+dir*sc*(on?41:22),y-sc*(on?145:83),sc*(on?153:61),on?unit((m.a+8-phase)/9):.62,dir);
     }
-    if(type==='sfonda'&&phase>=-5&&phase<=m.a+5){
-      const active=phase>0;
-      put(g,'mantello',x+dir*sc*(active?69:13),y-sc*(active?94:104),sc*(active?209:104),active?unit((m.a+6-phase)/7):.55,dir,active?.08:-.15);
-    }
+    // Il mantello è già dipinto nelle tre pose dello speciale.
     if(type==='sup'&&phase>0&&phase<=m.a){
       put(g,'scia',x-dir*sc*99,y-sc*100,sc*(263+Math.min(80,phase*9)),unit(phase/4),dir);
     }
@@ -69,5 +75,5 @@ window.BiscioNotturno=(()=>{
     const fadeOut=game.superFreeze>0?1:unit((f.atk.m.s-f.atk.f)/6);
     put(g,'segnale',w/2,h*.37,Math.min(w*.69,620)*(0.94+.06*fadeIn),.66*fadeIn*fadeOut);
   }
-  return {enabled,drawAssist,drawProjectile,impact,drawImpacts,drawLogo};
+  return {enabled,specialPose,drawAssist,drawProjectile,impact,drawImpacts,drawLogo};
 })();
