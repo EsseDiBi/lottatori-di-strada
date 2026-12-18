@@ -1266,3 +1266,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | KO/reset | PASS motore; UI non provata | PASS motore scriptato; UI non provata |
 
 - Decisione: candidato KO confermato a livello motore nel campione, NON integrato; 3D non promosso. Prossimo: ambiente PC autorizzato con checkout completo pulito, dipendenze già presenti, gate ufficiale su SHA 2D effettivo, poi candidato in checkout isolato sul HEAD fresco e duello comparativo. Nessuna modifica runtime, main, Android, pubblicazione, spesa, installazione o nuova automazione. Solo append al registro 3D.
+
+
+## Avvio Doc — P3D-BASE accettazione (18 dicembre 2026, pomeriggio)
+- EVT-20261218-DOC-P3D-ACCEPT-PM-START | 18.12.2026 Europe/Rome | Doc, autocontrollo | base 3D bd2e87dcc1276b30b46c8e7e7642fbb2d605f39f; 2D b66c8a10f7584898d5d543261b73ce02733f1dde; KO 50da1de165d77dad706cdce92fca183ccaf67682. Letti AGENTS, README, HANDOFF dei due rami e checkpoint AM; 17/17 righe Vera chiuse, P1 storico confermato; Paper rev 243, nessuna scrittura secondo addendum. Pacchetto unico accettazione: gate 2D prioritario, test nativi fattibili, verifica ambiente browser autorizzato; solo append registro ramo 3D, nessuna integrazione.
