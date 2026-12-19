@@ -103,6 +103,15 @@ jobs:
           ./gradlew assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../../lottatori-di-strada.apk
 
+      - name: Verifica i contenuti del binario prima della pubblicazione
+        run: |
+          set -euo pipefail
+          python3 prove/verify-ermatricola-apk.py lottatori-di-strada.apk
+          APK_SIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)"
+          test -x "$APK_SIGNER"
+          "$APK_SIGNER" verify --print-certs lottatori-di-strada.apk
+          sha256sum lottatori-di-strada.apk
+
       - name: Pubblica l'APK
         uses: softprops/action-gh-release@v2
         with:
@@ -111,3 +120,16 @@ jobs:
           body: "App Android del gioco, aggiornata in automatico. Versione 1.${{ github.run_number }}, gioco ${{ github.sha }}."
           files: lottatori-di-strada.apk
           make_latest: true
+
+      - name: Verifica l'APK effettivamente pubblicato
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          GH_BODY="$(gh release view android --repo "$GITHUB_REPOSITORY" --json body --jq .body)"
+          grep -F "$GITHUB_SHA" <<< "$GH_BODY"
+          RELEASE_DIR="$(mktemp -d "$RUNNER_TEMP/lds-release.XXXXXX")"
+          gh release download android --repo "$GITHUB_REPOSITORY" --pattern lottatori-di-strada.apk --dir "$RELEASE_DIR" --clobber
+          cmp lottatori-di-strada.apk "$RELEASE_DIR/lottatori-di-strada.apk"
+          python3 prove/verify-ermatricola-apk.py "$RELEASE_DIR/lottatori-di-strada.apk"
+          sha256sum "$RELEASE_DIR/lottatori-di-strada.apk"

@@ -42,6 +42,8 @@ Raccolta del 10.12.2026. Sono le decisioni prese con Vera dal 14.11 al 30.11.202
 - Nella barra in alto nome e immagine non cambiano mai quando un lottatore evolve.
 - Boss e miniboss perdono l'aura quando regrediscono.
 
+- ER MATRICOLA (19.12.2026): statura e fisico anatomico come Gianconi; professore in abito scuro nella forma base, capelli infuocati dopo colpi consecutivi; super verbale con mezzobusto sulla nuvola dal lato opposto (meccanica Marouges). Forma dorata originale, capelli e barba biondi, armatura bianca e blu senza dorature, sguardo truce, guardia eretta a braccia incrociate e aura gialla. Super evoluta: grande sfera energetica giallo-azzurra. Due sole forme, secondo le regole comuni.
+
 ## 5. Scelta dei lottatori
 
 - Tante caselle quanti sono i personaggi, più un solo punto interrogativo.
@@ -80,6 +82,8 @@ Online uno contro uno fra amici: ammesso un servizio esterno per il collegamento
 - Ogni avversario del computer combatte nella sua arena di casa.
 - Il campo da golf è accessibile a tutti.
 - Luoghi fissati: SDB a Bergamo, BDB a Brescia, Il Divino a Boston, caveau di NicoZago a Soave, JJ a Cerea, campetto del Divorzista a Bergamo, Benacum sul Garda.
+
+- ER MATRICOLA: aula universitaria a Viterbo (19.12.2026).
 
 ## 8. Pubblicazione
 
