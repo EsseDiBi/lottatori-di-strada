@@ -1,0 +1,32 @@
+name: ER MATRICOLA - collaudo candidato
+on:
+  push:
+    branches: ['doc/er-matricola-collaudo']
+permissions:
+  contents: read
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Controllo snapshot offline completo
+        run: python3 tools/update-offline-manifest.py --check
+      - name: Test bootstrap Android
+        run: node --test app-android/bootstrap.test.cjs
+      - name: Prepara Chromium per collaudo
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Collaudo motore nel browser reale
+        run: |
+          export QA_CHROMIUM="$(node -e 'console.log(require("playwright").chromium.executablePath())')"
+          QA_REPO=. QA_OUT=qa-results node prove/er-matricola-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: er-matricola-qa
+          path: qa-results/

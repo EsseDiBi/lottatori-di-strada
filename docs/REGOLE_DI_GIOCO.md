@@ -93,3 +93,10 @@ Online uno contro uno fra amici: ammesso un servizio esterno per il collegamento
 - Ogni nuova decisione dell'Avvocato sulle regole di gioco si aggiunge qui, con la data.
 - Le regole superate si cancellano o si correggono, non si lasciano accanto alle nuove.
 - La copia su Dropbox (/Lottatori-di-Strada/00_Passaggio-a-ChatGPT/) è quella del 10.12.2026; da oggi fa fede questo file.
+
+## 10. ER MATRICOLA (19.12.2026)
+
+- Lottatore giocabile del gruppo accademico: professore di diritto UE e internazionale, statura anatomica uguale a GIANCONI. Arena: aula universitaria di Viterbo.
+- Forma base: abito scuro, camicia azzurra, cravatta rossa; capelli in fiamme dopo colpi consecutivi. Super verbale basata su Blasfemia con uomo sulla nuvola nell’angolo opposto.
+- Forma evoluta originale: armatura compatta bianca/grigia su tuta blu, stivali bianchi senza dettagli oro, guardia eretta a braccia incrociate, volto stilizzato con capelli, barba e baffi dorati, espressione malvagia e aura gialla. Super: sfera enorme giallo-azzurra. Nessuna copia di asset o personaggi di franchise.
+- Lettere, proiettili, aura, impatti e tutte le pose sono disegni raster originali. Altezza controllata sul corpo senza contare capelli e aura. Regole di evoluzione e regressione invariate.
