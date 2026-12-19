@@ -1,6 +1,6 @@
 // Generato da tools/update-offline-manifest.py.
 self.LDS_OFFLINE_MANIFEST = {
-  version: "aa183e42637596d357c665ae777f5fde09998dcc9d2a0f6dcdbf2117c2a24643",
+  version: "5d16e8f3c685d63a745ed886f0ec0a63e31b57ce7a27082adb19ddadeec5a2de",
   assets: {
     "forme_ilpro_metal.js": "4c9b08323c3331f27568b1057859e8840bcca8ab59906c8a25f59132d936e4f3",
     "icona-192.png": "c23fa56702c1026006071870599155c7905dd8dcca5bbcb31c3ef781cbe27706",
@@ -620,6 +620,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/finali/buddhabuddy.png": "d5f5a43fd4f407f371dc4644f1cd57d8d10eb91e1bf680039f4a768993d19f32",
     "img/finali/cafoni.png": "e34185857830bd4d589d0037e5e3991bc67c1ba79ad9d015ff9e4192ceddcb67",
     "img/finali/crio.png": "02a50a8f46359cfaa3b6e9ec55451cc2e8d1b9ea6627351501ddaaf3fa1dff34",
+    "img/finali/ermatricola.png": "5cf8d49b9556010ab0fdf2ca31b38d6154961bcb52e2927290e1b767ad3e60a0",
     "img/finali/frenchie.png": "21aabc09dfa8b719d3a42325515e9794b66300aaf28e8003fa39272b1a693a3d",
     "img/finali/gianconi.png": "6de5839cec207ba029d0d9b27736cb215c67d5b56e78898c7ab195c24b40d70b",
     "img/finali/gianconi_colosso.png": "5953ed4853540f63fd92e64638f2e58efb00029b26be93f12b44de4c66d6e3ae",
@@ -1360,7 +1361,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/zeta/tuffo_impatto.png": "749c4c11ee594b3d836057f7d5867b19b907dbda2c3432ea73a46f8c7a83b9d9",
     "img/zeta/tuffo_su.png": "cf657be5564755d2e94ed0f7004b073e98a8ff4dad9d230d7bcd10e3bcdb953c",
     "img/zeta/vittoria.png": "d902a19f7e16b2f20a2f10c80e040096629aee3a0548e928c1697ac5d4bd5492",
-    "index.html": "c0a681f478542d1e7f670baf34b93caae5e6de6e3754200f94830d80c927be35",
+    "index.html": "4047fb70cb93246594ae5fa21305c461af821b6c11306cdbce3ec2fd3bbcd212",
     "manifest.webmanifest": "4a1eac74e2fc57f3b7a3547e50d975b290ce1b81f980cac68eac9c6b07de8297",
     "metalnerd.png": "69ab5400be3b3ff6d40f42e2bc3d37fe0b6038bae8539cdb5e8c88b031e5bf0f",
     "peerjs.min.js": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",

@@ -1873,7 +1873,7 @@ function drawEvilFx(){ const M=EVX2.martelletto;
     ctx.save(); ctx.imageSmoothingEnabled=false; if(a>18) ctx.globalAlpha=(28-a)/10; ctx.drawImage(im,o.x-im.width*s/2,o.k==='mart_onda'?o.y-im.height*s*0.75:o.y-im.height*s/2,im.width*s,im.height*s); ctx.restore(); } }
 // entrata ad effetto del boss: buio, fulmini, portale di fuoco, Evil SDB sale dal pavimento
 const TORX={}; ['mappa','biglietto'/*BIGLIETTO1*/].forEach(k=>{ const im=new Image(); im.src=(window.TOR_IMG||{})[k]||'img/'+k+'.png'; TORX[k]=im; }); /*TORCASA1*/ ['aereo','spillo','fumo0','fumo1','fumo2','fumo3','timbro','urlo'].forEach(k=>{ const im=new Image(); im.src=(window.TOR_IMG||{})['tor_'+k]||'img/fx/tor_'+k+'.png'; TORX[k]=im; });
-const FINX=Object.create(null), FINALI_FILES=new Set(['belgian','cafoni','crio','frenchie','giojj','motomoto','pappy']);
+const FINX=Object.create(null), FINALI_FILES=new Set(['belgian','cafoni','crio','ermatricola','frenchie','giojj','motomoto','pappy']);
 function finImg(k){
   if(!k)return null;
   if(FINX[k])return FINX[k];
