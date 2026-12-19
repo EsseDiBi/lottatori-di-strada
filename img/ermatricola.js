@@ -1,7 +1,7 @@
 /* ER MATRICOLA — motore di combattimento, illustrazioni raster originali. */
 (function(root){
 'use strict';
-const key='ermatricola', form='ermatricola_dorato', arena='viterbo', baseSize=.99;
+const key='ermatricola', form='ermatricola_dorato', arena='viterbo', baseSize=.95;
 const dir='img/ermatricola/';
 const stats={forza:6,resistenza:6,velocita:7,agilita:5};
 const moves={ranged:'matricolaTrattato',sp:'sbuff',rName:'Lancio del Trattato',sName:"Procedura d'infrazione",uName:'Montante di Lussemburgo',supName:'CODDISSE',rage:1};
@@ -12,7 +12,7 @@ const is=d=>d?.spriteKey===key;
 const evo=f=>f?.def?.lv>=2;
 const common={guardia:'guardia',guardia2:'guardia2',entrata:'entrata',camminata:'camminata1',camminata1:'camminata1',camminata2:'camminata2',pugno:'pugno',rovescio:'pugno',calcio:'calcio',sgambetto:'sgambetto',salto:'salto',presa:'presa',montante:'montante',parata:'parata',paratabassa:'paratabassa',accovacciato:'accovacciato',colpito:'colpito',colpitobasso:'colpito',ko:'ko',rialzo:'rialzo',vittoria:'vittoria',lancio:'lancio'};
 const baseMap={...common,pugnobasso:'pugnobasso',attaccoaereo:'salto',caricapugno:'caricapugno',caricacalcio:'caricacalcio',stordito:'stordito',stordita:'stordito',stordito2:'stordito2',sconfitta:'sconfitta',rovescio:'rovescio',pugno2:'pugno2',calcio2:'calcio2',arringa2:'arringa2',aterra:'aterra',vittoria2:'vittoria2',tifo:'tifo',provocazione:'provocazione',caricamentoLancio:'caricalancio',caricamentoSpeciale:'arringa',speciale:'arringa',sfondamento:'arringa',super1:'urlo',super2:'blasfemia',blasfemia:'blasfemia',blasfemia2:'blasfemia2',rabbia:'rabbia',lancio2:'lancio2'};
-const evoMap={...common,pugnobasso:'pugno_basso',attaccoaereo:'attacco_aereo',caricapugno:'caricapugno',caricacalcio:'caricacalcio',stordito:'stordito',stordita:'stordito',sconfitta:'sconfitta',aterra:'ko',vittoria2:'vittoria',tifo:'tifo',provocazione:'provocazione',caricamentoLancio:'caricapugno',caricamentoSpeciale:'caricacalcio',speciale:'special1',special2:'special2',sfondamento:'special1',super1:'caricasuper',super2:'super1',trasformazione:'trasformazione'};
+const evoMap={...common,pugnobasso:'pugno_basso',attaccoaereo:'attacco_aereo',caricapugno:'caricapugno',caricacalcio:'caricacalcio',stordito:'stordito',stordita:'stordito',stordito2:'stordito2',sconfitta:'sconfitta',aterra:'aterra',vittoria2:'vittoria2',tifo:'tifo',provocazione:'provocazione',rovescio:'rovescio',pugno2:'pugno2',calcio2:'calcio2',colpitobasso:'colpitobasso',rialzo2:'rialzo2',caricamentoLancio:'caricalancio',lancio2:'lancio2',caricamentoSpeciale:'caricaspeciale',speciale:'special1',special2:'special2',sfondamento:'special1',super1:'caricasuper',super2:'super1',super3:'super2',trasformazione:'trasformazione'};
 const anchors={base:{pugno:.35,rovescio:.35,calcio:.37,pugnobasso:.37,sgambetto:.28,presa:.38,lancio:.35,lancio2:.38,speciale:.37,sfondamento:.37,caricamentoLancio:.48,attaccoaereo:.43,super2:.48,blasfemia:.48,blasfemia2:.36},evo:{pugno:.34,rovescio:.34,calcio:.34,pugnobasso:.35,sgambetto:.28,presa:.35,attaccoaereo:.38,lancio:.34,speciale:.34,sfondamento:.34,caricamentoLancio:.43,super2:.38}};
 function pack(e){const tag=e?'evo':'base',out={},ax={};for(const [pose,file] of Object.entries(e?evoMap:baseMap)){out[pose]=dir+tag+'/'+file+'.png';ax[pose]=anchors[tag][pose]??.5;}out.ritratto=dir+tag+'-portrait.png';ax.ritratto=.5;out.__ax=ax;return out;}
 function evolve(d,f){Object.assign(d,evolvedMoves,{superRage:false,temper:false,hot:false,size:baseSize,lvCol:'#ffc833',accent:'#ffc833'}); resetRage(f);}
@@ -20,32 +20,34 @@ function resetRage(f){if(f){f.matHits=0;f.matRage=false;f.matLastHit=-999;}}
 function received(f,frame,P,SFX){if(evo(f)||f.hp<=0)return;const now=Number.isFinite(frame)?frame:f.t||0;if(now-(f.matLastHit??-999)>180&&!f.matRage)f.matHits=0;f.matLastHit=now;f.matHits=(f.matHits||0)+1;
   if(f.matHits>=5&&!f.matRage){f.matRage=true;if(P)cue(P,f,'quote-ccitua',Math.max(150,Math.min(810,f.x)),f.y-226,48,237,108);if(SFX?.rage)SFX.rage();SFX?.matVoice?.("'CCI TUA!");}}
 const active=a=>a.f>a.m.s&&a.f<=a.m.s+a.m.a;
-function renderScale(f){return evo(f)?.87:.74;}
+// The trophy room uses baseSize directly; the world renderer also compensates hair/trim.
+function renderScale(f){return (.99/baseSize)*(evo(f)?1.09:.925);}
 function tune(f,type,m){const e=evo(f);const timings={punch:[5,4,9,7,90],cpunch:[5,4,10,6,85],kick:[7,4,12,9,105],sweep:[7,5,14,8,105],air:[6,5,12,9,105],rise:[6,7,13,10,101],throw:[7,3,20,11,82],ranged:[11,1,18,8,0],sbuff:[11,12,23,11,113],sup:e?[30,1,35,29,0]:[18,44,16,24,0]};
 const p=timings[type];if(!p)return;const [s,a,r,dmg,reach]=p;Object.assign(m,{s,a,r,dmg,reach});
 if(type==='sbuff')Object.assign(m,{hy:-101,hh:133,kb:8,stun:25,heavy:1,knock:0});
 if(type==='rise')Object.assign(m,{hy:-126,hh:139,kb:8,stun:26,heavy:1});}
-function pose(f,sp){const a=f.atk;if(!a)return null;if(a.type==='sup'){if(a.f<=a.m.s)return sp.super1;if(evo(f))return a.f<a.m.s+13?sp.super2:sp.guardia2;return ((a.f/5|0)%2?sp.blasfemia2:sp.blasfemia)||sp.super2;}
+function pose(f,sp){const a=f.atk;if(!a)return null;if(a.type==='sup'){if(a.f<=a.m.s)return sp.super1;if(evo(f))return a.f<a.m.s+6?sp.super2:a.f<a.m.s+16?sp.super3:sp.guardia2;return ((a.f/5|0)%2?sp.blasfemia2:sp.blasfemia)||sp.super2;}
 if(a.type==='ranged')return a.f<=a.m.s?sp.caricamentoLancio:(a.f%10<5?sp.lancio:sp.lancio2||sp.lancio);
 if(a.type==='sbuff')return a.f<=a.m.s?sp.caricamentoSpeciale:a.f<=a.m.s+a.m.a?((a.f-a.m.s)%10<5?sp.speciale:sp.special2||sp.arringa2||sp.speciale):sp.guardia2;
 if(a.f<=a.m.s)return a.type==='punch'?sp.caricapugno:a.type==='kick'?sp.caricacalcio:a.type==='cpunch'||a.type==='sweep'?sp.accovacciato:sp.guardia2;
 return ({punch:a.f>a.m.s+2?sp.pugno2||sp.pugno:sp.pugno,cpunch:sp.pugnobasso,kick:a.f>a.m.s+2?sp.calcio2||sp.calcio:sp.calcio,sweep:sp.sgambetto,air:sp.attaccoaereo,rise:sp.montante,throw:sp.presa})[a.type]||sp.guardia;}
 function motion(f,a,o,P,G,SFX){if(a.type==='sup'){f.vx=0;const e=evo(f);if(a.f===2){cue(P,f,e?'quote-palle':'quote-coddisse',Math.max(155,Math.min(805,f.x)),f.y-252,54,300,120);SFX?.matVoice?.(e?'CIUCCIAME LE PALLE!':'CODDISSE!');}
-if(!e&&a.f>a.m.s&&a.f<=a.m.s+a.m.a&&(a.f-a.m.s)%7===1&&a.n<6){cuss(f,P,a.n++);SFX?.bla?.();G.shake=Math.max(G.shake||0,5);if(a.n===1){SFX?.rage?.();SFX?.matVoice?.('CIUCCIAME LO SCROTO!');cue(P,f,'quote-scroto',Math.max(155,Math.min(805,f.x+f.facing*85)),f.y-186,31,255,109);}}return true;}
+if(!e&&a.f>a.m.s&&a.f<=a.m.s+a.m.a&&(a.f-a.m.s)%7===1&&a.n<6){cuss(f,P,a.n++);SFX?.bla?.();G.shake=Math.max(G.shake||0,5);if(a.n===1){SFX?.rage?.();cue(P,f,'quote-scroto',Math.max(155,Math.min(805,f.x+f.facing*85)),f.y-186,31,255,109);}}return true;}
 if(a.type==='sbuff'){f.vx=active(a)?(evo(f)?8.4:5.5)*f.facing:0;return true;}return false;}
 function superMove(f,o,P,G,SFX){if(!evo(f))return; if(P.some(p=>p.mat&&p.kind==='sphere'&&p.o===f))return;
   P.push({mat:true,kind:'sphere',o:f,x:f.x+f.facing*72,y:f.y-107,vx:f.facing*10.8,dir:f.facing,life:100,age:0,dmg:29});G.shake=Math.max(G.shake||0,15);G.excite=1;SFX?.heavy?.();}
 function ranged(f,P,SFX){if(P.some(p=>p.mat&&p.o===f&&['book','energy'].includes(p.kind)))return;
 const e=evo(f);P.push({mat:true,kind:e?'energy':'book',o:f,x:f.x+f.facing*53,y:f.y-113,vx:f.facing*(e?11.2:9.6),dir:f.facing,age:0,life:100,dmg:e?9:8});
 SFX?.proj?.();}
-function cue(P,f,art,x,y,life,w,h){P.push({mat:true,kind:'cue',o:f,art,x,y,life,maxLife:life,age:0,w,h,dir:1,noHit:true});}
+function cue(P,f,art,x,y,life,w,h){if(art.startsWith('quote-'))for(let i=P.length-1;i>=0;i--){if(P[i].mat&&P[i].o===f&&P[i].kind==='cue'&&P[i].art?.startsWith('quote-'))P.splice(i,1);}P.push({mat:true,kind:'cue',o:f,art,x,y,life,maxLife:life,age:0,w,h,dir:1,noHit:true});}
 function cuss(f,P,i){P.push({mat:true,kind:'cuss',o:f,x:f.x+f.facing*64,y:f.y-135+[0,-22,15,-9,10,-4][i],vx:f.facing*(i===5?9:8),dir:f.facing,age:0,life:80,dmg:i===5?6.5:3.3,big:i===5});}
-function impact(P,f,x,y,giant=false){const e=evo(f);cue(P,f,e?'evo_impatto':'impatto',x,y,giant?22:14,giant?208:89,giant?200:89);}
+function impact(P,f,x,y,giant=false,blocked=false){const e=evo(f);cue(P,f,blocked?(e?'evo_parata':'parata'):(e?'evo_impatto':'impatto'),x,y,giant?22:14,giant?208:89,giant?200:89);}
+function landing(P,f){cue(P,f,evo(f)?'evo_atterraggio':'atterraggio',f.x,f.y-14,17,110,66);}
 function melee(f,o,{hit,hurt,ov,P,blocking}){const a=f.atk;if(!a)return false;if(['ranged','sup'].includes(a.type)||a.hit||!active(a)||['ko','down'].includes(o.state))return true;
 const m=a.m;if(a.type==='throw'){if(Math.abs(o.x-f.x)>m.reach+12||!o.onGround||o.state==='hit')return true;a.hit=true;hit(f,o,m.dmg,8,30,{low:true,air:true,heavy:true,launch:true,drawnImpact:true,dirx:f.facing,y:o.y-100});impact(P,f,o.x,o.y-100);return true;}
 const box={x0:f.facing>0?f.x-5:f.x-m.reach,x1:f.facing>0?f.x+m.reach:f.x+5,y0:f.y+(m.hy??-100)-(m.hh??115)/2,y1:f.y+(m.hy??-100)+(m.hh??115)/2};if(!ov(box,hurt(o)))return true;
 a.hit=true;const opts={low:!!m.low,air:a.type==='air',heavy:!!m.heavy||a.chain===3,knock:!!m.knock||(a.type==='air'&&!o.onGround),launch:a.chain===3,drawnImpact:true,dirx:f.facing,y:f.y+(m.hy??-100)};
-const guarded=blocking(o,opts);hit(f,o,m.dmg,m.kb||5,m.stun||18,opts);a.landed=!guarded&&o.state==='hit';impact(P,f,o.x,opts.y);return true;}
+const guarded=blocking(o,opts);hit(f,o,m.dmg,m.kb||5,m.stun||18,opts);a.landed=!guarded&&o.state==='hit';impact(P,f,o.x,opts.y,false,guarded);return true;}
 function radius(p){return p.kind==='sphere'?Math.min(91,44+p.age*3.25):p.kind==='cuss'?(p.big?33:22):p.kind==='energy'?27:24;}
 function stepProjectile(p,o,{hit,hurt,ov,underground,W,P,G,blocking}){if(!p.mat)return false;p.age++;if(--p.life<=0){p.dead=true;return true;}if(p.kind==='cue')return true;
 const last=p.x;p.x+=p.vx;const r=radius(p);if(p.x<-(r+80)||p.x>W+r+80){p.dead=true;return true;}
@@ -54,8 +56,8 @@ const box={x0:Math.min(last,p.x)-r,x1:Math.max(last,p.x)+r,y0:p.y-r*.87,y1:p.y+r
 if(!ov(box,hurt(o)))return true;
 const big=p.kind==='sphere',cuss=p.kind==='cuss';
 const opts={proj:true,sup:big||cuss,breath:cuss,heavy:big||p.big,knock:big,launch:big||p.big,drawnImpact:true,dirx:p.dir,y:p.y};
-hit(p.o,o,p.dmg,big?11:p.big?8:4,big?40:p.big?31:20,opts);impact(P,p.o,o.x,p.y,big);p.dead=true;G.shake=Math.max(G.shake||0,big?15:4);return true;}
-const art={};if(root.Image)for(const name of ['libro1','libro2','libro3','impatto','onda','capelli_fuoco','fogli','urlo_onda','evo_sfera','evo_scia','evo_aura','evo_impatto','quote-scroto','quote-ccitua','quote-coddisse','quote-palle','story-1','story-2','story-3']){const im=new root.Image();im.src=dir+(/^(quote-|story-)/.test(name)?'':'fx/')+name+'.png';art[name]=im;}
+const guarded=blocking?.(o,opts);hit(p.o,o,p.dmg,big?11:p.big?8:4,big?40:p.big?31:20,opts);impact(P,p.o,o.x,p.y,big,guarded);p.dead=true;G.shake=Math.max(G.shake||0,big?15:4);return true;}
+const art={};if(root.Image)for(const name of ['libro1','libro2','libro3','impatto','onda','capelli_fuoco','fogli','urlo_onda','evo_sfera','evo_scia','evo_aura','evo_impatto','atterraggio','parata','stordimento','ombra','evo_atterraggio','evo_parata','evo_stordimento','evo_burst','quote-scroto','quote-ccitua','quote-coddisse','quote-palle','story-1','story-2','story-3']){const im=new root.Image();im.src=dir+(/^(quote-|story-)/.test(name)?'':'fx/')+name+'.png';art[name]=im;}
 function image(g,name,x,y,w,h,dir=1,opacity=1){const im=art[name];if(!im?.complete||!im.naturalWidth||opacity<=0)return;const k=Math.min(w/im.naturalWidth,h/im.naturalHeight);w=k*im.naturalWidth;h=k*im.naturalHeight;g.save();g.imageSmoothingEnabled=false;g.globalAlpha*=Math.min(1,opacity);g.translate(x,y);g.scale(dir,1);g.drawImage(im,-w/2,-h/2,w,h);g.restore();}
 function drawProjectile(g,p){if(!p.mat)return false;if(p.kind==='cue'){image(g,p.art,p.x,p.y,p.w,p.h,p.dir,Math.min(1,p.life/8));return true;} const r=radius(p);
 if(p.kind==='sphere'){image(g,'evo_scia',p.x-p.dir*r*.7,p.y,r*2.7,r*2.1,p.dir,.86);image(g,'evo_sfera',p.x,p.y,r*2.4,r*2.25,p.dir);}
@@ -65,11 +67,50 @@ else image(g,'libro'+(1+((p.age/4|0)%3)),p.x,p.y,59,59,p.dir);return true;}
 function drawHair(g,f,im,x0,y0,S){if(!f.matRage||evo(f)||['ko','down','win'].includes(f.state)||/(?:rabbia|ko|aterra)\.png/.test(im.src||''))return;
 const beat=(Math.floor((f.t||0)/5)%4),x=x0+im.width*S*.47,y=y0+S*4,w=(35+beat)*S,h=(35+beat)*S;g.save();g.filter='none';image(g,'capelli_fuoco',x,y-h*.20,w,h,1,1);g.restore();}
 function drawAssist(g,f,x,y,sc,frame){const alive=!['ko','down'].includes(f.state),e=evo(f),a=f.atk;
-if(e&&alive){const since=frame-(f._evoT??-999),pulse=.95+.05*Math.sin((frame||0)*.19),big=since>=0&&since<48;const size=big?1.35-.35*Math.max(0,since)/48:1;image(g,'evo_aura',x,y-87*sc,210*sc*pulse*size,218*sc*size,1,big?.87:.60);}
+if(e&&alive){const since=frame-(f._evoT??-999),pulse=.95+.05*Math.sin((frame||0)*.19),big=since>=0&&since<48;const size=big?1.35-.35*Math.max(0,since)/48:1;image(g,'evo_aura',x,y-104*sc,260*sc*pulse*size,266*sc*size,1,big?.87:.60);if(big&&since<20)image(g,'evo_burst',x,y-100*sc,190*sc,220*sc,1,.65*(1-since/20));}
+if(f.dizzy&&f.stun>0)image(g,e?'evo_stordimento':'stordimento',x,y-(e?220:190)*sc,94*sc,58*sc,1,.9);
 if(!a)return;
 if(a.type==='sup'&&e&&a.f<=a.m.s){const q=Math.min(1,a.f/a.m.s);image(g,'evo_sfera',x+f.facing*73*sc,y-114*sc,(28+102*q)*sc,(28+102*q)*sc,f.facing,.95);}
 if(a.type==='sbuff'&&active(a))image(g,e?'evo_scia':'onda',x+f.facing*50*sc,y-100*sc,140*sc,112*sc,f.facing,.75);
 if(a.type==='rise'&&a.f>=a.m.s&&a.f<=a.m.s+a.m.a+5)image(g,e?'evo_impatto':'fogli',x+f.facing*35*sc,y-120*sc,110*sc,137*sc,f.facing,.7);}
+function bodyPose(f,sp,meta={}){
+ const st=f.state,a=f.atk,e=evo(f),t=f.t||0,loser=!!meta.loser;
+ if(st==='ko')return f.onGround&&(f.koT||0)>6?(sp.aterra||sp.ko):sp.colpito;
+ if(st==='down')return f.downT<12?(f.downT<6?sp.rialzo2||sp.rialzo:sp.rialzo):(sp.aterra||sp.ko);
+ if(st==='hit')return f.dizzy||f.stun>24?((t/8|0)%2?sp.stordito2||sp.stordito:sp.stordito):(f.low?sp.colpitobasso||sp.colpito:sp.colpito);
+ if(meta.phase==='intro'&&meta.phaseT<84)return sp.entrata;
+ if(a)return pose(f,sp);
+ if(st==='win')return (t/20|0)%3===1?sp.vittoria2||sp.vittoria:sp.vittoria;
+ if(loser)return sp.sconfitta;
+ if(e&&st==='idle'&&f._evoT!=null&&meta.frame-f._evoT>=0&&meta.frame-f._evoT<26)return sp.trasformazione;
+ if(st==='cblock'||f.guard&&st==='crouch')return sp.paratabassa;
+ if(st==='block'||f.guard)return sp.parata;
+ if(st==='crouch')return sp.accovacciato;
+ if(st==='jump'||(!f.onGround&&f.onGround!=null))return sp.salto;
+ if(st==='walk'||st==='walkb')return (t/9|0)%2?sp.camminata2:sp.camminata1;
+ if(f.tifoT>0)return sp.tifo;
+ if(!e&&f.matRage&&st==='idle')return sp.rabbia;
+ return (t/30|0)%2?sp.guardia2:sp.guardia;
+}
+function drawBody(g,f,ox,oy,sc,sp,meta={}){
+ if(!sp?.guardia?.complete||!sp.guardia.width)return false;
+ const e=evo(f),tag=dir+(e?'evo/':'base/'),guard=sp.guardia;
+ // A stale or foreign pack must never show the professor in the evolved form.
+ const source=im=>typeof im?.src==='string'&&im.src.includes(tag);
+ if(!source(guard))return false;
+ let im=bodyPose(f,sp,meta);
+ if(!source(im)||!im.complete||!im.width)im=guard;
+ if(!source(im)||!im.complete||!im.width)return false;
+ const S=196/guard.height*sc*(f.def.size||baseSize)*renderScale(f);
+ const x0=-im.width*S*(im.ax??.5),y0=-im.height*S;
+ g.save();g.translate(ox,oy);g.scale(f.facing||1,1);g.imageSmoothingEnabled=false;
+ drawHair(g,f,im,x0,y0,S);
+ g.drawImage(im,x0,y0,im.width*S,im.height*S);
+ g.restore();return true;
+}
+function drawShadow(g,f,x,y,scale=1,opacity=.56){image(g,'ombra',x,y,89*scale,16*scale,1,opacity);}
+function quote(g,f,x,y,sc,frame){const q=f.matSpeech;if(q&&frame<=q.until)image(g,q.art,x,y-238*sc,245*sc,115*sc,1,Math.min(1,(q.until-frame)/10));}
+function dialogue(f,text,frame){const u=String(text||'').toUpperCase().replace(/[^A-Z ]+/g,'').trim();const art=({'CIUCCIAME LO SCROTO':'quote-scroto','CCI TUA':'quote-ccitua','CODDISSE':'quote-coddisse','CIUCCIAME LE PALLE':'quote-palle'})[u];if(art)f.matSpeech={art,until:frame+72};}
 function drawStory(g,n,x,y,w,h,opacity=1){image(g,'story-'+(n+1),x,y,w,h,1,opacity);}
-root.ErMatricola={key,form,arena,baseSize,stats,moves,story,preset,is,evo,pack,evolve,resetRage,received,renderScale,tune,pose,motion,superMove,ranged,cue,melee,stepProjectile,drawProjectile,drawHair,drawAssist,drawStory};
+root.ErMatricola={key,form,arena,baseSize,stats,moves,story,preset,is,evo,pack,evolve,resetRage,received,renderScale,tune,pose,motion,superMove,ranged,cue,melee,stepProjectile,drawProjectile,drawHair,drawAssist,drawBody,bodyPose,drawShadow,impact,landing,dialogue,quote,drawStory};
 })(typeof window==='undefined'?globalThis:window);

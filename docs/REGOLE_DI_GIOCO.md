@@ -42,7 +42,7 @@ Raccolta del 10.12.2026. Sono le decisioni prese con Vera dal 14.11 al 30.11.202
 - Nella barra in alto nome e immagine non cambiano mai quando un lottatore evolve.
 - Boss e miniboss perdono l'aura quando regrediscono.
 
-- ER MATRICOLA (19.12.2026): statura e fisico anatomico come Gianconi; professore in abito scuro nella forma base, capelli infuocati dopo colpi consecutivi; super verbale con mezzobusto sulla nuvola dal lato opposto (meccanica Marouges). Forma dorata originale, capelli e barba biondi, armatura bianca e blu senza dorature, sguardo truce, guardia eretta a braccia incrociate e aura gialla. Super evoluta: grande sfera energetica giallo-azzurra. Due sole forme, secondo le regole comuni.
+- ER MATRICOLA (19.12.2026, rettifica): statura anatomica appena inferiore a Max in entrambe le forme (capelli esclusi); la frase «CIUCCIAME LO SCROTO» compare soltanto come lettering illustrato e non viene mai pronunciata. Nessun fotogramma della forma base è riutilizzato quando l'evoluzione è attiva; effetti e scritte di mossa esclusivamente asset raster illustrati; professore in abito scuro nella forma base, capelli infuocati dopo colpi consecutivi; super verbale con mezzobusto sulla nuvola dal lato opposto (meccanica Marouges). Forma dorata originale, capelli e barba biondi, armatura bianca e blu senza dorature, sguardo truce, guardia eretta a braccia incrociate e aura gialla. Super evoluta: grande sfera energetica giallo-azzurra. Due sole forme, secondo le regole comuni.
 
 ## 5. Scelta dei lottatori
 
