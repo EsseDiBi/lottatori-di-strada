@@ -1348,3 +1348,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | KO/reset | Suite motore PASS e due KO scriptati; reset UI non provato | Non ripetuto |
 
 - Decisione: mantenere candidato KO separato e 3D non promosso, nessun intervento su camera o regole. Prossimo: gate su PC autorizzato con checkout pulito e strumenti già disponibili, poi candidato KO e confronto giocato. Nessun subagente, nessuna scrittura Paper pubblico/diario (nessuna prova giocata), nessun merge, modifica runtime, main/Android, pubblicazione, installazione, spesa o nuova automazione. Solo append registro 3D.
+
+
+## Avvio Doc — P3D-BASE accettazione (20 dicembre 2026, pomeriggio)
+- EVT-20261220-DOC-P3D-ACCEPT-PM-START | 20.12.2026 16:00 Europe/Rome | Doc, autocontrollo | base 3D 7e4d322b843fdf3418e4f7a4f986925335b3bdb2; 2D b66c8a10f7584898d5d543261b73ce02733f1dde; candidato KO 50da1de165d77dad706cdce92fca183ccaf67682. Letti AGENTS, README, HANDOFF 2D e 3D e checkpoint AM; Paper rev 243 con due link pubblici: non scritto. Unico pacchetto accettazione, verifiche native fattibili e preflight browser, solo append su ramo 3D. Nessun aggiornamento 2D o integrazione.
