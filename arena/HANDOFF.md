@@ -1410,3 +1410,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | KO/reset | Reset fixture PASS, KO reale non ripetuto | Reset fixture PASS, KO reale non provato |
 
 - Decisione: candidato KO separato, 3D non promosso, nessuna patch parallela per flick (candidato già esistente), nessuna nuova meccanica o intervento camera. Prossimo: gate su PC autorizzato con checkout pulito e strumenti già disponibili, poi candidato KO e confronto giocato. Nessun subagente, nessuna scrittura Paper pubblico/diario (nessuna prova giocata), nessun merge, modifica 2D/main/Android, pubblicazione, installazione, spesa o nuova automazione. Solo append registro 3D.
+
+
+## Avvio Doc — P3D-BASE accettazione (22 dicembre 2026, mattina)
+- EVT-20261222-DOC-P3D-ACCEPT-AM-START | 22.12.2026 Europe/Rome | Doc, autocontrollo | base 3D bbc5ddfb778dc8fa1e3e17c363bda82f65aff10b; 2D b66c8a10f7584898d5d543261b73ce02733f1dde; candidato KO 50da1de165d77dad706cdce92fca183ccaf67682. Letti AGENTS, README, HANDOFF e checkpoint precedente, 17/17 righe Vera chiuse; passaggio Paper rev 243. Unico pacchetto di accettazione: gate 2D e prove native fattibili, nessuna integrazione né modifica runtime; solo registro sul ramo 3D.
