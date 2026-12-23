@@ -1454,3 +1454,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | KO/reset | PASS motore e handler con mock, UI non provata | PASS motore scriptato, UI non provata |
 
 - Decisione: copertura logica più ampia, non equiparata a gate nativo integrale; mantenere candidato separato, non aggiungere personaggi/meccaniche o modificare camera. Priorità concreta: checkout e gate su ambiente autorizzato già predisposto, poi confronto giocato e telefono fisico separato. Autocontrollo, nessun subagente. Nessuna scrittura Paper pubblico/diario (nessuna prova giocata); nessuna modifica ramo 2D/main/Android o runtime, merge, pubblicazione, installazione, spesa o nuova automazione. Solo append registro 3D.
+
+
+## Avvio Doc — P3D-BASE accettazione (23 dicembre 2026, mattino)
+- EVT-20261223-DOC-P3D-ACCEPT-AM-START | 23.12.2026 08:09 Europe/Rome | Doc, autocontrollo | base 3D 7009a42d525111ef5345c222f15348c356f63d9d; 2D b66c8a10f7584898d5d543261b73ce02733f1dde; candidato KO 50da1de165d77dad706cdce92fca183ccaf67682. Letti AGENTS, README, HANDOFF, checkpoint precedente e passaggio Vera Paper rev 243; 17/17 righe Vera chiuse; Paper con link pubblici view/edit, nessuna scrittura. Unico pacchetto accettazione: gate fattibile, verifiche native mirate e confronto ove ambiente autorizzato; solo registro ramo 3D, nessun runtime o integrazione.
