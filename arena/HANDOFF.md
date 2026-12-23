@@ -1475,3 +1475,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | KO/reset | PASS motore/handler con fixture, UI non provata | PASS scene nativa scriptata, UI non provata |
 
 - Decisione: copertura nativa aumentata rispetto al ciclo precedente; nessun collaudo integrale dichiarato. Candidato KO separato, 3D non promosso, nessuna modifica a runtime, ramo 2D, main, Android, nessun merge/pubblicazione, spesa o nuovo ciclo. Nessun subagente. Nessuna scrittura Paper pubblico o diario. Prossimo: gate completo su PC autorizzato e confronto reale, prova telefono separata. Solo append registro sul ramo 3D.
+
+
+## Avvio Doc — P3D-BASE accettazione (23 dicembre 2026, pomeriggio)
+- EVT-20261223-DOC-P3D-ACCEPT-PM-START | 23.12.2026, ciclo pomeridiano Europe/Rome | Doc, autocontrollo | base 3D 9105e14a7ed0f972be78a8aca4000ebc17ff9b75; 2D b66c8a10f7584898d5d543261b73ce02733f1dde; candidato KO 50da1de165d77dad706cdce92fca183ccaf67682. Riletti AGENTS/README 2D, HANDOFF di entrambi i rami, checkpoint del mattino e passaggio Vera Paper rev 243, 17/17 righe Vera chiuse; Paper con link pubblici view/edit, nessuna scrittura. Unico pacchetto P3D-BASE: collaudo nativo delle suite mancanti ove trasferibili, preflight browser e verifica diff; solo append registro ramo 3D, nessun runtime, integrazione o pubblicazione.
