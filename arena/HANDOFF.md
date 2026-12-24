@@ -1518,3 +1518,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | KO/reset | PASS Grillotalpa/fixture con adattatore, UI non provata | Non ripetuto in questo ciclo |
 
 - Decisione: candidato KO separato, 3D non promosso, nessun collaudo integrale dichiarato. Nessuna modifica runtime, ramo 2D, main, Android, integrazione, pubblicazione, installazione, spesa, nuovo ciclo. Nessun subagente. Nessuna scrittura Paper o diario. Prossimo: gate integrale su PC autorizzato e unico confronto reale, telefono fisico distinto; non aggiungere meccaniche prima dell'accettazione. Solo append registro sul ramo 3D.
+
+
+## Avvio Doc — P3D-BASE accettazione (24 dicembre 2026, pomeriggio)
+- EVT-20261224-DOC-P3D-ACCEPT-PM-START | 24.12.2026 Europe/Rome | Doc, autocontrollo | base 3D 5ca5dbcc63a79f36955004711b74804efd5b200d; 2D b66c8a10f7584898d5d543261b73ce02733f1dde; candidato KO 50da1de165d77dad706cdce92fca183ccaf67682. Riletti AGENTS/README 2D, HANDOFF di entrambi i rami, checkpoint AM, 17/17 righe Vera chiuse; Paper rev 243, passaggio letto, link pubblici view/edit confermati, nessuna scrittura. Unico pacchetto P3D-BASE: collaudo nativo ove trasferibile, verifica gate e diff; solo append registro 3D, nessuna modifica runtime o integrazione.
