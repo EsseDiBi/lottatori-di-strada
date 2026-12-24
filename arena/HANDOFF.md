@@ -1496,3 +1496,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | KO/reset | Non ripetuto nel PM (prove AM su fixture) | Non ripetuto nel PM (scene AM scriptata) |
  
 - Decisione: due ulteriori suite 2D native oggi, nessun gate integrale. Candidato KO separato, 3D non promosso, niente runtime, ramo 2D, main, Android, merge, pubblicazione, installazione, spesa o secondo ciclo. Nessun subagente. Nessuna scrittura Paper pubblico o diario. Prossimo: gate completo su PC autorizzato e unico confronto reale, prova telefono distinta; non aggiungere meccaniche prima dell'accettazione. Solo append registro sul ramo 3D.
+
+
+## Avvio Doc — P3D-BASE accettazione (24 dicembre 2026, mattino)
+- EVT-20261224-DOC-P3D-ACCEPT-AM-START | 24.12.2026 Europe/Rome | Doc, autocontrollo | base 3D 875bc49870ceb49345d2d1a45d116ba8eb8e5b9f; 2D b66c8a10f7584898d5d543261b73ce02733f1dde; candidato KO 50da1de165d77dad706cdce92fca183ccaf67682. Letti AGENTS, README, HANDOFF e checkpoint precedente, 17/17 righe Vera chiuse; Paper rev 243 passaggio letto, nessuna scrittura secondo addendum. Unico pacchetto P3D-BASE: collaudo regressioni e preflight, solo append sul ramo 3D, nessuna integrazione.
