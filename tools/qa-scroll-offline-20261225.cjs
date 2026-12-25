@@ -38,6 +38,6 @@ const ready={type:'LDS_OFFLINE_STATUS',ready:true};
  await test('duplicate triggers do not spam pending probe',async()=>{let h=offlineHarness();await h.start();h.listeners.online?.();h.docListeners.visibilitychange?.();assert.equal(h.a.posts.length,1)});
  await test('fresh reconnect after exhaustion',async()=>{let h=offlineHarness();await h.start();h.tick(18000);h.listeners.online?.();assert.equal(h.a.posts.length,4);h.reply(h.a,3,ready);assert.equal(h.label.textContent,'Pronto offline')});
  await test('waiting update message remains priority',async()=>{let h=offlineHarness();await h.start();h.reg.waiting={};h.reply(h.a,0,ready);assert.match(h.label.textContent,/Aggiornamento pronto/)});
- await test('explicit reload requires current verified controller',async()=>{let h=offlineHarness();await h.start();h.reply(h.a,0,ready);h.change(h.b);h.scope.navigator.onLine=false;await h.update.click();assert.equal(h.scope.reloads,0);h.reply(h.b,0,ready);await h.update.click();assert.equal(h.scope.reloads,1)});
+ await test('explicit reload requires current verified controller',async()=>{let h=offlineHarness();await h.start();h.reply(h.a,0,ready);h.change(h.b);await h.update.click();assert.equal(h.scope.reloads,0);assert.equal(h.update.dataset.state,'checking');h.reply(h.b,0,ready);assert.equal(h.update.dataset.state,'ready');await h.update.click();assert.equal(h.scope.reloads,1)});
  console.log(JSON.stringify({pass,fail,mode:'Native Node VM, exact production snippets, simulated DOM/serviceWorker/timers'}));if(fail)process.exitCode=1;
 })()

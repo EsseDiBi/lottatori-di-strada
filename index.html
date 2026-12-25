@@ -7150,7 +7150,12 @@ if('serviceWorker' in navigator&&window.isSecureContext&&/^https?:$/.test(locati
     update.hidden=false;
     update.addEventListener('click',async()=>{
       if(update.disabled||!window.ldsTitleCanUpdate?.()) return;
-      if(needsReload&&verifiedController===workers.controller){ location.reload(); return; }
+      if(needsReload){
+        if(workers.controller&&verifiedController===workers.controller){ location.reload(); return; }
+        showReady(true);
+        setState('checking','Verifica della nuova versione in corso. Riprova quando è confermata.');
+        return;
+      }
       if(navigator.onLine===false){
         setState('offline','Connessione assente. Puoi usare la copia già disponibile.');
         return;
@@ -7229,7 +7234,11 @@ if('serviceWorker' in navigator&&window.isSecureContext&&/^https?:$/.test(locati
         if(probe!==current) return;
         clearTimeout(current.timer); channel.port1.close(); probe=null;
         if(worker!==workers.controller){ showReady(); return; }
-        if(ready){ verifiedController=worker; offlineLabel('Pronto offline'); return; }
+        if(ready){
+          verifiedController=worker; offlineLabel('Pronto offline');
+          if(needsReload&&!update.disabled) setState('ready','Aggiornamento pronto. Premi Aggiorna per ricaricare.');
+          return;
+        }
         verifiedController=undefined;
         offlineLabel('Disponibilità offline non confermata. Riprova con la connessione attiva.');
         if(attempts<MAX_OFFLINE_ATTEMPTS){
