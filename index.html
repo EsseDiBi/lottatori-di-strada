@@ -3366,7 +3366,13 @@ function paintSpecialButton(status){
 const MAP2={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',KeyK:'p',KeyL:'k',KeyI:'z',KeyO:'s',KeyP:'x',Numpad1:'p',Numpad2:'k',Numpad4:'z',Numpad5:'s',Numpad0:'x'};
 let scr='title', G=null;
 function target(code){ if(MAP1[code]) return [0,MAP1[code]]; if(MAP2[code]) return [G&&G.mode==='cpu'?0:1,MAP2[code]]; return null; }
-addEventListener('keydown',e=>{ if(scr==='title'){ if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&e.code!=='Tab'){ e.preventDefault(); titlePress(); } return; } if(scr!=='fight') return; if(e.code==='Escape'){ togglePause(); return; } const t=target(e.code); if(!t) return; e.preventDefault(); if(!e.repeat) press[t[0]][t[1]]=true; held[t[0]][t[1]]=true; ac(); });
+addEventListener('keydown',e=>{ if(scr==='title'){ if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&e.code!=='Tab'){ e.preventDefault(); titlePress(); } return; } if(scr!=='fight') return; if(e.code==='Escape'){ togglePause(); return; } const t=target(e.code); if(!t){
+  // Non spostare l'arena con i tasti di scorrimento. Conserva scorciatoie e controlli nativi.
+  const el=e.target, editable=el?.isContentEditable||el?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable=false])');
+  const nativeSpace=e.code==='Space'&&el?.closest?.('button,summary');
+  if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.isComposing&&!editable&&!nativeSpace&&['Space','PageDown','PageUp','Home','End'].includes(e.code)) e.preventDefault();
+  return;
+} e.preventDefault(); if(!e.repeat) press[t[0]][t[1]]=true; held[t[0]][t[1]]=true; ac(); });
 addEventListener('keyup',e=>{ const t=target(e.code); if(t) held[t[0]][t[1]]=false; });
 addEventListener('blur',()=>held.forEach(h=>BTN.forEach(b=>h[b]=false)));
 function readInput(i){ const h=held[i],p=press[i]; press[i]={}; return {left:!!h.left,right:!!h.right,up:!!h.up,down:!!h.down,pP:!!p.p,pK:!!p.k,pS:!!p.s,pX:!!p.x,pZ:!!p.z,pE:!!p.evo,pSup:!!p.sup}; }
@@ -7126,7 +7132,8 @@ if('serviceWorker' in navigator&&window.isSecureContext&&/^https?:$/.test(locati
     const update=document.getElementById('ldsUpdate');
     const status=document.getElementById('ldsUpdateStatus');
     const setState=(state,description)=>{ update.dataset.state=state; status.textContent=description; };
-    let workerAsked;
+    let probe=null, retry=null, probeWorker=null, attempts=0, offlineRegistration;
+    const MAX_OFFLINE_ATTEMPTS=3;
     let needsReload=false, seenController=workers.controller, verifiedController;
     let explicitUpdate;
     const installFinished=worker=>new Promise(resolve=>{
@@ -7195,21 +7202,45 @@ if('serviceWorker' in navigator&&window.isSecureContext&&/^https?:$/.test(locati
       }
     });
 
-    const showReady=()=>{
+    const pendingUpdate=()=>!!workers.controller&&!!(offlineRegistration?.waiting||offlineRegistration?.installing?.state==='installed');
+    const offlineLabel=text=>{
+      if(pendingUpdate()) show('Aggiornamento pronto. Chiudi le schede del gioco per applicarlo.');
+      else show(text);
+    };
+    const cancelProbe=()=>{
+      if(retry!==null){ clearTimeout(retry); retry=null; }
+      if(probe){ clearTimeout(probe.timer); probe.channel.port1.close(); probe=null; }
+    };
+    const showReady=(fresh=false)=>{
       const worker=workers.controller;
-      if(!worker||worker===workerAsked) return;
-      workerAsked=worker;
+      if(worker!==probeWorker){
+        cancelProbe(); probeWorker=worker; attempts=0; verifiedController=undefined;
+        offlineLabel(worker?'Verifica disponibilità offline…':'Preparazione offline…');
+      }
+      if(!worker||probe||retry!==null) return;
+      if(fresh){ attempts=0; verifiedController=undefined; offlineLabel('Verifica disponibilità offline…'); }
+      if(verifiedController===worker||attempts>=MAX_OFFLINE_ATTEMPTS) return;
+      attempts++;
       const channel=new MessageChannel();
-      const timeout=setTimeout(()=>channel.port1.close(),5000);
-      channel.port1.onmessage=({data})=>{
-        clearTimeout(timeout);
-        channel.port1.close();
-        if(worker===workers.controller&&data?.type==='LDS_OFFLINE_STATUS'&&data.ready){
-          verifiedController=worker;
-          show('Pronto offline');
+      const current={worker,channel,timer:null};
+      probe=current;
+      const finish=ready=>{
+        // Vecchie risposte, timer ed errori non possono chiudere una verifica nuova.
+        if(probe!==current) return;
+        clearTimeout(current.timer); channel.port1.close(); probe=null;
+        if(worker!==workers.controller){ showReady(); return; }
+        if(ready){ verifiedController=worker; offlineLabel('Pronto offline'); return; }
+        verifiedController=undefined;
+        offlineLabel('Disponibilità offline non confermata. Riprova con la connessione attiva.');
+        if(attempts<MAX_OFFLINE_ATTEMPTS){
+          retry=setTimeout(()=>{ retry=null; showReady(); },1000);
         }
       };
-      worker.postMessage({type:'LDS_GET_OFFLINE_STATUS'},[channel.port2]);
+      current.timer=setTimeout(()=>finish(false),5000);
+      channel.port1.onmessage=({data})=>finish(data?.type==='LDS_OFFLINE_STATUS'&&data.ready===true);
+      channel.port1.onmessageerror=()=>finish(false);
+      try{ worker.postMessage({type:'LDS_GET_OFFLINE_STATUS'},[channel.port2]); }
+      catch(_){ finish(false); }
     };
     try{
       show('Preparazione offline…');
@@ -7219,8 +7250,10 @@ if('serviceWorker' in navigator&&window.isSecureContext&&/^https?:$/.test(locati
         showReady();
         explicitUpdate?.();
       });
+      addEventListener('online',()=>showReady(true));
+      document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') showReady(true); });
       showReady();
-      const reg=await registration;
+      const reg=offlineRegistration=await registration;
       const watch=worker=>{
         if(!worker) return;
         const state=()=>{
