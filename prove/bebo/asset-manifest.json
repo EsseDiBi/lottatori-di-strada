@@ -1,0 +1,932 @@
+{
+  "design": "BEBO / MECHA BEBO",
+  "art_source": "ImageGen original art; no procedural character art",
+  "notes": "Every sprite is fully isolated and uses a common canvas per form, baseline at bottom edge, hip anchor x=0.5. Manual cell boundaries avoid cross-row antenna/fist/limb clipping. Anatomical reference excludes Mecha antenna.",
+  "forms": {
+    "base": {
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "totalGuardHeight": 161,
+      "anatomicalGuardHeight": 161
+    },
+    "evo": {
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "totalGuardHeight": 210,
+      "anatomicalGuardHeight": 198
+    }
+  },
+  "poses": {
+    "base/guardia.png": {
+      "source": "exec-182dfe31-11f3-481e-8356-23804af41b59.png",
+      "sourceCell": "362x350+0+0",
+      "sourceBoundingBox": "181x322+88+20",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        75,
+        59,
+        91,
+        161
+      ]
+    },
+    "base/avanti.png": {
+      "source": "exec-182dfe31-11f3-481e-8356-23804af41b59.png",
+      "sourceCell": "362x350+362+0",
+      "sourceBoundingBox": "213x313+425+29",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        65,
+        63,
+        107,
+        157
+      ]
+    },
+    "base/indietro.png": {
+      "source": "exec-182dfe31-11f3-481e-8356-23804af41b59.png",
+      "sourceCell": "362x350+724+0",
+      "sourceBoundingBox": "141x322+808+20",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        78,
+        59,
+        71,
+        161
+      ]
+    },
+    "base/accucciato.png": {
+      "source": "exec-182dfe31-11f3-481e-8356-23804af41b59.png",
+      "sourceCell": "362x350+1086+0",
+      "sourceBoundingBox": "170x241+1179+101",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        79,
+        99,
+        85,
+        121
+      ]
+    },
+    "base/salto.png": {
+      "source": "exec-182dfe31-11f3-481e-8356-23804af41b59.png",
+      "sourceCell": "362x363+0+350",
+      "sourceBoundingBox": "139x280+116+367",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        88,
+        80,
+        70,
+        140
+      ]
+    },
+    "base/caduta.png": {
+      "source": "exec-182dfe31-11f3-481e-8356-23804af41b59.png",
+      "sourceCell": "362x363+362+350",
+      "sourceBoundingBox": "158x259+463+439",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        79,
+        90,
+        79,
+        130
+      ]
+    },
+    "base/pugno.png": {
+      "source": "exec-182dfe31-11f3-481e-8356-23804af41b59.png",
+      "sourceCell": "362x363+724+350",
+      "sourceBoundingBox": "256x317+774+381",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        67,
+        61,
+        128,
+        159
+      ]
+    },
+    "base/forte.png": {
+      "source": "exec-182dfe31-11f3-481e-8356-23804af41b59.png",
+      "sourceCell": "362x363+1086+350",
+      "sourceBoundingBox": "292x305+1126+393",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        63,
+        67,
+        146,
+        153
+      ]
+    },
+    "base/calcio.png": {
+      "source": "exec-182dfe31-11f3-481e-8356-23804af41b59.png",
+      "sourceCell": "362x373+0+713",
+      "sourceBoundingBox": "230x330+73+738",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        84,
+        55,
+        115,
+        165
+      ]
+    },
+    "base/spazzata.png": {
+      "source": "exec-182dfe31-11f3-481e-8356-23804af41b59.png",
+      "sourceCell": "362x373+362+713",
+      "sourceBoundingBox": "258x264+421+804",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        91,
+        88,
+        129,
+        132
+      ]
+    },
+    "base/parata.png": {
+      "source": "exec-182dfe31-11f3-481e-8356-23804af41b59.png",
+      "sourceCell": "362x373+724+713",
+      "sourceBoundingBox": "210x314+791+754",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        72,
+        63,
+        105,
+        157
+      ]
+    },
+    "base/colpito.png": {
+      "source": "exec-182dfe31-11f3-481e-8356-23804af41b59.png",
+      "sourceCell": "362x373+1086+713",
+      "sourceBoundingBox": "187x316+1169+752",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        64,
+        62,
+        94,
+        158
+      ]
+    },
+    "base/presa.png": {
+      "source": "exec-780be90b-5890-4f99-84b1-2ca0c3c3fb2f.png",
+      "sourceCell": "362x355+0+0",
+      "sourceBoundingBox": "271x313+39+30",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        64,
+        63,
+        136,
+        157
+      ]
+    },
+    "base/dash.png": {
+      "source": "exec-780be90b-5890-4f99-84b1-2ca0c3c3fb2f.png",
+      "sourceCell": "362x355+362+0",
+      "sourceBoundingBox": "270x267+403+73",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        45,
+        86,
+        135,
+        134
+      ]
+    },
+    "base/lancio.png": {
+      "source": "exec-780be90b-5890-4f99-84b1-2ca0c3c3fb2f.png",
+      "sourceCell": "362x355+724+0",
+      "sourceBoundingBox": "263x319+755+26",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        61,
+        60,
+        132,
+        160
+      ]
+    },
+    "base/tastiera.png": {
+      "source": "exec-780be90b-5890-4f99-84b1-2ca0c3c3fb2f.png",
+      "sourceCell": "362x355+1086+0",
+      "sourceBoundingBox": "230x318+1125+27",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        74,
+        61,
+        115,
+        159
+      ]
+    },
+    "base/super.png": {
+      "source": "exec-780be90b-5890-4f99-84b1-2ca0c3c3fb2f.png",
+      "sourceCell": "362x365+0+355",
+      "sourceBoundingBox": "327x329+23+378",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        45,
+        55,
+        164,
+        165
+      ]
+    },
+    "base/carica.png": {
+      "source": "exec-780be90b-5890-4f99-84b1-2ca0c3c3fb2f.png",
+      "sourceCell": "362x365+362+355",
+      "sourceBoundingBox": "221x331+435+377",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        65,
+        54,
+        111,
+        166
+      ]
+    },
+    "base/vittoria.png": {
+      "source": "exec-780be90b-5890-4f99-84b1-2ca0c3c3fb2f.png",
+      "sourceCell": "362x365+724+355",
+      "sourceBoundingBox": "231x342+781+366",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        68,
+        49,
+        116,
+        171
+      ]
+    },
+    "base/vittoria2.png": {
+      "source": "exec-780be90b-5890-4f99-84b1-2ca0c3c3fb2f.png",
+      "sourceCell": "362x365+1086+355",
+      "sourceBoundingBox": "182x330+1165+378",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        74,
+        55,
+        91,
+        165
+      ]
+    },
+    "base/ko.png": {
+      "source": "exec-780be90b-5890-4f99-84b1-2ca0c3c3fb2f.png",
+      "sourceCell": "362x366+0+720",
+      "sourceBoundingBox": "308x98+24+958",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        42,
+        171,
+        154,
+        49
+      ]
+    },
+    "base/rialzo.png": {
+      "source": "exec-780be90b-5890-4f99-84b1-2ca0c3c3fb2f.png",
+      "sourceCell": "362x366+362+720",
+      "sourceBoundingBox": "208x221+432+836",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        69,
+        109,
+        104,
+        111
+      ]
+    },
+    "base/taunt.png": {
+      "source": "exec-780be90b-5890-4f99-84b1-2ca0c3c3fb2f.png",
+      "sourceCell": "362x366+724+720",
+      "sourceBoundingBox": "201x322+792+736",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        79,
+        59,
+        101,
+        161
+      ]
+    },
+    "base/trasformazione.png": {
+      "source": "exec-780be90b-5890-4f99-84b1-2ca0c3c3fb2f.png",
+      "sourceCell": "362x366+1086+720",
+      "sourceBoundingBox": "297x317+1110+737",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        42,
+        61,
+        149,
+        159
+      ]
+    },
+    "evo/guardia.png": {
+      "source": "exec-e47cf061-6695-4787-801e-05a9b52a856b.png",
+      "sourceCell": "362x349+0+0",
+      "sourceBoundingBox": "220x323+84+15",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        73,
+        50,
+        143,
+        210
+      ]
+    },
+    "evo/avanti.png": {
+      "source": "exec-e47cf061-6695-4787-801e-05a9b52a856b.png",
+      "sourceCell": "362x349+362+0",
+      "sourceBoundingBox": "218x322+442+16",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        72,
+        51,
+        142,
+        209
+      ]
+    },
+    "evo/indietro.png": {
+      "source": "exec-e47cf061-6695-4787-801e-05a9b52a856b.png",
+      "sourceCell": "362x349+724+0",
+      "sourceBoundingBox": "186x322+803+16",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        83,
+        51,
+        121,
+        209
+      ]
+    },
+    "evo/accucciato.png": {
+      "source": "exec-e47cf061-6695-4787-801e-05a9b52a856b.png",
+      "sourceCell": "361x349+1086+0",
+      "sourceBoundingBox": "212x259+1156+78",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        70,
+        92,
+        138,
+        168
+      ]
+    },
+    "evo/salto.png": {
+      "source": "exec-e47cf061-6695-4787-801e-05a9b52a856b.png",
+      "sourceCell": "362x367+0+349",
+      "sourceBoundingBox": "178x287+99+363",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        79,
+        73,
+        116,
+        187
+      ]
+    },
+    "evo/caduta.png": {
+      "source": "exec-e47cf061-6695-4787-801e-05a9b52a856b.png",
+      "sourceCell": "362x367+362+349",
+      "sourceBoundingBox": "188x313+451+389",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        75,
+        57,
+        122,
+        203
+      ]
+    },
+    "evo/pugno.png": {
+      "source": "exec-e47cf061-6695-4787-801e-05a9b52a856b.png",
+      "sourceCell": "362x367+724+349",
+      "sourceBoundingBox": "280x323+778+377",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        64,
+        50,
+        182,
+        210
+      ]
+    },
+    "evo/forte.png": {
+      "source": "exec-e47cf061-6695-4787-801e-05a9b52a856b.png",
+      "sourceCell": "361x367+1086+349",
+      "sourceBoundingBox": "307x323+1118+377",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        56,
+        50,
+        200,
+        210
+      ]
+    },
+    "evo/calcio.png": {
+      "source": "exec-e47cf061-6695-4787-801e-05a9b52a856b.png",
+      "sourceCell": "362x371+0+716",
+      "sourceBoundingBox": "277x330+55+730",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        72,
+        45,
+        180,
+        215
+      ]
+    },
+    "evo/spazzata.png": {
+      "source": "exec-e47cf061-6695-4787-801e-05a9b52a856b.png",
+      "sourceCell": "362x371+362+716",
+      "sourceBoundingBox": "303x276+411+784",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        65,
+        81,
+        197,
+        179
+      ]
+    },
+    "evo/parata.png": {
+      "source": "exec-e47cf061-6695-4787-801e-05a9b52a856b.png",
+      "sourceCell": "362x371+724+716",
+      "sourceBoundingBox": "242x321+775+739",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        60,
+        51,
+        157,
+        209
+      ]
+    },
+    "evo/colpito.png": {
+      "source": "exec-e47cf061-6695-4787-801e-05a9b52a856b.png",
+      "sourceCell": "361x371+1086+716",
+      "sourceBoundingBox": "243x310+1140+750",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        60,
+        58,
+        158,
+        202
+      ]
+    },
+    "evo/presa.png": {
+      "source": "exec-c013e31f-8b35-4eba-adc6-43d62e5a9e49.png",
+      "sourceCell": "375x337+0+0",
+      "sourceBoundingBox": "302x304+46+25",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        53,
+        62,
+        196,
+        198
+      ]
+    },
+    "evo/dash.png": {
+      "source": "exec-c013e31f-8b35-4eba-adc6-43d62e5a9e49.png",
+      "sourceCell": "355x337+375+0",
+      "sourceBoundingBox": "286x273+407+56",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        46,
+        83,
+        186,
+        177
+      ]
+    },
+    "evo/lancio.png": {
+      "source": "exec-c013e31f-8b35-4eba-adc6-43d62e5a9e49.png",
+      "sourceCell": "375x337+730+0",
+      "sourceBoundingBox": "305x316+770+13",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        62,
+        55,
+        198,
+        205
+      ]
+    },
+    "evo/tastiera.png": {
+      "source": "exec-c013e31f-8b35-4eba-adc6-43d62e5a9e49.png",
+      "sourceCell": "343x337+1105+0",
+      "sourceBoundingBox": "261x314+1151+15",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        69,
+        56,
+        170,
+        204
+      ]
+    },
+    "evo/super.png": {
+      "source": "exec-c013e31f-8b35-4eba-adc6-43d62e5a9e49.png",
+      "sourceCell": "385x359+0+337",
+      "sourceBoundingBox": "336x316+16+367",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        36,
+        55,
+        218,
+        205
+      ]
+    },
+    "evo/carica.png": {
+      "source": "exec-c013e31f-8b35-4eba-adc6-43d62e5a9e49.png",
+      "sourceCell": "349x359+385+337",
+      "sourceBoundingBox": "265x321+414+362",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        52,
+        51,
+        172,
+        209
+      ]
+    },
+    "evo/vittoria.png": {
+      "source": "exec-c013e31f-8b35-4eba-adc6-43d62e5a9e49.png",
+      "sourceCell": "366x359+734+337",
+      "sourceBoundingBox": "257x334+782+349",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        62,
+        43,
+        167,
+        217
+      ]
+    },
+    "evo/vittoria2.png": {
+      "source": "exec-c013e31f-8b35-4eba-adc6-43d62e5a9e49.png",
+      "sourceCell": "348x359+1100+337",
+      "sourceBoundingBox": "215x321+1166+362",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        74,
+        51,
+        140,
+        209
+      ]
+    },
+    "evo/ko.png": {
+      "source": "exec-c013e31f-8b35-4eba-adc6-43d62e5a9e49.png",
+      "sourceCell": "390x390+0+696",
+      "sourceBoundingBox": "364x125+8+898",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        28,
+        179,
+        237,
+        81
+      ]
+    },
+    "evo/rialzo.png": {
+      "source": "exec-c013e31f-8b35-4eba-adc6-43d62e5a9e49.png",
+      "sourceCell": "343x390+390+696",
+      "sourceBoundingBox": "295x232+410+794",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        48,
+        109,
+        192,
+        151
+      ]
+    },
+    "evo/taunt.png": {
+      "source": "exec-c013e31f-8b35-4eba-adc6-43d62e5a9e49.png",
+      "sourceCell": "367x390+733+696",
+      "sourceBoundingBox": "256x326+785+708",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        69,
+        48,
+        166,
+        212
+      ]
+    },
+    "evo/trasformazione.png": {
+      "source": "exec-c013e31f-8b35-4eba-adc6-43d62e5a9e49.png",
+      "sourceCell": "348x390+1100+696",
+      "sourceBoundingBox": "298x320+1122+711",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        46,
+        52,
+        194,
+        208
+      ]
+    },
+    "base/pugnobasso.png": {
+      "source": "exec-0bf82ee9-1d42-4a0a-a3b4-92b7d4269ccf.png",
+      "sourceCell": "768x500+0+0",
+      "sourceBoundingBox": "400x317+197+174",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        81,
+        100,
+        152,
+        120
+      ]
+    },
+    "base/montante.png": {
+      "source": "exec-0bf82ee9-1d42-4a0a-a3b4-92b7d4269ccf.png",
+      "sourceCell": "768x500+768+0",
+      "sourceBoundingBox": "391x475+852+16",
+      "width": 240,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        41,
+        39,
+        149,
+        181
+      ]
+    },
+    "evo/pugnobasso.png": {
+      "source": "exec-0bf82ee9-1d42-4a0a-a3b4-92b7d4269ccf.png",
+      "sourceCell": "768x524+0+500",
+      "sourceBoundingBox": "461x362+175+629",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        58,
+        90,
+        217,
+        170
+      ]
+    },
+    "evo/montante.png": {
+      "source": "exec-0bf82ee9-1d42-4a0a-a3b4-92b7d4269ccf.png",
+      "sourceCell": "768x524+768+500",
+      "sourceBoundingBox": "441x481+833+510",
+      "width": 280,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 1,
+      "bodyBounds": [
+        19,
+        34,
+        207,
+        226
+      ]
+    }
+  },
+  "warnings": [],
+  "extras": {
+    "base-portrait.png": {
+      "source": "exec-182dfe31-11f3-481e-8356-23804af41b59.png",
+      "width": 128,
+      "height": 128
+    },
+    "evo-portrait.png": {
+      "source": "exec-e47cf061-6695-4787-801e-05a9b52a856b.png",
+      "width": 128,
+      "height": 128
+    },
+    "fx/wave.png": {
+      "source": "exec-6b925b91-4dec-4a2c-92c7-ef2bf11db11a.png",
+      "width": 260,
+      "height": 244
+    },
+    "fx/wave2.png": {
+      "source": "exec-6b925b91-4dec-4a2c-92c7-ef2bf11db11a.png",
+      "width": 260,
+      "height": 169
+    },
+    "fx/code.png": {
+      "source": "exec-6b925b91-4dec-4a2c-92c7-ef2bf11db11a.png",
+      "width": 154,
+      "height": 81
+    },
+    "fx/laser.png": {
+      "source": "exec-6b925b91-4dec-4a2c-92c7-ef2bf11db11a.png",
+      "width": 154,
+      "height": 65
+    },
+    "fx/impact.png": {
+      "source": "exec-38c44065-a9b4-4e0d-8f15-f69c8c8231c7.png",
+      "width": 194,
+      "height": 156
+    },
+    "fx/block.png": {
+      "source": "exec-38c44065-a9b4-4e0d-8f15-f69c8c8231c7.png",
+      "width": 194,
+      "height": 190
+    },
+    "fx/trail.png": {
+      "source": "exec-38c44065-a9b4-4e0d-8f15-f69c8c8231c7.png",
+      "width": 244,
+      "height": 96
+    },
+    "fx/upper.png": {
+      "source": "exec-38c44065-a9b4-4e0d-8f15-f69c8c8231c7.png",
+      "width": 222,
+      "height": 264
+    },
+    "fx/aura.png": {
+      "source": "exec-38c44065-a9b4-4e0d-8f15-f69c8c8231c7.png",
+      "width": 224,
+      "height": 246
+    },
+    "fx/slash.png": {
+      "source": "exec-38c44065-a9b4-4e0d-8f15-f69c8c8231c7.png",
+      "width": 224,
+      "height": 146
+    },
+    "lettering/spritz.png": {
+      "source": "exec-e4f4c59c-e6c4-4c2f-82bd-50b13bf47ff3.png",
+      "width": 310,
+      "height": 214
+    },
+    "lettering/overclock.png": {
+      "source": "exec-e4f4c59c-e6c4-4c2f-82bd-50b13bf47ff3.png",
+      "width": 344,
+      "height": 170
+    },
+    "lettering/turbo.png": {
+      "source": "exec-e4f4c59c-e6c4-4c2f-82bd-50b13bf47ff3.png",
+      "width": 344,
+      "height": 153
+    },
+    "lettering/missili.png": {
+      "source": "exec-e4f4c59c-e6c4-4c2f-82bd-50b13bf47ff3.png",
+      "width": 315,
+      "height": 214
+    },
+    "lettering/bug.png": {
+      "source": "exec-e4f4c59c-e6c4-4c2f-82bd-50b13bf47ff3.png",
+      "width": 344,
+      "height": 194
+    },
+    "lettering/ndemo.png": {
+      "source": "exec-e4f4c59c-e6c4-4c2f-82bd-50b13bf47ff3.png",
+      "width": 329,
+      "height": 214
+    },
+    "lettering/ciapa.png": {
+      "source": "exec-d9d19cc9-56e5-4a37-bb06-25822aa0f4d9.png",
+      "width": 344,
+      "height": 202
+    },
+    "lettering/splash.png": {
+      "source": "exec-d9d19cc9-56e5-4a37-bb06-25822aa0f4d9.png",
+      "width": 344,
+      "height": 143
+    },
+    "lettering/name.png": {
+      "source": "exec-ea10af47-62c1-4879-9e04-1705f9dfa7a2.png",
+      "width": 348,
+      "height": 95
+    }
+  },
+  "counts": {
+    "poseFrames": 52,
+    "portraits": 2,
+    "fx": 10,
+    "lettering": 9,
+    "total": 73
+  },
+  "sourceHashes": {
+    "exec-182dfe31-11f3-481e-8356-23804af41b59.png": "def4672f9e57715180324e2faef0f0a74f3221d6f5515cc786678e19309fab26",
+    "exec-780be90b-5890-4f99-84b1-2ca0c3c3fb2f.png": "9360c185d80fb18b26ab5aec4d642521eb1d30d468060fc7619c820a4bfc100d",
+    "exec-e47cf061-6695-4787-801e-05a9b52a856b.png": "c4fef7d102a01c1a9515da2a98a37ae442adff1b865fdefcb46d44699d5ef8c2",
+    "exec-c013e31f-8b35-4eba-adc6-43d62e5a9e49.png": "fa5fbb7b715aedee056f48b3244dce7ba94281a6b8c71e5aaffa8e0a07e5b5b8",
+    "exec-0bf82ee9-1d42-4a0a-a3b4-92b7d4269ccf.png": "5aa6d8686c4e5ea2f9540670405f38c74f62f751e3db5e0804b221c4e2e4fc96",
+    "exec-6b925b91-4dec-4a2c-92c7-ef2bf11db11a.png": "66b3b87c69ebb120df08e1a607e2fff4812e1d23a2480579b5efba761ccfc1b5",
+    "exec-38c44065-a9b4-4e0d-8f15-f69c8c8231c7.png": "3f2defaf7ece9660839a2cfd5c8c8fe108a1eb24bc596a676fc5f06315b5a75a",
+    "exec-e4f4c59c-e6c4-4c2f-82bd-50b13bf47ff3.png": "2c0b22443daafb3d4b8a2e54986bc5093564660be49713b8284e043d055c09d0",
+    "exec-d9d19cc9-56e5-4a37-bb06-25822aa0f4d9.png": "f953a2b43577d8fc7bb70b2412649efc763a41a9223318eeda6ebd390acbc057",
+    "exec-ea10af47-62c1-4879-9e04-1705f9dfa7a2.png": "0b46df78b4c2e7d0b7f5a94b234e48b62838c435c330abaafae678aebc231c60"
+  }
+}
