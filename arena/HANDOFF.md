@@ -1606,3 +1606,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | KO/reset | Motore V8 PASS, UI non provata | Scene scriptata V8 PASS, UI non provata |
 
 - Decisione: mantenere candidato KO separato e 3D sperimentale; nessuna integrazione/promozione, nessuna modifica runtime, ramo 2D, main, Android, pubblicazione, installazione, spesa o nuovo ciclo. Nessuna scrittura Paper pubblico o diario Dropbox; nessun subagente. Solo append registro sul ramo 3D. Prossimo: gate integrale su PC autorizzato e unico confronto reale a parità di input; telefono fisico distinto. L'orchestratore ora verificato nativamente, non sostituisce le prove gioco. Non aggiungere personaggi/meccaniche.
+
+
+## Avvio Doc — P3D-BASE 26 dicembre PM
+- EVT-20261226-DOC-P3D-ACCEPT-PM-START | 26.12.2026 Europe/Rome | Doc, autocontrollo | base 3D 3d71dba34edfb0022eb349fdec1edb641cc16554; 2D b66c8a10f7584898d5d543261b73ce02733f1dde; candidato KO 50da1de165d77dad706cdce92fca183ccaf67682. Riletti AGENTS/README, HANDOFF 2D/3D, checkpoint AM, passaggio Paper rev 243, 17/17 righe Vera chiuse; sola verifica P3D-BASE, nessuna modifica runtime o scrittura Paper. Gate prioritario; riscontro ambiente e prove parziali documentate separatamente.
