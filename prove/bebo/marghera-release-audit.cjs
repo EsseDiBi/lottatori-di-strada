@@ -33,7 +33,9 @@ const server=http.createServer((req,res)=>{try{
 
   const key='marghera';
   const r=await call('roster',key);
-  check('Marghera unique roster card',r.count===1&&r.preset===1&&r.pack&&r.form&&r.portrait,r);
+  check('Marghera unique roster card',r.count===1&&r.preset===1&&r.pack&&r.form==='img:marghera_ostetrica',r);
+  await page.evaluate(()=>window.FORME_LOAD('marghera_ostetrica'));
+  await page.waitForFunction(()=>window.MARGHERA_IMG&&window.FORME_IMG?.marghera_ostetrica,null,{timeout:25000});
   const direct=await page.evaluate(async()=>{
     const entries=[['base',window.MARGHERA_IMG],['evo',window.FORME_IMG.marghera_ostetrica]];
     const result=[];
@@ -44,7 +46,7 @@ const server=http.createServer((req,res)=>{try{
     }
     return result;
   });
-  const errorsDirect=direct.filter(x=>!x.ok);check('complete image packs decode',direct.length>=65&&errorsDirect.length===0,{count:direct.length,errorsDirect});
+  const errorsDirect=direct.filter(x=>!x.ok);check('complete image packs decode',direct.length>=65&&errorsDirect.length===0&&direct.filter(x=>x.pose==='ritratto'&&x.ok).length===2,{count:direct.length,errorsDirect});
   for(const evolved of [false,true]){
     await call('setup',key,0,evolved);
     await page.waitForFunction(e=>qaBebo.assets('marghera',e).every(x=>x.complete&&x.width>0&&x.height>0),evolved,{timeout:20000,polling:150});
