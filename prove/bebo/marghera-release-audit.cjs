@@ -35,7 +35,7 @@ const server=http.createServer((req,res)=>{try{
   const r=await call('roster',key);
   check('Marghera unique roster card',r.count===1&&r.preset===1&&r.pack&&r.form==='img:marghera_ostetrica',r);
   await page.evaluate(()=>window.FORME_LOAD('marghera_ostetrica'));
-  await page.waitForFunction(()=>window.MARGHERA_IMG&&window.FORME_IMG?.marghera_ostetrica,null,{timeout:25000});
+  await page.waitForFunction(()=>window.MARGHERA_IMG&&window.FORME_IMG?.marghera_ostetrica,null,{timeout:25000,polling:100});
   const direct=await page.evaluate(async()=>{
     const entries=[['base',window.MARGHERA_IMG],['evo',window.FORME_IMG.marghera_ostetrica]];
     const result=[];
