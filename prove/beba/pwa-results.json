@@ -1,0 +1,150 @@
+{
+  "checks": [
+    {
+      "name": "title/landscape mobile emulation",
+      "ok": true
+    },
+    {
+      "name": "snapshot offline verified by service worker",
+      "ok": true
+    },
+    {
+      "name": "online navigation served by active worker",
+      "ok": true
+    },
+    {
+      "name": "cold reload with network disabled",
+      "ok": true
+    },
+    {
+      "name": "all BEBA assets accessible offline",
+      "ok": true,
+      "details": [
+        {
+          "p": "img/beba.js",
+          "ok": true,
+          "size": 28277
+        },
+        {
+          "p": "img/beba/base-guard.png",
+          "ok": true,
+          "size": 1375527
+        },
+        {
+          "p": "img/beba/evolved-guard-v2.png",
+          "ok": true,
+          "size": 1756780
+        },
+        {
+          "p": "img/beba/frames.json",
+          "ok": true,
+          "size": 24893
+        },
+        {
+          "p": "img/beba/atlases/base-combat.png",
+          "ok": true,
+          "size": 1684193
+        },
+        {
+          "p": "img/beba/atlases/base-neutral.png",
+          "ok": true,
+          "size": 1126256
+        },
+        {
+          "p": "img/beba/atlases/base-transitions.png",
+          "ok": true,
+          "size": 1173373
+        },
+        {
+          "p": "img/beba/atlases/companions.png",
+          "ok": true,
+          "size": 969670
+        },
+        {
+          "p": "img/beba/atlases/effects.png",
+          "ok": true,
+          "size": 1727859
+        },
+        {
+          "p": "img/beba/atlases/lettering.png",
+          "ok": true,
+          "size": 1824019
+        },
+        {
+          "p": "img/beba/atlases/yeti-combat.png",
+          "ok": true,
+          "size": 1884076
+        },
+        {
+          "p": "img/beba/atlases/yeti-neutral.png",
+          "ok": true,
+          "size": 1746104
+        },
+        {
+          "p": "img/beba/atlases/yeti-transitions.png",
+          "ok": true,
+          "size": 1938255
+        }
+      ]
+    },
+    {
+      "name": "mobile-selection-new",
+      "ok": true,
+      "details": {
+        "n": 1,
+        "box": {
+          "x": 424.5,
+          "y": 165.28125,
+          "width": 68.625,
+          "height": 68.625
+        }
+      }
+    },
+    {
+      "name": "mobile trophy base profile",
+      "ok": true,
+      "bio": "Vicentina, ostetrica, viaggiatrice e amante della montagna e dei gatti. Amica di Nicozago, Carolluz, Marghera e Tonio, fidanzata di BEBO. Rapida sul sentiero e in reparto; da donna delle nevi diventa una yeti bionda, enorme, forte e lenta.",
+      "comic": null
+    },
+    {
+      "name": "existing profile migration and saved progress",
+      "ok": true,
+      "migrated": {
+        "newCount": 1,
+        "old": 53,
+        "legacy": 7,
+        "retained": true
+      }
+    },
+    {
+      "name": "mobile-selection-existing",
+      "ok": true,
+      "details": {
+        "n": 1,
+        "box": {
+          "x": 497.125,
+          "y": 237.90625,
+          "width": 68.625,
+          "height": 68.625
+        }
+      }
+    },
+    {
+      "name": "mobile trophy unlocked profile",
+      "ok": true,
+      "bio": "Vicentina, ostetrica, viaggiatrice e amante della montagna e dei gatti. Amica di Nicozago, Carolluz, Marghera e Tonio, fidanzata di BEBO. Rapida sul sentiero e in reparto; da donna delle nevi diventa una yeti bionda, enorme, forte e lenta.",
+      "comic": null
+    },
+    {
+      "name": "no missing BEBA network responses",
+      "ok": true,
+      "failedBebo": []
+    },
+    {
+      "name": "no page errors",
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "errors": []
+}

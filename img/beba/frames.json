@@ -1,0 +1,1492 @@
+{
+  "version": 1,
+  "method": "PNG alpha read only; direct drawImage source rectangles; no raster edits",
+  "threshold": 128,
+  "atlases": {
+    "base-neutral": {
+      "src": "atlases/base-neutral.png",
+      "width": 1672,
+      "height": 941
+    },
+    "base-combat": {
+      "src": "atlases/base-combat.png",
+      "width": 1672,
+      "height": 941
+    },
+    "yeti-neutral": {
+      "src": "atlases/yeti-neutral.png",
+      "width": 1672,
+      "height": 941
+    },
+    "yeti-combat": {
+      "src": "atlases/yeti-combat.png",
+      "width": 1672,
+      "height": 941
+    },
+    "base-transitions": {
+      "src": "atlases/base-transitions.png",
+      "width": 1672,
+      "height": 941
+    },
+    "yeti-transitions": {
+      "src": "atlases/yeti-transitions.png",
+      "width": 1672,
+      "height": 941
+    },
+    "companions": {
+      "src": "atlases/companions.png",
+      "width": 1774,
+      "height": 887
+    },
+    "effects": {
+      "src": "atlases/effects.png",
+      "width": 1448,
+      "height": 1086
+    },
+    "lettering": {
+      "src": "atlases/lettering.png",
+      "width": 1774,
+      "height": 887
+    }
+  },
+  "forms": {
+    "base": {
+      "idle2": {
+        "rect": [
+          128,
+          10,
+          185,
+          293
+        ],
+        "pivot": [
+          92.5,
+          291
+        ],
+        "referenceHeight": 289,
+        "atlas": "base-neutral"
+      },
+      "walk1": {
+        "rect": [
+          545,
+          10,
+          183,
+          293
+        ],
+        "pivot": [
+          95.5,
+          291
+        ],
+        "referenceHeight": 289,
+        "atlas": "base-neutral"
+      },
+      "walk2": {
+        "rect": [
+          969,
+          10,
+          163,
+          291
+        ],
+        "pivot": [
+          83,
+          289
+        ],
+        "referenceHeight": 289,
+        "atlas": "base-neutral"
+      },
+      "crouch": {
+        "rect": [
+          1379,
+          74,
+          163,
+          229
+        ],
+        "pivot": [
+          69.5,
+          227
+        ],
+        "referenceHeight": 289,
+        "atlas": "base-neutral"
+      },
+      "block": {
+        "rect": [
+          128,
+          327,
+          192,
+          290
+        ],
+        "pivot": [
+          96,
+          288
+        ],
+        "referenceHeight": 289,
+        "atlas": "base-neutral"
+      },
+      "lowblock": {
+        "rect": [
+          554,
+          397,
+          144,
+          220
+        ],
+        "pivot": [
+          72.5,
+          218
+        ],
+        "referenceHeight": 289,
+        "atlas": "base-neutral"
+      },
+      "jump": {
+        "rect": [
+          989,
+          318,
+          127,
+          237
+        ],
+        "pivot": [
+          63.5,
+          235
+        ],
+        "referenceHeight": 289,
+        "atlas": "base-neutral"
+      },
+      "hit": {
+        "rect": [
+          1348,
+          330,
+          210,
+          287
+        ],
+        "pivot": [
+          116.5,
+          285
+        ],
+        "referenceHeight": 289,
+        "atlas": "base-neutral"
+      },
+      "stun": {
+        "rect": [
+          141,
+          650,
+          157,
+          280
+        ],
+        "pivot": [
+          78.5,
+          278
+        ],
+        "referenceHeight": 289,
+        "atlas": "base-neutral"
+      },
+      "down": {
+        "rect": [
+          449,
+          857,
+          362,
+          73
+        ],
+        "pivot": [
+          181,
+          71
+        ],
+        "referenceHeight": 289,
+        "atlas": "base-neutral"
+      },
+      "rise": {
+        "rect": [
+          940,
+          710,
+          215,
+          220
+        ],
+        "pivot": [
+          108,
+          218
+        ],
+        "referenceHeight": 289,
+        "atlas": "base-neutral"
+      },
+      "win": {
+        "rect": [
+          1376,
+          633,
+          186,
+          297
+        ],
+        "pivot": [
+          93,
+          295
+        ],
+        "referenceHeight": 289,
+        "atlas": "base-neutral"
+      },
+      "punch": {
+        "rect": [
+          106,
+          6,
+          247,
+          295
+        ],
+        "pivot": [
+          101.5,
+          293
+        ],
+        "referenceHeight": 291,
+        "atlas": "base-combat"
+      },
+      "kick": {
+        "rect": [
+          497,
+          6,
+          274,
+          294
+        ],
+        "pivot": [
+          75,
+          292
+        ],
+        "referenceHeight": 291,
+        "atlas": "base-combat"
+      },
+      "cpunch": {
+        "rect": [
+          916,
+          72,
+          266,
+          227
+        ],
+        "pivot": [
+          100,
+          225
+        ],
+        "referenceHeight": 291,
+        "atlas": "base-combat"
+      },
+      "sweep": {
+        "rect": [
+          1287,
+          101,
+          341,
+          198
+        ],
+        "pivot": [
+          105,
+          196
+        ],
+        "referenceHeight": 291,
+        "atlas": "base-combat"
+      },
+      "air": {
+        "rect": [
+          92,
+          321,
+          276,
+          227
+        ],
+        "pivot": [
+          138,
+          225
+        ],
+        "referenceHeight": 291,
+        "atlas": "base-combat"
+      },
+      "grab": {
+        "rect": [
+          474,
+          333,
+          318,
+          280
+        ],
+        "pivot": [
+          98,
+          278
+        ],
+        "referenceHeight": 291,
+        "atlas": "base-combat"
+      },
+      "uppercut": {
+        "rect": [
+          933,
+          315,
+          194,
+          298
+        ],
+        "pivot": [
+          94,
+          296
+        ],
+        "referenceHeight": 291,
+        "atlas": "base-combat"
+      },
+      "ranged": {
+        "rect": [
+          1333,
+          339,
+          238,
+          274
+        ],
+        "pivot": [
+          90,
+          272
+        ],
+        "referenceHeight": 291,
+        "atlas": "base-combat"
+      },
+      "special": {
+        "rect": [
+          74,
+          632,
+          276,
+          299
+        ],
+        "pivot": [
+          122.5,
+          297
+        ],
+        "referenceHeight": 291,
+        "atlas": "base-combat"
+      },
+      "super": {
+        "rect": [
+          472,
+          642,
+          315,
+          289
+        ],
+        "pivot": [
+          117.5,
+          287
+        ],
+        "referenceHeight": 291,
+        "atlas": "base-combat"
+      },
+      "charge": {
+        "rect": [
+          919,
+          632,
+          210,
+          299
+        ],
+        "pivot": [
+          105,
+          297
+        ],
+        "referenceHeight": 291,
+        "atlas": "base-combat"
+      },
+      "evolve": {
+        "rect": [
+          1324,
+          631,
+          246,
+          300
+        ],
+        "pivot": [
+          123,
+          298
+        ],
+        "referenceHeight": 291,
+        "atlas": "base-combat"
+      },
+      "idle1": {
+        "rect": [
+          120,
+          6,
+          198,
+          300
+        ],
+        "pivot": [
+          99,
+          298
+        ],
+        "referenceHeight": 296,
+        "atlas": "base-transitions"
+      },
+      "walkOpp": {
+        "rect": [
+          533,
+          6,
+          207,
+          300
+        ],
+        "pivot": [
+          107,
+          298
+        ],
+        "referenceHeight": 296,
+        "atlas": "base-transitions"
+      },
+      "punchPrep": {
+        "rect": [
+          935,
+          12,
+          217,
+          292
+        ],
+        "pivot": [
+          108.5,
+          290
+        ],
+        "referenceHeight": 296,
+        "atlas": "base-transitions"
+      },
+      "punchRecovery": {
+        "rect": [
+          1353,
+          14,
+          216,
+          291
+        ],
+        "pivot": [
+          108,
+          289
+        ],
+        "referenceHeight": 296,
+        "atlas": "base-transitions"
+      },
+      "kickPrep": {
+        "rect": [
+          134,
+          314,
+          159,
+          309
+        ],
+        "pivot": [
+          55.5,
+          307
+        ],
+        "referenceHeight": 296,
+        "atlas": "base-transitions"
+      },
+      "kickRecovery": {
+        "rect": [
+          541,
+          330,
+          156,
+          290
+        ],
+        "pivot": [
+          36.5,
+          288
+        ],
+        "referenceHeight": 296,
+        "atlas": "base-transitions"
+      },
+      "grabPrep": {
+        "rect": [
+          950,
+          330,
+          176,
+          288
+        ],
+        "pivot": [
+          84.5,
+          286
+        ],
+        "referenceHeight": 296,
+        "atlas": "base-transitions"
+      },
+      "grabRecovery": {
+        "rect": [
+          1338,
+          325,
+          221,
+          297
+        ],
+        "pivot": [
+          111.5,
+          295
+        ],
+        "referenceHeight": 296,
+        "atlas": "base-transitions"
+      },
+      "rangedPrep": {
+        "rect": [
+          105,
+          649,
+          202,
+          285
+        ],
+        "pivot": [
+          97,
+          283
+        ],
+        "referenceHeight": 296,
+        "atlas": "base-transitions"
+      },
+      "specialPrep": {
+        "rect": [
+          516,
+          644,
+          197,
+          290
+        ],
+        "pivot": [
+          98.5,
+          288
+        ],
+        "referenceHeight": 296,
+        "atlas": "base-transitions"
+      },
+      "superPrep": {
+        "rect": [
+          914,
+          642,
+          217,
+          292
+        ],
+        "pivot": [
+          109,
+          290
+        ],
+        "referenceHeight": 296,
+        "atlas": "base-transitions"
+      },
+      "landRecovery": {
+        "rect": [
+          1337,
+          680,
+          205,
+          254
+        ],
+        "pivot": [
+          102.5,
+          252
+        ],
+        "referenceHeight": 296,
+        "atlas": "base-transitions"
+      },
+      "guard": {
+        "rect": [
+          70,
+          30,
+          806,
+          1460
+        ],
+        "pivot": [
+          403,
+          1458
+        ],
+        "referenceHeight": 1456,
+        "src": "base-guard.png"
+      }
+    },
+    "evolved": {
+      "idle2": {
+        "rect": [
+          84,
+          12,
+          248,
+          287
+        ],
+        "pivot": [
+          120.5,
+          285
+        ],
+        "referenceHeight": 283,
+        "atlas": "yeti-neutral"
+      },
+      "walk1": {
+        "rect": [
+          503,
+          12,
+          240,
+          287
+        ],
+        "pivot": [
+          117,
+          285
+        ],
+        "referenceHeight": 283,
+        "atlas": "yeti-neutral"
+      },
+      "walk2": {
+        "rect": [
+          922,
+          12,
+          247,
+          287
+        ],
+        "pivot": [
+          128.5,
+          285
+        ],
+        "referenceHeight": 283,
+        "atlas": "yeti-neutral"
+      },
+      "crouch": {
+        "rect": [
+          1341,
+          61,
+          245,
+          238
+        ],
+        "pivot": [
+          107,
+          236
+        ],
+        "referenceHeight": 283,
+        "atlas": "yeti-neutral"
+      },
+      "block": {
+        "rect": [
+          96,
+          318,
+          228,
+          296
+        ],
+        "pivot": [
+          113,
+          294
+        ],
+        "referenceHeight": 283,
+        "atlas": "yeti-neutral"
+      },
+      "lowblock": {
+        "rect": [
+          507,
+          397,
+          239,
+          217
+        ],
+        "pivot": [
+          114.5,
+          215
+        ],
+        "referenceHeight": 283,
+        "atlas": "yeti-neutral"
+      },
+      "jump": {
+        "rect": [
+          935,
+          317,
+          224,
+          252
+        ],
+        "pivot": [
+          112,
+          250
+        ],
+        "referenceHeight": 283,
+        "atlas": "yeti-neutral"
+      },
+      "hit": {
+        "rect": [
+          1311,
+          333,
+          283,
+          281
+        ],
+        "pivot": [
+          167,
+          279
+        ],
+        "referenceHeight": 283,
+        "atlas": "yeti-neutral"
+      },
+      "stun": {
+        "rect": [
+          88,
+          663,
+          217,
+          265
+        ],
+        "pivot": [
+          107.5,
+          263
+        ],
+        "referenceHeight": 283,
+        "atlas": "yeti-neutral"
+      },
+      "down": {
+        "rect": [
+          429,
+          798,
+          388,
+          127
+        ],
+        "pivot": [
+          194,
+          125
+        ],
+        "referenceHeight": 283,
+        "atlas": "yeti-neutral"
+      },
+      "rise": {
+        "rect": [
+          902,
+          673,
+          272,
+          252
+        ],
+        "pivot": [
+          134,
+          250
+        ],
+        "referenceHeight": 283,
+        "atlas": "yeti-neutral"
+      },
+      "win": {
+        "rect": [
+          1332,
+          636,
+          251,
+          292
+        ],
+        "pivot": [
+          128,
+          290
+        ],
+        "referenceHeight": 283,
+        "atlas": "yeti-neutral"
+      },
+      "punch": {
+        "rect": [
+          42,
+          20,
+          353,
+          271
+        ],
+        "pivot": [
+          132,
+          269
+        ],
+        "referenceHeight": 270,
+        "atlas": "yeti-combat"
+      },
+      "kick": {
+        "rect": [
+          449,
+          17,
+          354,
+          274
+        ],
+        "pivot": [
+          92,
+          272
+        ],
+        "referenceHeight": 270,
+        "atlas": "yeti-combat"
+      },
+      "cpunch": {
+        "rect": [
+          872,
+          73,
+          348,
+          218
+        ],
+        "pivot": [
+          120,
+          216
+        ],
+        "referenceHeight": 270,
+        "atlas": "yeti-combat"
+      },
+      "sweep": {
+        "rect": [
+          1268,
+          85,
+          375,
+          209
+        ],
+        "pivot": [
+          178.5,
+          207
+        ],
+        "referenceHeight": 270,
+        "atlas": "yeti-combat"
+      },
+      "air": {
+        "rect": [
+          59,
+          331,
+          331,
+          222
+        ],
+        "pivot": [
+          165.5,
+          220
+        ],
+        "referenceHeight": 270,
+        "atlas": "yeti-combat"
+      },
+      "grab": {
+        "rect": [
+          444,
+          327,
+          369,
+          275
+        ],
+        "pivot": [
+          125.5,
+          273
+        ],
+        "referenceHeight": 270,
+        "atlas": "yeti-combat"
+      },
+      "uppercut": {
+        "rect": [
+          883,
+          306,
+          272,
+          296
+        ],
+        "pivot": [
+          136,
+          294
+        ],
+        "referenceHeight": 270,
+        "atlas": "yeti-combat"
+      },
+      "ranged": {
+        "rect": [
+          1276,
+          356,
+          363,
+          246
+        ],
+        "pivot": [
+          133,
+          244
+        ],
+        "referenceHeight": 270,
+        "atlas": "yeti-combat"
+      },
+      "special": {
+        "rect": [
+          45,
+          691,
+          320,
+          228
+        ],
+        "pivot": [
+          160,
+          226
+        ],
+        "referenceHeight": 270,
+        "atlas": "yeti-combat"
+      },
+      "super": {
+        "rect": [
+          427,
+          648,
+          392,
+          269
+        ],
+        "pivot": [
+          146.5,
+          267
+        ],
+        "referenceHeight": 270,
+        "atlas": "yeti-combat"
+      },
+      "charge": {
+        "rect": [
+          885,
+          620,
+          288,
+          297
+        ],
+        "pivot": [
+          145.5,
+          295
+        ],
+        "referenceHeight": 270,
+        "atlas": "yeti-combat"
+      },
+      "evolve": {
+        "rect": [
+          1247,
+          634,
+          393,
+          283
+        ],
+        "pivot": [
+          200,
+          281
+        ],
+        "referenceHeight": 270,
+        "atlas": "yeti-combat"
+      },
+      "idle1": {
+        "rect": [
+          76,
+          12,
+          261,
+          290
+        ],
+        "pivot": [
+          129,
+          288
+        ],
+        "referenceHeight": 286,
+        "atlas": "yeti-transitions"
+      },
+      "walkOpp": {
+        "rect": [
+          497,
+          8,
+          265,
+          291
+        ],
+        "pivot": [
+          135,
+          289
+        ],
+        "referenceHeight": 286,
+        "atlas": "yeti-transitions"
+      },
+      "punchPrep": {
+        "rect": [
+          886,
+          23,
+          313,
+          274
+        ],
+        "pivot": [
+          158,
+          272
+        ],
+        "referenceHeight": 286,
+        "atlas": "yeti-transitions"
+      },
+      "punchRecovery": {
+        "rect": [
+          1316,
+          16,
+          303,
+          282
+        ],
+        "pivot": [
+          130,
+          280
+        ],
+        "referenceHeight": 286,
+        "atlas": "yeti-transitions"
+      },
+      "kickPrep": {
+        "rect": [
+          86,
+          314,
+          247,
+          298
+        ],
+        "pivot": [
+          81.5,
+          296
+        ],
+        "referenceHeight": 286,
+        "atlas": "yeti-transitions"
+      },
+      "kickRecovery": {
+        "rect": [
+          498,
+          325,
+          250,
+          287
+        ],
+        "pivot": [
+          47.5,
+          285
+        ],
+        "referenceHeight": 286,
+        "atlas": "yeti-transitions"
+      },
+      "grabPrep": {
+        "rect": [
+          876,
+          338,
+          338,
+          274
+        ],
+        "pivot": [
+          140.5,
+          272
+        ],
+        "referenceHeight": 286,
+        "atlas": "yeti-transitions"
+      },
+      "grabRecovery": {
+        "rect": [
+          1324,
+          326,
+          286,
+          286
+        ],
+        "pivot": [
+          144.5,
+          284
+        ],
+        "referenceHeight": 286,
+        "atlas": "yeti-transitions"
+      },
+      "rangedPrep": {
+        "rect": [
+          56,
+          658,
+          308,
+          268
+        ],
+        "pivot": [
+          154,
+          266
+        ],
+        "referenceHeight": 286,
+        "atlas": "yeti-transitions"
+      },
+      "specialPrep": {
+        "rect": [
+          466,
+          639,
+          321,
+          287
+        ],
+        "pivot": [
+          160.5,
+          285
+        ],
+        "referenceHeight": 286,
+        "atlas": "yeti-transitions"
+      },
+      "superPrep": {
+        "rect": [
+          869,
+          647,
+          336,
+          279
+        ],
+        "pivot": [
+          167.5,
+          277
+        ],
+        "referenceHeight": 286,
+        "atlas": "yeti-transitions"
+      },
+      "landRecovery": {
+        "rect": [
+          1292,
+          669,
+          344,
+          257
+        ],
+        "pivot": [
+          159,
+          255
+        ],
+        "referenceHeight": 286,
+        "atlas": "yeti-transitions"
+      },
+      "guard": {
+        "rect": [
+          9,
+          29,
+          963,
+          1535
+        ],
+        "pivot": [
+          471.5,
+          1533
+        ],
+        "referenceHeight": 1531,
+        "src": "evolved-guard-v2.png"
+      }
+    }
+  },
+  "companions": {
+    "catTabby1": {
+      "rect": [
+        24,
+        154,
+        398,
+        180
+      ],
+      "pivot": [
+        199,
+        178
+      ],
+      "referenceHeight": 184,
+      "atlas": "companions"
+    },
+    "catTabby2": {
+      "rect": [
+        486,
+        171,
+        356,
+        188
+      ],
+      "pivot": [
+        178,
+        186
+      ],
+      "referenceHeight": 184,
+      "atlas": "companions"
+    },
+    "catCream1": {
+      "rect": [
+        913,
+        155,
+        395,
+        179
+      ],
+      "pivot": [
+        197.5,
+        177
+      ],
+      "referenceHeight": 184,
+      "atlas": "companions"
+    },
+    "catCream2": {
+      "rect": [
+        1373,
+        171,
+        356,
+        188
+      ],
+      "pivot": [
+        178,
+        186
+      ],
+      "referenceHeight": 184,
+      "atlas": "companions"
+    },
+    "amstaffGrey1": {
+      "rect": [
+        12,
+        563,
+        434,
+        209
+      ],
+      "pivot": [
+        217,
+        207
+      ],
+      "referenceHeight": 227,
+      "atlas": "companions"
+    },
+    "amstaffGrey2": {
+      "rect": [
+        505,
+        564,
+        363,
+        231
+      ],
+      "pivot": [
+        181.5,
+        229
+      ],
+      "referenceHeight": 227,
+      "atlas": "companions"
+    },
+    "amstaffTan1": {
+      "rect": [
+        900,
+        564,
+        433,
+        208
+      ],
+      "pivot": [
+        216.5,
+        206
+      ],
+      "referenceHeight": 227,
+      "atlas": "companions"
+    },
+    "amstaffTan2": {
+      "rect": [
+        1393,
+        564,
+        362,
+        231
+      ],
+      "pivot": [
+        181,
+        229
+      ],
+      "referenceHeight": 227,
+      "atlas": "companions"
+    }
+  },
+  "effects": {
+    "breath-wave": {
+      "rect": [
+        18,
+        34,
+        333,
+        290
+      ],
+      "pivot": [
+        166.5,
+        288
+      ],
+      "referenceHeight": 286,
+      "atlas": "effects"
+    },
+    "pillow": {
+      "rect": [
+        383,
+        82,
+        315,
+        207
+      ],
+      "pivot": [
+        157.5,
+        205
+      ],
+      "referenceHeight": 203,
+      "atlas": "effects"
+    },
+    "snow-clod": {
+      "rect": [
+        742,
+        91,
+        317,
+        181
+      ],
+      "pivot": [
+        158.5,
+        179
+      ],
+      "referenceHeight": 177,
+      "atlas": "effects"
+    },
+    "ice-ridge": {
+      "rect": [
+        1089,
+        72,
+        342,
+        210
+      ],
+      "pivot": [
+        171,
+        208
+      ],
+      "referenceHeight": 206,
+      "atlas": "effects"
+    },
+    "snowball": {
+      "rect": [
+        18,
+        370,
+        338,
+        327
+      ],
+      "pivot": [
+        169,
+        325
+      ],
+      "referenceHeight": 323,
+      "atlas": "effects"
+    },
+    "impact": {
+      "rect": [
+        381,
+        390,
+        314,
+        278
+      ],
+      "pivot": [
+        157,
+        276
+      ],
+      "referenceHeight": 274,
+      "atlas": "effects"
+    },
+    "snow-impact": {
+      "rect": [
+        732,
+        390,
+        309,
+        266
+      ],
+      "pivot": [
+        154.5,
+        264
+      ],
+      "referenceHeight": 262,
+      "atlas": "effects"
+    },
+    "speed-trail": {
+      "rect": [
+        1068,
+        448,
+        370,
+        164
+      ],
+      "pivot": [
+        185,
+        162
+      ],
+      "referenceHeight": 160,
+      "atlas": "effects"
+    },
+    "snow-trail": {
+      "rect": [
+        16,
+        824,
+        331,
+        151
+      ],
+      "pivot": [
+        165.5,
+        149
+      ],
+      "referenceHeight": 147,
+      "atlas": "effects"
+    },
+    "evolve-aura": {
+      "rect": [
+        363,
+        711,
+        336,
+        353
+      ],
+      "pivot": [
+        168,
+        351
+      ],
+      "referenceHeight": 349,
+      "atlas": "effects"
+    },
+    "breath-rings": {
+      "rect": [
+        735,
+        766,
+        333,
+        255
+      ],
+      "pivot": [
+        166.5,
+        253
+      ],
+      "referenceHeight": 251,
+      "atlas": "effects"
+    },
+    "paw-flash": {
+      "rect": [
+        1116,
+        758,
+        269,
+        256
+      ],
+      "pivot": [
+        134.5,
+        254
+      ],
+      "referenceHeight": 252,
+      "atlas": "effects"
+    }
+  },
+  "lettering": {
+    "name": {
+      "rect": [
+        17,
+        169,
+        419,
+        162
+      ],
+      "pivot": [
+        209.5,
+        160
+      ],
+      "referenceHeight": 158,
+      "atlas": "lettering"
+    },
+    "cats": {
+      "rect": [
+        454,
+        78,
+        434,
+        342
+      ],
+      "pivot": [
+        217,
+        340
+      ],
+      "referenceHeight": 338,
+      "atlas": "lettering"
+    },
+    "amstaff": {
+      "rect": [
+        900,
+        71,
+        428,
+        354
+      ],
+      "pivot": [
+        214,
+        352
+      ],
+      "referenceHeight": 350,
+      "atlas": "lettering"
+    },
+    "ice": {
+      "rect": [
+        1340,
+        62,
+        417,
+        384
+      ],
+      "pivot": [
+        208.5,
+        382
+      ],
+      "referenceHeight": 380,
+      "atlas": "lettering"
+    },
+    "breath": {
+      "rect": [
+        16,
+        491,
+        420,
+        358
+      ],
+      "pivot": [
+        210,
+        356
+      ],
+      "referenceHeight": 354,
+      "atlas": "lettering"
+    },
+    "avalanche": {
+      "rect": [
+        459,
+        483,
+        424,
+        365
+      ],
+      "pivot": [
+        212,
+        363
+      ],
+      "referenceHeight": 361,
+      "atlas": "lettering"
+    },
+    "upper-base": {
+      "rect": [
+        897,
+        491,
+        415,
+        352
+      ],
+      "pivot": [
+        207.5,
+        350
+      ],
+      "referenceHeight": 348,
+      "atlas": "lettering"
+    },
+    "upper-yeti": {
+      "atlas": "lettering",
+      "rect": [
+        1340,
+        478,
+        425,
+        360
+      ],
+      "pivot": [
+        212.5,
+        358
+      ],
+      "referenceHeight": 356
+    }
+  }
+}

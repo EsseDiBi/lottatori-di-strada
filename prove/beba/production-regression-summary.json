@@ -1,0 +1,16 @@
+{
+  "command": "node tools/beba-smoke.cjs",
+  "execSession": 63636,
+  "summary": {
+    "passed": true,
+    "cases": 40,
+    "checks": 65,
+    "failures": []
+  },
+  "details": "Summary captured from the completed production test execution. The later two-shot layout check has its own layout-results.json.",
+  "subsequentChanges": [
+    "Cold portrait loading guard, verified against the actual source with an incomplete image and a completed image.",
+    "PNG cue layout: height at most 110px, top at least 90px; both super screenshots pass."
+  ],
+  "combatChangedAfterFullRun": false
+}

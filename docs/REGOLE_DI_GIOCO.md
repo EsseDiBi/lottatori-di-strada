@@ -46,6 +46,14 @@ Raccolta del 10.12.2026. Sono le decisioni prese con Vera dal 14.11 al 30.11.202
 
 - BEBO (26.12.2026): ingegnere informatico e nerd vicentino, appassionato di trekking; parla anche in veneto. Forma base alta esattamente come BISCIO (statura anatomica); forma evoluta MECHA BEBO originale con armatura avorio/grafite e circuiti arancioni. Super base SPRITZ TSUNAMI: onda arancione alta quanto l'area di combattimento; super evoluta identica alla finale di MECHA GATTO. Arena Laguna/Venezia, la stessa di MARGHERA. Amico di MAROUGES, MARGHERA, NICOZAGO e CAROLLUZ. La futura SONICAID (Beba) non entra nel roster con questo aggiornamento. Pose, effetti, scritte illustrate e vignette sono asset raster generati con ChatGPT, non disegnati dal codice. Collaudo e livellamento prima del rilascio.
 
+### BEBA — decisioni del 26.12.2026 per il nuovo rilascio
+
+- BEBA diventa un personaggio giocabile in questo rilascio, successivo a quello di BEBO; nella chat è stato confermato il consenso all'uso della sua immagine. Nome scelto: BEBA. È un'ostetrica vicentina, amante dei viaggi, della montagna e dei gatti; amica di Nicozago, Carolluz, Marghera e Tonio e fidanzata di BEBO.
+- Forma base alta come Marouges e rapida; outfit e volto ripresi dalle foto approvate. Mosse da ostetrica in chiave comica: presa con cuscino preparto e super «Respira e spingi!», con guanti azzurri e tre onde d'aria.
+- Nella forma base la mossa a distanza evoca esattamente due gatti; la speciale esattamente due Amstaff, come richiesto espressamente dal proprietario per questo personaggio. Questa è l'eccezione specifica alla regola generale dei soli bulldog francesi; il pubblico delle arene resta invariato.
+- Evoluta: una vera yeti bionda, alta, lenta e massiccia, con testa mostruosa e autoironica, sopracciglia folte, nasone e due dentoni. Imponenza e ritmo del Colosso Gianconi come riferimento. Mosse legate alla neve e alla montagna; finale «Valanga vicentina»: una palla di neve rotolante alta quasi quanto tutto lo schermo travolge l'avversario.
+- Due sole forme, dieci categorie di attacco in ciascuna; evoluzione distinta dalle mosse. Dopo il primo collaudo si aggiungono preparazioni e recuperi disegnati per rendere leggibili le transizioni. Pubblicazione autorizzata nella chat su sito e Android dopo il collaudo.
+
 ## 5. Scelta dei lottatori
 
 - Tante caselle quanti sono i personaggi, più un solo punto interrogativo.

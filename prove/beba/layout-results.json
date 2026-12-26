@@ -1,0 +1,191 @@
+{
+  "moves": [],
+  "checks": [
+    {
+      "name": "All supplied atlas frames and PNGs loaded",
+      "passed": true,
+      "details": {
+        "ready": true,
+        "manifest": true,
+        "missing": [],
+        "error": null,
+        "images": [
+          {
+            "src": "img/beba/base-guard.png",
+            "complete": true,
+            "width": 1024,
+            "height": 1536
+          },
+          {
+            "src": "img/beba/evolved-guard-v2.png",
+            "complete": true,
+            "width": 981,
+            "height": 1604
+          },
+          {
+            "src": "img/beba/atlases/base-neutral.png",
+            "complete": true,
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "src": "img/beba/atlases/base-combat.png",
+            "complete": true,
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "src": "img/beba/atlases/yeti-neutral.png",
+            "complete": true,
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "src": "img/beba/atlases/yeti-combat.png",
+            "complete": true,
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "src": "img/beba/atlases/base-transitions.png",
+            "complete": true,
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "src": "img/beba/atlases/yeti-transitions.png",
+            "complete": true,
+            "width": 1672,
+            "height": 941
+          },
+          {
+            "src": "img/beba/atlases/companions.png",
+            "complete": true,
+            "width": 1774,
+            "height": 887
+          },
+          {
+            "src": "img/beba/atlases/effects.png",
+            "complete": true,
+            "width": 1448,
+            "height": 1086
+          },
+          {
+            "src": "img/beba/atlases/lettering.png",
+            "complete": true,
+            "width": 1774,
+            "height": 887
+          }
+        ]
+      }
+    },
+    {
+      "name": "Base height and movement",
+      "passed": true,
+      "details": {
+        "key": "beba",
+        "name": "BEBA",
+        "form": 1,
+        "size": 0.86,
+        "speed": 5.15,
+        "dmgMul": 0.94,
+        "defMul": 1.06,
+        "hurt": {
+          "x0": 313,
+          "x1": 367,
+          "y0": 306.18240000000003,
+          "y1": 468
+        },
+        "x": 340,
+        "y": 468,
+        "vx": 0,
+        "vy": 0,
+        "onGround": true,
+        "facing": 1,
+        "hp": 100,
+        "meter": 100,
+        "state": "idle",
+        "stun": 0,
+        "pose": "idle1",
+        "specialReadyTick": 0,
+        "specialStatus": 0,
+        "attack": null,
+        "rolled": false
+      }
+    },
+    {
+      "name": "Yeti height and movement",
+      "passed": true,
+      "details": {
+        "key": "beba",
+        "name": "BEBA",
+        "form": 2,
+        "size": 1.65,
+        "speed": 2.3,
+        "dmgMul": 1.38,
+        "defMul": 0.82,
+        "hurt": {
+          "x0": 286,
+          "x1": 394,
+          "y0": 157.53600000000006,
+          "y1": 468
+        },
+        "x": 340,
+        "y": 468,
+        "vx": 0,
+        "vy": 0,
+        "onGround": true,
+        "facing": 1,
+        "hp": 100,
+        "meter": 100,
+        "state": "idle",
+        "stun": 0,
+        "pose": "idle1",
+        "specialReadyTick": 0,
+        "specialStatus": 0,
+        "attack": null,
+        "rolled": false
+      }
+    },
+    {
+      "name": "Super lettering fits below HUD false",
+      "passed": true,
+      "details": [
+        {
+          "label": "breath",
+          "height": 110,
+          "top": 90,
+          "width": 129.05027932960894
+        }
+      ]
+    },
+    {
+      "name": "Super lettering fits below HUD true",
+      "passed": true,
+      "details": [
+        {
+          "label": "avalanche",
+          "height": 110,
+          "top": 90,
+          "width": 127.78082191780823
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    "C:\\Users\\ssoar\\Documents\\Codex\\2026-12-26\\lei-beba-ha-dato-il-consenso\\release-beba\\prove\\beba\\base-guard-arena.png",
+    "C:\\Users\\ssoar\\Documents\\Codex\\2026-12-26\\lei-beba-ha-dato-il-consenso\\release-beba\\prove\\beba\\yeti-guard-arena.png",
+    "C:\\Users\\ssoar\\Documents\\Codex\\2026-12-26\\lei-beba-ha-dato-il-consenso\\release-beba\\prove\\beba\\base-super-layout-fixed.png",
+    "C:\\Users\\ssoar\\Documents\\Codex\\2026-12-26\\lei-beba-ha-dato-il-consenso\\release-beba\\prove\\beba\\yeti-super-layout-fixed.png"
+  ],
+  "serverHealth": {
+    "status": 200,
+    "text": "{\"ok\":true,\"productionRoot\":\"C:\\\\Users\\\\ssoar\\\\Documents\\\\Codex\\\\2026-12-26\\\\lei-beba-ha-dato-il-consenso\\\\release-beba\",\"externalFallback\":false}"
+  },
+  "summary": {
+    "passed": true,
+    "cases": 2,
+    "checks": 5,
+    "failures": []
+  }
+}
