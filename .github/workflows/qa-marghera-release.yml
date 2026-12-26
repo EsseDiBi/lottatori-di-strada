@@ -1,0 +1,41 @@
+name: Marghera - audit APK pubblicato
+on:
+  push:
+    branches: ['doc/marghera-apk-audit-20261226']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scarica il pacchetto pubblicato e confronta i contenuti
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download android --repo "$GITHUB_REPOSITORY" --pattern lottatori-di-strada.apk --dir /tmp/lds-audit --clobber
+          echo '34a2c4cb6414d8cb21661c279baae35f186034469e838adc89979310a20be9c4  /tmp/lds-audit/lottatori-di-strada.apk' | sha256sum -c
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile,hashlib
+          with zipfile.ZipFile('/tmp/lds-audit/lottatori-di-strada.apk') as z:
+              for p in ['img/marghera.js','img/forme_marghera_ostetrica.js','img/bebo.js']:
+                  a=z.read('assets/public/'+p)
+                  assert a==Path(p).read_bytes(),p
+                  print('EXACT',p,hashlib.sha256(a).hexdigest())
+              z.extractall('/tmp/lds-audit/unpacked')
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Collaudo Chromium sui file estratti dall'APK
+        run: QA_REPO=/tmp/lds-audit/unpacked/assets/public QA_OUT=qa-results node prove/bebo/marghera-release-audit.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: marghera-audit
+          path: qa-results/
