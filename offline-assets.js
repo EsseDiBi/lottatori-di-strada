@@ -1,6 +1,6 @@
 // Generato da tools/update-offline-manifest.py.
 self.LDS_OFFLINE_MANIFEST = {
-  version: "bbe2cfd8d15e26530059bbe50d1f28f51e2515260230358a512b74e3bc202117",
+  version: "25403157ca4d161762d168ae14def65a54657c40e3b4887d6dea0ea81e864ee2",
   assets: {
     "forme_ilpro_metal.js": "4c9b08323c3331f27568b1057859e8840bcca8ab59906c8a25f59132d936e4f3",
     "icona-192.png": "c23fa56702c1026006071870599155c7905dd8dcca5bbcb31c3ef781cbe27706",
@@ -770,7 +770,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/forme_ilpro_metal.js": "4c9b08323c3331f27568b1057859e8840bcca8ab59906c8a25f59132d936e4f3",
     "img/forme_jj_cartomante.js": "5f83ff171c999b3d9a0c5d38ceb090fb03cc7992eb5e309c7f10a8697aa987cc",
     "img/forme_livio_23.js": "1deb7fd890fc3c38eb82640cfff141e7fb5878fae59ddcc953a71ce4b6daf58a",
-    "img/forme_marghera_ostetrica.js": "d3158f115fa686e99132e036c9df5f6819fd8cfcca2633f73469f8dee426125e",
+    "img/forme_marghera_ostetrica.js": "b76f4eb4262097959c785296d13926d5e376f8df6dcf61cbe8c7a9819f2985dd",
     "img/forme_marico_napoleone.js": "5a987c4f29b86b45f76aa7d6eaba27a7c1be608b8191d69c1b74313a3c1645aa",
     "img/forme_maurino_brasile.js": "3d42854aad67af22728ada663b59208d12272d2abff9c12c220b48602dc391b1",
     "img/forme_monica_toga.js": "9ebe3c67d80d7f0a648c494dd560bd1c61f7fb863def82930067d1d0273fa83b",
@@ -1066,7 +1066,7 @@ self.LDS_OFFLINE_MANIFEST = {
     "img/laura/diretta_alza.png": "6fec8df68218b4a3c3e92e0b9606cca5968a0bf27f06bfd97bd388fa5b9f9e67",
     "img/laura/diretta_star.png": "4981d56c9cd74884d5bf30f84118fc30383c4954b981353a705addae183e0faa",
     "img/livio.js": "600f2ae24bc058f8fe6befd4be664ff1b34d822e28e3e79402ed20b326d0e0b3",
-    "img/marghera.js": "b44e575730f89812a19a4051ebb330647e6887024a038250b92088d646d4c071",
+    "img/marghera.js": "11baeb81be76b0b7da34a88bc20458d7f0ee177a44f0fd4f5c5c8147ad314bac",
     "img/marico/grill_alza.png": "fe33262d3a3cc4d1b765254cd2075ae3221b9b31c3b7571b547acec731cca41f",
     "img/marico/grill_lancia.png": "d54d2dee67f299cb305bb27bf0d113a1505256bd358872c6b159bb87379f3527",
     "img/maurino.js": "f33fcd961cf32de945aafa9068e4ea0ec5783859fc3ae8648e3e84ea205b9dc9",
