@@ -133,9 +133,9 @@ window.qaBebo={
  },
  body:(key,side,evolved,state='idle')=>{const {f}=qaSetup(key,side,evolved);f.t=0;f._evoT=-999;return qaRenderBody(f,state)},
  renderPose:(key,side,evolved,scenario)=>{const {f,t:o}=qaSetup(key,side,evolved);f.x=side?660:300;o.x=side?300:660;f.t=o.t=0;f._evoT=-999;
-   if(scenario==='super'){press[side]={x:true};step();qaClear();for(let i=0;i<220;i++){step();if(evolved?MMS.length>=8:P.some(q=>q.kind==='spritzTsunami'&&q.x>340&&q.x<620))break;}}
+   if(scenario.startsWith('super')){press[side]={x:true};step();qaClear();for(let i=0;i<220;i++){step();if(evolved?(scenario==='super-late'?MMS.length>=20:scenario==='super-impact'?MSM.length>=10:MMS.length>=8):P.some(q=>q.kind==='spritzTsunami'&&q.x>340&&q.x<620))break;}}
    if(scenario==='special'){press[side]={s:true};step();qaClear();for(let i=0;i<80;i++){step();if(f.atk&&f.atk.f>=f.atk.m.s+2)break;}}
-   G.shake=0;G.hitstop=G.superFreeze=0;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();render();return {canvas:cv,stage:G.stage,projectiles:P.filter(q=>q.o===f).map(q=>q.kind),missiles:MMS.length,attack:f.atk?.type,frame:G.frame}; },
+   G.shake=0;G.hitstop=G.superFreeze=0;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();render();return {canvas:cv,stage:G.stage,projectiles:P.filter(q=>q.o===f).map(q=>q.kind),missiles:MMS.length,missileCoords:MMS.slice(0,6).map(m=>[m.x,m.y,m.an]),smoke:MSM.length,missileFx:SPRITES.mecha?.fx_crocc&&{w:SPRITES.mecha.fx_crocc.width,h:SPRITES.mecha.fx_crocc.height,complete:SPRITES.mecha.fx_crocc.complete,src:SPRITES.mecha.fx_crocc.src.slice(0,80)},attack:f.atk?.type,frame:G.frame}; },
  fight:(key,opp,side,diff,evolved,seed,stage)=>{
    setQaSeed(seed);const t=qaChoose(key),o=qaChoose(opp);if(!t||!o)throw Error('Missing '+opp);
    const defs=side?[o,t]:[t,o];muted=true;sel.mode='cpu';sel.diff=diff;scr='fight';
@@ -149,5 +149,5 @@ window.qaBebo={
    return {opp,side,diff,evolved,seed,stage,score:G.winner===-1?.5:Number(G.winner===side),winner:G.winner,ticks,health:fs.map(f=>f.hp),levels,timeout:G.phase==='fight',invalid,maxP,maxMissiles};
  },
  calibrate:(key,table)=>{for(const t of ['b','e'])for(const [d,m] of Object.entries(table[t]||{}))(RIQ[t][d]||={})[key]=m;return ['b','e'].map(t=>Object.fromEntries(['easy','normal','hard','vhard'].map(d=>[d,RIQ[t][d]?.[key]||1]))); },
- ui:()=>{showScreen('select');buildCards();return document.body.innerText.includes('BEBO')||[...document.querySelectorAll('[title],[aria-label]')].some(x=>JSON.stringify([x.title,x.getAttribute('aria-label')]).includes('BEBO'))}
+ ui:()=>{showScreen('select');buildCards();setStep(1);return document.body.innerText.includes('BEBO')||[...document.querySelectorAll('[title],[aria-label]')].some(x=>JSON.stringify([x.title,x.getAttribute('aria-label')]).includes('BEBO'))}
 };

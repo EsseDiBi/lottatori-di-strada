@@ -2877,7 +2877,9 @@ for(const [difficulty,base,evolved] of [['easy',1.96,1.64],['normal',2.13,1.82],
 RIQ.b.normal.crio=1.09; RIQ.e.normal.crio=1.10;
 RIQ.b.hard.crio=1.13; RIQ.e.hard.crio=1.10;
 // BEBO — prove speculari su otto avversari, entrambe le forme.
-RIQ.b.normal.bebo=1.18;RIQ.e.normal.bebo=1.40;
+for(const [difficulty,base,evolved] of [['easy',1.08,1.40],['normal',1.18,1.40],['hard',1.18,1.72],['vhard',1.18,1.65]]){
+ (RIQ.b[difficulty]||={}).bebo=base;(RIQ.e[difficulty]||={}).bebo=evolved;
+}
 function finalize(r){ r.size=parseFloat(r.size)||1; const st=statsOf(r); r.stats=st; r.speed=3.45+0.14*st.velocita; r.dmgMul=1+0.06*(st.forza-6); r.defMul=1-0.06*(st.resistenza-6); if(r.spriteKey==='frenchie') r.defMul*=.93; r.dmgMul*=(TARA[r.spriteKey]||1); r.jumpV=-15.5-(st.agilita-6)*0.4; r.quick=(st.agilita-6)/2; /* scala 1-10, totale 24 */ const p=PROJ[r.proj]||PROJ.scroll; r.projSpeed=p.v; r.projDmg=p.d; const ms=MOVESET[r.spriteKey]; if(r.spriteKey==='pappy') r.special=ms.sName; r.rangedKind=ms?ms.ranged:r.proj; r.spType=ms?ms.sp:'special'; r.rangedName=ms?ms.rName:r.special; r.spName=ms?ms.sName:r.special; r.upName=ms?ms.uName:'Montante'; if(ms&&ms.supName) r.superName=ms.supName; r.superRage=!!(ms&&ms.rage); r.temper=!!(ms&&ms.temper); r.traitor=!!(ms&&ms.traitor); r.hot=!!(ms&&ms.hot); r.surf=!!(ms&&ms.surf); r.grill=!!(ms&&ms.grill); r.armor=!!(ms&&ms.armor); r.alt=rot(r.suit); r.lips=!!r.lashes; if(!r.name) r.name=r.base; }
 { const finalizeBase=finalize; finalize=function(r){
   const out=finalizeBase(r);

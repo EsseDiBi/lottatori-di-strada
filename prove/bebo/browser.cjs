@@ -61,18 +61,18 @@ const server=http.createServer((req,res)=>{try{
     for(const block of ['high','low']){const result=await call('attack','bebo',side,false,'sup',{block,dist:240});check('spritz block '+side+' '+block,result.attacks?.length===1&&result.attacks[0].blocked&&result.damage<=5,result.attacks)}
     const tr=await call('transition',side);check('transformation and regression '+side,tr.evolved>=2&&tr.rejectsThird&&tr.regressed&&tr.nameStable,tr);
     const reset=await call('attack','bebo',side,true,'sup',{stopAfterLaunch:true});check('mecha projectiles reset completely '+side,reset.reset?.cleared?.missile===0&&reset.reset?.postHp.every(x=>x===100),reset.reset);
-    for(const evolved of [false,true])for(const scenario of ['guard','special','super']){
+    for(const evolved of [false,true])for(const scenario of (evolved?['guard','special','super','super-late','super-impact']:['guard','special','super'])){
       const m=await page.evaluate(({side,evolved,scenario})=>{const {canvas,...meta}=qaBebo.renderPose('bebo',side,evolved,scenario);return meta},{side,evolved,scenario});
       const name=[evolved?'mecha':'base',side,scenario].join('-');await page.screenshot({path:path.join(out,'desktop-'+name+'.png')});
-      check('render snapshot '+name,m.stage===r.home&&(scenario!=='super'||(evolved?m.missiles>0:m.projectiles.includes('spritzTsunami'))),m);
+      check('render snapshot '+name,m.stage===r.home&&(!scenario.startsWith('super')||(evolved?m.missiles>0&&m.missileFx?.w>1&&m.missileFx?.h>1&&(scenario!=='super-late'||m.missiles>=20)&&(scenario!=='super-impact'||m.smoke>=10):m.projectiles.includes('spritzTsunami'))),m);
     }
   }
   for(const side of [0,1]){
     for(const kind of ['mirror','code','cactus']){const r=await call('clash',kind,side);check('clash '+side+'/'+kind,r.ownEver&&r.otherEver&&r.remaining===0&&(kind==='mirror'?r.ownNoHit&&r.otherNoHit&&r.hp.every(x=>x===100):r.otherConsumedAway&&r.ownReached&&r.hp[0]===100&&r.hp[1]<100),r);}
     for(const evolved of [false,true])for(const kind of ['special','ranged','sup']){const r=await call('spam',kind,side,evolved);check('anti-spam '+side+'/'+(evolved?'mecha':'base')+'/'+kind,!r.invalid&&r.starts.length>0&&(kind==='special'?r.starts.slice(1).every((x,i)=>x.t-r.recoveries[i].t>=359):kind==='ranged'?r.live<=1:r.starts.length===1),r);}
   }
-  await call('ui');const card=page.locator('#roster .pcard[aria-label="BEBO"]');await card.waitFor({state:'attached'});await card.scrollIntoViewIfNeeded();
-  const box=await card.boundingBox();check('desktop UI shows exact BEBO card',await card.count()===1&&!!box&&box.width>0&&box.height>0,box);await page.screenshot({path:path.join(out,'desktop-selection.png')});
+  await call('ui');const card=page.locator('#roster .pcard[aria-label="BEBO"]');await card.waitFor({state:'visible'});await card.scrollIntoViewIfNeeded();await card.click();
+  const box=await card.boundingBox();check('desktop UI shows exact BEBO card',await card.count()===1&&!!box&&box.width>0&&box.height>0&&await card.evaluate(e=>e.classList.contains('s1')||e.classList.contains('s2')),box);await page.screenshot({path:path.join(out,'desktop-selection.png')});
   const migrated=await call('migration');check('legacy roster migration stable',migrated.a===1&&migrated.b===1&&migrated.kept&&migrated.customPreserved,migrated);
   check('BEBO all assets found',![...missing].some(p=>p.includes('bebo')),{missingNew:[...missing].filter(p=>p.includes('bebo'))});
   check('no page errors',errors.length===0,errors);
