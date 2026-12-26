@@ -1583,3 +1583,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | KO/reset | Test motore nativi PASS, UI non provata | Scene scriptata nativa PASS, UI non provata |
 
 - Decisione: candidato KO separato, 3D sperimentale non promosso, nessun collaudo integrale dichiarato. Nessuna modifica runtime, ramo 2D, main, Android, integrazione, pubblicazione, installazione, spesa o nuovo ciclo. Nessuna scrittura Paper pubblico o diario. Prossimo: gate integrale su PC autorizzato e unico confronto reale secondo mandato, telefono fisico distinto; non aggiungere personaggi/meccaniche prima dell'accettazione. Solo append registro sul ramo 3D.
+
+
+## Prenotazione Doc — P3D-BASE 26 dicembre AM
+- EVT-20261226-DOC-P3D-ACCEPT-AM-START | 26.12.2026 Europe/Rome | Doc, autocontrollo | base 3D 206eaec6e69e8f7341c5a19dd90ec1596363e8f5; 2D b66c8a10f7584898d5d543261b73ce02733f1dde; candidato KO 50da1de165d77dad706cdce92fca183ccaf67682. Riletti AGENTS/README 2D, HANDOFF 2D/3D, checkpoint 25 PM e Paper rev 243 passaggio Vera; 17/17 righe Vera chiuse. Unico pacchetto P3D-BASE: collaudo e verifica integrità su HEAD fresco; sola append HANDOFF sul ramo 3D, nessuna modifica runtime o scrittura Paper secondo addendum.
