@@ -1,0 +1,35 @@
+name: BEBO - collaudo candidato
+on:
+  push:
+    branches: ['doc/bebo-collaudo-20261226']
+permissions:
+  contents: read
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Manifesto offline e bootstrap Android
+        run: |
+          python3 tools/update-offline-manifest.py --check
+          node --test app-android/bootstrap.test.cjs
+      - name: Prepara Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Motore, mosse e rendering in Chromium
+        run: |
+          QA_REPO=. QA_OUT=qa-results node prove/bebo/browser.cjs
+      - name: PWA mobile, offline e salvataggi
+        if: always()
+        run: |
+          QA_REPO=. QA_OUT=qa-results node prove/bebo/pwa.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bebo-qa
+          path: qa-results/

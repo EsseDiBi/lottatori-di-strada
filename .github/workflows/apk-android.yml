@@ -107,6 +107,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 prove/verify-ermatricola-apk.py lottatori-di-strada.apk
+          python3 prove/verify-bebo-apk.py lottatori-di-strada.apk
           APK_SIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)"
           test -x "$APK_SIGNER"
           "$APK_SIGNER" verify --print-certs lottatori-di-strada.apk
@@ -132,4 +133,6 @@ jobs:
           gh release download android --repo "$GITHUB_REPOSITORY" --pattern lottatori-di-strada.apk --dir "$RELEASE_DIR" --clobber
           cmp lottatori-di-strada.apk "$RELEASE_DIR/lottatori-di-strada.apk"
           python3 prove/verify-ermatricola-apk.py "$RELEASE_DIR/lottatori-di-strada.apk"
+          python3 prove/verify-bebo-apk.py "$RELEASE_DIR/lottatori-di-strada.apk"
           sha256sum "$RELEASE_DIR/lottatori-di-strada.apk"
+

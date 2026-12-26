@@ -44,6 +44,8 @@ Raccolta del 10.12.2026. Sono le decisioni prese con Vera dal 14.11 al 30.11.202
 
 - ER MATRICOLA (19.12.2026, rettifica): statura anatomica appena inferiore a Max in entrambe le forme (capelli esclusi); la frase «CIUCCIAME LO SCROTO» compare soltanto come lettering illustrato e non viene mai pronunciata. Nessun fotogramma della forma base è riutilizzato quando l'evoluzione è attiva; effetti e scritte di mossa esclusivamente asset raster illustrati; professore in abito scuro nella forma base, capelli infuocati dopo colpi consecutivi; super verbale con mezzobusto sulla nuvola dal lato opposto (meccanica Marouges). Forma dorata originale, capelli e barba biondi, armatura bianca e blu senza dorature, sguardo truce, guardia eretta a braccia incrociate e aura gialla. Super evoluta: sfera energetica giallo-azzurra enorme e spettacolare fin dal lancio, con carica, scia e impatto chiaramente leggibili. (19.12.2026, ulteriore rettifica): tutte le mosse di entrambe le forme devono essere vistose e coerenti con il canone arcade, e i capelli infuocati devono restare correttamente ancorati al personaggio durante le animazioni, senza difetti grafici. La maggiore spettacolarità non modifica di per sé portata, danni o bilanciamento. Due sole forme, secondo le regole comuni.
 
+- BEBO (26.12.2026): ingegnere informatico e nerd vicentino, appassionato di trekking; parla anche in veneto. Forma base alta esattamente come BISCIO (statura anatomica); forma evoluta MECHA BEBO originale con armatura avorio/grafite e circuiti arancioni. Super base SPRITZ TSUNAMI: onda arancione alta quanto l'area di combattimento; super evoluta identica alla finale di MECHA GATTO. Arena Laguna/Venezia, la stessa di MARGHERA. Amico di MAROUGES, MARGHERA, NICOZAGO e CAROLLUZ. La futura SONICAID (Beba) non entra nel roster con questo aggiornamento. Pose, effetti, scritte illustrate e vignette sono asset raster generati con ChatGPT, non disegnati dal codice. Collaudo e livellamento prima del rilascio.
+
 ## 5. Scelta dei lottatori
 
 - Tante caselle quanti sono i personaggi, più un solo punto interrogativo.
@@ -97,3 +99,4 @@ Online uno contro uno fra amici: ammesso un servizio esterno per il collegamento
 - Ogni nuova decisione dell'Avvocato sulle regole di gioco si aggiunge qui, con la data.
 - Le regole superate si cancellano o si correggono, non si lasciano accanto alle nuove.
 - La copia su Dropbox (/Lottatori-di-Strada/00_Passaggio-a-ChatGPT/) è quella del 10.12.2026; da oggi fa fede questo file.
+
