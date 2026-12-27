@@ -1,0 +1,248 @@
+{
+  "environment": "Chrome desktop and mobile landscape emulation; no physical phone",
+  "checks": [
+    {
+      "name": "desktop-new public HTML has no debug bridge",
+      "ok": true
+    },
+    {
+      "name": "desktop-new G1 complete guard with feet on podium",
+      "ok": true,
+      "details": {
+        "side": 0,
+        "src": "http://127.0.0.1:60223/img/beba/base-guard.png",
+        "rect": [
+          70,
+          30,
+          806,
+          1460
+        ],
+        "facing": 1,
+        "top": 88.57193740805113,
+        "bottom": 282.8470629261164,
+        "left": 79.11805724916458,
+        "right": 180.88194275083544
+      }
+    },
+    {
+      "name": "desktop-new G2 complete guard with feet on podium",
+      "ok": true,
+      "details": {
+        "side": 1,
+        "src": "http://127.0.0.1:60223/img/beba/base-guard.png",
+        "rect": [
+          70,
+          30,
+          806,
+          1460
+        ],
+        "facing": -1,
+        "top": 88.57193740805113,
+        "bottom": 282.8470629261164,
+        "left": 79.11805724916458,
+        "right": 180.88194275083544
+      }
+    },
+    {
+      "name": "desktop-new card remains a painted bust",
+      "ok": true,
+      "details": {
+        "framed": "bust",
+        "width": 96,
+        "height": 96,
+        "opaque": 4711
+      }
+    },
+    {
+      "name": "desktop-existing public HTML has no debug bridge",
+      "ok": true
+    },
+    {
+      "name": "desktop-existing migration keeps progress and adds one BEBA",
+      "ok": true,
+      "details": {
+        "sentinel": "retain",
+        "matches": 7,
+        "beba": 1
+      }
+    },
+    {
+      "name": "desktop-existing G1 complete guard with feet on podium",
+      "ok": true,
+      "details": {
+        "side": 0,
+        "src": "http://127.0.0.1:60223/img/beba/base-guard.png",
+        "rect": [
+          70,
+          30,
+          806,
+          1460
+        ],
+        "facing": 1,
+        "top": 88.57193740805113,
+        "bottom": 282.8470629261164,
+        "left": 79.11805724916458,
+        "right": 180.88194275083544
+      }
+    },
+    {
+      "name": "desktop-existing G2 complete guard with feet on podium",
+      "ok": true,
+      "details": {
+        "side": 1,
+        "src": "http://127.0.0.1:60223/img/beba/base-guard.png",
+        "rect": [
+          70,
+          30,
+          806,
+          1460
+        ],
+        "facing": -1,
+        "top": 88.57193740805113,
+        "bottom": 282.8470629261164,
+        "left": 79.11805724916458,
+        "right": 180.88194275083544
+      }
+    },
+    {
+      "name": "desktop-existing card remains a painted bust",
+      "ok": true,
+      "details": {
+        "framed": "bust",
+        "width": 96,
+        "height": 96,
+        "opaque": 4711
+      }
+    },
+    {
+      "name": "mobile-new public HTML has no debug bridge",
+      "ok": true
+    },
+    {
+      "name": "mobile-new G1 complete guard with feet on podium",
+      "ok": true,
+      "details": {
+        "side": 0,
+        "src": "http://127.0.0.1:60223/img/beba/base-guard.png",
+        "rect": [
+          70,
+          30,
+          806,
+          1460
+        ],
+        "facing": 1,
+        "top": 88.57193740805113,
+        "bottom": 282.8470629261164,
+        "left": 79.11805724916458,
+        "right": 180.88194275083544
+      }
+    },
+    {
+      "name": "mobile-new G2 complete guard with feet on podium",
+      "ok": true,
+      "details": {
+        "side": 1,
+        "src": "http://127.0.0.1:60223/img/beba/base-guard.png",
+        "rect": [
+          70,
+          30,
+          806,
+          1460
+        ],
+        "facing": -1,
+        "top": 88.57193740805113,
+        "bottom": 282.8470629261164,
+        "left": 79.11805724916458,
+        "right": 180.88194275083544
+      }
+    },
+    {
+      "name": "mobile-new card remains a painted bust",
+      "ok": true,
+      "details": {
+        "framed": "bust",
+        "width": 96,
+        "height": 96,
+        "opaque": 4711
+      }
+    },
+    {
+      "name": "mobile-existing public HTML has no debug bridge",
+      "ok": true
+    },
+    {
+      "name": "mobile-existing migration keeps progress and adds one BEBA",
+      "ok": true,
+      "details": {
+        "sentinel": "retain",
+        "matches": 7,
+        "beba": 1
+      }
+    },
+    {
+      "name": "mobile-existing G1 complete guard with feet on podium",
+      "ok": true,
+      "details": {
+        "side": 0,
+        "src": "http://127.0.0.1:60223/img/beba/base-guard.png",
+        "rect": [
+          70,
+          30,
+          806,
+          1460
+        ],
+        "facing": 1,
+        "top": 88.57193740805113,
+        "bottom": 282.8470629261164,
+        "left": 79.11805724916458,
+        "right": 180.88194275083544
+      }
+    },
+    {
+      "name": "mobile-existing G2 complete guard with feet on podium",
+      "ok": true,
+      "details": {
+        "side": 1,
+        "src": "http://127.0.0.1:60223/img/beba/base-guard.png",
+        "rect": [
+          70,
+          30,
+          806,
+          1460
+        ],
+        "facing": -1,
+        "top": 88.57193740805113,
+        "bottom": 282.8470629261164,
+        "left": 79.11805724916458,
+        "right": 180.88194275083544
+      }
+    },
+    {
+      "name": "mobile-existing card remains a painted bust",
+      "ok": true,
+      "details": {
+        "framed": "bust",
+        "width": 96,
+        "height": 96,
+        "opaque": 4711
+      }
+    },
+    {
+      "name": "No runtime or missing-media errors",
+      "ok": true,
+      "details": []
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "prove/beba-selection/desktop-new-g1.png",
+    "prove/beba-selection/desktop-new-g2.png",
+    "prove/beba-selection/desktop-existing-g1.png",
+    "prove/beba-selection/desktop-existing-g2.png",
+    "prove/beba-selection/mobile-new-g1.png",
+    "prove/beba-selection/mobile-new-g2.png",
+    "prove/beba-selection/mobile-existing-g1.png",
+    "prove/beba-selection/mobile-existing-g2.png"
+  ],
+  "ok": true
+}

@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta name="lds-release" content="beba-r01"><script>/*BELGIAN_ATOMIC_R07*/
+<!doctype html><html><head><meta name="lds-release" content="beba-r02"><script>/*BELGIAN_ATOMIC_R07*/
 /* Bel Gian, candidato: pose pixel art 480p-sourced a posa distinta, set base e argento, ritaglio e allineamento al suolo. */
 (function(root){"use strict";
 const stats={forza:5,resistenza:5,velocita:7,agilita:7}; // REV03: budget 24; portata Havana separata dallo spostamento del lottatore
@@ -6196,7 +6196,7 @@ function drawCards(){
     g.setTransform(DPR,0,0,DPR,0,0); g.clearRect(0,0,260,330);
     g.fillStyle=s?'rgba(236,58,82,'+(on?.4:.2)+')':'rgba(63,214,255,'+(on?.38:.18)+')'; g.beginPath(); g.ellipse(130,298,104,18,0,0,7); g.fill(); g.lineWidth=on?4:2.5; g.strokeStyle=col; g.stroke();
     { const ph=F.cyc%300, d1=Math.min(Math.abs(ph-60),Math.abs(ph-250)), k=d1<16?1-d1/16:0, hop=Math.sin(k*Math.PI/2)*18, sq=(ph===60||ph===250)?0:k*0.1*((ph>60&&ph<76)||(ph>250&&ph<266)?1:-0.6); // saltello al cambio di posa, schiacciato all'atterraggio
-      g.save(); g.translate(130,294-hop); g.scale(1+sq,1-sq); g.translate(-130,-294); if(r.spriteKey==='beba'){const im=SPRITES.beba?.guardia;if(im?.complete&&im.naturalWidth){const tile=bustTile(im,'beba',true);if(tile)g.drawImage(tile,15,54,230,230);}}else drawFighter(g,F,130,294,1.12); g.restore(); }
+      g.save(); g.translate(130,294-hop); g.scale(1+sq,1-sq); g.translate(-130,-294); drawFighter(g,F,130,294,1.12); g.restore(); }
     const lab=s?(sel.mode==='cpu'?'CPU':'G2'):'G1'; g.textAlign='center'; g.lineJoin='round'; g.font='16px '+FD; g.fillStyle=col; g.fillRect(s?204:12,8,44,22); g.fillStyle=s?'#ffffff':'#120d22'; g.fillText(lab,s?226:34,25);
     if(r.spriteKey==='beba')Beba.drawName(g,{center:true,x:130,baseline:327,height:22});else
 if(r.spriteKey==='crio')Crio.drawName(g,{center:true,x:130,baseline:327,height:22});
