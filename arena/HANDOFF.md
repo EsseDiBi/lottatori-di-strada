@@ -1628,3 +1628,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | KO/reset | Logica PASS, UI non provata | Scene scriptata PASS, UI non provata |
 
 - Decisione: candidato KO separato, 3D sperimentale; nessuna integrazione/promozione, nessuna modifica runtime, ramo 2D, main, Android, pubblicazione, installazione, spesa o nuovo ciclo. Nessuna scrittura Paper pubblico o diario Dropbox, nessun subagente. Solo append registro 3D. Prossimo: gate integrale su PC autorizzato e unico confronto reale a parità di input; telefono fisico distinto. Non aggiungere personaggi/meccaniche prima dell'accettazione.
+
+
+## Avvio Doc — P3D-BASE 27 dicembre AM
+- EVT-20261227-DOC-P3D-ACCEPT-AM-START | 27.12.2026 08:03 Europe/Rome | Doc, autocontrollo | base 3D 23acd0a723797a492b26c364db18012c0ff70438; 2D b66c8a10f7584898d5d543261b73ce02733f1dde; candidato KO 50da1de165d77dad706cdce92fca183ccaf67682. Riletti AGENTS/README 2D, HANDOFF 2D/3D, checkpoint PM, passaggio Paper rev 243, 17/17 righe Vera chiuse. Unico pacchetto P3D-BASE, nessun runtime modificato. Cambio percorso dopo blocchi ripetuti: ricostruzione locale di un sottoinsieme nativo dei file via lettura GitHub a SHA fissato, verifica blob prima di esecuzione, senza installare/aggirare restrizioni; baseline ieri solo V8, criterio miglioramento almeno una suite ufficiale Node nativa con identità byte verificata. Gate integrale resta obbligatorio. Nessuna scrittura Paper.
