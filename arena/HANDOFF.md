@@ -1650,3 +1650,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | KO/reset | Non ripetuto nel giro | Non ripetuto nel giro |
 
 - Decisione: accettare il miglioramento del metodo di prova nativa, non il candidato. Nessuna modifica runtime, ramo 2D, main, Android, integrazione, promozione, pubblicazione, installazione, spesa o nuovo ciclo. Nessuna scrittura Paper o diario Dropbox. Solo append registro tecnico 3D. Prossimo: portare il metodo a engine/Grillotalpa e dipendenze verificate, gate integrale e unico confronto reale in ambiente già autorizzato; non ridurre criteri e non confondere test parziali con gate. Telefono fisico distinto.
+
+
+## Avvio Doc — P3D-BASE 27 dicembre PM
+- EVT-20261227-DOC-P3D-ACCEPT-PM-START | 27.12.2026 16:03 Europe/Rome | Doc, autocontrollo | base 3D 1dbc2e0a0c196f5f73aa841df4541ceb2a86186a; 2D b66c8a10f7584898d5d543261b73ce02733f1dde; KO 50da1de165d77dad706cdce92fca183ccaf67682. Riletti AGENTS/README 2D, HANDOFF e checkpoint AM; 17/17 righe Vera chiuse; Paper rev 243, nessuna scrittura secondo addendum. Unico pacchetto P3D-BASE: migliorare copertura nativa rispetto alle due suite AM, file a SHA fissato, nessun runtime modificato. Gate integrale obbligatorio, nessuna integrazione.
