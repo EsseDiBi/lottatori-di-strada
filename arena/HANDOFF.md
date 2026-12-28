@@ -1671,3 +1671,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | KO/reset | Logica nativa PASS sui casi base; candidato eruzione 4/4 PASS, UI non provata | Non ripetuto, engine condiviso verificato a hash; UI non provata |
 
 - Decisione: accettare miglioramento del collaudo nativo prioritario, non integrazione. Candidato KO e 3D restano separati, nessuna modifica runtime/2D/main/Android, nessuna pubblicazione, installazione, spesa o nuovo ciclo. Nessuna scrittura Paper o diario Dropbox. Solo append registro tecnico 3D. Prossimo: estendere metodo nativo alle restanti suite e gate integrale su ambiente autorizzato; unico confronto reale a parità di input e telefono fisico distinto; non introdurre ulteriori meccaniche prima dell'accettazione.
+
+
+## Prenotazione Doc — collaudo nativo 28/12/2026 AM
+- EVT-20261228-DOC-AM-START | 28.12.2026 mattina Europe/Rome | Doc, autocontrollo | pacchetto unico: estensione copertura nativa, sola lettura dei runtime, append HANDOFF sul ramo 3D. Base registro e291f160af1cfb2d6d32e74471f3d4b67ec99c37; base 2D b66c8a10f7584898d5d543261b73ce02733f1dde; KO 50da1de165d77dad706cdce92fca183ccaf67682; P1 storico d23bf39760e77aab2df0d7391ff7db4e17ec089c. Letti AGENTS, README, HANDOFF 2D e ultimo checkpoint 3D, passaggio Paper rev 243; 17/17 righe Vera chiuse; due link pubblici ancora presenti, nessuna scrittura Paper. Obiettivo: prove native aggiuntive rispetto alle due suite PM 27/12, hash dei file, gate non ridotto, nessuna modifica runtime/integrazione/deploy. Nessuna installazione o nuovo ciclo.
