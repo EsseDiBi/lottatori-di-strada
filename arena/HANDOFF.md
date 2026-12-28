@@ -1693,3 +1693,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | KO/reset | Logica prioritaria PASS nel ciclo precedente, UI non provata | Duello scriptato e reset PASS nativi, UI non provata |
 
 - Decisione: accettare miglioramento di copertura nativa, non integrare KO e non promuovere 3D. Nessun cambio runtime/2D/main/Android, nessuna pubblicazione, installazione, spesa o nuovo ciclo. Nessun subagente. Nessuna scrittura Paper o diario Dropbox. Solo append registro tecnico sul ramo 3D. Prossimo: estendere metodo nativo alle suite mancanti, gate integrale su ambiente autorizzato; confronto reale a parità input, telefono fisico distinto; non aggiungere personaggi/meccaniche prima dell'accettazione.
+
+
+## Prenotazione Doc — collaudo nativo 28/12/2026 PM
+- EVT-20261228-DOC-PM-START | 28.12.2026 pomeriggio Europe/Rome | Doc, autocontrollo | pacchetto unico: collaudo nativo aggiuntivo degli handler input effettivi con DOM/engine mock dichiarati; verifica identità blob 2D/KO/3D; base 2D b66c8a10f7584898d5d543261b73ce02733f1dde, KO 50da1de165d77dad706cdce92fca183ccaf67682, registro 3D cd6cbf75395c1c888ac0f96802a5d8e4bca7109f. Letti AGENTS, README, HANDOFF 2D, checkpoint AM, Paper rev 243 (link pubblici view/edit, nessuna scrittura); 17/17 righe Vera chiuse; niente nuovi runtime, integrazione o deploy. Criterio: almeno una suite nativa non eseguita nel ciclo AM, nessuna regressione su input condiviso. Gate integrale invariato.
