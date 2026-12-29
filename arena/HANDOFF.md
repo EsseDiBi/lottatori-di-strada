@@ -1732,3 +1732,6 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | Minaccia non coperta (percezione umana) | Non misurata | Non misurata |
 | KO/reset | Non ripetuto; UI non provata | Non ripetuto; UI non provata |
 - Nessun cambio runtime/2D/main/Android, nessuna pubblicazione, installazione, spesa o nuovo ciclo. Paper e diario Dropbox invariati. Solo append registro tecnico sul ramo 3D. Prossimo: verificare su ambiente autorizzato gate completo del KO con floor 13, mantenere candidato non integrato e 3D sperimentale; confronto giocato e telefono fisico separato. Non aggiungere meccaniche prima dell'accettazione.
+
+## Prenotazione Doc — collaudo 29/12/2026 PM
+- EVT-20261229-DOC-PM-START | 29.12.2026 pomeriggio Europe/Rome | Doc, autocontrollo | pacchetto unico: verifica nativa input 2D e geometria 3D, con verifica discriminante su copia locale se possibile; gate integrale non ridotto. Base registro 3D 945b7c475c5e530fd717bbdda5c75a5fbc84626c, 2D b66c8a10f7584898d5d543261b73ce02733f1dde, KO 50da1de165d77dad706cdce92fca183ccaf67682. Letti AGENTS, README, HANDOFF e checkpoint mattutino, passaggio Paper rev 243; 17/17 righe Vera chiuse; niente modifica Paper con link pubblici già accertati. Nessun cambio 2D/runtime/deploy.
