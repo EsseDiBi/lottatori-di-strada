@@ -1712,3 +1712,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | Minaccia non coperta (percezione umana) | Non misurata | Non misurata |
 | KO/reset | Non ripetuto nel PM, UI non provata | Non ripetuto nel PM, UI non provata |
 - Avvio WebGL, duello 60–90 s/rivincita, flick/distruzione/KO/reset UI, console, sospensione/rotazione reale, frame time mediana/p95, divertimento e telefono fisico/Safari iOS restano aperti. Decisione: accettare prova nativa aggiuntiva e controprova, non integrare KO e non promuovere 3D, nessuna modifica runtime/2D/main/Android, nessuna pubblicazione/spesa/nuovo ciclo; solo append tecnico sul ramo 3D. Paper e diario Dropbox invariati. Prossimo: estendere metodo nativo alle restanti suite e trovare ambiente autorizzato per gate integrale e confronto giocato; niente meccaniche nuove.
+
+
+## Prenotazione Doc — collaudo nativo 29/12/2026 AM
+- EVT-20261229-DOC-AM-START | 29.12.2026 mattina Europe/Rome | Doc, autocontrollo | pacchetto unico: verifica nativa orchestratore P5 e sensibilità a regressione sul gate, senza modifiche runtime. Base registro 3D e384aae9c2f2dd6170532101a352403b38d9eaed; 2D b66c8a10f7584898d5d543261b73ce02733f1dde; KO 50da1de165d77dad706cdce92fca183ccaf67682. Letti AGENTS, README, HANDOFF 2D/3D, passaggio Paper rev 243 (link pubblici view/edit, nessuna scrittura), 17/17 righe Vera chiuse; P1 storico d23bf39760e77aab2df0d7391ff7db4e17ec089c. Criterio: test nativi originali, controprova locale se fattibile, gate integrale non ridotto, nessuna integrazione o deploy.
