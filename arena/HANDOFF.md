@@ -1748,3 +1748,7 @@ Obbligatorio per tutti i collaboratori, anche agenti e subagenti: applicare inte
 | Minaccia non coperta (percezione umana) | Non misurata | Non misurata |
 | KO/reset | Non ripetuto | Non ripetuto |
 - Nessun cambio runtime, 2D, main, Android, pubblicazione, installazione, spesa o secondo ciclo. Nessun subagente. Paper e diario Dropbox invariati. Prossimo: gate integrale del KO su checkout pulito in ambiente autorizzato; 3D resta candidato, prove reali separate e prioritarie rispetto a nuove meccaniche.
+
+
+## Prenotazione Doc — collaudo 30/12/2026 AM
+- EVT-20261230-DOC-AM-START | 30.12.2026 mattina Europe/Rome | Doc, autocontrollo | pacchetto unico: recupero dipendenze native e verifica regressioni KO/input, 2D b66c8a10f7584898d5d543261b73ce02733f1dde, candidato KO 50da1de165d77dad706cdce92fca183ccaf67682, base registro 3D 568188465095a9f15c626ff161e2a781d50b255f. AGENTS arena, README, HANDOFF e passaggio Vera Paper rev 243 letti; 17 righe Vera, 17 chiuse; niente scrittura Paper (link pubblici segnalati in checkpoint precedenti). Nessuna integrazione, modifica runtime o deploy; gate invariato.
